@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>聚落与建筑试算 · 因果轮回</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3ebd8;color:#202628;font:16px/1.7 "Microsoft YaHei",sans-serif}main{max-width:1040px;margin:auto;padding:4vh 4vw}h1,h2{font-family:SimSun,serif;letter-spacing:.08em}h1{margin:6px 0}small{color:#96382a;letter-spacing:.12em}button,input{font:inherit;color:inherit;border:1px solid #958e78;border-radius:4px;background:#fff9e9;padding:.3em .6em}button{cursor:pointer;margin:3px}button[aria-pressed=true]{background:#233c3c;color:white}input{width:5em;text-align:right}section{display:flex;flex-wrap:wrap;background:#233c3c;color:#fff4dc;margin:18px 0;padding:18px;gap:18px}section div{flex:1;min-width:110px}strong{display:block;font: bold 2em Georgia;color:#ffd99c}table{width:100%;border-collapse:collapse;white-space:nowrap}td,th{border-bottom:1px solid #c4b79b;padding:9px;text-align:right}th:first-child,td:first-child{text-align:left}aside{overflow-x:auto}p{margin:.8em 0}#note{color:#803720}button:focus-visible,input:focus-visible{outline:3px solid #b14d2e}
+</style>
+<main><small>因果轮回　／　01-10　讨论稿</small><h1>聚落与建筑工作量试算</h1>
+<p>按五座大陆的开局布置估算。选择方案会恢复该档默认值。调整单项可比较规模，刷新页面后重置。</p>
+<nav><button>A　紧凑</button><button>B　分层</button><button>C　扩展</button></nav>
+<section aria-live="polite"><div>聚落<strong></strong></div><div>宗门驻地<strong></strong></div><div>建筑总数<strong></strong></div><div>可进入<strong></strong></div><div>可进入比例<strong></strong></div></section>
+<aside><table><thead><tr><th>类型</th><th>地点数</th><th>每处建筑</th><th>其中可进入</th><th>建筑合计</th><th>可进入合计</th></tr></thead><tbody></tbody></table></aside>
+<p id="note" role="status"></p>
+<h2>如何读这张表</h2>
+<p>聚落含城池、市镇、村落和独立坊市。城内坊市只作街区计算。宗门驻地单列。每处建筑和其中可进入均为平均试算值。只要在正常玩法中具备合法进入条件，就计为可进入建筑。</p>
+<p>可进入建筑按栋统计，包含原地图揭顶和独立室内。同一模板多次放置分别算建筑，但共用一套基础布局。室内楼层、独立场景文件、露天设施、野外散点、神界、星辰秘境和玩家后续建设不在此表中重复计算。</p>
+<p>本页仅用于内容量比较。实际工时还取决于布局复用、家具布置、角色日程、交互、通行、遮挡及存读档测试。</p></main>
+<script>
+const types=['城池','市镇','村落','独立坊市','宗门驻地'],plans=[[2,4,6,3,5],[4,6,10,5,8],[6,10,16,8,12]],sizes=[16,10,6,8,10],inside=[10,6,3,6,6],heads=['地点数','每处建筑','其中可进入']
+const all=s=>[...document.querySelectorAll(s)]
+function calc(){
+ let n=0,b=0,t=0,m=0,bad=false
+ all('tbody tr').forEach((row,i)=>{
+ const inputs=[...row.querySelectorAll('input')], [a,x,y]=inputs.map(z=>z.valueAsNumber)
+ inputs[2].max=x>=0?x:999
+ const ok=inputs.every(z=>z.checkValidity())
+ bad ||= !ok
+ row.cells[4].textContent=ok?a*x:'—';row.cells[5].textContent=ok?a*y:'—'
+ if(i<4)n+=a;else m=a;b+=a*x;t+=a*y
+ })
+ all('strong').forEach((e,i)=>e.textContent=bad?'—':[n,m,b,t,b?(100*t/b).toFixed(1)+'%':'—'][i])
+ document.getElementById('note').textContent=bad?'请填写 0—999 的整数，每处可进入数不能超过建筑数。':'五大陆共 '+(n+m)+' 处聚落及驻地，其中 '+(b-t)+' 栋建筑仅展示外观或提供室外交互。'
+}
+function setPlan(j){
+ all('button').forEach((b,i)=>b.setAttribute('aria-pressed',j===i))
+ document.querySelector('tbody').innerHTML=types.map((s,i)=>'<tr><th>'+s+'</th>'+[plans[j][i],sizes[i],inside[i]].map((v,k)=>'<td><input required type="number" min="0" max="999" aria-label="'+s+heads[k]+'" value="'+v+'"></td>').join('')+'<td></td><td></td></tr>').join('')
+ calc()
+}
+all('button').forEach((b,i)=>b.onclick=()=>setPlan(i))
+document.querySelector('tbody').oninput=()=>{all('button').forEach(b=>b.setAttribute('aria-pressed','false'));calc()}
+setPlan(1)
+</script></html>
