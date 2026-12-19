@@ -1,0 +1,22 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>命运 · 叙事预算</title>
+<style>
+body{margin:auto;max-width:970px;padding:4vh 4vw;color:#233c3c;background:#f3ebd8;font:16px/1.75 "Microsoft YaHei",sans-serif}h1,h2{font-family:SimSun,serif}small{color:#943729}button,input{font:inherit;padding:5px 10px;border:1px solid #958e78;background:#fffaf0;color:inherit;border-radius:4px}button{cursor:pointer;margin:2px}button[aria-pressed=true]{background:#963829;color:white}input{width:5.8em;text-align:right}section{display:flex;flex-wrap:wrap;gap:22px;padding:18px;background:#233c3c;color:#fff4dc;margin:16px 0}section div{flex:1;min-width:145px}b{display:block;font:bold 1.9em Georgia;color:#ffdf9e}aside{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}td,th{text-align:right;border-bottom:1px solid #bba986;padding:9px}th:first-child{text-align:left}input:invalid{outline:2px solid #983a2b}#msg{color:#893827}
+</style>
+<small>因果轮回　／　01-10　第六项　讨论稿</small><h1>《命运》叙事规模与文本量</h1>
+<p>调整数量和每项平均中文字数，比较各方案。切换档位将重置输入。章节、人物线和机缘是组织方式，不再逐层相加。</p>
+<nav><button>紧凑</button><button>分层</button><button>扩展</button></nav>
+<section id="summary" aria-live="polite"></section>
+<aside><table><thead><tr><th>主归类</th><th>数量</th><th>每项平均字数</th><th>小计（字）</th></tr></thead><tbody id="rows"></tbody></table></aside>
+<p id="msg"></p><h2>统计范围</h2>
+<p>前四类为独立手写剧情段。事件模板与结局文本单列。人物专属线按段计，重复触发、不同地区换名和单纯奖励变体不增加模板数量。每段均字包含该段的不同选择与结果文本，跨段共享内容只计一次。</p>
+<p>字数为首轮写作假设，涵盖所有路线，单次游玩只会读到一部分。不含系统说明、物品描述、通用闲聊、独立旁白演出脚本及本地化。分支回归另计。所有调整仅在本页有效。</p>
+<script>
+const labels=['主线段落','独立支线','人物专属段落','独立隐藏剧情','动态事件模板','主线收束','人生后日谈模块'],plans=[[24,24,40,4,36,1,5],[32,40,60,8,60,1,8],[48,64,80,12,90,1,12]],avg=[1000,600,500,800,150,500,500],buttons=[...document.querySelectorAll('button')],rows=document.getElementById('rows'),sum=v=>v.reduce((a,b)=>a+b,0),fmt=v=>v.toLocaleString('zh-CN')
+function calc(){let units=[],total=[],bad=false
+for(const r of rows.rows){const [n,w]=r.querySelectorAll('input'),ok=n.checkValidity()&&w.checkValidity();bad=bad||!ok;units.push(+n.value);total.push(n.value*w.value);r.cells[3].textContent=ok?fmt(n.value*w.value):'—'}
+document.getElementById('summary').innerHTML=['独立手写剧情段','动态事件模板','收束与后日谈文本','预计中文总字数'].map((l,i)=>'<div>'+l+'<b>'+(bad?'—':fmt([sum(units.slice(0,4)),units[4],sum(units.slice(5)),sum(total)][i]))+'</b></div>').join('')
+document.getElementById('msg').textContent=bad?'请填写 0 至 99999 的整数。':'试算不影响正式设定。'}
+function choose(j){buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===j));rows.innerHTML=labels.map((l,i)=>'<tr><th>'+l+'</th>'+[plans[j][i],avg[i]].map((v,k)=>'<td><input aria-label="'+l+(k?'字数':'数量')+'" required type="number" min="0" max="99999" value="'+v+'"></td>').join('')+'<td></td></tr>').join('');calc()}
+buttons.forEach((b,i)=>b.onclick=()=>choose(i));rows.oninput=()=>{buttons.forEach(b=>b.setAttribute('aria-pressed','false'));calc()};choose(1)
+</script></html>
