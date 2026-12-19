@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>因果轮回 · 山门界面试样</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101e20;color:#f6efdb;font:16px/1.55 "Microsoft YaHei",sans-serif}header,nav,footer,.line{display:flex;align-items:center;flex-wrap:wrap;gap:10px}header,footer{padding:14px 3vw}header{justify-content:space-between}strong,h1,h2,.title{font-family:STSong,SimSun,serif;letter-spacing:.12em}strong{font-size:23px}small,footer{font-size:14px;color:#d1c9b4}button,select{font:inherit;cursor:pointer;border:1px solid #948766;background:#1b3132;color:#fff7dd;padding:.38em .8em;border-radius:3px}button:hover,button[aria-pressed=true]{background:#f2e5c6;color:#233835}button:focus-visible,select:focus-visible{outline:3px solid #ffca68;outline-offset:3px}main{position:relative;isolation:isolate;overflow:hidden;height:clamp(540px,calc(100dvh - 148px),1450px);border-block:1px solid #a39168;font-size:var(--size,16px)}#scene{position:absolute;width:204%;height:204%;left:-1%;top:-1%;z-index:-2}main:before{content:"";position:absolute;inset:0;background:linear-gradient(#07151375,transparent 25%,transparent 72%,#07151399);z-index:-1}
+.box{background:#112628ef;box-shadow:0 4px 16px #10201a38;border:1px solid #bca479;color:#fff8e3;padding:.85em 1em;border-radius:3px}.left,.where,.bottom,.tip,#notice{position:absolute}.left{top:4%;left:3%;width:min(18em,45%)}.where{top:4%;right:3%;text-align:right}.bottom{bottom:4%;left:3%;display:flex;gap:8px;flex-wrap:wrap}.tip{right:3%;bottom:4%;max-width:45%}#notice{top:30%;left:50%;transform:translateX(-50%);max-width:88%;text-align:center}.title{font-size:1.22em;font-weight:bold}.seal{background:#963f2e;color:white;display:inline-block;padding:.05em .35em;margin-right:.6em}em{font-style:normal;color:#ffdc93}.bar{display:grid;grid-template-columns:2.3em 1fr 2em;align-items:center;margin-top:6px;gap:6px}.track{background:#0007;height:.5em}.track i{height:100%;display:block;background:var(--c);width:var(--v)}.fight{display:none}main[data-mode="1"] .fight{display:flex}main[data-mode="1"] .bar.fight{display:grid}main[data-mode="1"] .explore{display:none}
+.key{display:grid;min-width:4em;place-items:center;padding:5px;color:#fff7dd;background:#132829f5}.key b{font-size:.83em;color:#ebcd89}.key:hover b{color:#71362b}.key svg{width:1.6em;height:1.6em}#zone{position:absolute;left:50%;top:67%;width:min(32%,480px);height:19%;transform:translate(-50%,-50%);border:4px double #ffedb7;border-radius:50%;outline:2px solid #842714;background:repeating-linear-gradient(120deg,#b8311e59 0 7px,transparent 7px 17px);box-shadow:0 0 0 6px #52190e80;pointer-events:none}#zone span{position:absolute;bottom:107%;left:50%;transform:translateX(-50%);white-space:nowrap;background:#782b20;padding:3px 13px}
+#probe{position:absolute;top:41%;left:15%;background:#163537ec;padding:9px 18px;border:1px dashed #e9db9e;border-radius:50%}
+article{position:absolute;inset:4% 3% 4% auto;width:min(28em,48%);padding:1.3em 1.6em;background:linear-gradient(110deg,#f9f2df,#efe2c7);color:#233b36;box-shadow:0 3px 32px #0005;outline:1px solid #998559;outline-offset:-8px;overflow:auto}article h1{margin:0;font-size:1.55em}article h2{font-size:1.12em;margin:1em 0 .3em}article p{margin:.35em 0}article .line{justify-content:space-between;border-bottom:1px solid #9e8b64;padding-bottom:10px;margin-bottom:1em}article button[aria-pressed=true]{background:#963f2e;color:white}article button:focus-visible{outline-color:#8c3122}
+[hidden]{display:none!important}footer{justify-content:space-between}footer a{color:#f7dfa6}
+@media(max-width:850px){header{justify-content:center}.tip{max-width:38%}article{width:65%}.left{width:47%}.bottom{gap:2px}.key{min-width:3.2em}.where{max-width:42%}#scene{width:310%;left:-25%}}
+@media(max-width:600px){.box{padding:7px}.tip{display:none}.left{width:50%}article{width:94%}.bottom{bottom:3%}.bar{font-size:.86em}nav{gap:4px}header button,select{padding:5px}#probe{left:5%;top:50%}main[data-mode="1"] #notice{top:37%;width:90%}}
+</style>
+<header><div><strong>因果轮回</strong>　<small>界面试样 · 01-09</small></div>
+<nav aria-label="预览状态"><button data-mode="0">探索</button><button data-mode="1">战斗</button><button data-mode="2">人物</button></nav>
+<nav aria-label="预览设置"><select id="weather" aria-label="环境"><option>春晨</option><option>夏雨</option><option selected>秋暮</option><option>冬夜</option></select><select id="size" aria-label="界面字号"><option>16</option><option selected>18</option><option>20</option><option>22</option></select><button id="pad">按键提示 · 键鼠</button></nav></header>
+<main id="stage" data-mode="0">
+<img id="scene" alt="山门溪桥四季概念图" src="../02｜场景美术/06-山门溪桥四季光影.png">
+<div class="box left"><div><span class="seal">剑</span><span class="title">沈行舟</span>　筑基初期</div>
+<div class="bar"><span>气血</span><div class="track"><i style="--v:82%;--c:#e98572"></i></div>82</div>
+<div class="bar fight"><span>灵力</span><div class="track"><i style="--v:64%;--c:#7ad1c2"></i></div>64</div>
+<div class="bar fight"><span>体力</span><div class="track"><i style="--v:90%;--c:#efcc7d"></i></div>90</div></div>
+<div class="where box" id="where"><div class="title">山门溪桥</div><em id="clock"></em></div>
+<div class="fight" id="zone"><span>⚠ 落雷将至</span></div>
+<div class="box bottom explore" id="travel"><button id="sense"><span data-k="V" data-g="Y">V</span>　神识探查</button><button id="open"><span data-k="C" data-g="菜单">C</span>　人物</button></div>
+<div id="probe" hidden>西北 · 气息微弱</div>
+<div class="bottom fight" id="keys"></div>
+<div class="tip box" id="hint"></div>
+<div id="notice" class="box" hidden role="status"></div>
+<article hidden id="book" aria-label="人物簿"><div class="line"><h1>人物簿</h1><button id="close">返回</button></div>
+<nav aria-label="人物资料"><button data-tab="0">身世</button><button data-tab="1">功法</button><button data-tab="2">因果</button></nav><div id="page"></div></article>
+</main>
+<footer><span>Tab 切换焦点 · Enter 确认 · Esc 返回　｜　手柄图例仅预览</span><span>静态场景与虚构数据 · 招式仅展示说明，未接入游戏</span></footer>
+<script>
+const $=id=>document.getElementById(id), all=s=>[...document.querySelectorAll(s)]
+const skills=[['Q','X','剑气','M5 26L11 20M8 17L15 24M12 18L24 4L28 4L28 8L14 21','直线 · 沿瞄准方向贯出'],['E','Y','护体','M16 3L27 8V16Q26 24 16 29Q6 24 5 16V8ZM16 8V23','防护 · 灵光受击时泛起涟漪'],['R','B','缠枝','M10 29Q24 15 13 3M16 16Q4 17 5 6Q16 7 16 16M16 22Q27 23 28 12Q19 12 16 22','控制 · 根须沿地面收束'],['F','A','水弧','M3 22Q8 4 25 7Q12 11 11 19Q19 14 29 22Q20 30 3 22Z','横扫 · 浪头显示推进方向']]
+$('keys').innerHTML=skills.map(([k,g,n,d])=>'<button class="key"><b data-k="'+k+'" data-g="RT + '+g+'">'+k+'</b><svg aria-hidden="true" viewBox="0 0 32 32"><path d="'+d+'" stroke="currentColor" fill="none" stroke-width="2" stroke-linejoin="round"/></svg>'+n+'</button>').join('')
+let mode=0,prior=0,pad=false,origin
+const pages=['<h2>沈行舟 · 散修</h2><p>筑基初期　｜　行走江湖二十载</p><h2>随身物件</h2><p>一柄旧剑，一包用油纸裹好的粗茶。纸角写着一个褪色的「归」字。</p>','<h2>所修功法</h2><p>清溪剑诀　·　熟练</p><h2>已知招式</h2><p>剑气、护体、缠枝、水弧</p><p>剑气沿直线贯出。剑锋收束时，余光不再造成伤害。</p>','<h2>已知因缘 · 桥头赠茶</h2><p>你帮村民修好了木桥。临行前，卖茶老人送了你一包粗茶。</p><h2>尚未践约</h2><p>老人说，待你再来，便请你喝一碗新茶。</p>']
+function tab(i){all('[data-tab]').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));$('page').innerHTML=pages[i]}
+function show(i){
+ if(i===2&&mode!==2){prior=mode;origin=document.activeElement}
+ mode=i;$('stage').dataset.mode=i;$('book').hidden=i!==2;$('where').hidden=$('travel').hidden=$('hint').hidden=i===2;$('notice').hidden=$('probe').hidden=true;$('sense').setAttribute('aria-pressed',false)
+ all('button[data-mode]').forEach((b,j)=>b.setAttribute('aria-pressed',j===i))
+ $('hint').innerHTML=i===1?'<em>双线斜纹 · 危险区域</em><br>离开边界，留意落点':'<em>重访山门</em><br>到桥头茶摊赴约'
+ if(i===2){tab(0);$('close').focus()}
+}
+function back(){if(mode===2){show(prior);origin?.focus()}else if(!$('notice').hidden)$('notice').hidden=true;else if(!$('probe').hidden)$('sense').click();else if(mode===1){show(0);all('button[data-mode]')[0].focus()}}
+all('button[data-mode]').forEach((b,i)=>b.onclick=()=>show(i));all('[data-tab]').forEach((b,i)=>b.onclick=()=>tab(i))
+$('close').onclick=back;$('open').onclick=()=>show(2)
+$('sense').onclick=()=>{$('probe').hidden=!$('probe').hidden;$('sense').setAttribute('aria-pressed',!$('probe').hidden)}
+all('.key').forEach((b,i)=>b.onclick=()=>{$('notice').textContent=skills[i][2]+' · '+skills[i][4];$('notice').hidden=false})
+$('weather').onchange=()=>{let n=$('weather').selectedIndex,s=$('scene').style,w=$('stage').clientWidth,h=$('stage').clientHeight,k=Math.max(w/754,h/498);s.width=1536*k+'px';s.height=1024*k+'px';s.left=(w/2-(384+768*(n%2))*k)+'px';s.top=(h/2-(256+512*Math.floor(n/2))*k)+'px';$('clock').textContent=['春 · 卯时　薄雾','夏 · 未时　骤雨','秋 · 酉时　晴','冬 · 子时　雪后'][n]}
+window.onresize=$('weather').onchange
+$('pad').onclick=()=>{pad=!pad;$('pad').textContent='按键提示 · '+(pad?'手柄':'键鼠');all('[data-k]').forEach(e=>e.textContent=pad?e.dataset.g:e.dataset.k)}
+$('size').onchange=()=>$('stage').style.setProperty('--size',$('size').value+'px')
+document.onkeydown=e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.repeat||e.target.tagName==='SELECT')return;const k=e.key.toUpperCase();if(k==='ESCAPE')back();if(mode===0&&k==='V')$('sense').click();if(mode===0&&k==='C')$('open').click();if(mode===1)all('.key')[['Q','E','R','F'].indexOf(k)]?.click()}
+$('size').onchange();$('weather').onchange();show(0)
+</script>
+</html>
