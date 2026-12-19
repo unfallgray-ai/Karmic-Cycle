@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>人物尺寸与镜距 · 因果轮回</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f2e6;color:#243e39;font:16px/1.7 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1130px;margin:auto;padding:4vh 4vw}h1,h2,b{font-family:Georgia,"Songti SC",SimSun,serif}h1{margin:.2em 0;font-size:clamp(26px,4vw,40px)}small{color:#944a32;letter-spacing:.13em}p{margin:.6em 0 1em}section,header{display:flex;gap:20px;flex-wrap:wrap}header{padding:16px;background:#203e37;color:#fff9eb;align-items:center}label{display:flex;align-items:center;gap:10px;flex-wrap:wrap}input{accent-color:#d6a463;max-width:40vw}select,button{font:inherit;padding:4px 10px;border:1px solid #a2a89a;color:#203e37;background:#fffaf0;border-radius:4px}button{cursor:pointer;margin:5px 3px}button[aria-pressed=true]{background:#93462f;color:white}nav{margin:14px 0}section{gap:10px}article{border:1px solid #c7bfae;flex:1;min-width:min(100%,242px);text-align:center;background:#fffaf0;padding:10px 0}article:nth-child(2){border-top:4px solid #93462f;padding-top:7px}b{font-size:22px}.stage{overflow:auto;margin:12px 0;background:#f5e6cc}.row{display:flex;align-items:flex-end;justify-content:center;gap:12px;min-width:max-content;padding:12px 18px 0}.figure{background-image:url("01-成年修士体态对照.png");background-repeat:no-repeat;flex:none}.ruler{margin-bottom:0;border:solid #98442a;border-width:1px 0 1px 1px;width:8px;flex:none}.frame{margin:14px auto;background:#e6e0ce;position:relative;max-width:88%;width:208px}.mark{position:absolute;background:#24504a;bottom:40%;left:49%;width:4%}footer{border-top:1px solid #beb8a7;font-size:14px;margin-top:24px}output{min-width:52px}
+</style>
+<main>
+<small>因果轮回　／　01-09　人物美术试样</small>
+<h1>一位修士，三种画面尺度</h1>
+<p>先看持剑手与衣袖是否分得开，再看下方小框里的角色占屏比例。三档共用同一张概念图。</p>
+<header><label>目标视口<select id="res"></select></label><label>显示倍率<input id="zoom" type="range" min="40" max="150" value="100"><output id="pct"></output></label><button id="reset">恢复默认</button></header>
+<nav id="presets" aria-label="镜距预设"></nav>
+<section id="cards" aria-live="polite"></section>
+<footer><p>红尺代表目标高度，按头顶到足底估算。图中发髻和动作会产生少量偏差。上图按 CSS 像素展示，受系统缩放、设备像素比与浏览器缩放影响。大图可横向滚动。</p><p>小框表示完整视口，绿条表示角色高度。固定纵向视野，横向按屏幕比例展开。素材取自成年修士体态对照图的中间持剑姿态，放大时可能变软，仅用于尺度比较。此页未模拟游戏贴图、动画或相机。</p></footer>
+</main>
+<script>
+const by=id=>document.getElementById(id), res=by('res'),zoom=by('zoom');
+for(const s of ['1280×720','1280×800','1920×1080','2560×1440','3440×1440','3840×2160'])res.add(new Option(s,s));
+for(const [n,t] of [[40,'经营'],[50,'经营'],[65,'御剑'],[80,'野外'],[100,'标准'],[125,'交互'],[150,'近看']]){
+ const b=document.createElement('button');b.textContent=t+' '+n+'%';b.dataset.n=n;b.onclick=()=>{zoom.value=n;render()};by('presets').append(b)
+}
+function render(){
+ const [w,h]=res.value.split('×').map(Number),z=+zoom.value;
+ by('pct').textContent=z+'%';
+ document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===z));
+ by('cards').innerHTML=[96,120,144].map((v,i)=>{
+ const ratio=v*z/108000,px=Math.round(h*ratio),k=px/274;
+ return '<article><b>'+['A　广域','B　均衡','C　近景'][i]+'</b><br>基准 '+v+' px<div class="stage"><div class="row" style="height:'+Math.max(176,Math.ceil(h*144*z/108000*1.17)+30)+'px;padding-bottom:'+20*k+'px"><div class="ruler" style="height:'+px+'px"></div><div class="figure" style="width:'+340*k+'px;height:'+315*k+'px;margin-bottom:-'+20*k+'px;background-size:'+1536*k+'px '+1024*k+'px;background-position:-'+596*k+'px -'+709*k+'px"></div></div></div><b>约 '+px+' px</b> · '+(ratio*100).toFixed(1)+'% 屏高<div class="frame" style="aspect-ratio:'+w+'/'+h+'"><div class="mark" style="height:'+ratio*100+'%"></div></div></article>'
+ }).join('')
+}
+function reset(){res.value='1920×1080';zoom.value=100;render()}
+res.onchange=zoom.oninput=render;by('reset').onclick=reset;reset()
+</script>
+</html>
