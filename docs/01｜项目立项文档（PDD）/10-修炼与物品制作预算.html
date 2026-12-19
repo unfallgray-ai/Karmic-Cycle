@@ -3,9 +3,9 @@
 <style>
 *{box-sizing:border-box}body{max-width:1120px;margin:auto;background:#f3ebd8;color:#202628;padding:4vh 3vw;font:16px/1.65 "Microsoft YaHei",sans-serif}h1,h2{font-family:SimSun,serif;letter-spacing:.08em}small{color:#943729}button,input{padding:.35em .65em;font:inherit;background:#fff9eb;border:1px solid #99896b;border-radius:4px;color:inherit}button{cursor:pointer;margin:3px}button[aria-pressed=true]{background:#983a2b;color:white}input{width:5.7em;text-align:right}input:invalid{outline:2px solid #983a2b}section{display:flex;gap:18px;flex-wrap:wrap;background:#233c3c;color:#fff4dc;padding:18px;margin:18px 0}section div{flex:1;min-width:130px}b{display:block;font:bold 2em Georgia;color:#ffdf9e}table{width:100%;border-collapse:collapse;white-space:nowrap}td,th{border-bottom:1px solid #bba986;padding:10px;text-align:right}th:first-child{text-align:left}aside{overflow:auto}#msg{color:#943729}button:focus-visible,input:focus-visible{outline:3px solid #b47222}
 </style>
-<small>因果轮回　／　01-10　讨论稿</small><h1>修炼与物品制作预算</h1>
-<p>每列为截至该阶段的累计条目。修改数量可查看后续新增工作量。选择档位会重置两列，刷新恢复分层方案。</p>
-<nav><button>紧凑</button><button>分层</button><button>扩展</button></nav>
+<small>因果轮回　／　01-10　扩展型制作预算</small><h1>修炼与物品制作预算</h1>
+<p>扩展型基准为正式版 846 项，其中 540 种实物模板。第一大陆阶段暂按 270 项试算，计入正式版累计。可改动数量比较净增，切换档位会重置输入，刷新恢复扩展型基准。</p>
+<nav><button>紧凑对照</button><button>分层对照</button><button>扩展型基准</button></nav>
 <section id="summary" aria-live="polite"></section>
 <aside><table><thead><tr><th>内容</th><th>第一大陆阶段</th><th>《命运》正式版</th><th>后续净增</th><th>主要成本</th></tr></thead><tbody id="rows"></tbody></table></aside>
 <p id="msg" role="alert"></p>
@@ -19,9 +19,9 @@ const buttons=[...document.querySelectorAll('button')],rows=document.getElementB
 function update(){
  const a=[],b=[];let error=false
  Array.from(rows.rows).forEach((r,i)=>{const x=r.querySelectorAll('input');a[i]=x[0].valueAsNumber;b[i]=x[1].valueAsNumber;x[1].min=Number.isFinite(a[i])?a[i]:0;const ok=x[0].checkValidity()&&x[1].checkValidity();error ||= !ok;r.cells[3].textContent=ok?b[i]-a[i]:'—'})
- document.getElementById('msg').textContent=error?'请填写 0 至 9999 之间的整数。正式版数量不能小于第一大陆阶段。':'所有数值为内容试算，调整不会修改项目设定。'
+ document.getElementById('msg').textContent=error?'请填写 0 至 9999 之间的整数。正式版数量不能小于第一大陆阶段。':'档位对照和手动修改仅用于试算，不会修改项目设定。'
  document.getElementById('summary').innerHTML=['第一大陆累计条目','正式版累计条目','后续净增条目','正式版实物模板'].map((t,i)=>'<div>'+t+'<b>'+(error?'—':[sum(a),sum(b),sum(b)-sum(a),b[2]+b[3]][i])+'</b></div>').join('')
 }
 function loadPlan(j){buttons.forEach((e,i)=>e.setAttribute('aria-pressed',i===j));rows.innerHTML=names.map((name,i)=>'<tr><th>'+name+'（'+units[i]+'）</th>'+plans[j].map((p,k)=>'<td><input aria-label="'+(k?'正式版':'第一大陆')+name+'" type="number" min="0" max="9999" required value="'+p[i]+'"></td>').join('')+'<td></td><td>'+costs[i]+'</td></tr>').join('');update()}
-buttons.forEach((b,i)=>b.onclick=()=>loadPlan(i));rows.oninput=()=>{buttons.forEach(b=>b.setAttribute('aria-pressed','false'));update()};loadPlan(1)
+buttons.forEach((b,i)=>b.onclick=()=>loadPlan(i));rows.oninput=()=>{buttons.forEach(b=>b.setAttribute('aria-pressed','false'));update()};loadPlan(2)
 </script></html>
