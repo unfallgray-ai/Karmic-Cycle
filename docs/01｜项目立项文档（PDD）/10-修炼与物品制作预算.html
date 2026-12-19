@@ -1,0 +1,27 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>修炼与物品制作预算 · 因果轮回</title>
+<style>
+*{box-sizing:border-box}body{max-width:1120px;margin:auto;background:#f3ebd8;color:#202628;padding:4vh 3vw;font:16px/1.65 "Microsoft YaHei",sans-serif}h1,h2{font-family:SimSun,serif;letter-spacing:.08em}small{color:#943729}button,input{padding:.35em .65em;font:inherit;background:#fff9eb;border:1px solid #99896b;border-radius:4px;color:inherit}button{cursor:pointer;margin:3px}button[aria-pressed=true]{background:#983a2b;color:white}input{width:5.7em;text-align:right}input:invalid{outline:2px solid #983a2b}section{display:flex;gap:18px;flex-wrap:wrap;background:#233c3c;color:#fff4dc;padding:18px;margin:18px 0}section div{flex:1;min-width:130px}b{display:block;font:bold 2em Georgia;color:#ffdf9e}table{width:100%;border-collapse:collapse;white-space:nowrap}td,th{border-bottom:1px solid #bba986;padding:10px;text-align:right}th:first-child{text-align:left}aside{overflow:auto}#msg{color:#943729}button:focus-visible,input:focus-visible{outline:3px solid #b47222}
+</style>
+<small>因果轮回　／　01-10　讨论稿</small><h1>修炼与物品制作预算</h1>
+<p>每列为截至该阶段的累计条目。修改数量可查看后续新增工作量。选择档位会重置两列，刷新恢复分层方案。</p>
+<nav><button>紧凑</button><button>分层</button><button>扩展</button></nav>
+<section id="summary" aria-live="polite"></section>
+<aside><table><thead><tr><th>内容</th><th>第一大陆阶段</th><th>《命运》正式版</th><th>后续净增</th><th>主要成本</th></tr></thead><tbody id="rows"></tbody></table></aside>
+<p id="msg" role="alert"></p>
+<h2>怎样理解这些数字</h2>
+<p>装备含法宝。其他物品排除装备。两类相加为实物模板数。独立能力、功法与生产配方单列。同一招式由多部功法或法宝提供，只计一个技能。配方产物引用现有物品或装备。</p>
+<p>配置总数用于盘点，不能直接换算工时。手绘武器的八向握点、范围术法的判定与反馈、高阶神通的特殊规则都需要另估。原型仍只验证一次往返。</p>
+<script>
+const names=['功法','技能与能力','装备与法宝','其他物品','生产配方'],units=['部','项','种','种','份'],costs=['修炼与突破分支','动作、判定与特效','换装、挂点与能力','图标、来源与去向','材料与产物链路']
+const plans=[[[8,20,24,50,16],[24,60,80,150,48]],[[12,32,36,80,24],[36,96,120,240,72]],[[16,44,54,120,36],[54,144,180,360,108]]]
+const buttons=[...document.querySelectorAll('button')],rows=document.getElementById('rows'),sum=a=>a.reduce((s,v)=>s+v,0)
+function update(){
+ const a=[],b=[];let error=false
+ Array.from(rows.rows).forEach((r,i)=>{const x=r.querySelectorAll('input');a[i]=x[0].valueAsNumber;b[i]=x[1].valueAsNumber;x[1].min=Number.isFinite(a[i])?a[i]:0;const ok=x[0].checkValidity()&&x[1].checkValidity();error ||= !ok;r.cells[3].textContent=ok?b[i]-a[i]:'—'})
+ document.getElementById('msg').textContent=error?'请填写 0 至 9999 之间的整数。正式版数量不能小于第一大陆阶段。':'所有数值为内容试算，调整不会修改项目设定。'
+ document.getElementById('summary').innerHTML=['第一大陆累计条目','正式版累计条目','后续净增条目','正式版实物模板'].map((t,i)=>'<div>'+t+'<b>'+(error?'—':[sum(a),sum(b),sum(b)-sum(a),b[2]+b[3]][i])+'</b></div>').join('')
+}
+function loadPlan(j){buttons.forEach((e,i)=>e.setAttribute('aria-pressed',i===j));rows.innerHTML=names.map((name,i)=>'<tr><th>'+name+'（'+units[i]+'）</th>'+plans[j].map((p,k)=>'<td><input aria-label="'+(k?'正式版':'第一大陆')+name+'" type="number" min="0" max="9999" required value="'+p[i]+'"></td>').join('')+'<td></td><td>'+costs[i]+'</td></tr>').join('');update()}
+buttons.forEach((b,i)=>b.onclick=()=>loadPlan(i));rows.oninput=()=>{buttons.forEach(b=>b.setAttribute('aria-pressed','false'));update()};loadPlan(1)
+</script></html>
