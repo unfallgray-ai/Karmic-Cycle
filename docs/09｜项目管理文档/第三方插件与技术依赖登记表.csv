@@ -1,0 +1,73 @@
+﻿依赖编号,名称,类型,来源,当前版本,对应Unity版本,使用目的,关联模块,依赖等级,授权方式,采购费用,源码情况,数据格式,替代方案,移除影响,最近验证时间,维护状态,上游引用
+DEP-001,com.unity.2d.sprite,Unity 内置,builtin / manifest + lock,1.0.0,6000.7.0f1（工程记录）,工程声明，实际用途待核,2d.sprite,待评估,待核实,待核实,待核实,待核实,保留匹配环境，按实际引用评估替代,核对工程直接引用及构建,,直接声明，未实测,
+DEP-002,com.unity.2d.tilemap,Unity 内置,builtin / manifest + lock,1.0.0,6000.7.0f1（工程记录）,工程声明，实际用途待核,2d.tilemap,待评估,待核实,待核实,待核实,待核实,保留匹配环境，按实际引用评估替代,核对工程直接引用及构建,,直接声明，未实测,
+DEP-003,com.unity.ai.navigation,Unity 注册表,registry / manifest + lock,2.0.17,6000.7.0f1（工程记录）,工程声明，实际用途待核,ai.navigation,待评估,待核实,待核实,待核实,待核实,保留匹配环境，按实际引用评估替代,核对工程直接引用及构建,,直接声明，未实测,
+DEP-004,com.unity.analytics,Unity 注册表,registry / manifest + lock,3.8.2,6000.7.0f1（工程记录）,工程声明，实际用途待核,analytics,待评估,待核实,待核实,待核实,待核实,保留匹配环境，按实际引用评估替代,核对工程直接引用及构建,,直接声明，未实测,
+DEP-005,com.unity.burst,Unity 内置,builtin / lock,2.0.0,6000.7.0f1（工程记录）,上游包依赖,burst,待评估,待核实,待核实,待核实,待核实,保留匹配环境，按实际引用评估替代,复核上游包及关联构建,,间接依赖，未实测,com.unity.2d.tilemap、com.unity.collections
+DEP-006,com.unity.collab-proxy,Unity 注册表,registry / manifest + lock,2.15.0,6000.7.0f1（工程记录）,工程声明，实际用途待核,collab-proxy,待评估,待核实,待核实,待核实,待核实,保留匹配环境，按实际引用评估替代,核对工程直接引用及构建,,直接声明，未实测,
+DEP-007,com.unity.collections,Unity 内置,builtin / lock,6.7.0,6000.7.0f1（工程记录）,上游包依赖,collections,待评估,待核实,待核实,待核实,待核实,保留匹配环境，按实际引用评估替代,复核上游包及关联构建,,间接依赖，未实测,com.unity.2d.tilemap
+DEP-008,com.unity.ext.nunit,Unity 内置,builtin / lock,2.1.1,6000.7.0f1（工程记录）,上游包依赖,ext.nunit,待评估,待核实,待核实,待核实,待核实,保留匹配环境，按实际引用评估替代,复核上游包及关联构建,,间接依赖，未实测,com.unity.ide.rider、com.unity.test-framework
+DEP-009,com.unity.ide.rider,Unity 注册表,registry / manifest + lock,3.0.38,6000.7.0f1（工程记录）,工程声明，实际用途待核,ide.rider,待评估,待核实,待核实,待核实,待核实,保留匹配环境，按实际引用评估替代,核对工程直接引用及构建,,直接声明，未实测,
+DEP-010,com.unity.ide.visualstudio,Unity 注册表,registry / manifest + lock,2.0.29,6000.7.0f1（工程记录）,工程声明，实际用途待核,ide.visualstudio,待评估,待核实,待核实,待核实,待核实,保留匹配环境，按实际引用评估替代,核对工程直接引用及构建,,直接声明，未实测,
+DEP-011,com.unity.multiplayer.center,Unity 内置,builtin / manifest + lock,3.0.0,6000.7.0f1（工程记录）,工程声明，实际用途待核,multiplayer.center,待评估,待核实,待核实,待核实,待核实,保留匹配环境，按实际引用评估替代,核对工程直接引用及构建,,直接声明，未实测,
+DEP-012,com.unity.nuget.mono-cecil,Unity 注册表,registry / lock,1.11.6,6000.7.0f1（工程记录）,上游包依赖,nuget.mono-cecil,待评估,待核实,待核实,待核实,待核实,保留匹配环境，按实际引用评估替代,复核上游包及关联构建,,间接依赖，未实测,com.unity.collections
+DEP-013,com.unity.nuget.newtonsoft-json,Unity 注册表,registry / lock,3.2.2,6000.7.0f1（工程记录）,上游包依赖,nuget.newtonsoft-json,待评估,待核实,待核实,待核实,待核实,保留匹配环境，按实际引用评估替代,复核上游包及关联构建,,间接依赖，未实测,com.unity.services.core
+DEP-014,com.unity.purchasing,Unity 注册表,registry / manifest + lock,5.5.1,6000.7.0f1（工程记录）,工程声明，实际用途待核,purchasing,待评估,待核实,待核实,待核实,待核实,保留匹配环境，按实际引用评估替代,核对工程直接引用及构建,,直接声明，未实测,
+DEP-015,com.unity.services.analytics,Unity 注册表,registry / lock,6.3.0,6000.7.0f1（工程记录）,上游包依赖,services.analytics,待评估,待核实,待核实,待核实,待核实,保留匹配环境，按实际引用评估替代,复核上游包及关联构建,,间接依赖，未实测,com.unity.analytics
+DEP-016,com.unity.services.core,Unity 注册表,registry / lock,1.19.1,6000.7.0f1（工程记录）,上游包依赖,services.core,待评估,待核实,待核实,待核实,待核实,保留匹配环境，按实际引用评估替代,复核上游包及关联构建,,间接依赖，未实测,com.unity.purchasing、com.unity.services.analytics、com.unity.services.deployment
+DEP-017,com.unity.services.deployment,Unity 注册表,registry / lock,1.8.0,6000.7.0f1（工程记录）,上游包依赖,services.deployment,待评估,待核实,待核实,待核实,待核实,保留匹配环境，按实际引用评估替代,复核上游包及关联构建,,间接依赖，未实测,com.unity.purchasing
+DEP-018,com.unity.services.deployment.api,Unity 注册表,registry / lock,1.1.3,6000.7.0f1（工程记录）,上游包依赖,services.deployment.api,待评估,待核实,待核实,待核实,待核实,保留匹配环境，按实际引用评估替代,复核上游包及关联构建,,间接依赖，未实测,com.unity.services.deployment
+DEP-019,com.unity.test-framework,Unity 内置,builtin / manifest + lock,1.9.0,6000.7.0f1（工程记录）,工程声明，实际用途待核,test-framework,待评估,待核实,待核实,待核实,待核实,保留匹配环境，按实际引用评估替代,复核上游包及关联构建,,直接声明，未实测,com.unity.collections、com.unity.test-framework.performance
+DEP-020,com.unity.test-framework.performance,Unity 内置,builtin / lock,6.7.0,6000.7.0f1（工程记录）,上游包依赖,test-framework.performance,待评估,待核实,待核实,待核实,待核实,保留匹配环境，按实际引用评估替代,复核上游包及关联构建,,间接依赖，未实测,com.unity.collections
+DEP-021,com.unity.timeline,Unity 内置,builtin / manifest + lock,6.7.0,6000.7.0f1（工程记录）,工程声明，实际用途待核,timeline,待评估,待核实,待核实,待核实,待核实,保留匹配环境，按实际引用评估替代,核对工程直接引用及构建,,直接声明，未实测,
+DEP-022,com.unity.ugui,Unity 内置,builtin / manifest + lock,2.7.0,6000.7.0f1（工程记录）,工程声明，实际用途待核,ugui,待评估,待核实,待核实,待核实,待核实,保留匹配环境，按实际引用评估替代,复核上游包及关联构建,,直接声明，未实测,com.unity.analytics、com.unity.purchasing、com.unity.services.analytics
+DEP-023,com.unity.xr.legacyinputhelpers,Unity 内置,builtin / manifest + lock,6.0.0,6000.7.0f1（工程记录）,工程声明，实际用途待核,xr.legacyinputhelpers,待评估,待核实,待核实,待核实,待核实,保留匹配环境，按实际引用评估替代,核对工程直接引用及构建,,直接声明，未实测,
+DEP-024,com.unity.modules.accessibility,Unity 内置,builtin / manifest + lock,1.0.0,6000.7.0f1（工程记录）,工程声明，实际用途待核,accessibility,待评估,待核实,待核实,待核实,待核实,保留匹配环境，按实际引用评估替代,复核上游包及关联构建,,直接声明，未实测,com.unity.modules.uielements
+DEP-025,com.unity.modules.adaptiveperformance,Unity 内置,builtin / manifest + lock,1.0.0,6000.7.0f1（工程记录）,工程声明，实际用途待核,adaptiveperformance,待评估,待核实,待核实,待核实,待核实,保留匹配环境，按实际引用评估替代,核对工程直接引用及构建,,直接声明，未实测,
+DEP-026,com.unity.modules.ai,Unity 内置,builtin / manifest + lock,1.0.0,6000.7.0f1（工程记录）,工程声明，实际用途待核,ai,待评估,待核实,待核实,待核实,待核实,保留匹配环境，按实际引用评估替代,复核上游包及关联构建,,直接声明，未实测,com.unity.ai.navigation
+DEP-027,com.unity.modules.androidjni,Unity 内置,builtin / manifest + lock,1.0.0,6000.7.0f1（工程记录）,工程声明，实际用途待核,androidjni,待评估,待核实,待核实,待核实,待核实,保留匹配环境，按实际引用评估替代,复核上游包及关联构建,,直接声明，未实测,com.unity.purchasing、com.unity.services.core
+DEP-028,com.unity.modules.animation,Unity 内置,builtin / manifest + lock,1.0.0,6000.7.0f1（工程记录）,工程声明，实际用途待核,animation,待评估,待核实,待核实,待核实,待核实,保留匹配环境，按实际引用评估替代,复核上游包及关联构建,,直接声明，未实测,com.unity.timeline、com.unity.modules.director、com.unity.modules.uielements
+DEP-029,com.unity.modules.assetbundle,Unity 内置,builtin / manifest + lock,1.0.0,6000.7.0f1（工程记录）,工程声明，实际用途待核,assetbundle,待评估,待核实,待核实,待核实,待核实,保留匹配环境，按实际引用评估替代,复核上游包及关联构建,,直接声明，未实测,com.unity.modules.unitywebrequestassetbundle、com.unity.modules.unitywebrequestwww
+DEP-030,com.unity.modules.audio,Unity 内置,builtin / manifest + lock,1.0.0,6000.7.0f1（工程记录）,工程声明，实际用途待核,audio,待评估,待核实,待核实,待核实,待核实,保留匹配环境，按实际引用评估替代,复核上游包及关联构建,,直接声明，未实测,com.unity.timeline、com.unity.modules.director、com.unity.modules.localizationruntime、com.unity.modules.unitywebrequestaudio、com.unity.modules.unitywebrequestwww、com.unity.modules.video
+DEP-031,com.unity.modules.cloth,Unity 内置,builtin / manifest + lock,1.0.0,6000.7.0f1（工程记录）,工程声明，实际用途待核,cloth,待评估,待核实,待核实,待核实,待核实,保留匹配环境，按实际引用评估替代,核对工程直接引用及构建,,直接声明，未实测,
+DEP-032,com.unity.modules.director,Unity 内置,builtin / manifest + lock,1.0.0,6000.7.0f1（工程记录）,工程声明，实际用途待核,director,待评估,待核实,待核实,待核实,待核实,保留匹配环境，按实际引用评估替代,复核上游包及关联构建,,直接声明，未实测,com.unity.timeline
+DEP-033,com.unity.modules.hierarchycore,Unity 内置,builtin / lock,1.0.0,6000.7.0f1（工程记录）,上游包依赖,hierarchycore,待评估,待核实,待核实,待核实,待核实,保留匹配环境，按实际引用评估替代,复核上游包及关联构建,,间接依赖，未实测,com.unity.modules.uielements
+DEP-034,com.unity.modules.imageconversion,Unity 内置,builtin / manifest + lock,1.0.0,6000.7.0f1（工程记录）,工程声明，实际用途待核,imageconversion,待评估,待核实,待核实,待核实,待核实,保留匹配环境，按实际引用评估替代,复核上游包及关联构建,,直接声明，未实测,com.unity.modules.screencapture、com.unity.modules.unitywebrequesttexture、com.unity.modules.unitywebrequestwww、com.unity.modules.vectorgraphics
+DEP-035,com.unity.modules.imgui,Unity 内置,builtin / manifest + lock,1.0.0,6000.7.0f1（工程记录）,工程声明，实际用途待核,imgui,待评估,待核实,待核实,待核实,待核实,保留匹配环境，按实际引用评估替代,复核上游包及关联构建,,直接声明，未实测,com.unity.ugui、com.unity.modules.uielements
+DEP-036,com.unity.modules.jsonserialize,Unity 内置,builtin / manifest + lock,1.0.0,6000.7.0f1（工程记录）,工程声明，实际用途待核,jsonserialize,待评估,待核实,待核实,待核实,待核实,保留匹配环境，按实际引用评估替代,复核上游包及关联构建,,直接声明，未实测,com.unity.purchasing、com.unity.services.analytics、com.unity.test-framework、com.unity.test-framework.performance、com.unity.modules.androidjni、com.unity.modules.localizationruntime、com.unity.modules.subsystems、com.unity.modules.timelinefoundation、com.unity.modules.uielements、com.unity.modules.unityanalytics、com.unity.modules.xr
+DEP-037,com.unity.modules.localizationruntime,Unity 内置,builtin / manifest + lock,1.0.0,6000.7.0f1（工程记录）,工程声明，实际用途待核,localizationruntime,待评估,待核实,待核实,待核实,待核实,保留匹配环境，按实际引用评估替代,核对工程直接引用及构建,,直接声明，未实测,
+DEP-038,com.unity.modules.particlesystem,Unity 内置,builtin / manifest + lock,1.0.0,6000.7.0f1（工程记录）,工程声明，实际用途待核,particlesystem,待评估,待核实,待核实,待核实,待核实,保留匹配环境，按实际引用评估替代,复核上游包及关联构建,,直接声明，未实测,com.unity.timeline
+DEP-039,com.unity.modules.physics,Unity 内置,builtin / manifest + lock,1.0.0,6000.7.0f1（工程记录）,工程声明，实际用途待核,physics,待评估,待核实,待核实,待核实,待核实,保留匹配环境，按实际引用评估替代,复核上游包及关联构建,,直接声明，未实测,com.unity.modules.cloth、com.unity.modules.terrainphysics、com.unity.modules.uielements、com.unity.modules.vehicles、com.unity.modules.xr
+DEP-040,com.unity.modules.physics2d,Unity 内置,builtin / manifest + lock,1.0.0,6000.7.0f1（工程记录）,工程声明，实际用途待核,physics2d,待评估,待核实,待核实,待核实,待核实,保留匹配环境，按实际引用评估替代,复核上游包及关联构建,,直接声明，未实测,com.unity.modules.tilemap
+DEP-041,com.unity.modules.physicscore2d,Unity 内置,builtin / manifest + lock,1.0.0,6000.7.0f1（工程记录）,工程声明，实际用途待核,physicscore2d,待评估,待核实,待核实,待核实,待核实,保留匹配环境，按实际引用评估替代,复核上游包及关联构建,,直接声明，未实测,com.unity.modules.physics2d
+DEP-042,com.unity.modules.screencapture,Unity 内置,builtin / manifest + lock,1.0.0,6000.7.0f1（工程记录）,工程声明，实际用途待核,screencapture,待评估,待核实,待核实,待核实,待核实,保留匹配环境，按实际引用评估替代,核对工程直接引用及构建,,直接声明，未实测,
+DEP-043,com.unity.modules.smartstrings,Unity 内置,builtin / manifest + lock,1.0.0,6000.7.0f1（工程记录）,工程声明，实际用途待核,smartstrings,待评估,待核实,待核实,待核实,待核实,保留匹配环境，按实际引用评估替代,复核上游包及关联构建,,直接声明，未实测,com.unity.modules.localizationruntime
+DEP-044,com.unity.modules.spritemask,Unity 内置,builtin / manifest + lock,1.0.0,6000.7.0f1（工程记录）,工程声明，实际用途待核,spritemask,待评估,待核实,待核实,待核实,待核实,保留匹配环境，按实际引用评估替代,核对工程直接引用及构建,,直接声明，未实测,
+DEP-045,com.unity.modules.subsystems,Unity 内置,builtin / lock,1.0.0,6000.7.0f1（工程记录）,上游包依赖,subsystems,待评估,待核实,待核实,待核实,待核实,保留匹配环境，按实际引用评估替代,复核上游包及关联构建,,间接依赖，未实测,com.unity.modules.adaptiveperformance、com.unity.modules.xr
+DEP-046,com.unity.modules.terrain,Unity 内置,builtin / manifest + lock,1.0.0,6000.7.0f1（工程记录）,工程声明，实际用途待核,terrain,待评估,待核实,待核实,待核实,待核实,保留匹配环境，按实际引用评估替代,复核上游包及关联构建,,直接声明，未实测,com.unity.modules.terrainphysics
+DEP-047,com.unity.modules.terrainphysics,Unity 内置,builtin / manifest + lock,1.0.0,6000.7.0f1（工程记录）,工程声明，实际用途待核,terrainphysics,待评估,待核实,待核实,待核实,待核实,保留匹配环境，按实际引用评估替代,核对工程直接引用及构建,,直接声明，未实测,
+DEP-048,com.unity.modules.tetgen,Unity 内置,builtin / manifest + lock,1.0.0,6000.7.0f1（工程记录）,工程声明，实际用途待核,tetgen,待评估,待核实,待核实,待核实,待核实,保留匹配环境，按实际引用评估替代,核对工程直接引用及构建,,直接声明，未实测,
+DEP-049,com.unity.modules.tilemap,Unity 内置,builtin / manifest + lock,1.0.0,6000.7.0f1（工程记录）,工程声明，实际用途待核,tilemap,待评估,待核实,待核实,待核实,待核实,保留匹配环境，按实际引用评估替代,复核上游包及关联构建,,直接声明，未实测,com.unity.2d.tilemap、com.unity.modules.spritemask
+DEP-050,com.unity.modules.timelinefoundation,Unity 内置,builtin / manifest + lock,1.0.0,6000.7.0f1（工程记录）,工程声明，实际用途待核,timelinefoundation,待评估,待核实,待核实,待核实,待核实,保留匹配环境，按实际引用评估替代,核对工程直接引用及构建,,直接声明，未实测,
+DEP-051,com.unity.modules.ui,Unity 内置,builtin / manifest + lock,1.0.0,6000.7.0f1（工程记录）,工程声明，实际用途待核,ui,待评估,待核实,待核实,待核实,待核实,保留匹配环境，按实际引用评估替代,复核上游包及关联构建,,直接声明，未实测,com.unity.ugui、com.unity.modules.uielements、com.unity.modules.video
+DEP-052,com.unity.modules.uielements,Unity 内置,builtin / manifest + lock,1.0.0,6000.7.0f1（工程记录）,工程声明，实际用途待核,uielements,待评估,待核实,待核实,待核实,待核实,保留匹配环境，按实际引用评估替代,复核上游包及关联构建,,直接声明，未实测,com.unity.2d.tilemap、com.unity.modules.localizationruntime、com.unity.modules.smartstrings、com.unity.modules.vectorgraphics
+DEP-053,com.unity.modules.umbra,Unity 内置,builtin / manifest + lock,1.0.0,6000.7.0f1（工程记录）,工程声明，实际用途待核,umbra,待评估,待核实,待核实,待核实,待核实,保留匹配环境，按实际引用评估替代,核对工程直接引用及构建,,直接声明，未实测,
+DEP-054,com.unity.modules.unityanalytics,Unity 内置,builtin / manifest + lock,1.0.0,6000.7.0f1（工程记录）,工程声明，实际用途待核,unityanalytics,待评估,待核实,待核实,待核实,待核实,保留匹配环境，按实际引用评估替代,核对工程直接引用及构建,,直接声明，未实测,
+DEP-055,com.unity.modules.unitywebrequest,Unity 内置,builtin / manifest + lock,1.0.0,6000.7.0f1（工程记录）,工程声明，实际用途待核,unitywebrequest,待评估,待核实,待核实,待核实,待核实,保留匹配环境，按实际引用评估替代,复核上游包及关联构建,,直接声明，未实测,com.unity.purchasing、com.unity.services.core、com.unity.modules.localizationruntime、com.unity.modules.unityanalytics、com.unity.modules.unitywebrequestassetbundle、com.unity.modules.unitywebrequestaudio、com.unity.modules.unitywebrequesttexture、com.unity.modules.unitywebrequestwww、com.unity.modules.video
+DEP-056,com.unity.modules.unitywebrequestassetbundle,Unity 内置,builtin / manifest + lock,1.0.0,6000.7.0f1（工程记录）,工程声明，实际用途待核,unitywebrequestassetbundle,待评估,待核实,待核实,待核实,待核实,保留匹配环境，按实际引用评估替代,复核上游包及关联构建,,直接声明，未实测,com.unity.modules.unitywebrequestwww
+DEP-057,com.unity.modules.unitywebrequestaudio,Unity 内置,builtin / manifest + lock,1.0.0,6000.7.0f1（工程记录）,工程声明，实际用途待核,unitywebrequestaudio,待评估,待核实,待核实,待核实,待核实,保留匹配环境，按实际引用评估替代,复核上游包及关联构建,,直接声明，未实测,com.unity.modules.unitywebrequestwww
+DEP-058,com.unity.modules.unitywebrequesttexture,Unity 内置,builtin / manifest + lock,1.0.0,6000.7.0f1（工程记录）,工程声明，实际用途待核,unitywebrequesttexture,待评估,待核实,待核实,待核实,待核实,保留匹配环境，按实际引用评估替代,核对工程直接引用及构建,,直接声明，未实测,
+DEP-059,com.unity.modules.unitywebrequestwww,Unity 内置,builtin / manifest + lock,1.0.0,6000.7.0f1（工程记录）,工程声明，实际用途待核,unitywebrequestwww,待评估,待核实,待核实,待核实,待核实,保留匹配环境，按实际引用评估替代,核对工程直接引用及构建,,直接声明，未实测,
+DEP-060,com.unity.modules.vectorgraphics,Unity 内置,builtin / manifest + lock,1.0.0,6000.7.0f1（工程记录）,工程声明，实际用途待核,vectorgraphics,待评估,待核实,待核实,待核实,待核实,保留匹配环境，按实际引用评估替代,核对工程直接引用及构建,,直接声明，未实测,
+DEP-061,com.unity.modules.vehicles,Unity 内置,builtin / manifest + lock,1.0.0,6000.7.0f1（工程记录）,工程声明，实际用途待核,vehicles,待评估,待核实,待核实,待核实,待核实,保留匹配环境，按实际引用评估替代,核对工程直接引用及构建,,直接声明，未实测,
+DEP-062,com.unity.modules.video,Unity 内置,builtin / manifest + lock,1.0.0,6000.7.0f1（工程记录）,工程声明，实际用途待核,video,待评估,待核实,待核实,待核实,待核实,保留匹配环境，按实际引用评估替代,核对工程直接引用及构建,,直接声明，未实测,
+DEP-063,com.unity.modules.wind,Unity 内置,builtin / manifest + lock,1.0.0,6000.7.0f1（工程记录）,工程声明，实际用途待核,wind,待评估,待核实,待核实,待核实,待核实,保留匹配环境，按实际引用评估替代,核对工程直接引用及构建,,直接声明，未实测,
+DEP-064,com.unity.modules.xr,Unity 内置,builtin / manifest + lock,1.0.0,6000.7.0f1（工程记录）,工程声明，实际用途待核,xr,待评估,待核实,待核实,待核实,待核实,保留匹配环境，按实际引用评估替代,复核上游包及关联构建,,直接声明，未实测,com.unity.xr.legacyinputhelpers
+CAN-001,Odin Inspector,第三方候选,01-12 插件评估,,,编辑器增强及数据编辑,编辑器增强及数据编辑,P1,待选型核实,未确认采购,待核实,待核实,原生检查器及项目配置工具,尚未确认接入,,候选，未验证,
+CAN-002,Dialogue System for Unity,第三方候选,01-12 插件评估,,,对话编辑,对话编辑,P3,待选型核实,未确认采购,待核实,待核实,项目对白数据和独立流程,尚未确认接入,,候选，未验证,
+CAN-003,A* Pathfinding Project,第三方候选,01-12 插件评估,,,NPC 寻路,NPC 寻路,P3,待选型核实,未确认采购,待核实,待核实,验证已有导航或网格寻路,尚未确认接入,,候选，未验证,
+CAN-004,Animancer,第三方候选,01-12 插件评估,,,人物动画控制,人物动画控制,P2～P3,待选型核实,未确认采购,待核实,待核实,引擎动画控制,尚未确认接入,,候选，未验证,
+CAN-005,DOTween,第三方候选,01-12 插件评估,,,UI 动效,UI 动效,P2,待选型核实,未确认采购,待核实,待核实,通用插值与动画,尚未确认接入,,候选，未验证,
+CAN-006,Easy Save,第三方候选,01-12 插件评估,,,存档辅助,存档辅助,P3,待选型核实,未确认采购,待核实,待核实,项目独立序列化适配,尚未确认接入,,候选，未验证,
+CAN-007,I2 Localization,第三方候选,01-12 插件评估,,,多语言文本管理,多语言文本管理,待评估,待选型核实,未确认采购,待核实,待核实,独立多语言文本表,尚未确认接入,,候选，未验证,
+CAN-008,Feel,第三方候选,01-12 插件评估,,,操作与视觉反馈,操作与视觉反馈,P2,待选型核实,未确认采购,待核实,待核实,引擎表现组件,尚未确认接入,,候选，未验证,
