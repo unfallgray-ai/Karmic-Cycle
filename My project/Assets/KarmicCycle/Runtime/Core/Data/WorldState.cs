@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using KarmicCycle.Core.Inventory;
 
 namespace KarmicCycle.Core.Data
 {
@@ -9,6 +10,7 @@ namespace KarmicCycle.Core.Data
         private readonly Dictionary<CharacterKey, Character> characters = new Dictionary<CharacterKey, Character>();
 
         public Guid Id { get; }
+        public PlayerInventory Inventory { get; private set; }
         public Chronology.WorldClock Clock { get; private set; } = new Chronology.WorldClock();
         public Character Player { get; private set; }
         public int CharacterCount => characters.Count;
@@ -19,6 +21,7 @@ namespace KarmicCycle.Core.Data
         {
             var world = new WorldState(Guid.NewGuid());
             world.Player = world.Register(Guid.NewGuid(), playerDefinition);
+            world.Inventory = new PlayerInventory(world.Player.Key);
             return world;
         }
 
@@ -43,6 +46,7 @@ namespace KarmicCycle.Core.Data
         public WorldSnapshot Capture() => new WorldSnapshot
         {
             Version = WorldSnapshot.CurrentVersion,
+            Inventory = Inventory.Capture(),
             Clock = Clock.Capture(),
             WorldId = Id.ToString("N"),
             PlayerId = Player.Key.InstanceId.ToString("N"),
@@ -64,7 +68,7 @@ namespace KarmicCycle.Core.Data
         internal static WorldState Restore(WorldSnapshot snapshot)
         {
             if (snapshot == null) throw new ArgumentNullException(nameof(snapshot));
-            if (snapshot.Version != WorldSnapshot.CurrentVersion && snapshot.Version != 1)
+            if (snapshot.Version < 1 || snapshot.Version > WorldSnapshot.CurrentVersion)
                 throw new ArgumentException("不支持的世界数据版本：" + snapshot.Version);
             if (snapshot.Characters == null) throw new ArgumentException("缺少角色列表。");
 
@@ -86,6 +90,15 @@ namespace KarmicCycle.Core.Data
                 if (snapshot.Clock != null) throw new ArgumentException("旧版本不应包含时钟数据。");
             }
             else world.Clock = Chronology.WorldClock.Restore(snapshot.Clock, world);
+            if (snapshot.Version < 3)
+            {
+                var old = snapshot.Inventory;
+                if (old != null && (old.Version != 0 || !string.IsNullOrEmpty(old.World) ||
+                    !string.IsNullOrEmpty(old.Player) || (old.Operations?.Length ?? 0) != 0))
+                    throw new ArgumentException("旧版世界不能携带行囊记录。");
+                world.Inventory = new PlayerInventory(world.Player.Key);
+            }
+            else world.Inventory = PlayerInventory.Restore(world.Player.Key, snapshot.Inventory);
             return world;
         }
     }

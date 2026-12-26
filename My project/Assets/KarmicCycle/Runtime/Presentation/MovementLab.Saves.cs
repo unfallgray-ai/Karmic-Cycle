@@ -52,13 +52,18 @@ namespace KarmicCycle.Presentation
                     throw new InvalidDataException("落脚点被阻挡。");
 
             var next = NewSession();
-            try { next.Restore(record.World); }
+            try
+            {
+                next.Restore(record.World);
+                if (record.World.Version < 3) SeedSupplies(next);
+            }
             catch { next.Dispose(); throw; }
 
             var previous = Game;
             Motor.Bind(next, next.World.Player.Key);
             Game = next;
             Motor.RestorePose(View, foot, record.Facing);
+            BindInventory();
             Rig.Initialize(foot, record.Zoom);
             frameRemainder = phase = activeSeconds = 0;
             dirty = false;

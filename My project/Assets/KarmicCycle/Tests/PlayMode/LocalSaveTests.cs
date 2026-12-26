@@ -2,6 +2,8 @@
 using System;
 using System.Collections;
 using System.IO;
+using System.Linq;
+using KarmicCycle.Core.Inventory;
 using KarmicCycle.Core;
 using KarmicCycle.Persistence;
 using KarmicCycle.Presentation;
@@ -41,6 +43,65 @@ namespace KarmicCycle.Tests
             yield return SceneManager.UnloadSceneAsync(SceneManager.GetSceneByPath(ScenePath));
             foreach (var item in Directory.GetFiles(folder)) File.Delete(item);
             Directory.Delete(folder);
+        }
+
+        [UnityTest]
+        public IEnumerator OpenInventoryFollowsTransfersAndCloses()
+        {
+            lab.ToggleInventory();
+            yield return null;
+            Assert.That(lab.InventoryOpen, Is.True);
+            var item = lab.Game.World.Inventory.Items.Single(i => i.Spec == ItemSpec.Sword);
+            Assert.That(lab.Transfer(item, Place.Basket, 1), Is.True);
+            Assert.That(lab.Transfer(item, Place.Hand, 1), Is.True);
+            yield return null;
+            Assert.That(lab.Motor.transform.Find("Wooden sword").gameObject.activeInHierarchy, Is.True);
+            Assert.That(lab.Transfer(item, Place.Ground, 1), Is.True);
+            yield return null;
+            Assert.That(lab.Motor.transform.Find("Wooden sword").gameObject.activeInHierarchy, Is.False);
+            Assert.That(lab.transform.Find("Ground items/Wooden sword"), Is.Not.Null);
+            lab.ToggleInventory();
+            Assert.That(lab.InventoryOpen, Is.False);
+        }
+
+        [Test]
+        public void InventorySurvivesDiskRestoreWithoutReseeding()
+        {
+            var pack = lab.Game.World.Inventory;
+            var sword = pack.Items.Single(i => i.Spec == ItemSpec.Sword);
+            var food = pack.Items.Single(i => i.Spec == ItemSpec.Food);
+            var herb = pack.Items.Single(i => i.Spec == ItemSpec.Herb);
+            Assert.That(lab.Transfer(sword, Place.Basket, 1), Is.True);
+            Assert.That(lab.Transfer(sword, Place.Hand, 1), Is.True);
+            Assert.That(lab.Transfer(food, Place.Bag, 3), Is.True);
+            for (int i = 0; i < 3; i++) Assert.That(lab.Transfer(food, Place.Used, 1), Is.True);
+            Assert.That(lab.Transfer(herb, Place.Basket, 4), Is.True);
+            var batch = pack.Items.Single(i => i.Location == Place.Basket);
+            Assert.That(lab.Transfer(batch, Place.Ground, 2), Is.True);
+            lab.SaveTo(store, Slot);
+            lab.LoadFrom(store, Slot);
+            var loaded = lab.Game.World.Inventory;
+            Assert.That(loaded.Items.Single(i => i.Location == Place.Hand).Id, Is.EqualTo(sword.Id));
+            Assert.That(loaded.Items.Single(i => i.Location == Place.Basket).Id, Is.EqualTo(batch.Id));
+            Assert.That(loaded.Items.Count(i => i.Spec == ItemSpec.Food), Is.Zero);
+            Assert.That(loaded.MealsUsed, Is.EqualTo(3));
+            Assert.That(loaded.Items.Where(i => i.Spec == ItemSpec.Herb).Sum(i => i.Count), Is.EqualTo(6));
+            Assert.That(loaded.Items.Single(i => i.Id == batch.Id).Quality, Is.EqualTo(Grade.Fine));
+            Assert.That(lab.Transfer(sword, Place.Basket, 1), Is.False);
+        }
+
+        [Test]
+        public void PreInventoryWorldGetsOneSetOfPracticeSupplies()
+        {
+            var old = store.Capture(Slot, lab.Game, Vector3.zero, Vector2.right, 1);
+            old.World.Version = 2;
+            old.World.Inventory = null;
+            store.Write(old);
+            lab.LoadFrom(store, Slot);
+            Assert.That(lab.Game.World.Inventory.Items.Count(), Is.EqualTo(4));
+            lab.SaveTo(store, Slot);
+            lab.LoadFrom(store, Slot);
+            Assert.That(lab.Game.World.Inventory.Items.Count(), Is.EqualTo(4));
         }
 
         [Test]
@@ -190,6 +251,7 @@ namespace KarmicCycle.Tests
         {
             var record = store.Capture(Slot, lab.Game, Vector3.zero, Vector2.right, 1);
             record.World.Version = 1;
+            record.World.Inventory = null;
             Assert.Throws<InvalidDataException>(() => store.Write(record));
             Assert.That(File.Exists(FileName), Is.False);
         }
@@ -211,6 +273,7 @@ namespace KarmicCycle.Tests
         {
             var legacy = store.Capture(Slot, lab.Game, Vector3.zero, Vector2.right, 1);
             legacy.World.Version = 1;
+            legacy.World.Inventory = null;
             legacy.World.Clock = null;
             store.Write(legacy);
             var original = File.ReadAllBytes(FileName);

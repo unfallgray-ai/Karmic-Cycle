@@ -48,6 +48,8 @@ namespace KarmicCycle.Presentation
             UpdateSun();
             CreateCourt();
             CreatePlayer();
+            SeedSupplies(Game);
+            BindInventory();
             Physics.SyncTransforms();
         }
 
@@ -126,6 +128,7 @@ namespace KarmicCycle.Presentation
         {
             if (!ReadKeyboard) return;
             if (HandleSaveKeys()) return;
+            HandleInventoryKeys();
             if (Input.GetKeyDown(KeyCode.P))
             {
                 if (Game.State == SessionState.Running) Game.Pause();
@@ -142,7 +145,7 @@ namespace KarmicCycle.Presentation
             var input = new Vector2(Axis(KeyCode.D, KeyCode.RightArrow, KeyCode.A, KeyCode.LeftArrow),
                 Axis(KeyCode.W, KeyCode.UpArrow, KeyCode.S, KeyCode.DownArrow));
             Tick(input, Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift),
-                Input.mouseScrollDelta.y, Time.deltaTime);
+                bagOpen ? 0 : Input.mouseScrollDelta.y, Time.deltaTime);
             if (Game.State == SessionState.Running)
                 CheckAutoSave(Time.unscaledDeltaTime, Input.GetKeyDown(KeyCode.Y));
         }
@@ -190,6 +193,7 @@ namespace KarmicCycle.Presentation
         {
             if (Game?.World == null) return;
             DrawSaveStatus();
+            DrawInventory();
             var clock = Game.World.Clock;
             var date = clock.Date;
             if (clockFont != null)

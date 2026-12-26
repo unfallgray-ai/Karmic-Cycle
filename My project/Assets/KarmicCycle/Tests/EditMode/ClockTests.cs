@@ -148,11 +148,12 @@ namespace KarmicCycle.Core.Tests
         {
             var old = game.World.Capture();
             old.Version = 1;
+            old.Inventory = null;
             old.Clock = null;
             using var next = new GameSession();
             next.Restore(old);
             Assert.That(next.World.Clock.Seconds, Is.Zero);
-            Assert.That(next.World.Capture().Version, Is.EqualTo(2));
+            Assert.That(next.World.Capture().Version, Is.EqualTo(WorldSnapshot.CurrentVersion));
         }
 
         [TestCase("calendar")]

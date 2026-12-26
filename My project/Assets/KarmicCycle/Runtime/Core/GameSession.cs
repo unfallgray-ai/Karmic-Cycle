@@ -1,6 +1,7 @@
 using System;
 using KarmicCycle.Core.Data;
 using KarmicCycle.Core.Chronology;
+using KarmicCycle.Core.Inventory;
 using KarmicCycle.Core.Foundation;
 
 namespace KarmicCycle.Core
@@ -61,6 +62,35 @@ namespace KarmicCycle.Core
             var character = World.Register(key.InstanceId, definitionId);
             if (!known) Events.Publish(new CharacterRegistered(character));
             return character;
+        }
+
+        public bool PlaceItem(Guid request, string source, ItemSpec spec, Grade quality, int count, GroundPoint at)
+        {
+            Require(SessionState.Running);
+            return ApplyItem(new ItemOperation
+            {
+                Request = request.ToString("N"), Source = source, Definition = spec?.Id,
+                Quality = quality, Count = count, To = Place.Ground, X = at.X, Z = at.Z
+            });
+        }
+
+        public bool MoveItem(Guid request, CharacterKey actor, Guid stack, Place from, Place to,
+            int count, GroundPoint foot)
+        {
+            Require(SessionState.Running);
+            if (!actor.Equals(World.Player.Key)) throw new ArgumentException("行囊不属于当前角色。");
+            return ApplyItem(new ItemOperation
+            {
+                Request = request.ToString("N"), Stack = stack.ToString("N"), From = from,
+                To = to, Count = count, X = foot.X, Z = foot.Z
+            });
+        }
+
+        private bool ApplyItem(ItemOperation operation)
+        {
+            if (!World.Inventory.Apply(operation)) return false;
+            Events.Publish(new InventoryChanged(operation));
+            return true;
         }
 
         public void SetTimeRate(int gameSecondsPerSecond)
