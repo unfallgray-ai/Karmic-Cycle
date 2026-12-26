@@ -10,6 +10,7 @@ namespace KarmicCycle.Core.Data
         private readonly Dictionary<CharacterKey, Character> characters = new Dictionary<CharacterKey, Character>();
 
         public Guid Id { get; }
+        public Social.NpcRoster Npcs { get; } = new Social.NpcRoster();
         public PlayerInventory Inventory { get; private set; }
         public Chronology.WorldClock Clock { get; private set; } = new Chronology.WorldClock();
         public Character Player { get; private set; }
@@ -46,6 +47,7 @@ namespace KarmicCycle.Core.Data
         public WorldSnapshot Capture() => new WorldSnapshot
         {
             Version = WorldSnapshot.CurrentVersion,
+            Npcs = Npcs.Capture(),
             Inventory = Inventory.Capture(),
             Clock = Clock.Capture(),
             WorldId = Id.ToString("N"),
@@ -99,6 +101,9 @@ namespace KarmicCycle.Core.Data
                 world.Inventory = new PlayerInventory(world.Player.Key);
             }
             else world.Inventory = PlayerInventory.Restore(world.Player.Key, snapshot.Inventory);
+            if (snapshot.Version < 4 && (snapshot.Npcs?.Length ?? 0) > 0)
+                throw new ArgumentException("旧版世界不能携带交互记录。");
+            world.Npcs.Restore(world, snapshot.Version < 4 ? Array.Empty<Social.NpcData>() : snapshot.Npcs);
             return world;
         }
     }

@@ -9,8 +9,9 @@ namespace KarmicCycle.Presentation
     public sealed partial class MovementLab
     {
         private LocalSaves storage;
+        private string Area => EnableNpcs ? "InteractionLab" : "MovementLab";
         private LocalSaves Storage => storage ??= new LocalSaves(
-            Path.Combine(Application.persistentDataPath, "KarmicCycle", "MovementLab"), "MovementLab");
+            Path.Combine(Application.persistentDataPath, "KarmicCycle", Area), Area);
         private int manual = 1;
         private string selectedAuto;
         private string status = "";
@@ -22,7 +23,7 @@ namespace KarmicCycle.Presentation
 
         public void UseSaveDirectory(string directory)
         {
-            storage = new LocalSaves(directory, "MovementLab");
+            storage = new LocalSaves(directory, Area);
             selectedAuto = null;
             confirmUntil = -1;
         }
@@ -55,6 +56,7 @@ namespace KarmicCycle.Presentation
             try
             {
                 next.Restore(record.World);
+                if (EnableNpcs) ValidateRoster(next);
                 if (record.World.Version < 3) SeedSupplies(next);
             }
             catch { next.Dispose(); throw; }
@@ -62,6 +64,7 @@ namespace KarmicCycle.Presentation
             var previous = Game;
             Motor.Bind(next, next.World.Player.Key);
             Game = next;
+            if (EnableNpcs) ResetDialogue();
             Motor.RestorePose(View, foot, record.Facing);
             BindInventory();
             Rig.Initialize(foot, record.Zoom);

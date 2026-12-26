@@ -8,6 +8,9 @@ namespace KarmicCycle.Core.Inventory
     public sealed class PlayerInventory
     {
         private readonly Dictionary<Guid, ItemStack> items = new Dictionary<Guid, ItemStack>();
+        private readonly Dictionary<Guid, ItemStack> gifts = new Dictionary<Guid, ItemStack>();
+        internal IEnumerable<ItemStack> Gifts => gifts.Values;
+        internal ItemStack GiftFor(Guid recipient) => gifts[recipient];
         private readonly Dictionary<string, ItemOperation> origins = new Dictionary<string, ItemOperation>();
         private readonly Dictionary<Guid, ItemOperation> requests = new Dictionary<Guid, ItemOperation>();
         private readonly List<ItemOperation> history = new List<ItemOperation>();
@@ -34,6 +37,9 @@ namespace KarmicCycle.Core.Inventory
         internal bool Apply(ItemOperation op)
         {
             op.Stack ??= "";
+            op.Recipient ??= "";
+            if (op.To != Place.Gift && op.Recipient.Length != 0)
+                throw new ArgumentException("非交接操作不能指定收礼人。");
             op.Source ??= "";
             op.Definition ??= "";
             var request = Parse(op.Request);
@@ -79,8 +85,15 @@ namespace KarmicCycle.Core.Inventory
             if (op.From != Place.Ground && item.Owner != player.InstanceId)
                 throw new ArgumentException("无权操作此物品。");
 
+            Guid recipient = Guid.Empty;
             switch (op.To)
             {
+                case Place.Gift:
+                    recipient = Parse(op.Recipient);
+                    if (recipient == player.InstanceId || gifts.ContainsKey(recipient) ||
+                        !item.Spec.Edible || op.Count != 1 || (op.From != Place.Bag && op.From != Place.Basket))
+                        throw new ArgumentException("仅可交给对方一份随身干粮。");
+                    break;
                 case Place.Hand:
                     if (!item.Spec.Equippable || op.From == Place.Ground)
                         throw new ArgumentException("请先收起可装备的武器。");
@@ -119,8 +132,9 @@ namespace KarmicCycle.Core.Inventory
                 var moved = whole ? item : new ItemStack(request, item.Source, item.Spec, item.Quality, op.Count, point);
                 moved.Location = op.To;
                 moved.Point = point;
-                moved.Owner = player.InstanceId;
-                items.Add(moved.Id, moved);
+                moved.Owner = op.To == Place.Gift ? recipient : player.InstanceId;
+                if (op.To == Place.Gift) gifts.Add(recipient, moved);
+                else items.Add(moved.Id, moved);
             }
         }
 

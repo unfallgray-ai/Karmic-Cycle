@@ -6,7 +6,8 @@ namespace KarmicCycle.Core.Data
     [Serializable]
     public sealed class WorldSnapshot
     {
-        public const int CurrentVersion = 3;
+        public const int CurrentVersion = 4;
+        public Social.NpcData[] Npcs;
         public Inventory.InventoryData Inventory;
         public Chronology.ClockSnapshot Clock;
         public int Version;

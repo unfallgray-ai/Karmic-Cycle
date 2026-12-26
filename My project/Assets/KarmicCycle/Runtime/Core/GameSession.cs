@@ -31,7 +31,7 @@ namespace KarmicCycle.Core
     }
 
     // 每局独立持有世界和订阅。先完成校验和写入，再向观察者报告事实。
-    public sealed class GameSession : IDisposable
+    public sealed partial class GameSession : IDisposable
     {
         public SessionState State { get; private set; } = SessionState.Ready;
         public SessionEvents Events { get; }

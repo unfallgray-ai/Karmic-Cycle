@@ -3,7 +3,7 @@ using System;
 namespace KarmicCycle.Core.Inventory
 {
     // 格数以百分之一格计，重量以克计。练习场暂用固定的两个随身容器。
-    public enum Place { Ground = 1, Basket, Bag, Hand, Used }
+    public enum Place { Ground = 1, Basket, Bag, Hand, Used, Gift }
     public enum Grade { Common = 1, Fine }
 
     public sealed class ItemSpec
@@ -94,7 +94,7 @@ namespace KarmicCycle.Core.Inventory
     [Serializable]
     public struct ItemOperation
     {
-        public string Request, Source, Definition, Stack;
+        public string Request, Source, Definition, Stack, Recipient;
         public Grade Quality;
         public Place From, To;
         public int Count, X, Z;

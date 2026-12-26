@@ -50,6 +50,7 @@ namespace KarmicCycle.Presentation
             CreatePlayer();
             SeedSupplies(Game);
             BindInventory();
+            if (EnableNpcs) CreateNpcs();
             Physics.SyncTransforms();
         }
 
@@ -128,6 +129,7 @@ namespace KarmicCycle.Presentation
         {
             if (!ReadKeyboard) return;
             if (HandleSaveKeys()) return;
+            if (EnableNpcs && HandleDialogue()) return;
             HandleInventoryKeys();
             if (Input.GetKeyDown(KeyCode.P))
             {
@@ -160,6 +162,7 @@ namespace KarmicCycle.Presentation
                 UpdateSun();
             }
             Motor.Step(View, input, run, dt);
+            if (EnableNpcs) UpdateNpcs();
             var foot = Motor.transform.position;
             Rig.Follow(foot, Motor.Velocity, wheel, dt);
             if (Motor.State == Motion.Idle) phase = 0;
@@ -194,6 +197,7 @@ namespace KarmicCycle.Presentation
             if (Game?.World == null) return;
             DrawSaveStatus();
             DrawInventory();
+            if (EnableNpcs) DrawDialogue();
             var clock = Game.World.Clock;
             var date = clock.Date;
             if (clockFont != null)
