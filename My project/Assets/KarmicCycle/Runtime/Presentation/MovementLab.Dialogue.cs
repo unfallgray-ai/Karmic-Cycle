@@ -6,6 +6,7 @@ using KarmicCycle.Core;
 using KarmicCycle.Core.Data;
 using KarmicCycle.Core.Inventory;
 using KarmicCycle.Core.Social;
+using KarmicCycle.Core.Causality;
 using UnityEngine;
 
 namespace KarmicCycle.Presentation
@@ -51,6 +52,7 @@ namespace KarmicCycle.Presentation
 
         private void ResetDialogue()
         {
+            historyOpen = false;
             Target = null;
             Talking = false;
             reply = "";
@@ -102,16 +104,23 @@ namespace KarmicCycle.Presentation
         {
             if (Game.State != SessionState.Running || !CanTalk(Target) || Talking) return false;
             bool known = Target.Met;
+            bool firstReturn = Game.World.Journal.Has(Target.Key, FactKind.PracticeFinished) &&
+                !Game.World.Journal.Has(Target.Key, FactKind.Revisited);
             Game.Interact(Target.Key, FootPoint, Interaction.Greet);
+            historyOpen = false;
             bagOpen = false;
             Talking = true;
             dirty = true;
-            reply = Target.Decision == Decision.Left ? TextFor("原来……是你啊。", "Oh... it is you.") :
+            reply = Game.World.Journal.Has(Target.Key, FactKind.ShortcutLearned)
+                ? TextFor("前方山林里有一条猎人留下的小道，走那里能少绕些路。", "There is an old hunter's trail through the woods. It saves a long detour.") :
+                Game.World.Journal.Has(Target.Key, FactKind.Recognized) ? TextFor("原来……是你啊。", "Oh... it is you.") :
+                Target.Decision == Decision.Left ? TextFor("……我再等等吧。", "I will wait a while longer.") :
                 Target.Freed ? TextFor("多谢你上次搭救，腿已经能动了。", "Thank you for freeing me.") :
                 Target.Role == Role.Traveller ? TextFor("朋友……劳烦你搭把手。", "Please help me lift this log.") :
                 known ? TextFor("又见面了。今日可有收获？", "We meet again. Any luck today?") :
                 TextFor("我每日来此采药，傍晚才回去。", "I gather herbs here until evening.");
             if (Target.Gift != null) reply += TextFor("  那份干粮，我还记得。", "  I remember your gift.");
+            if (firstReturn && ReadKeyboard) CheckAutoSave(0, true);
             Motor.Step(View, Vector2.zero, false, 0);
             UpdateNpcs();
             return true;
@@ -142,6 +151,10 @@ namespace KarmicCycle.Presentation
         {
             if (!Talking)
             {
+                if (Input.GetKeyDown(KeyCode.J)) historyOpen = !historyOpen;
+                if (Input.GetKeyDown(KeyCode.Escape) || Input.GetKeyDown(KeyCode.B)) historyOpen = false;
+                if (Input.GetKeyDown(KeyCode.R) && Game.State == SessionState.Running && StartTrial())
+                    CheckAutoSave(0, true);
                 if (Input.GetKeyDown(KeyCode.Tab)) CycleTarget();
                 return Input.GetKeyDown(KeyCode.F) && OpenDialogue();
             }

@@ -41,6 +41,7 @@ namespace KarmicCycle.Core.Chronology
         private readonly Dictionary<CharacterKey, (decimal Since, LifeReading Initial)> lives =
             new Dictionary<CharacterKey, (decimal, LifeReading)>();
         private int fractionTicks;
+        internal Action<decimal> CommitTimeline { private get; set; }
 
         public decimal Seconds { get; private set; }
         public WorldDate Date => new WorldDate(Seconds);
@@ -126,6 +127,7 @@ namespace KarmicCycle.Core.Chronology
             Seconds = end;
             interrupted |= limit.HasValue && end - start == limit.Value;
             fractionTicks = interrupted ? 0 : remainder ?? fractionTicks;
+            CommitTimeline?.Invoke(Seconds);
             if (due != null)
                 foreach (var entry in due) events.Publish(entry);
             return new AdvanceResult(end - start, interrupted);

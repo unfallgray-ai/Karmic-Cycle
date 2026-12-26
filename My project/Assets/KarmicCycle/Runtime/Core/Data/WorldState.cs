@@ -10,6 +10,7 @@ namespace KarmicCycle.Core.Data
         private readonly Dictionary<CharacterKey, Character> characters = new Dictionary<CharacterKey, Character>();
 
         public Guid Id { get; }
+        public Causality.EventJournal Journal { get; } = new Causality.EventJournal();
         public Social.NpcRoster Npcs { get; } = new Social.NpcRoster();
         public PlayerInventory Inventory { get; private set; }
         public Chronology.WorldClock Clock { get; private set; } = new Chronology.WorldClock();
@@ -23,6 +24,7 @@ namespace KarmicCycle.Core.Data
             var world = new WorldState(Guid.NewGuid());
             world.Player = world.Register(Guid.NewGuid(), playerDefinition);
             world.Inventory = new PlayerInventory(world.Player.Key);
+            world.Clock.CommitTimeline = world.Journal.Advance;
             return world;
         }
 
@@ -47,6 +49,7 @@ namespace KarmicCycle.Core.Data
         public WorldSnapshot Capture() => new WorldSnapshot
         {
             Version = WorldSnapshot.CurrentVersion,
+            History = Journal.Capture(),
             Npcs = Npcs.Capture(),
             Inventory = Inventory.Capture(),
             Clock = Clock.Capture(),
@@ -104,6 +107,13 @@ namespace KarmicCycle.Core.Data
             if (snapshot.Version < 4 && (snapshot.Npcs?.Length ?? 0) > 0)
                 throw new ArgumentException("旧版世界不能携带交互记录。");
             world.Npcs.Restore(world, snapshot.Version < 4 ? Array.Empty<Social.NpcData>() : snapshot.Npcs);
+            if (snapshot.Version < 5)
+            {
+                if ((snapshot.History?.Length ?? 0) != 0) throw new ArgumentException("旧版快照携带未知事件。");
+                world.Journal.Import(world);
+            }
+            else world.Journal.Restore(world, snapshot.History);
+            world.Clock.CommitTimeline = world.Journal.Advance;
             return world;
         }
     }

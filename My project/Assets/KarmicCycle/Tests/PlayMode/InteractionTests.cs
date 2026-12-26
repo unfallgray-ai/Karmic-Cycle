@@ -4,6 +4,7 @@ using System.Collections;
 using System.IO;
 using System.Linq;
 using KarmicCycle.Core.Inventory;
+using KarmicCycle.Core.Causality;
 using KarmicCycle.Core.Social;
 using KarmicCycle.Persistence;
 using KarmicCycle.Presentation;
@@ -90,6 +91,35 @@ namespace KarmicCycle.Tests
             Assert.That(lab.Game.World.Inventory.Items.Single(i => i.Spec == ItemSpec.Food).Count, Is.EqualTo(2));
             Assert.That(lab.Game.World.CharacterCount, Is.EqualTo(3));
             Assert.Throws<NotSupportedException>(() => lab.LoadFrom(new LocalSaves(folder,"MovementLab"), "manual-1"));
+        }
+
+        [TestCase(Interaction.Help)]
+        [TestCase(Interaction.Leave)]
+        public void PracticeAndReturnSurviveDiskReload(Interaction choice)
+        {
+            var person = lab.Target.Key;
+            lab.OpenDialogue();
+            lab.Choose(choice);
+            lab.CloseDialogue();
+            Assert.That(lab.StartTrial(), Is.False);
+            lab.Tick(Vector2.down, true, 0, .5f);
+            Assert.That(lab.StartTrial(), Is.True);
+            lab.Game.AdvanceTime(1800);
+            lab.SaveTo(store, "manual-1");
+            lab.LoadFrom(store, "manual-1");
+            lab.Game.AdvanceTime(1800);
+            Assert.That(lab.Game.World.Journal.Has(person,FactKind.PracticeFinished), Is.True);
+            Assert.That(lab.Game.World.Journal.Has(person,FactKind.ShortcutLearned), Is.False);
+            lab.Tick(Vector2.up, true, 0, .5f);
+            if (!lab.Target.Key.Equals(person)) lab.CycleTarget();
+            Assert.That(lab.OpenDialogue(), Is.True);
+            var outcome = choice == Interaction.Help ? FactKind.ShortcutLearned : FactKind.Recognized;
+            var id = lab.Game.World.Journal.Get(person,outcome).Id;
+            lab.SaveTo(store,"manual-1");
+            lab.LoadFrom(store,"manual-1");
+            lab.OpenDialogue();
+            Assert.That(lab.Game.World.Journal.Get(person,outcome).Id, Is.EqualTo(id));
+            Assert.That(lab.Game.World.Journal.Has(person,FactKind.ShortcutLearned), Is.EqualTo(choice == Interaction.Help));
         }
 
         [Test]

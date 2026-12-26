@@ -198,6 +198,7 @@ namespace KarmicCycle.Presentation
             DrawSaveStatus();
             DrawInventory();
             if (EnableNpcs) DrawDialogue();
+            if (EnableNpcs) DrawHistory();
             var clock = Game.World.Clock;
             var date = clock.Date;
             if (clockFont != null)

@@ -22,6 +22,12 @@ namespace KarmicCycle.Core
             return npc;
         }
 
+        public bool BeginPracticeTrial(CharacterKey traveller, GroundPoint foot)
+        {
+            Require(SessionState.Running);
+            return World.Journal.Begin(World.Npcs.Find(traveller), World.Clock.Seconds, foot);
+        }
+
         public bool Interact(CharacterKey target, GroundPoint foot, Interaction action, Guid ration = default)
         {
             Require(SessionState.Running);
@@ -56,6 +62,7 @@ namespace KarmicCycle.Core
             }
             // 先提交双方状态，保证任何通知回调里的快照都包含完整交接。
             npc.LastContact = World.Clock.Seconds;
+            World.Journal.Contact(npc, action, World.Clock.Seconds, foot);
             if (action == Interaction.GiveFood) Events.Publish(new InventoryChanged(gift));
             Events.Publish(new InteractionCompleted(target, action));
             return true;
