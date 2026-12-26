@@ -1,0 +1,8 @@
+{
+    "name": "KarmicCycle.Core.Tests",
+    "rootNamespace": "KarmicCycle.Core.Tests",
+    "references": ["KarmicCycle.Core"],
+    "includePlatforms": ["Editor"],
+    "optionalUnityReferences": ["TestAssemblies"],
+    "autoReferenced": false
+}

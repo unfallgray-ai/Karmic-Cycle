@@ -1,0 +1,6 @@
+{
+    "name": "KarmicCycle.Core",
+    "rootNamespace": "KarmicCycle.Core",
+    "autoReferenced": false,
+    "noEngineReferences": true
+}
