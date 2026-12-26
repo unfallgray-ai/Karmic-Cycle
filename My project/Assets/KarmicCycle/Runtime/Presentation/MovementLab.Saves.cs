@@ -1,0 +1,172 @@
+using System;
+using System.IO;
+using KarmicCycle.Core;
+using KarmicCycle.Persistence;
+using UnityEngine;
+
+namespace KarmicCycle.Presentation
+{
+    public sealed partial class MovementLab
+    {
+        private LocalSaves storage;
+        private LocalSaves Storage => storage ??= new LocalSaves(
+            Path.Combine(Application.persistentDataPath, "KarmicCycle", "MovementLab"), "MovementLab");
+        private int manual = 1;
+        private string selectedAuto;
+        private string status = "";
+        private float confirmUntil = -1;
+        private float activeSeconds;
+        private bool dirty;
+        private bool exited;
+        private GUIStyle saveStyle;
+
+        public void UseSaveDirectory(string directory)
+        {
+            storage = new LocalSaves(directory, "MovementLab");
+            selectedAuto = null;
+            confirmUntil = -1;
+        }
+
+        private static GameSession NewSession() => new GameSession((name, error) =>
+        {
+            if (error != null) Debug.LogException(error);
+            else Debug.Log("[MovementLab] " + name);
+        });
+
+        public void SaveTo(LocalSaves store, string slot)
+        {
+            var record = store.Capture(slot, Game, Motor.transform.position, Motor.Facing, Rig.TargetZoom);
+            store.Write(record);
+        }
+
+        public bool LoadFrom(LocalSaves store, string slot)
+        {
+            var record = store.Load(slot, out bool backup);
+            var foot = record.Foot;
+            if (Mathf.Abs(foot.x) > 15.5f || Mathf.Abs(foot.z) > 15.5f)
+                throw new InvalidDataException("落脚点越界。");
+            var body = Motor.GetComponent<CharacterController>();
+            foreach (var hit in Physics.OverlapCapsule(foot + Vector3.up * body.radius,
+                foot + Vector3.up * (body.height - body.radius), body.radius - 2 * body.skinWidth))
+                if (hit != body && hit.transform.IsChildOf(transform))
+                    throw new InvalidDataException("落脚点被阻挡。");
+
+            var next = NewSession();
+            try { next.Restore(record.World); }
+            catch { next.Dispose(); throw; }
+
+            var previous = Game;
+            Motor.Bind(next, next.World.Player.Key);
+            Game = next;
+            Motor.RestorePose(View, foot, record.Facing);
+            Rig.Initialize(foot, record.Zoom);
+            frameRemainder = phase = activeSeconds = 0;
+            dirty = false;
+            confirmUntil = -1;
+            Tick(Vector2.zero, false, 0, 0);
+            previous.Dispose();
+            return backup;
+        }
+
+        private void Attempt(Action action)
+        {
+            try { action(); }
+            catch (Exception e)
+            {
+                status = clockFont ? "操作失败，保留当前进度。详见控制台" : "Failed. See Console.";
+                Debug.LogWarning("[MovementLab] " + e);
+            }
+        }
+
+        private bool HandleSaveKeys()
+        {
+            string slot = LocalSaves.Manual(manual);
+            if (Input.GetKeyDown(KeyCode.F6))
+            {
+                manual = manual % 3 + 1;
+                status = "";
+                confirmUntil = -1;
+            }
+            else if (Input.GetKeyDown(KeyCode.F5))
+            {
+                Attempt(() =>
+                {
+                    var file = Storage.FileFor(slot);
+                    if ((File.Exists(file) || File.Exists(file + ".bak")) && Time.unscaledTime > confirmUntil)
+                    {
+                        confirmUntil = Time.unscaledTime + 4;
+                        status = clockFont ? "4 秒内再按 F5 确认覆盖" : "Press F5 again within 4s to replace";
+                        return;
+                    }
+                    confirmUntil = -1;
+                    SaveTo(Storage, slot);
+                    status = clockFont ? "已保存 " + manual : "Saved " + manual;
+                });
+            }
+            else if (Input.GetKeyDown(KeyCode.F7))
+            {
+                Attempt(() =>
+                {
+                    var slots = Storage.AutoSlots();
+                    if (slots.Length == 0) throw new FileNotFoundException("没有自动存档。");
+                    selectedAuto = slots[(Array.IndexOf(slots, selectedAuto) + 1) % slots.Length];
+                    status = (clockFont ? "已选自动档 " : "Auto ") + selectedAuto.Substring(5,8);
+                });
+            }
+            else if (Input.GetKeyDown(KeyCode.F9) || Input.GetKeyDown(KeyCode.F8))
+            {
+                Attempt(() =>
+                {
+                    if (Input.GetKeyDown(KeyCode.F8))
+                    {
+                        var slots = Storage.AutoSlots();
+                        if (slots.Length == 0) throw new FileNotFoundException("没有自动存档。");
+                        slot = selectedAuto ?? slots[0];
+                    }
+                    bool recovered = LoadFrom(Storage, slot);
+                    selectedAuto = null;
+                    status = recovered ? (clockFont ? "已从备份恢复" : "Backup loaded")
+                        : (clockFont ? "已读取 " : "Loaded ") + slot.Substring(0, Math.Min(13, slot.Length));
+                });
+            }
+            else return false;
+            return true;
+        }
+
+        public void CheckAutoSave(float seconds, bool checkpoint)
+        {
+            if (Game.State != SessionState.Running) return;
+            activeSeconds += seconds;
+            dirty = true;
+            if (activeSeconds < 60 && !checkpoint) return;
+            activeSeconds = 0;
+            Attempt(AutoSave);
+        }
+
+        private void AutoSave()
+        {
+            SaveTo(Storage, LocalSaves.Auto(Game.World.Id));
+            dirty = false;
+            status = clockFont ? "自动保存成功" : "Autosaved";
+        }
+
+        private void SaveBeforeExit()
+        {
+            if (exited || !ReadKeyboard || !dirty || Game?.World == null) return;
+            exited = true;
+            Attempt(AutoSave);
+        }
+
+        private void OnApplicationQuit() => SaveBeforeExit();
+
+        private void DrawSaveStatus()
+        {
+            var text = clockFont
+                ? $"普通模式   手动槽 {manual}    F6 换槽    F5 存    F9 读\nF7 选自动档    F8 读自动档    {status}"
+                : $"Normal   Slot {manual}   F6 Next    F5 Save    F9 Load\nF7 Select auto    F8 Load auto    {status}";
+            saveStyle ??= clockFont ? new GUIStyle(GUI.skin.box)
+                { font = clockFont, fontSize = 14, alignment = TextAnchor.MiddleCenter } : GUI.skin.box;
+            GUI.Box(new Rect(12,79,470,54), text, saveStyle);
+        }
+    }
+}

@@ -1,6 +1,6 @@
 {
     "name": "KarmicCycle.Presentation",
     "rootNamespace": "KarmicCycle.Presentation",
-    "references": ["KarmicCycle.Core"],
+    "references": ["KarmicCycle.Core", "KarmicCycle.Persistence"],
     "autoReferenced": false
 }

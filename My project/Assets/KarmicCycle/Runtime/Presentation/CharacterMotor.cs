@@ -27,6 +27,17 @@ namespace KarmicCycle.Presentation
             Key = key;
         }
 
+        internal void RestorePose(Camera view, Vector3 foot, Vector2 facing)
+        {
+            body.enabled = false;
+            transform.position = foot;
+            Facing = facing.normalized;
+            transform.forward = GroundDirection(view, Facing);
+            Velocity = Vector3.zero;
+            State = Motion.Idle;
+            body.enabled = true;
+        }
+
         // 正交镜头只在地面前向产生压缩，逆投影后按地面长度归一化。
         public static Vector3 GroundDirection(Camera view, Vector2 input)
         {

@@ -1,0 +1,6 @@
+{
+    "name": "KarmicCycle.Persistence",
+    "rootNamespace": "KarmicCycle.Persistence",
+    "references": ["KarmicCycle.Core"],
+    "autoReferenced": false
+}

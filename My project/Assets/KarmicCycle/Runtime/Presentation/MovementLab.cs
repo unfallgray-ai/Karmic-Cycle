@@ -7,7 +7,7 @@ using UnityEngine.Rendering;
 namespace KarmicCycle.Presentation
 {
     // 仅挂在独立试走场景。临时几何和输入不进入核心程序集。
-    public sealed class MovementLab : MonoBehaviour
+    public sealed partial class MovementLab : MonoBehaviour
     {
         public GameSession Game { get; private set; }
         public CharacterMotor Motor { get; private set; }
@@ -30,11 +30,7 @@ namespace KarmicCycle.Presentation
             tint = new MaterialPropertyBlock();
             if (System.Array.IndexOf(Font.GetOSInstalledFontNames(), "Microsoft YaHei") >= 0)
                 clockFont = Font.CreateDynamicFontFromOSFont("Microsoft YaHei", 15);
-            Game = new GameSession((name, error) =>
-            {
-                if (error != null) Debug.LogException(error);
-                else Debug.Log("[MovementLab] " + name);
-            });
+            Game = NewSession();
             Game.StartNew("test.hero");
             View = Child("Orthographic view").AddComponent<Camera>();
             View.gameObject.AddComponent<AudioListener>();
@@ -129,6 +125,7 @@ namespace KarmicCycle.Presentation
         private void Update()
         {
             if (!ReadKeyboard) return;
+            if (HandleSaveKeys()) return;
             if (Input.GetKeyDown(KeyCode.P))
             {
                 if (Game.State == SessionState.Running) Game.Pause();
@@ -146,6 +143,8 @@ namespace KarmicCycle.Presentation
                 Axis(KeyCode.W, KeyCode.UpArrow, KeyCode.S, KeyCode.DownArrow));
             Tick(input, Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift),
                 Input.mouseScrollDelta.y, Time.deltaTime);
+            if (Game.State == SessionState.Running)
+                CheckAutoSave(Time.unscaledDeltaTime, Input.GetKeyDown(KeyCode.Y));
         }
 
         public void Tick(Vector2 input, bool run, float wheel, float dt)
@@ -190,6 +189,7 @@ namespace KarmicCycle.Presentation
         private void OnGUI()
         {
             if (Game?.World == null) return;
+            DrawSaveStatus();
             var clock = Game.World.Clock;
             var date = clock.Date;
             if (clockFont != null)
@@ -214,6 +214,7 @@ namespace KarmicCycle.Presentation
 
         private void OnDestroy()
         {
+            SaveBeforeExit();
             Game?.Dispose();
             if (clockFont != null) Destroy(clockFont);
         }

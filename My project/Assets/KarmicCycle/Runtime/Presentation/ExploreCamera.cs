@@ -13,8 +13,9 @@ namespace KarmicCycle.Presentation
         private Vector3 anchor;
         private Camera view;
 
-        public void Initialize(Vector3 foot)
+        public void Initialize(Vector3 foot, float zoom = 1)
         {
+            Zoom = TargetZoom = Mathf.Clamp(zoom, .65f, 1.5f);
             view = GetComponent<Camera>();
             view.orthographic = true;
             transform.rotation = Quaternion.Euler(30, 45, 0);
