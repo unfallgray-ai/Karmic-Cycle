@@ -59,3 +59,17 @@ public static class SessionExample
 ### 第二阶段验证记录（2026-12-26）
 
 Unity 6000.7.0f1 隔离副本编译成功，EditMode 14 项通过，0 失败，0 跳过。含第一阶段边界回归、生命周期、跨世界与重复登记、暂停快照恢复、八种损坏输入、监听器和日志故障。测试源码见 Tests/EditMode/GameSessionTests.cs。临时报告位于 Library/CoreCheck01/stage2.xml，清理缓存后可按前文重新执行。同步 Unity 补全的目录与程序集导入设置，保留原 GUID。未执行 PlayMode 和独立构建。
+
+## 第三阶段 · 角色实体与移动控制
+
+从 `0fc1b89` 开始。打开 [MovementLab](Assets/KarmicCycle/Scenes/MovementLab.unity)，按 Play，点击 Game 窗口。场景只保存入口对象，运行时生成练习场、角色、光照和相机。WASD 或方向键移动，任一 Shift 奔跑，滚轮缩放，P 暂停或继续。暂停时仍能调整镜距。退出 Play 即释放本局，再次进入从中心开始。
+
+| 文件（Runtime/Presentation） | 职责与参数 |
+| --- | --- |
+| MovementLab.cs | 负责测试会话、键鼠输入、临时模型与步态。高墙和石墩遮挡脚点时只保留阴影，碰撞不变。 |
+| CharacterMotor.cs | 绑定世界内已有角色，按地面方向归一化后交给 CharacterController 移动。实际位移决定待机、行走、奔跑和八向朝向。临时速度为每秒 3 和 5.5 个 Unity 单位，可修改组件默认值。 |
+| ExploreCamera.cs | 固定俯角 30°、水平旋转 45°。以脚点为中心平滑跟随并前看，按视口限制镜头。滚轮每格改变 0.1 倍，范围 0.65～1.50。 |
+
+2026-12-26 在 Unity 6000.7.0f1 隔离副本用 Test Runner 运行 KarmicCycle.Movement.Tests 的 PlayMode 10 项与 KarmicCycle.Core.Tests 的 EditMode 14 项，全部通过。覆盖八向、步跑切换、暂停、角色绑定、贴墙滑动、遮挡恢复、石墩、边界、镜距、16∶9 和 32∶9。30 与 120 帧用固定时间步模拟，未测真实性能。报告与静帧暂存于 Library/CoreCheck01 下的 PlayMode3.xml、EditMode3.xml 和 preview.png。
+
+自动化向 Tick 注入输入，未实测键鼠手感或打包。场地仅验证平地，未接入山村、美术、坡地或位置持久化。运行时位置由角色 Transform 持有。若编辑模式只有入口属正常情况，运行后无画面时先查 Console 与入口组件。恢复时仅回退本阶段新增的表现程序集、测试场景、PlayMode 测试、对应元数据和本节。

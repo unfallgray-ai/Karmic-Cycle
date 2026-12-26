@@ -1,0 +1,6 @@
+{
+    "name": "KarmicCycle.Movement.Tests",
+    "references": ["KarmicCycle.Core", "KarmicCycle.Presentation"],
+    "optionalUnityReferences": ["TestAssemblies"],
+    "autoReferenced": false
+}
