@@ -35,6 +35,46 @@ namespace KarmicCycle.Tests
         }
 
         [Test]
+        public void UnityJsonPreservesClockAcrossEraAndPendingDeadline()
+        {
+            var game = lab.Game;
+            var player = game.World.Player.Key;
+            game.TrackLife(player, 10, 3, null);
+            var span = Core.Chronology.WorldCalendar.Years(Core.Chronology.WorldCalendar.Era);
+            game.Schedule("past", game.World.Clock.Seconds + 1);
+            game.Schedule("pending", game.World.Clock.Seconds + span + 1, true);
+            game.AdvanceTime(span);
+            var json = JsonUtility.ToJson(game.World.Capture());
+            using var restored = new GameSession();
+            restored.Restore(JsonUtility.FromJson<Core.Data.WorldSnapshot>(json));
+            var clock = restored.World.Clock;
+            Assert.That(clock.Date.EraIndex, Is.EqualTo(1));
+            Assert.That(clock.HasSettled("past"), Is.True);
+            Assert.That(clock.Life(player).AgeSeconds, Is.EqualTo(span + 10));
+            Assert.That(restored.AdvanceTime(10).Elapsed, Is.EqualTo(1));
+            Assert.That(clock.HasSettled("pending"), Is.True);
+        }
+
+        [Test]
+        public void LabClockDrivesSunAndFreezesDuringPause()
+        {
+            var clock = lab.Game.World.Clock;
+            var sun = lab.transform.Find("Sun").GetComponent<Light>();
+            var initial = clock.Seconds;
+            float morning = sun.intensity;
+            lab.Game.SetTimeRate(3600);
+            lab.Tick(Vector2.zero, false, 0, 12);
+            Assert.That(clock.Seconds - initial, Is.EqualTo(43200));
+            Assert.That(sun.intensity, Is.LessThan(morning));
+            lab.Game.Pause();
+            lab.Tick(Vector2.up, true, 0, 10);
+            Assert.That(clock.Seconds - initial, Is.EqualTo(43200));
+            lab.Game.Resume();
+            lab.Tick(Vector2.zero, false, 0, 1);
+            Assert.That(clock.Seconds - initial, Is.EqualTo(46800));
+        }
+
+        [Test]
         public void EightDirectionsPreserveGroundSpeedAndScreenHeading()
         {
             for (int i = 0; i < 8; i++)

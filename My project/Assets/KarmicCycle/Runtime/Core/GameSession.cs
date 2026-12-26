@@ -1,5 +1,6 @@
 using System;
 using KarmicCycle.Core.Data;
+using KarmicCycle.Core.Chronology;
 using KarmicCycle.Core.Foundation;
 
 namespace KarmicCycle.Core
@@ -60,6 +61,39 @@ namespace KarmicCycle.Core
             var character = World.Register(key.InstanceId, definitionId);
             if (!known) Events.Publish(new CharacterRegistered(character));
             return character;
+        }
+
+        public void SetTimeRate(int gameSecondsPerSecond)
+        {
+            Require(SessionState.Running);
+            World.Clock.SetRate(gameSecondsPerSecond);
+        }
+
+        public AdvanceResult Tick(TimeSpan active)
+        {
+            if (State == SessionState.Paused) return default;
+            Require(SessionState.Running);
+            return World.Clock.Tick(active, World.Player.Key, Events);
+        }
+
+        public AdvanceResult AdvanceTime(decimal gameSeconds)
+        {
+            Require(SessionState.Running);
+            return World.Clock.Advance(gameSeconds, World.Player.Key, Events);
+        }
+
+        public bool Schedule(string id, decimal dueSecond, bool interrupt = false)
+        {
+            Require(SessionState.Running);
+            return World.Clock.Schedule(id, dueSecond, interrupt);
+        }
+
+        // 由角色规则提供基准值。remainingSeconds 为 null 表示已确认的永生状态。
+        public void TrackLife(CharacterKey key, decimal ageSeconds, decimal spentSeconds, decimal? remainingSeconds)
+        {
+            Require(SessionState.Running);
+            if (!World.TryGet(key, out _)) throw new ArgumentException("找不到本世界角色。");
+            World.Clock.Track(key, ageSeconds, spentSeconds, remainingSeconds);
         }
 
         public void Pause()

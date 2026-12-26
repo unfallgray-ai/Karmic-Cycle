@@ -9,6 +9,7 @@ namespace KarmicCycle.Core.Data
         private readonly Dictionary<CharacterKey, Character> characters = new Dictionary<CharacterKey, Character>();
 
         public Guid Id { get; }
+        public Chronology.WorldClock Clock { get; private set; } = new Chronology.WorldClock();
         public Character Player { get; private set; }
         public int CharacterCount => characters.Count;
 
@@ -42,6 +43,7 @@ namespace KarmicCycle.Core.Data
         public WorldSnapshot Capture() => new WorldSnapshot
         {
             Version = WorldSnapshot.CurrentVersion,
+            Clock = Clock.Capture(),
             WorldId = Id.ToString("N"),
             PlayerId = Player.Key.InstanceId.ToString("N"),
             Characters = characters.Values.OrderBy(c => c.Key.InstanceId)
@@ -62,7 +64,7 @@ namespace KarmicCycle.Core.Data
         internal static WorldState Restore(WorldSnapshot snapshot)
         {
             if (snapshot == null) throw new ArgumentNullException(nameof(snapshot));
-            if (snapshot.Version != WorldSnapshot.CurrentVersion)
+            if (snapshot.Version != WorldSnapshot.CurrentVersion && snapshot.Version != 1)
                 throw new ArgumentException("不支持的世界数据版本：" + snapshot.Version);
             if (snapshot.Characters == null) throw new ArgumentException("缺少角色列表。");
 
@@ -79,6 +81,11 @@ namespace KarmicCycle.Core.Data
             }
 
             if (world.Player == null) throw new ArgumentException("主角引用不存在。");
+            if (snapshot.Version == 1)
+            {
+                if (snapshot.Clock != null) throw new ArgumentException("旧版本不应包含时钟数据。");
+            }
+            else world.Clock = Chronology.WorldClock.Restore(snapshot.Clock, world);
             return world;
         }
     }

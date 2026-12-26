@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using KarmicCycle.Core;
+using KarmicCycle.Core.Chronology;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -15,12 +16,20 @@ namespace KarmicCycle.Presentation
         public bool ReadKeyboard = true;
         private Transform left, right;
         private float phase;
+        private Light sun;
+        private Font clockFont;
+        private GUIStyle clockStyle;
+        private double frameRemainder;
+        private static readonly string[] Branches = { "Zi", "Chou", "Yin", "Mao", "Chen", "Si",
+            "Wu", "Wei", "Shen", "You", "Xu", "Hai" };
         private readonly List<Renderer> covers = new List<Renderer>();
         private MaterialPropertyBlock tint;
 
         private void Awake()
         {
             tint = new MaterialPropertyBlock();
+            if (System.Array.IndexOf(Font.GetOSInstalledFontNames(), "Microsoft YaHei") >= 0)
+                clockFont = Font.CreateDynamicFontFromOSFont("Microsoft YaHei", 15);
             Game = new GameSession((name, error) =>
             {
                 if (error != null) Debug.LogException(error);
@@ -34,11 +43,13 @@ namespace KarmicCycle.Presentation
             View.farClipPlane = 150;
             Rig = View.gameObject.AddComponent<ExploreCamera>();
             Rig.Initialize(Vector3.zero);
-            var sun = Child("Sun").AddComponent<Light>();
+            sun = Child("Sun").AddComponent<Light>();
             sun.type = LightType.Directional;
             sun.transform.rotation = Quaternion.Euler(52, -25, 0);
             sun.intensity = 1.2f;
             sun.shadows = LightShadows.Soft;
+            Game.AdvanceTime(8 * 3600);
+            UpdateSun();
             CreateCourt();
             CreatePlayer();
             Physics.SyncTransforms();
@@ -123,6 +134,14 @@ namespace KarmicCycle.Presentation
                 if (Game.State == SessionState.Running) Game.Pause();
                 else Game.Resume();
             }
+            if (Game.State == SessionState.Running)
+            {
+                if (Input.GetKeyDown(KeyCode.Alpha1)) Game.SetTimeRate(60);
+                if (Input.GetKeyDown(KeyCode.Alpha2)) Game.SetTimeRate(600);
+                if (Input.GetKeyDown(KeyCode.Alpha3)) Game.SetTimeRate(3600);
+                if (Input.GetKeyDown(KeyCode.T)) Game.AdvanceTime(3600);
+                if (Input.GetKeyDown(KeyCode.Y)) Game.AdvanceTime(3 * WorldCalendar.Month);
+            }
             var input = new Vector2(Axis(KeyCode.D, KeyCode.RightArrow, KeyCode.A, KeyCode.LeftArrow),
                 Axis(KeyCode.W, KeyCode.UpArrow, KeyCode.S, KeyCode.DownArrow));
             Tick(input, Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift),
@@ -131,6 +150,13 @@ namespace KarmicCycle.Presentation
 
         public void Tick(Vector2 input, bool run, float wheel, float dt)
         {
+            if (Game.State == SessionState.Running)
+            {
+                double ticks = (double)dt * System.TimeSpan.TicksPerSecond + frameRemainder;
+                frameRemainder = ticks - (long)ticks;
+                Game.Tick(System.TimeSpan.FromTicks((long)ticks));
+                UpdateSun();
+            }
             Motor.Step(View, input, run, dt);
             var foot = Motor.transform.position;
             Rig.Follow(foot, Motor.Velocity, wheel, dt);
@@ -149,6 +175,47 @@ namespace KarmicCycle.Presentation
             }
         }
 
-        private void OnDestroy() => Game?.Dispose();
+        private void UpdateSun()
+        {
+            var date = Game.World.Clock.Date;
+            float angle = 2 * Mathf.PI * (date.SecondOfDay / (float)WorldCalendar.Day - .25f);
+            float daylight = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(-.18f,.45f,Mathf.Sin(angle)));
+            sun.intensity = Mathf.Lerp(.32f, 1.2f, daylight);
+            sun.transform.rotation = Quaternion.Euler(18 + 45 * Mathf.Abs(Mathf.Sin(angle)),
+                -90 * Mathf.Cos(angle), 0);
+            sun.color = Color.Lerp(new Color(.45f,.63f,1), Color.Lerp(
+                new Color(1,.65f,.4f), Color.white, daylight), Mathf.Clamp01(daylight * 3));
+        }
+
+        private void OnGUI()
+        {
+            if (Game?.World == null) return;
+            var clock = Game.World.Clock;
+            var date = clock.Date;
+            if (clockFont != null)
+            {
+                clockStyle ??= new GUIStyle(GUI.skin.box)
+                {
+                    font = clockFont, fontSize = 15, alignment = TextAnchor.MiddleCenter
+                };
+                var speed = Game.State == SessionState.Paused ? "已暂停" : clock.Rate + " 倍";
+                GUI.Box(new Rect(12,12,390,62),
+                    $"第{date.YearsElapsed + 1m}年  {date.Month}月{date.Day}日  {"春夏秋冬"[(int)date.Season]}  " +
+                    $"{date.Branch}时第{date.Quarter}刻  {date.Hour:00}:{date.Minute:00}  {speed}\n" +
+                    "1/2/3 调速    T 加一小时    Y 加一季    P 暂停", clockStyle);
+                return;
+            }
+            var rate = Game.State == SessionState.Paused ? "Paused" : clock.Rate + "x";
+            GUI.Box(new Rect(12,12,335,48),
+                $"Y{date.YearsElapsed + 1m}   {date.Month:00}/{date.Day:00}   {date.Season}   " +
+                $"{date.Hour:00}:{date.Minute:00}   {Branches[(date.Hour + 1) / 2 % 12]}   {rate}\n" +
+                "1/2/3  Speed      T  +1h      Y  +Season      P  Pause");
+        }
+
+        private void OnDestroy()
+        {
+            Game?.Dispose();
+            if (clockFont != null) Destroy(clockFont);
+        }
     }
 }
