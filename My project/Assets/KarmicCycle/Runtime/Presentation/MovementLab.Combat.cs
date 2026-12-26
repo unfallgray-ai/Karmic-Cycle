@@ -143,6 +143,11 @@ namespace KarmicCycle.Presentation
                 Impact.Hurt => "受伤",
                 _ => "命中"
             },lastImpact.ToString());
+            if (FirstJourney)
+            {
+                DrawVitals(statusLine, enemy, hint);
+                return;
+            }
             GUI.Box(new Rect(12,197,430,84),"");
             GUI.Label(new Rect(24,201,408,24),statusLine,battleStyle);
             GUI.Label(new Rect(24,226,408,24),enemy,battleStyle);

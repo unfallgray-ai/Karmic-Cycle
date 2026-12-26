@@ -81,8 +81,16 @@ namespace KarmicCycle.Presentation
                 else if (npc.Role == Role.Traveller) direction = Vector3.back;
                 if (direction.sqrMagnitude > .0001f) model.forward = direction;
             }
+            bool inRange = FirstJourney && CanTalk(Traveller);
+            if (!Talking && inRange && !travellerInRange)
+            {
+                travellerInRange = true;
+                Target = Traveller;
+                return;
+            }
+            travellerInRange = inRange;
             if (CanTalk(Target)) return;
-            ResetDialogue();
+            if (Talking) ResetDialogue();
             Target = Game.World.Npcs.All.Where(CanTalk).OrderBy(n => n.Role).FirstOrDefault();
         }
 
@@ -151,7 +159,7 @@ namespace KarmicCycle.Presentation
         {
             if (!Talking)
             {
-                if (Input.GetKeyDown(KeyCode.J)) historyOpen = !historyOpen;
+                if (Input.GetKeyDown(KeyCode.J)) { bagOpen = false; historyOpen = !historyOpen; }
                 if (Input.GetKeyDown(KeyCode.Escape) || Input.GetKeyDown(KeyCode.B)) historyOpen = false;
                 if (Input.GetKeyDown(KeyCode.R) && Game.State == SessionState.Running && StartTrial())
                     CheckAutoSave(0, true);
@@ -175,7 +183,8 @@ namespace KarmicCycle.Presentation
             string relation = Target.Grateful ? TextFor("感激", "Grateful") :
                 Target.Met ? TextFor("相识", "Met") : TextFor("初遇", "Stranger");
             float w = Mathf.Min(Screen.width - 20, 620), h = Talking ? 142 : 48;
-            var rect = new Rect((Screen.width - w)/2, Screen.height - h - 14, w, h);
+            float bottom = FirstJourney && !Talking && Screen.width < 1560 ? 146 : 14;
+            var rect = new Rect((Screen.width - w)/2, Screen.height - h - bottom, w, h);
             GUI.DrawTexture(rect, Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0,
                 new Color(.07f,.13f,.15f,.96f), 0, 6);
             GUILayout.BeginArea(new Rect(rect.x+10, rect.y+6, w-20, h-12));

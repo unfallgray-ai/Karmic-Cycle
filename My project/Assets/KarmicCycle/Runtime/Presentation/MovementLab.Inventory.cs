@@ -141,6 +141,7 @@ namespace KarmicCycle.Presentation
             if (near != null) hint += "    " + ItemName(near) + " × " + near.Count;
             if (!bagOpen)
             {
+                if (FirstJourney) return;
                 GUI.Box(new Rect(12,138,470,54), "");
                 GUI.Label(new Rect(24,140,446,24), hint, bagLabel);
                 GUI.Label(new Rect(24,163,446,24), bagNotice, bagLabel);

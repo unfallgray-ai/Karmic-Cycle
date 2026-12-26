@@ -9,7 +9,7 @@ namespace KarmicCycle.Presentation
     public sealed partial class MovementLab
     {
         private LocalSaves storage;
-        private string Area => EnableCombat ? "CombatLab" : EnableNpcs ? "InteractionLab" : "MovementLab";
+        private string Area => FirstJourney ? "FirstJourney" : EnableCombat ? "CombatLab" : EnableNpcs ? "InteractionLab" : "MovementLab";
         private LocalSaves Storage => storage ??= new LocalSaves(
             Path.Combine(Application.persistentDataPath, "KarmicCycle", Area), Area);
         private int manual = 1;
@@ -65,20 +65,31 @@ namespace KarmicCycle.Presentation
             }
             catch { next.Dispose(); throw; }
 
+            AttachWorld(next, foot, record.Facing, record.Zoom);
+            return backup;
+        }
+
+        private void AttachWorld(GameSession next, Vector3 foot, Vector2 facing, float zoom)
+        {
             var previous = Game;
             Motor.Bind(next, next.World.Player.Key);
             Game = next;
             if (EnableCombat) ResetBattleView();
             if (EnableNpcs) ResetDialogue();
-            Motor.RestorePose(View, foot, record.Facing);
+            Motor.RestorePose(View, foot, facing);
+            bagOpen = false;
+            historyScroll = Vector2.zero;
+            selectedAuto = null;
+            JourneyMenu = false;
+            started = true;
+            confirmNew = false;
             BindInventory();
-            Rig.Initialize(foot, record.Zoom);
+            Rig.Initialize(foot, zoom);
             frameRemainder = phase = activeSeconds = 0;
             dirty = false;
             confirmUntil = -1;
             Tick(Vector2.zero, false, 0, 0);
             previous.Dispose();
-            return backup;
         }
 
         private void Attempt(Action action)

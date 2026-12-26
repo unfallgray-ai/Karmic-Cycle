@@ -24,12 +24,17 @@ namespace KarmicCycle.Presentation
             "Wu", "Wei", "Shen", "You", "Xu", "Hai" };
         private readonly List<Renderer> covers = new List<Renderer>();
         private MaterialPropertyBlock tint;
+        [SerializeField] private Shader prototypeShader;
+        private Material prototypeMaterial;
 
         private void Awake()
         {
             tint = new MaterialPropertyBlock();
+            // 运行时才创建几何。显式场景引用可让独立构建保留着色器。
+            if (prototypeShader != null) prototypeMaterial = new Material(prototypeShader);
             if (System.Array.IndexOf(Font.GetOSInstalledFontNames(), "Microsoft YaHei") >= 0)
                 clockFont = Font.CreateDynamicFontFromOSFont("Microsoft YaHei", 15);
+            if (FirstJourney) EnableNpcs = EnableCombat = true;
             Game = NewSession();
             Game.StartNew("test.hero");
             View = Child("Orthographic view").AddComponent<Camera>();
@@ -53,6 +58,11 @@ namespace KarmicCycle.Presentation
             if (EnableNpcs) CreateNpcs();
             if (EnableCombat) CreateBattle();
             Physics.SyncTransforms();
+            if (FirstJourney)
+            {
+                MoveToCamp();
+                JourneyMenu = true;
+            }
         }
 
         private GameObject Child(string label)
@@ -74,6 +84,7 @@ namespace KarmicCycle.Presentation
             ColorUtility.TryParseHtmlString("#" + color, out var value);
             tint.SetColor("_Color", value);
             var surface = obj.GetComponent<Renderer>();
+            if (prototypeMaterial != null) surface.sharedMaterial = prototypeMaterial;
             surface.SetPropertyBlock(tint);
             if (solid && size.y >= 1) covers.Add(surface);
             return obj.transform;
@@ -129,6 +140,7 @@ namespace KarmicCycle.Presentation
         private void Update()
         {
             if (!ReadKeyboard) return;
+            if (FirstJourney && HandleJourneyMenu()) return;
             if (HandleSaveKeys()) return;
             if (EnableNpcs && HandleDialogue()) return;
             if (!Meditating) HandleInventoryKeys();
@@ -139,18 +151,18 @@ namespace KarmicCycle.Presentation
             }
             if (Game.State == SessionState.Running)
             {
-                if (Input.GetKeyDown(KeyCode.Alpha1)) Game.SetTimeRate(60);
-                if (Input.GetKeyDown(KeyCode.Alpha2)) Game.SetTimeRate(600);
-                if (Input.GetKeyDown(KeyCode.Alpha3)) Game.SetTimeRate(3600);
-                if (Input.GetKeyDown(KeyCode.T)) Game.AdvanceTime(3600);
-                if (Input.GetKeyDown(KeyCode.Y)) Game.AdvanceTime(3 * WorldCalendar.Month);
+                if (!FirstJourney && Input.GetKeyDown(KeyCode.Alpha1)) Game.SetTimeRate(60);
+                if (!FirstJourney && Input.GetKeyDown(KeyCode.Alpha2)) Game.SetTimeRate(600);
+                if (!FirstJourney && Input.GetKeyDown(KeyCode.Alpha3)) Game.SetTimeRate(3600);
+                if ((!FirstJourney || Meditating) && Input.GetKeyDown(KeyCode.T)) Game.AdvanceTime(3600);
+                if (!FirstJourney && Input.GetKeyDown(KeyCode.Y)) Game.AdvanceTime(3 * WorldCalendar.Month);
             }
             var input = new Vector2(Axis(KeyCode.D, KeyCode.RightArrow, KeyCode.A, KeyCode.LeftArrow),
                 Axis(KeyCode.W, KeyCode.UpArrow, KeyCode.S, KeyCode.DownArrow));
             Tick(input, Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift),
                 bagOpen ? 0 : Input.mouseScrollDelta.y, Time.deltaTime);
             if (Game.State == SessionState.Running)
-                CheckAutoSave(Time.unscaledDeltaTime, Input.GetKeyDown(KeyCode.Y));
+                CheckAutoSave(Time.unscaledDeltaTime, !FirstJourney && Input.GetKeyDown(KeyCode.Y));
         }
 
         public void Tick(Vector2 input, bool run, float wheel, float dt)
@@ -198,6 +210,11 @@ namespace KarmicCycle.Presentation
         private void OnGUI()
         {
             if (Game?.World == null) return;
+            if (FirstJourney)
+            {
+                DrawJourney();
+                return;
+            }
             DrawSaveStatus();
             DrawInventory();
             if (EnableNpcs) DrawDialogue();
@@ -229,6 +246,7 @@ namespace KarmicCycle.Presentation
         {
             SaveBeforeExit();
             Game?.Dispose();
+            if (prototypeMaterial != null) Destroy(prototypeMaterial);
             if (clockFont != null) Destroy(clockFont);
         }
     }

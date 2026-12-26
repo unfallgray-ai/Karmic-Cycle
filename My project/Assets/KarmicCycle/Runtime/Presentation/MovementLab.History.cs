@@ -63,7 +63,7 @@ namespace KarmicCycle.Presentation
 
         private void DrawHistory()
         {
-            if (Talking || bagOpen) return;
+            if (Talking || bagOpen || (FirstJourney && !historyOpen)) return;
             historyStyle ??= new GUIStyle(GUI.skin.label) { fontSize = 15,
                 font = clockFont != null ? clockFont : GUI.skin.font, alignment = TextAnchor.MiddleLeft };
             float width = Mathf.Min(410, Screen.width - 24);
