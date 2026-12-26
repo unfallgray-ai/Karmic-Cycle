@@ -9,7 +9,7 @@ namespace KarmicCycle.Presentation
     public sealed partial class MovementLab
     {
         private LocalSaves storage;
-        private string Area => EnableNpcs ? "InteractionLab" : "MovementLab";
+        private string Area => EnableCombat ? "CombatLab" : EnableNpcs ? "InteractionLab" : "MovementLab";
         private LocalSaves Storage => storage ??= new LocalSaves(
             Path.Combine(Application.persistentDataPath, "KarmicCycle", Area), Area);
         private int manual = 1;
@@ -56,6 +56,10 @@ namespace KarmicCycle.Presentation
             try
             {
                 next.Restore(record.World);
+                if ((next.World.Battle != null) != EnableCombat ||
+                    (next.World.Battle?.Stage == Core.Combat.Training.Meditating &&
+                     !Core.Combat.Battle.AtCamp(new Core.Inventory.GroundPoint(Mathf.RoundToInt(foot.x*1000),Mathf.RoundToInt(foot.z*1000)))))
+                    throw new InvalidDataException("战斗模式或打坐位置不匹配。");
                 if (EnableNpcs) ValidateRoster(next);
                 if (record.World.Version < 3) SeedSupplies(next);
             }
@@ -64,6 +68,7 @@ namespace KarmicCycle.Presentation
             var previous = Game;
             Motor.Bind(next, next.World.Player.Key);
             Game = next;
+            if (EnableCombat) ResetBattleView();
             if (EnableNpcs) ResetDialogue();
             Motor.RestorePose(View, foot, record.Facing);
             BindInventory();

@@ -67,6 +67,8 @@ namespace KarmicCycle.Core
         public bool PlaceItem(Guid request, string source, ItemSpec spec, Grade quality, int count, GroundPoint at)
         {
             Require(SessionState.Running);
+            if (spec == ItemSpec.SpiritHerb || source == Combat.Battle.Reward)
+                throw new ArgumentException("灵草只能通过首战获得。");
             return ApplyItem(new ItemOperation
             {
                 Request = request.ToString("N"), Source = source, Definition = spec?.Id,
@@ -79,6 +81,7 @@ namespace KarmicCycle.Core
         {
             Require(SessionState.Running);
             if (!actor.Equals(World.Player.Key)) throw new ArgumentException("行囊不属于当前角色。");
+            if (to == Place.Cultivation) throw new ArgumentException("请通过修炼消耗灵草。");
             return ApplyItem(new ItemOperation
             {
                 Request = request.ToString("N"), Stack = stack.ToString("N"), From = from,

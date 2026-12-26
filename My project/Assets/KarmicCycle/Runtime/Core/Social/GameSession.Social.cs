@@ -25,7 +25,7 @@ namespace KarmicCycle.Core
         public bool BeginPracticeTrial(CharacterKey traveller, GroundPoint foot)
         {
             Require(SessionState.Running);
-            return World.Journal.Begin(World.Npcs.Find(traveller), World.Clock.Seconds, foot);
+            return World.Battle == null && World.Journal.Begin(World.Npcs.Find(traveller), World.Clock.Seconds, foot);
         }
 
         public bool Interact(CharacterKey target, GroundPoint foot, Interaction action, Guid ration = default)

@@ -10,6 +10,13 @@ namespace KarmicCycle.Core.Data
         private readonly Dictionary<CharacterKey, Character> characters = new Dictionary<CharacterKey, Character>();
 
         public Guid Id { get; }
+        public Combat.Battle Battle { get; internal set; }
+
+        private void ResolveTime(decimal cutoff)
+        {
+            Journal.Advance(cutoff);
+            Battle?.ResolveTraining();
+        }
         public Causality.EventJournal Journal { get; } = new Causality.EventJournal();
         public Social.NpcRoster Npcs { get; } = new Social.NpcRoster();
         public PlayerInventory Inventory { get; private set; }
@@ -24,7 +31,7 @@ namespace KarmicCycle.Core.Data
             var world = new WorldState(Guid.NewGuid());
             world.Player = world.Register(Guid.NewGuid(), playerDefinition);
             world.Inventory = new PlayerInventory(world.Player.Key);
-            world.Clock.CommitTimeline = world.Journal.Advance;
+            world.Clock.CommitTimeline = world.ResolveTime;
             return world;
         }
 
@@ -49,6 +56,7 @@ namespace KarmicCycle.Core.Data
         public WorldSnapshot Capture() => new WorldSnapshot
         {
             Version = WorldSnapshot.CurrentVersion,
+            Battle = Battle?.Capture(),
             History = Journal.Capture(),
             Npcs = Npcs.Capture(),
             Inventory = Inventory.Capture(),
@@ -113,7 +121,15 @@ namespace KarmicCycle.Core.Data
                 world.Journal.Import(world);
             }
             else world.Journal.Restore(world, snapshot.History);
-            world.Clock.CommitTimeline = world.Journal.Advance;
+            if (snapshot.Battle?.Enabled == true)
+            {
+                if (snapshot.Version < 6 || world.Npcs.All.Count(n => n.Role == Social.Role.Traveller) != 1)
+                    throw new ArgumentException("战斗场景人物或版本错误。");
+                world.Battle = new Combat.Battle(world, snapshot.Battle);
+            }
+            else if (world.Inventory.HasSource(Combat.Battle.Reward))
+                throw new ArgumentException("缺少灵草对应的战斗记录。");
+            world.Clock.CommitTimeline = world.ResolveTime;
             return world;
         }
     }

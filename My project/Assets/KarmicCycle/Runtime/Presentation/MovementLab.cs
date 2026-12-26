@@ -51,6 +51,7 @@ namespace KarmicCycle.Presentation
             SeedSupplies(Game);
             BindInventory();
             if (EnableNpcs) CreateNpcs();
+            if (EnableCombat) CreateBattle();
             Physics.SyncTransforms();
         }
 
@@ -130,7 +131,7 @@ namespace KarmicCycle.Presentation
             if (!ReadKeyboard) return;
             if (HandleSaveKeys()) return;
             if (EnableNpcs && HandleDialogue()) return;
-            HandleInventoryKeys();
+            if (!Meditating) HandleInventoryKeys();
             if (Input.GetKeyDown(KeyCode.P))
             {
                 if (Game.State == SessionState.Running) Game.Pause();
@@ -154,6 +155,7 @@ namespace KarmicCycle.Presentation
 
         public void Tick(Vector2 input, bool run, float wheel, float dt)
         {
+            bool training = Meditating;
             if (Game.State == SessionState.Running)
             {
                 double ticks = (double)dt * System.TimeSpan.TicksPerSecond + frameRemainder;
@@ -161,7 +163,8 @@ namespace KarmicCycle.Presentation
                 Game.Tick(System.TimeSpan.FromTicks((long)ticks));
                 UpdateSun();
             }
-            Motor.Step(View, input, run, dt);
+            Motor.Step(View, training ? Vector2.zero : input, run, dt);
+            if (EnableCombat) StepBattle(dt, input);
             if (EnableNpcs) UpdateNpcs();
             var foot = Motor.transform.position;
             Rig.Follow(foot, Motor.Velocity, wheel, dt);
@@ -199,6 +202,7 @@ namespace KarmicCycle.Presentation
             DrawInventory();
             if (EnableNpcs) DrawDialogue();
             if (EnableNpcs) DrawHistory();
+            if (EnableCombat) DrawBattle();
             var clock = Game.World.Clock;
             var date = clock.Date;
             if (clockFont != null)

@@ -19,6 +19,7 @@ namespace KarmicCycle.Core.Inventory
         internal PlayerInventory(CharacterKey owner) => player = owner;
         public IEnumerable<ItemStack> Items => items.Values;
         public int MealsUsed { get; private set; }
+        internal bool HerbUsed { get; private set; }
         public bool HasSource(string source) => origins.ContainsKey(source);
         public int Volume(Place place) => Items.Where(i => i.Location == place).Sum(i => i.Count * i.Spec.Volume);
         public int Grams(Place place) => Items.Where(i => i.Location == place).Sum(i => i.Count * i.Spec.Grams);
@@ -57,6 +58,9 @@ namespace KarmicCycle.Core.Inventory
                     (op.Quality != Grade.Common && op.Quality != Grade.Fine))
                     throw new ArgumentException("物品来源或品质无效。");
                 var spec = ItemSpec.Resolve(op.Definition);
+                if ((op.Source == Combat.Battle.Reward || spec == ItemSpec.SpiritHerb) &&
+                    (op.Source != Combat.Battle.Reward || spec != ItemSpec.SpiritHerb || op.Count != 1))
+                    throw new ArgumentException("灵草来源或数量无效。");
                 if (spec.Equippable && op.Count != 1) throw new ArgumentException("装备必须逐件登记。");
                 if (origins.TryGetValue(op.Source, out var origin))
                 {
@@ -107,6 +111,11 @@ namespace KarmicCycle.Core.Inventory
                     if (Grams(op.To) + (long)item.Spec.Grams * op.Count > MaxGrams(op.To))
                         throw new ArgumentException("超过容器极限承重。");
                     break;
+                case Place.Cultivation:
+                    if (HerbUsed || item.Spec != ItemSpec.SpiritHerb || op.Count != 1 ||
+                        (op.From != Place.Bag && op.From != Place.Basket) || !Combat.Battle.AtCamp(actor))
+                        throw new ArgumentException("修炼消耗记录无效。");
+                    break;
                 case Place.Used:
                     if (!item.Spec.Edible || op.From == Place.Ground || op.Count != 1)
                         throw new ArgumentException("只能食用一份已携带的干粮。");
@@ -126,6 +135,7 @@ namespace KarmicCycle.Core.Inventory
             if (whole) items.Remove(item.Id);
             else item.Count -= op.Count;
             if (op.To == Place.Used) MealsUsed++;
+            else if (op.To == Place.Cultivation) HerbUsed = true;
             else if (dest != null) dest.Count += op.Count;
             else
             {

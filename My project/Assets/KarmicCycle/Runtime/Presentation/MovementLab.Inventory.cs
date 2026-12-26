@@ -49,7 +49,9 @@ namespace KarmicCycle.Presentation
             {
                 var pos = Position(item.Point);
                 var root = lootRoot.transform;
-                if (item.Spec == ItemSpec.Herb)
+                if (item.Spec == ItemSpec.SpiritHerb)
+                    Shape("Spirit herb", pos + Vector3.up*.4f, new Vector3(.4f,.8f,.4f), "36F4CE", false, root, PrimitiveType.Sphere);
+                else if (item.Spec == ItemSpec.Herb)
                 {
                     for (int i = -1; i <= 1; i++)
                         Shape("Leaf", pos + new Vector3(.1f*i,.19f,0), new Vector3(.11f,.41f,.12f),
@@ -81,7 +83,8 @@ namespace KarmicCycle.Presentation
         }
 
         private ItemStack Nearest() => Pack.Items.Where(i => i.Location == Place.Ground && Reachable(i))
-            .OrderBy(i => FootPoint.DistanceSquared(i.Point)).ThenBy(i => i.Id).FirstOrDefault();
+            .OrderByDescending(i => i.Spec == ItemSpec.SpiritHerb)
+            .ThenBy(i => FootPoint.DistanceSquared(i.Point)).ThenBy(i => i.Id).FirstOrDefault();
 
         public bool Transfer(ItemStack item, Place target, int count)
         {

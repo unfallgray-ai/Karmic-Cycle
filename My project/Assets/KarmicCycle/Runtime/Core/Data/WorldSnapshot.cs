@@ -6,7 +6,8 @@ namespace KarmicCycle.Core.Data
     [Serializable]
     public sealed class WorldSnapshot
     {
-        public const int CurrentVersion = 5;
+        public const int CurrentVersion = 6;
+        public Combat.BattleData Battle;
         public Causality.FactData[] History;
         public Social.NpcData[] Npcs;
         public Inventory.InventoryData Inventory;

@@ -3,7 +3,7 @@ using System;
 namespace KarmicCycle.Core.Inventory
 {
     // 格数以百分之一格计，重量以克计。练习场暂用固定的两个随身容器。
-    public enum Place { Ground = 1, Basket, Bag, Hand, Used, Gift }
+    public enum Place { Ground = 1, Basket, Bag, Hand, Used, Gift, Cultivation }
     public enum Grade { Common = 1, Fine }
 
     public sealed class ItemSpec
@@ -26,6 +26,7 @@ namespace KarmicCycle.Core.Inventory
         }
 
         public static readonly ItemSpec Herb = new ItemSpec("herb", "草药", 20, 50);
+        public static readonly ItemSpec SpiritHerb = new ItemSpec("spirit_herb", "灵草", 20, 50);
         public static readonly ItemSpec Food = new ItemSpec("ration", "干粮", 50, 250, food: true);
         public static readonly ItemSpec Sword = new ItemSpec("wood_sword", "木剑", 400, 650, weapon: true);
         public static readonly ItemSpec Ore = new ItemSpec("ore", "矿石", 1000, 16000);
@@ -33,6 +34,7 @@ namespace KarmicCycle.Core.Inventory
         public static ItemSpec Resolve(string id)
         {
             if (id == Herb.Id) return Herb;
+            if (id == SpiritHerb.Id) return SpiritHerb;
             if (id == Food.Id) return Food;
             if (id == Sword.Id) return Sword;
             if (id == Ore.Id) return Ore;

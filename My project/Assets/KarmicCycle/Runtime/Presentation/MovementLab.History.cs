@@ -13,7 +13,7 @@ namespace KarmicCycle.Presentation
         private Vector2 historyScroll;
         private Npc Traveller => Game.World.Npcs.All.First(n => n.Role == Role.Traveller);
         public bool StartTrial() => EnableNpcs && !Talking && !bagOpen &&
-            Game.BeginPracticeTrial(Traveller.Key, FootPoint);
+            (EnableCombat ? Game.Cultivate(FootPoint) : Game.BeginPracticeTrial(Traveller.Key, FootPoint));
 
         private string TrialHint()
         {
@@ -21,15 +21,18 @@ namespace KarmicCycle.Presentation
             var journal = Game.World.Journal;
             if (!npc.Met || npc.Decision == Decision.Undecided)
                 return TextFor("先与山道行人交谈，决定是否相助", "Speak to the traveller and make a choice");
+            if (EnableCombat && !journal.Has(npc.Key, FactKind.PracticeStarted)) return TrainingHint();
+            if (EnableCombat && journal.Has(npc.Key, FactKind.Revisited) && Game.World.Battle.Capture().Victories == 1)
+                return TextFor("再次向上挑战山猪，对比普通攻击", "Head up to compare your new attack");
             if (journal.Has(npc.Key, FactKind.Revisited))
                 return TextFor("已回访行人，按 J 查看经历", "Revisit complete. Press J for history");
             if (journal.Has(npc.Key, FactKind.PracticeFinished))
-                return TextFor("练习结束，回到行人身边按 F 交谈", "Practice complete. Return and press F");
+                return TextFor(EnableCombat ? "修炼完成，回访行人并再次挑战山猪" : "练习结束，回到行人身边按 F 交谈", "Practice complete. Return and press F");
             var start = journal.Get(npc.Key, FactKind.PracticeStarted);
             if (start != null)
             {
                 decimal remaining = start.At + EventJournal.PracticeSeconds - Game.World.Clock.Seconds;
-                return TextFor($"练习剩余 {remaining} 秒，T 可推进一小时", $"Practice: {remaining}s left. T advances an hour");
+                return TextFor($"{(EnableCombat ? "打坐" : "练习")}剩余 {remaining} 秒，T 可推进一小时", $"Practice: {remaining}s left. T advances an hour");
             }
             return FootPoint.InReach(npc.Pose(Game.World.Clock.Date).Point)
                 ? TextFor("离开行人身边，再按 R 启动练习计时", "Move away from the traveller, then press R")
@@ -49,8 +52,8 @@ namespace KarmicCycle.Presentation
                 FactKind.Freed => "行人脱困",
                 FactKind.StillTrapped => "行人仍被困在树下",
                 FactKind.GaveFood => "送给" + name + "一份干粮",
-                FactKind.PracticeStarted => "开始练习计时",
-                FactKind.PracticeFinished => "练习计时结束",
+                FactKind.PracticeStarted => EnableCombat ? "消耗一株灵草，开始打坐" : "开始练习计时",
+                FactKind.PracticeFinished => EnableCombat ? "完成第一次修炼" : "练习计时结束",
                 FactKind.Revisited => "练习后回访行人",
                 FactKind.ShortcutLearned => "从行人口中得知猎人小道",
                 FactKind.Recognized => "行人认出了我，没有指路",
