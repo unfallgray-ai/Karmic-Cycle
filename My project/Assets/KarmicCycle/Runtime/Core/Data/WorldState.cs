@@ -56,6 +56,7 @@ namespace KarmicCycle.Core.Data
         public WorldSnapshot Capture() => new WorldSnapshot
         {
             Version = Battle?.Configured == true ? WorldSnapshot.ConfiguredVersion : WorldSnapshot.CurrentVersion,
+            Growth = Battle?.Configured == true ? Battle.Growth : default,
             Rules = Battle?.Configured == true ? Battle.Rules : default,
             Battle = Battle?.Capture(),
             History = Journal.Capture(),
@@ -117,12 +118,20 @@ namespace KarmicCycle.Core.Data
                 throw new ArgumentException("旧版世界不能携带交互记录。");
             world.Npcs.Restore(world, snapshot.Version < 4 ? Array.Empty<Social.NpcData>() : snapshot.Npcs);
             Combat.BattleRules? rules = null;
+            var growth = Progression.GrowthRules.Standard;
             if (snapshot.Version == WorldSnapshot.ConfiguredVersion)
+            {
+                snapshot.Growth.Validate();
+                growth = snapshot.Growth;
+            }
+            else if (!snapshot.Growth.Equals(default(Progression.GrowthRules)))
+                throw new ArgumentException("旧档不能携带成长配置。");
+            if (snapshot.Version >= WorldSnapshot.LegacyConfiguredVersion)
             {
                 if (snapshot.Battle?.Enabled != true) throw new ArgumentException("配置档缺少战斗记录。");
                 snapshot.Rules.Validate();
                 rules = snapshot.Rules;
-                world.Journal.Duration = snapshot.Rules.TrainingSeconds;
+                world.Journal.Duration = growth.Duration(snapshot.Rules.TrainingSeconds);
             }
             else if (!snapshot.Rules.Equals(default(Combat.BattleRules)))
                 throw new ArgumentException("旧档不能携带自定义战斗配置。");
@@ -136,7 +145,10 @@ namespace KarmicCycle.Core.Data
             {
                 if (snapshot.Version < 6 || world.Npcs.All.Count(n => n.Role == Social.Role.Traveller) != 1)
                     throw new ArgumentException("战斗场景人物或版本错误。");
-                world.Battle = new Combat.Battle(world, snapshot.Battle, rules);
+                world.Battle = new Combat.Battle(world, snapshot.Battle, rules, growth);
+                // v7 的正式入口在首日八时启程，没有单独记录主角年龄。
+                world.Battle.BindLife(snapshot.Version == WorldSnapshot.ConfiguredVersion,
+                    Math.Max(0m, world.Clock.Seconds - 8 * 3600));
             }
             else if (world.Inventory.HasSource(Combat.Battle.Reward))
                 throw new ArgumentException("缺少灵草对应的战斗记录。");

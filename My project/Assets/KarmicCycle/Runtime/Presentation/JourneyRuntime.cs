@@ -172,7 +172,7 @@ namespace KarmicCycle.Presentation
                 if (!FirstJourney) HandleLabTime();
                 if (Input.GetKeyDown(KeyCode.T))
                 {
-                    if (Meditating) Game.AdvanceTime(Game.World.Journal.Duration);
+                    if (Meditating) Game.AdvanceTime(PracticeRemaining);
                     else if (!FirstJourney) Game.AdvanceTime(3600);
                 }
             }

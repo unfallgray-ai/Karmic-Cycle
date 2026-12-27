@@ -65,7 +65,7 @@ namespace KarmicCycle.Presentation
             try
             {
                 next.Restore(record.World);
-                if ((profile != null) != (record.World.Version == Core.Data.WorldSnapshot.ConfiguredVersion))
+                if ((profile != null) != (record.World.Version >= Core.Data.WorldSnapshot.LegacyConfiguredVersion))
                     throw new InvalidDataException("存档规则与场景入口不匹配。");
                 if ((next.World.Battle != null) != EnableCombat ||
                     (next.World.Battle?.Stage == Core.Combat.Training.Meditating &&

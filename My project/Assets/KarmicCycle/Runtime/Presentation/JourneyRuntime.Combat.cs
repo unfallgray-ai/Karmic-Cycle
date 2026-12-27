@@ -136,12 +136,14 @@ namespace KarmicCycle.Presentation
             var data = battle.Capture();
             battleStyle ??= new GUIStyle(GUI.skin.label) { font = clockFont ? clockFont : GUI.skin.font,
                 fontSize = 14, alignment = TextAnchor.MiddleLeft };
-            string stage = battle.Stage == Training.Initiated ? TextFor("引气初成","Initiated") :
+            string stage = battle.Stage == Training.Initiated ? (profile ? TextFor("淬体初期","Tempered") : TextFor("引气初成","Initiated")) :
                 Meditating ? TextFor("打坐中","Meditating") : TextFor("凡人","Mortal");
-            string vitals = $"{stage}    HP {data.Health}/{battle.MaxHealth}    MP {data.Energy}/{battle.MaxEnergy}";
+            string energy = profile ? TextFor("劲","VIG") : "MP";
+            string vitals = $"{stage}    HP {data.Health}/{battle.MaxHealth}    {energy} {data.Energy}/{battle.MaxEnergy}";
             string attributes = TextFor($"修为 {battle.Cultivation}    攻 {battle.Power}    防 {battle.Defense}",
                 $"XP {battle.Cultivation}    ATK {battle.Power}    DEF {battle.Defense}");
-            string hint = TextFor("K 普攻    L 灵击    空格 闪避    H 营地恢复", "K Attack    L Spirit    Space Dodge    H Rest");
+            string hint = profile ? TextFor("K 普攻    L 重击    空格 闪避    H 营地恢复", "K Attack    L Heavy    Space Dodge    H Rest") :
+                TextFor("K 普攻    L 灵击    空格 闪避    H 营地恢复", "K Attack    L Spirit    Space Dodge    H Rest");
             string enemy = TextFor("山猪","Boar") + $"   {data.EnemyHealth}/{battle.Rules.EnemyHealth}    " +
                 TextFor("闪避冷却 ","Dodge ") + $"{data.DodgeDelay:0.0}s     ";
             if (data.Windup > 0) enemy += TextFor("即将扑击！","Incoming!");
@@ -152,7 +154,7 @@ namespace KarmicCycle.Presentation
                 Impact.Miss => "未命中",
                 Impact.Evaded => "避开扑击",
                 Impact.Dodge => "闪避",
-                Impact.NoEnergy => "灵力不足",
+                Impact.NoEnergy => profile ? "劲力不足" : "灵力不足",
                 Impact.Hurt => "受伤",
                 _ => "命中"
             },lastImpact.ToString());

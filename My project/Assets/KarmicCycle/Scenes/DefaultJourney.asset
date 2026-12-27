@@ -42,3 +42,23 @@ MonoBehaviour:
     BiteRadius: 1.35
     DetectionRange: 3.2
     ChaseSpeed: 2.2
+  Growth:
+    Base:
+      Strength: 16
+      Physique: 18
+      Endurance: 17
+      Agility: 14
+      Reaction: 14
+      Perception: 15
+      Mind: 11
+      Will: 16
+    FirstGain:
+      Strength: 1
+      Physique: 1
+      Endurance: 0
+      Agility: 0
+      Reaction: 0
+      Perception: 0
+      Mind: 0
+      Will: 0
+    EfficiencyPercent: 100

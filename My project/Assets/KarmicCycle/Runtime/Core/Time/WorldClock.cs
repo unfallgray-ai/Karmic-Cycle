@@ -83,6 +83,17 @@ namespace KarmicCycle.Core.Chronology
             lives.Add(key, (Seconds, new LifeReading(age, spent, remaining)));
         }
 
+        internal bool HasLife(CharacterKey key) => lives.ContainsKey(key);
+
+        internal void ExtendLife(CharacterKey key, decimal seconds)
+        {
+            WorldCalendar.Check(seconds);
+            var life = Life(key);
+            if (life.Immortal) return;
+            decimal remaining = WorldCalendar.Check(life.RemainingSeconds.Value + seconds);
+            lives[key] = (Seconds, new LifeReading(life.AgeSeconds, life.SpentSeconds, remaining));
+        }
+
         public LifeReading Life(CharacterKey key)
         {
             var (since, life) = lives[key];

@@ -15,6 +15,10 @@ namespace KarmicCycle.Presentation
         public bool StartTrial() => EnableNpcs && !Talking && !bagOpen &&
             (EnableCombat ? Game.Cultivate(FootPoint) : Game.BeginPracticeTrial(Traveller.Key, FootPoint));
 
+        private decimal PracticeRemaining =>
+            Game.World.Journal.Get(Traveller.Key, FactKind.PracticeStarted).At
+            + Game.World.Journal.Duration - Game.World.Clock.Seconds;
+
         private string TrialHint()
         {
             var npc = Traveller;
@@ -31,7 +35,7 @@ namespace KarmicCycle.Presentation
             var start = journal.Get(npc.Key, FactKind.PracticeStarted);
             if (start != null)
             {
-                decimal remaining = start.At + journal.Duration - Game.World.Clock.Seconds;
+                decimal remaining = PracticeRemaining;
                 return TextFor($"{(EnableCombat ? "打坐" : "练习")}剩余 {remaining} 秒，T 可推进时间", $"Practice: {remaining}s left. T advances time");
             }
             return FootPoint.InReach(npc.Pose(Game.World.Clock.Date).Point)
@@ -53,7 +57,7 @@ namespace KarmicCycle.Presentation
                 FactKind.StillTrapped => "行人仍被困在树下",
                 FactKind.GaveFood => "送给" + name + "一份干粮",
                 FactKind.PracticeStarted => EnableCombat ? "消耗一株灵草，开始打坐" : "开始练习计时",
-                FactKind.PracticeFinished => EnableCombat ? "完成第一次修炼" : "练习计时结束",
+                FactKind.PracticeFinished => profile ? "首次突破至淬体初期" : EnableCombat ? "完成第一次修炼" : "练习计时结束",
                 FactKind.Revisited => "练习后回访行人",
                 FactKind.ShortcutLearned => "从行人口中得知猎人小道",
                 FactKind.Recognized => "行人认出了我，没有指路",

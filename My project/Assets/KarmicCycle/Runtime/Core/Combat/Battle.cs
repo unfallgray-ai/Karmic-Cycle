@@ -1,5 +1,7 @@
 using System;
 using System.Linq;
+using KarmicCycle.Core.Progression;
+using KarmicCycle.Core.Chronology;
 using KarmicCycle.Core.Causality;
 using KarmicCycle.Core.Data;
 using KarmicCycle.Core.Inventory;
@@ -33,20 +35,50 @@ namespace KarmicCycle.Core.Combat
         private readonly WorldState world;
         public BattleData Capture() => state.Copy();
         public Training Stage => state.Stage;
-        public int Power => Stage == Training.Initiated ? Rules.TrainedPower : Rules.InitialPower;
-        public int MaxHealth => Stage == Training.Initiated ? Rules.TrainedHealth : Rules.InitialHealth;
-        public int MaxEnergy => Stage == Training.Initiated ? Rules.TrainedEnergy : 0;
-        public int Cultivation => Stage == Training.Initiated ? Rules.Cultivation : 0;
-        public int Defense => Stage == Training.Initiated ? Rules.Defense : 0;
+        public GrowthRules Growth { get; }
+        private readonly GrowthReading initial, trained;
+        public GrowthReading Current => Stage == Training.Initiated ? trained : initial;
+        public int Power => Current.Power;
+        public int MaxHealth => Current.MaxHealth;
+        public int MaxEnergy => Current.MaxEnergy;
+        public int Cultivation => Current.Cultivation;
+        public int Defense => Current.Defense;
+        public int InitialPower => initial.Power;
+        public int TrainedPower => trained.Power;
         public static bool AtCamp(GroundPoint p) => p.DistanceSquared(new GroundPoint(-3000,-3000)) <= 1500*1500;
-        internal Battle(WorldState owner, BattleRules? rules)
+        internal Battle(WorldState owner, BattleRules? rules, GrowthRules growth)
         {
             Rules = rules ?? BattleRules.Standard;
             Rules.Validate();
             Configured = rules.HasValue;
+            growth.Validate();
+            Growth = growth;
+            initial = new GrowthReading(growth, Rules, false);
+            trained = new GrowthReading(growth, Rules, true);
             world = owner;
-            state = new BattleData { Enabled = true, Health = Rules.InitialHealth };
+            state = new BattleData { Enabled = true, Health = initial.MaxHealth };
             SpawnEnemy();
+        }
+
+        internal void BindLife(bool restoring, decimal elapsed = 0)
+        {
+            if (!Configured) return;
+            var key = world.Player.Key;
+            var clock = world.Clock;
+            decimal cap = WorldCalendar.Years(Current.NaturalYears);
+            decimal start = WorldCalendar.Years(16);
+            if (!restoring)
+            {
+                if (clock.HasLife(key) || elapsed < 0 || start + elapsed > cap)
+                    throw new ArgumentException("角色生命记录与开局不匹配。");
+                clock.Track(key, start + elapsed, start + elapsed, cap - start - elapsed);
+                return;
+            }
+            if (!clock.HasLife(key)) throw new ArgumentException("缺少主角生命记录。");
+            var life = clock.Life(key);
+            if (life.AgeSeconds < start || life.AgeSeconds != life.SpentSeconds ||
+                life.RemainingSeconds + life.SpentSeconds != cap)
+                throw new ArgumentException("主角年龄、寿元与境界不一致。");
         }
 
         private void SpawnEnemy()
@@ -59,7 +91,7 @@ namespace KarmicCycle.Core.Combat
         }
 
         private static bool Range(float n, float min, float max) => n >= min && n <= max;
-        internal Battle(WorldState owner, BattleData data, BattleRules? rules) : this(owner, rules)
+        internal Battle(WorldState owner, BattleData data, BattleRules? rules, GrowthRules growth) : this(owner, rules, growth)
         {
             state = data.Copy();
             var traveller = world.Npcs.All.SingleOrDefault(n => n.Role == Role.Traveller);
@@ -98,6 +130,8 @@ namespace KarmicCycle.Core.Combat
             if (Stage != Training.Meditating) return;
             var npc = world.Npcs.All.First(n => n.Role == Role.Traveller);
             if (!world.Journal.Has(npc.Key, FactKind.PracticeFinished)) return;
+            if (Configured)
+                world.Clock.ExtendLife(world.Player.Key, WorldCalendar.Years(trained.NaturalYears - initial.NaturalYears));
             state.Stage = Training.Initiated;
             state.Health = MaxHealth;
             state.Energy = MaxEnergy;

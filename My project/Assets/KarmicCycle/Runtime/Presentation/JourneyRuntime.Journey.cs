@@ -39,7 +39,7 @@ namespace KarmicCycle.Presentation
                     next.RegisterNpc(new CharacterKey(next.World.Id, Guid.NewGuid()), Role.Traveller);
                     next.RegisterNpc(new CharacterKey(next.World.Id, Guid.NewGuid()), Role.Herbalist);
                 }
-                if (EnableCombat) next.EnableBattle(NewRules);
+                if (EnableCombat) next.EnableBattle(NewRules, profile ? profile.Growth : (Core.Progression.GrowthRules?)null);
                 return next;
             }
             catch
@@ -101,10 +101,10 @@ namespace KarmicCycle.Presentation
         {
             if (!clockFont) return;
             const string common = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz .:/×";
-            clockFont.RequestCharactersInTexture(common + "山道初遇入仙途已暂停引气成·往返完成", 19);
+            clockFont.RequestCharactersInTexture(common + "山道初遇入仙途已暂停淬体初期岁属性按住·往返完成", 19);
             clockFont.RequestCharactersInTexture(common +
                 "凡人修为攻防山猪闪避冷却普灵击空格营地恢复移动跑滚轮缩放暂停菜单行囊经历拾取矿石" +
-                "手动档保存换槽读取自动沿上靠近蓝衣按交谈，。切换物已成功引气初成打坐中", 15);
+                "手动档保存换槽读取自动沿上靠近蓝衣按交谈，。切换物已成功淬体初期打坐中力量体魄耐力身法反应感知精神意志修炼效率耗时秒劲重", 15);
         }
 
         private void DrawJourney()
@@ -182,7 +182,28 @@ namespace KarmicCycle.Presentation
             string time = Game.State == SessionState.Paused ? TextFor("已暂停","Paused") :
                 $"{date.Month:00}/{date.Day:00}   {date.Hour:00}:{date.Minute:00}";
             Panel(new Rect(16,16,404,152));
-            GUI.Label(new Rect(32,24,376,30),time + TextFor("      山道    /    初入仙途","      Mountain path"),heading);
+            var actor = Game.World.Battle;
+            if (profile && Input.GetKey(KeyCode.C))
+            {
+                var age = (long)(Game.World.Clock.Life(Game.World.Player.Key).AgeSeconds / Core.Chronology.WorldCalendar.Year);
+                var a = actor.Current.Stats;
+                string realm = actor.Current.Stage == Core.Progression.Realm.Mortal ?
+                    TextFor("凡人","Mortal") : TextFor("淬体初期","Early tempering");
+                GUI.Label(new Rect(32,24,376,30),TextFor($"{realm}    {age} 岁", $"{realm}    Age {age}"),heading);
+                GUI.Label(new Rect(32,55,376,24),TextFor(
+                    $"力量 {a.Strength}    体魄 {a.Physique}    耐力 {a.Endurance}    身法 {a.Agility}",
+                    $"STR {a.Strength}    PHY {a.Physique}    END {a.Endurance}    AGI {a.Agility}"),line);
+                GUI.Label(new Rect(32,81,376,24),TextFor(
+                    $"反应 {a.Reaction}    感知 {a.Perception}    精神 {a.Mind}    意志 {a.Will}",
+                    $"REF {a.Reaction}    PER {a.Perception}    MND {a.Mind}    WIL {a.Will}"),line);
+                int rate = actor.Growth.EfficiencyPercent, duration = Game.World.Journal.Duration;
+                GUI.Label(new Rect(32,107,376,24),TextFor($"修炼效率 {rate}%    打坐耗时 {duration} 秒",
+                    $"Efficiency {rate}%    Meditation {duration}s"),line);
+                GUI.Label(new Rect(32,133,376,24),attributes,line);
+                return;
+            }
+            GUI.Label(new Rect(32,24,376,30),time + TextFor("    山道    /    初入仙途","    Mountain path")
+                + (profile ? TextFor("    按住 C 属性","    Hold C Stats") : ""),heading);
             GUI.Label(new Rect(32,55,376,24),vitals,line);
             GUI.Label(new Rect(32,81,376,24),attributes,line);
             GUI.Label(new Rect(32,107,376,24),enemy,line);
@@ -211,8 +232,8 @@ namespace KarmicCycle.Presentation
         private void DrawObjective()
         {
             var battle = Game.World.Battle.Capture();
-            var rules = Game.World.Battle.Rules;
-            string power = $"{rules.InitialPower} → {rules.TrainedPower}";
+            var combat = Game.World.Battle;
+            string power = $"{combat.InitialPower} → {combat.TrainedPower}";
             var npc = Traveller;
             bool visited = Game.World.Journal.Has(npc.Key, FactKind.Revisited);
             string title = TextFor("山道初遇","The traveller");
@@ -228,7 +249,7 @@ namespace KarmicCycle.Presentation
             else if (visited) title = TextFor($"再战山猪  ·  普攻 {power}", $"Rematch  ·  ATK {power}");
             else if (battle.Stage == Training.Initiated)
             {
-                title = TextFor($"引气初成  ·  普攻 {power}", $"Initiated  ·  ATK {power}");
+                title = TextFor($"淬体初期  ·  普攻 {power}", $"Tempered  ·  ATK {power}");
                 tip = TextFor("回到蓝衣行人身边按 F，听听他的回应","Return to the blue traveller and press F");
             }
             else title = battle.Victories == 0 ? TextFor("山野初战","First hunt") : TextFor("灵草入定","Meditation");

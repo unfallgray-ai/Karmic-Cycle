@@ -6,9 +6,11 @@ namespace KarmicCycle.Core.Data
     [Serializable]
     public sealed class WorldSnapshot
     {
-        // 默认玩法继续写 v6，只有显式配置战斗规则的世界写 v7。
+        // 实验场沿用 v6。正式入口读 v7，写 v8。
         public const int CurrentVersion = 6;
-        public const int ConfiguredVersion = 7;
+        public const int LegacyConfiguredVersion = 7;
+        public const int ConfiguredVersion = 8;
+        public Progression.GrowthRules Growth;
         public Combat.BattleRules Rules;
         public Combat.BattleData Battle;
         public Causality.FactData[] History;

@@ -1,6 +1,7 @@
 using System;
 using KarmicCycle.Core.Combat;
 using UnityEngine;
+using KarmicCycle.Core.Progression;
 
 namespace KarmicCycle.Presentation
 {
@@ -19,6 +20,7 @@ namespace KarmicCycle.Presentation
 
         [Header("New game")]
         public BattleRules Rules = BattleRules.Standard;
+        public GrowthRules Growth = GrowthRules.Standard;
 
         public void Validate()
         {
@@ -28,6 +30,7 @@ namespace KarmicCycle.Presentation
                 if (!(c >= 'a' && c <= 'z' || c >= '0' && c <= '9' || c == '-' || c == '_'))
                     throw new ArgumentException("地图编号仅允许小写字母、数字、连字符和下划线。");
             Rules.Validate();
+            Growth.Validate();
             if (Map) Map.Validate();
             if (Hud && (!Hud.enabled || !Hud.gameObject.activeSelf))
                 throw new ArgumentException("HUD 预制体与显示组件必须启用。");

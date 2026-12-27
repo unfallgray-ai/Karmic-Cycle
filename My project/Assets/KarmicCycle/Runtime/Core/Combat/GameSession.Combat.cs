@@ -8,15 +8,18 @@ namespace KarmicCycle.Core
 {
     public sealed partial class GameSession
     {
-        public void EnableBattle(BattleRules? rules = null)
+        public void EnableBattle(BattleRules? rules = null, Progression.GrowthRules? growth = null)
         {
             Require(SessionState.Running);
             if (World.Battle != null) return;
             if (World.Npcs.All.Count(n => n.Role == Role.Traveller) != 1 ||
                 World.Journal.History.Any(f => f.Kind == Causality.FactKind.PracticeStarted))
                 throw new InvalidOperationException("需要独立的初战场景。");
-            World.Battle = new Battle(World, rules);
-            World.Journal.Duration = World.Battle.Rules.TrainingSeconds;
+            if (!rules.HasValue && growth.HasValue) throw new ArgumentException("成长配置需要战斗配置。");
+            var battle = new Battle(World, rules, growth ?? Progression.GrowthRules.Standard);
+            battle.BindLife(false);
+            World.Battle = battle;
+            World.Journal.Duration = battle.Growth.Duration(battle.Rules.TrainingSeconds);
         }
 
         public Impact Fight(float seconds, GroundPoint foot, float facingX, float facingZ, bool clear, CombatInput input)
@@ -48,6 +51,8 @@ namespace KarmicCycle.Core
             Require(SessionState.Running);
             var battle = World.Battle;
             if (battle == null || battle.Stage != Training.Mortal || !Battle.AtCamp(foot)) return false;
+            if (battle.Configured && World.Clock.Life(World.Player.Key).RemainingSeconds <= World.Journal.Duration)
+                return false;
             var herb = World.Inventory.Items.FirstOrDefault(i => i.Source == Battle.Reward &&
                 i.Spec == ItemSpec.SpiritHerb && (i.Location == Place.Bag || i.Location == Place.Basket));
             if (herb == null) return false;
