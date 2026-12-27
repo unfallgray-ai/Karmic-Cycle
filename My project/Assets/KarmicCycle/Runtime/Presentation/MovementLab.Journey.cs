@@ -80,10 +80,22 @@ namespace KarmicCycle.Presentation
                 ScaleMode.StretchToFill, true, 0, new Color(.93f,.73f,.41f), 0, 1);
         }
 
+        // 在标题页一次请求首屏常用字形，避免进入新局时逐行扩充动态字体图集。
+        private void PrepareJourneyFont()
+        {
+            if (!clockFont) return;
+            const string common = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz .:/×";
+            clockFont.RequestCharactersInTexture(common + "山道初遇入仙途已暂停引气成·往返完成", 19);
+            clockFont.RequestCharactersInTexture(common +
+                "凡人修为攻防山猪闪避冷却普灵击空格营地恢复移动跑滚轮缩放暂停菜单行囊经历拾取矿石" +
+                "手动档保存换槽读取自动沿上靠近蓝衣按交谈，。切换物已成功引气初成打坐中", 15);
+        }
+
         private void DrawJourney()
         {
             if (line == null)
             {
+                PrepareJourneyFont();
                 line = new GUIStyle(GUI.skin.label) { font = clockFont ? clockFont : GUI.skin.font,
                     alignment = TextAnchor.MiddleLeft, fontSize = 15 };
                 heading = new GUIStyle(line) { fontSize = 19 };
@@ -147,22 +159,23 @@ namespace KarmicCycle.Presentation
                 Application.Quit();
         }
 
-        private void DrawVitals(string stats, string enemy, string commands)
+        private void DrawVitals(string vitals, string attributes, string enemy, string commands)
         {
             var date = Game.World.Clock.Date;
             string time = Game.State == SessionState.Paused ? TextFor("已暂停","Paused") :
                 $"{date.Month:00}/{date.Day:00}   {date.Hour:00}:{date.Minute:00}";
-            Panel(new Rect(16,16,404,126));
+            Panel(new Rect(16,16,404,152));
             GUI.Label(new Rect(32,24,376,30),time + TextFor("      山道    /    初入仙途","      Mountain path"),heading);
-            GUI.Label(new Rect(32,55,376,24),stats,line);
-            GUI.Label(new Rect(32,81,376,24),enemy,line);
-            GUI.Label(new Rect(32,107,376,24),commands,line);
+            GUI.Label(new Rect(32,55,376,24),vitals,line);
+            GUI.Label(new Rect(32,81,376,24),attributes,line);
+            GUI.Label(new Rect(32,107,376,24),enemy,line);
+            GUI.Label(new Rect(32,133,376,24),commands,line);
             if (Talking || bagOpen || historyOpen)
             {
                 if (!string.IsNullOrEmpty(SaveStatus))
                 {
-                    Panel(new Rect(16,148,404,34));
-                    GUI.Label(new Rect(32,152,380,26),SaveStatus,line);
+                    Panel(new Rect(16,174,404,34));
+                    GUI.Label(new Rect(32,178,380,26),SaveStatus,line);
                 }
                 return;
             }
@@ -172,7 +185,7 @@ namespace KarmicCycle.Presentation
                 "WASD Move   Shift Run   Wheel Zoom   P Pause   Esc Menu"),line);
             var near = Nearest();
             GUI.Label(new Rect(32,y+31,416,24),TextFor("B 行囊   J 经历   E 拾取   ","B Pack   J History   E Take   ") +
-                (near == null ? "" : ItemName(near)) + "   " + bagNotice,line);
+                (near == null ? "" : ItemName(near)) + "   " + BagNotice,line);
             GUI.Label(new Rect(32,y+56,416,24),TextFor($"手动档 {manual}    F5 保存    F6 换槽    F9 读取    F8 自动档",
                 $"Slot {manual}   F5 Save   F6 Select   F9 Load   F8 Auto"),line);
             GUI.Label(new Rect(32,y+81,416,24),SaveStatus,line);

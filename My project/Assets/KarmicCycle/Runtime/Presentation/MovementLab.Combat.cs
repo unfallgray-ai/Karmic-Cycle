@@ -125,9 +125,9 @@ namespace KarmicCycle.Presentation
                 fontSize = 14, alignment = TextAnchor.MiddleLeft };
             string stage = battle.Stage == Training.Initiated ? TextFor("引气初成","Initiated") :
                 Meditating ? TextFor("打坐中","Meditating") : TextFor("凡人","Mortal");
-            string statusLine = $"{stage}    HP {data.Health}/{battle.MaxHealth}    MP {data.Energy}/{battle.MaxEnergy}" +
-                TextFor($"    修为 {battle.Cultivation}    攻 {battle.Power}    防 {battle.Defense}",
-                    $"    XP {battle.Cultivation}    ATK {battle.Power}    DEF {battle.Defense}");
+            string vitals = $"{stage}    HP {data.Health}/{battle.MaxHealth}    MP {data.Energy}/{battle.MaxEnergy}";
+            string attributes = TextFor($"修为 {battle.Cultivation}    攻 {battle.Power}    防 {battle.Defense}",
+                $"XP {battle.Cultivation}    ATK {battle.Power}    DEF {battle.Defense}");
             string hint = TextFor("K 普攻    L 灵击    空格 闪避    H 营地恢复", "K Attack    L Spirit    Space Dodge    H Rest");
             string enemy = TextFor("山猪","Boar") + $"   {data.EnemyHealth}/30    " +
                 TextFor("闪避冷却 ","Dodge ") + $"{data.DodgeDelay:0.0}s     ";
@@ -145,11 +145,11 @@ namespace KarmicCycle.Presentation
             },lastImpact.ToString());
             if (FirstJourney)
             {
-                DrawVitals(statusLine, enemy, hint);
+                DrawVitals(vitals, attributes, enemy, hint);
                 return;
             }
             GUI.Box(new Rect(12,197,430,84),"");
-            GUI.Label(new Rect(24,201,408,24),statusLine,battleStyle);
+            GUI.Label(new Rect(24,201,408,24),vitals + "    " + attributes,battleStyle);
             GUI.Label(new Rect(24,226,408,24),enemy,battleStyle);
             GUI.Label(new Rect(24,251,408,24),hint,battleStyle);
         }

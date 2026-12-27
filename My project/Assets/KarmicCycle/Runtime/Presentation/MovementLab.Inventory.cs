@@ -13,7 +13,17 @@ namespace KarmicCycle.Presentation
         public bool InventoryOpen => bagOpen;
         public void ToggleInventory() => bagOpen = !bagOpen;
         private Vector2 bagScroll;
-        private string bagNotice = "";
+        private float noticeUntil;
+        private string notice = "";
+        private string BagNotice
+        {
+            get => FirstJourney && Time.unscaledTime >= noticeUntil ? "" : notice;
+            set
+            {
+                notice = value;
+                noticeUntil = Time.unscaledTime + 3f;
+            }
+        }
         private GUIStyle bagLabel, bagButton;
         private PlayerInventory Pack => Game.World.Inventory;
         private GroundPoint FootPoint => new GroundPoint(Mathf.RoundToInt(Motor.transform.position.x * 1000),
@@ -29,9 +39,13 @@ namespace KarmicCycle.Presentation
 
         private void BindInventory()
         {
-            bagNotice = "";
+            BagNotice = "";
             bagScroll = Vector2.zero;
-            Game.Events.Subscribe<InventoryChanged>(_ => RefreshItems());
+            Game.Events.Subscribe<InventoryChanged>(_ =>
+            {
+                if (FirstJourney) BagNotice = "";
+                RefreshItems();
+            });
             RefreshItems();
         }
 
@@ -100,11 +114,11 @@ namespace KarmicCycle.Presentation
         {
             try
             {
-                bagNotice = Transfer(item, target, count)
+                BagNotice = Transfer(item, target, count)
                     ? ItemName(item) + " × " + count + "  " + TextFor("已完成", "OK")
                     : TextFor("请靠近物品并恢复游戏", "Move closer and resume");
             }
-            catch (ArgumentException error) { bagNotice = TextFor(error.Message, "Check capacity or equipment"); }
+            catch (ArgumentException error) { BagNotice = TextFor(error.Message, "Check capacity or equipment"); }
         }
 
         private void HandleInventoryKeys()
@@ -114,7 +128,7 @@ namespace KarmicCycle.Presentation
             if (Input.GetKeyDown(KeyCode.E))
             {
                 var item = Nearest();
-                if (item == null) bagNotice = TextFor("附近没有可拾取物品", "No item in reach");
+                if (item == null) BagNotice = TextFor("附近没有可拾取物品", "No item in reach");
                 else Act(item, Place.Basket, Input.GetKey(KeyCode.LeftShift) ? 1 : item.Count);
             }
         }
@@ -144,7 +158,7 @@ namespace KarmicCycle.Presentation
                 if (FirstJourney) return;
                 GUI.Box(new Rect(12,138,470,54), "");
                 GUI.Label(new Rect(24,140,446,24), hint, bagLabel);
-                GUI.Label(new Rect(24,163,446,24), bagNotice, bagLabel);
+                GUI.Label(new Rect(24,163,446,24), BagNotice, bagLabel);
                 return;
             }
 
@@ -161,7 +175,7 @@ namespace KarmicCycle.Presentation
             GUILayout.EndHorizontal();
             GUILayout.Label(Capacity(Place.Basket) + "     " + Capacity(Place.Bag), bagLabel);
             GUILayout.Label(hint, bagLabel);
-            GUILayout.Label(bagNotice, bagLabel);
+            GUILayout.Label(BagNotice, bagLabel);
             bagScroll = GUILayout.BeginScrollView(bagScroll);
             foreach (var item in Pack.Items.Where(Reachable).OrderByDescending(i => i.Location).ThenBy(i => i.Id).ToArray())
             {
