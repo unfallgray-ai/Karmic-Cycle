@@ -45,6 +45,40 @@ namespace KarmicCycle.Tests
             Directory.Delete(directory);
         }
 
+        [TestCase(true)]
+        [TestCase(false)]
+        public void EmptySlotKeepsTitleThenLoadEntersSelectedWorld(bool automatic)
+        {
+            var world = lab.Game.World.Id;
+            lab.LoadSelected(automatic);
+            Assert.That(lab.JourneyMenu,Is.True);
+            Assert.That(lab.Game.World.Id,Is.EqualTo(world));
+            Assert.That(Directory.GetFiles(directory),Is.Empty);
+
+            lab.BeginJourney();
+            Walk(Vector2.up,46);
+            lab.SaveTo(store,automatic ? LocalSaves.Auto(world) : LocalSaves.Manual(1));
+            lab.BeginJourney();
+            Assert.That(lab.Game.World.Id,Is.Not.EqualTo(world));
+            lab.LoadSelected(automatic);
+            Assert.That(lab.Game.World.Id,Is.EqualTo(world));
+            Assert.That(lab.Target.Role,Is.EqualTo(Role.Traveller));
+            Assert.That(lab.JourneyMenu,Is.False);
+        }
+
+        [Test]
+        public void MenuCanLoadManualBackupWhenPrimaryIsMissing()
+        {
+            var world = lab.Game.World.Id;
+            var slot = LocalSaves.Manual(1);
+            lab.BeginJourney();
+            lab.SaveTo(store,slot);
+            File.Move(store.FileFor(slot),store.FileFor(slot)+".bak");
+            lab.BeginJourney();
+            lab.LoadSelected(false);
+            Assert.That(lab.Game.World.Id,Is.EqualTo(world));
+        }
+
         private void Walk(Vector2 direction, int frames)
         {
             for (int i=0; i<frames; i++) lab.Tick(direction,true,0,1f/60);

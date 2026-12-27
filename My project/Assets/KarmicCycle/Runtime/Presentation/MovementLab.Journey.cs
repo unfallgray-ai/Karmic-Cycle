@@ -117,11 +117,27 @@ namespace KarmicCycle.Presentation
                 RequestNew();
                 GUIUtility.ExitGUI();
             }
-            GUI.Label(new Rect(x,y+146,410,28),TextFor("F8  读取最近自动档      F7  切换自动档",
-                "F8  Load auto save      F7  Select auto save"),line);
-            GUI.Label(new Rect(x,y+175,410,28),TextFor($"F9  读取手动档 {manual}             F6  切换手动档",
-                $"F9  Load slot {manual}      F6  Select slot"),line);
-            GUI.Label(new Rect(x,y+204,410,28),status,line);
+            if (GUI.Button(new Rect(x,y+142,248,30),TextFor("读取自动档    F8","Load auto save    F8"),menuButton))
+            {
+                LoadSelected(true);
+                GUIUtility.ExitGUI();
+            }
+            if (GUI.Button(new Rect(x+256,y+142,152,30),TextFor("切换自动档  F7","Next auto  F7"),menuButton))
+            {
+                confirmNew = false;
+                Attempt(NextAuto);
+            }
+            if (GUI.Button(new Rect(x,y+176,248,30),TextFor($"读取手动档 {manual}    F9",$"Load slot {manual}    F9"),menuButton))
+            {
+                LoadSelected(false);
+                GUIUtility.ExitGUI();
+            }
+            if (GUI.Button(new Rect(x+256,y+176,152,30),TextFor("切换手动档  F6","Next slot  F6"),menuButton))
+            {
+                confirmNew = false;
+                NextManual();
+            }
+            GUI.Label(new Rect(x,y+204,410,28),SaveStatus,line);
             if (started && GUI.Button(new Rect(x,y+246,196,38),TextFor("返回游戏    Esc","Resume    Esc"),menuButton))
             {
                 JourneyMenu = false;
@@ -141,7 +157,15 @@ namespace KarmicCycle.Presentation
             GUI.Label(new Rect(32,55,376,24),stats,line);
             GUI.Label(new Rect(32,81,376,24),enemy,line);
             GUI.Label(new Rect(32,107,376,24),commands,line);
-            if (Talking || bagOpen || historyOpen) return;
+            if (Talking || bagOpen || historyOpen)
+            {
+                if (!string.IsNullOrEmpty(SaveStatus))
+                {
+                    Panel(new Rect(16,148,404,34));
+                    GUI.Label(new Rect(32,152,380,26),SaveStatus,line);
+                }
+                return;
+            }
             float y = Screen.height-134;
             Panel(new Rect(16,y,440,114));
             GUI.Label(new Rect(32,y+6,416,24),TextFor("WASD 移动   Shift 跑   滚轮缩放   P 暂停   Esc 菜单",
@@ -151,7 +175,7 @@ namespace KarmicCycle.Presentation
                 (near == null ? "" : ItemName(near)) + "   " + bagNotice,line);
             GUI.Label(new Rect(32,y+56,416,24),TextFor($"手动档 {manual}    F5 保存    F6 换槽    F9 读取    F8 自动档",
                 $"Slot {manual}   F5 Save   F6 Select   F9 Load   F8 Auto"),line);
-            GUI.Label(new Rect(32,y+81,416,24),status,line);
+            GUI.Label(new Rect(32,y+81,416,24),SaveStatus,line);
         }
 
         private void DrawObjective()

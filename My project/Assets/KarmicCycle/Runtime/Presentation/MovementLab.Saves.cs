@@ -16,6 +16,10 @@ namespace KarmicCycle.Presentation
         private string selectedAuto;
         private string status = "";
         private float confirmUntil = -1;
+        private bool AwaitingOverwrite => Time.unscaledTime <= confirmUntil;
+        private string SaveStatus => AwaitingOverwrite
+            ? TextFor("4 秒内再按 F5 确认覆盖", "Press F5 again within 4s to replace")
+            : status;
         private float activeSeconds;
         private bool dirty;
         private bool exited;
@@ -102,24 +106,72 @@ namespace KarmicCycle.Presentation
             }
         }
 
+        private void NextManual()
+        {
+            manual = manual % 3 + 1;
+            status = "";
+            confirmUntil = -1;
+        }
+
+        private void NextAuto()
+        {
+            confirmUntil = -1;
+            var slots = Storage.AutoSlots();
+            if (slots.Length == 0)
+            {
+                selectedAuto = null;
+                status = TextFor("暂无自动存档，请先开启新局。", "No auto save yet.");
+                return;
+            }
+            selectedAuto = slots[(Array.IndexOf(slots, selectedAuto) + 1) % slots.Length];
+            status = TextFor("已选自动档 ", "Auto ") + selectedAuto.Substring(5,8);
+        }
+
+        public void LoadSelected(bool automatic)
+        {
+            confirmNew = false;
+            confirmUntil = -1;
+            Attempt(() =>
+            {
+                string slot = LocalSaves.Manual(manual);
+                if (automatic)
+                {
+                    var slots = Storage.AutoSlots();
+                    if (slots.Length == 0)
+                    {
+                        selectedAuto = null;
+                        status = TextFor("暂无自动存档，请先开启新局。", "No auto save yet.");
+                        return;
+                    }
+                    slot = selectedAuto ?? slots[0];
+                }
+                string file = Storage.FileFor(slot);
+                if (!File.Exists(file) && !File.Exists(file + ".bak"))
+                {
+                    status = automatic ? TextFor("该自动档已不存在，请重新选择。", "Select another auto save.") :
+                        TextFor($"手动档 {manual} 为空，请换槽或开启新局。", $"Slot {manual} is empty. Choose another slot.");
+                    return;
+                }
+                bool recovered = LoadFrom(Storage, slot);
+                status = recovered ? TextFor("已从备份恢复", "Backup loaded") :
+                    automatic ? TextFor("已读自动档 ", "Loaded auto ") + slot.Substring(5,8) :
+                    TextFor("已读取手动档 ", "Loaded slot ") + manual;
+            });
+        }
+
         private bool HandleSaveKeys()
         {
-            string slot = LocalSaves.Manual(manual);
-            if (Input.GetKeyDown(KeyCode.F6))
-            {
-                manual = manual % 3 + 1;
-                status = "";
-                confirmUntil = -1;
-            }
+            if (Input.GetKeyDown(KeyCode.F6)) NextManual();
             else if (Input.GetKeyDown(KeyCode.F5))
             {
+                string slot = LocalSaves.Manual(manual);
                 Attempt(() =>
                 {
                     var file = Storage.FileFor(slot);
-                    if ((File.Exists(file) || File.Exists(file + ".bak")) && Time.unscaledTime > confirmUntil)
+                    if ((File.Exists(file) || File.Exists(file + ".bak")) && !AwaitingOverwrite)
                     {
                         confirmUntil = Time.unscaledTime + 4;
-                        status = clockFont ? "4 秒内再按 F5 确认覆盖" : "Press F5 again within 4s to replace";
+                        status = "";
                         return;
                     }
                     confirmUntil = -1;
@@ -127,32 +179,9 @@ namespace KarmicCycle.Presentation
                     status = clockFont ? "已保存 " + manual : "Saved " + manual;
                 });
             }
-            else if (Input.GetKeyDown(KeyCode.F7))
-            {
-                Attempt(() =>
-                {
-                    var slots = Storage.AutoSlots();
-                    if (slots.Length == 0) throw new FileNotFoundException("没有自动存档。");
-                    selectedAuto = slots[(Array.IndexOf(slots, selectedAuto) + 1) % slots.Length];
-                    status = (clockFont ? "已选自动档 " : "Auto ") + selectedAuto.Substring(5,8);
-                });
-            }
-            else if (Input.GetKeyDown(KeyCode.F9) || Input.GetKeyDown(KeyCode.F8))
-            {
-                Attempt(() =>
-                {
-                    if (Input.GetKeyDown(KeyCode.F8))
-                    {
-                        var slots = Storage.AutoSlots();
-                        if (slots.Length == 0) throw new FileNotFoundException("没有自动存档。");
-                        slot = selectedAuto ?? slots[0];
-                    }
-                    bool recovered = LoadFrom(Storage, slot);
-                    selectedAuto = null;
-                    status = recovered ? (clockFont ? "已从备份恢复" : "Backup loaded")
-                        : (clockFont ? "已读取 " : "Loaded ") + slot.Substring(0, Math.Min(13, slot.Length));
-                });
-            }
+            else if (Input.GetKeyDown(KeyCode.F7)) Attempt(NextAuto);
+            else if (Input.GetKeyDown(KeyCode.F9)) LoadSelected(false);
+            else if (Input.GetKeyDown(KeyCode.F8)) LoadSelected(true);
             else return false;
             return true;
         }
@@ -186,8 +215,8 @@ namespace KarmicCycle.Presentation
         private void DrawSaveStatus()
         {
             var text = clockFont
-                ? $"普通模式   手动槽 {manual}    F6 换槽    F5 存    F9 读\nF7 选自动档    F8 读自动档    {status}"
-                : $"Normal   Slot {manual}   F6 Next    F5 Save    F9 Load\nF7 Select auto    F8 Load auto    {status}";
+                ? $"普通模式   手动槽 {manual}    F6 换槽    F5 存    F9 读\nF7 选自动档    F8 读自动档    {SaveStatus}"
+                : $"Normal   Slot {manual}   F6 Next    F5 Save    F9 Load\nF7 Select auto    F8 Load auto    {SaveStatus}";
             saveStyle ??= clockFont ? new GUIStyle(GUI.skin.box)
                 { font = clockFont, fontSize = 14, alignment = TextAnchor.MiddleCenter } : GUI.skin.box;
             GUI.Box(new Rect(12,79,470,54), text, saveStyle);
