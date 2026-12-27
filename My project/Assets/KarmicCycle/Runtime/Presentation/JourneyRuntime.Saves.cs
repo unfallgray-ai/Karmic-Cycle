@@ -6,10 +6,10 @@ using UnityEngine;
 
 namespace KarmicCycle.Presentation
 {
-    public sealed partial class MovementLab
+    public partial class JourneyRuntime
     {
         private LocalSaves storage;
-        private string Area => FirstJourney ? "FirstJourney" : EnableCombat ? "CombatLab" : EnableNpcs ? "InteractionLab" : "MovementLab";
+        private string Area => profile ? "Journey-" + profile.MapId : FirstJourney ? "FirstJourney" : EnableCombat ? "CombatLab" : EnableNpcs ? "InteractionLab" : "MovementLab";
         private LocalSaves Storage => storage ??= new LocalSaves(
             Path.Combine(Application.persistentDataPath, "KarmicCycle", Area), Area);
         private int manual = 1;
@@ -35,7 +35,7 @@ namespace KarmicCycle.Presentation
         private static GameSession NewSession() => new GameSession((name, error) =>
         {
             if (error != null) Debug.LogException(error);
-            else Debug.Log("[MovementLab] " + name);
+            else Debug.Log("[Journey] " + name);
         });
 
         public void SaveTo(LocalSaves store, string slot)
@@ -44,22 +44,29 @@ namespace KarmicCycle.Presentation
             store.Write(record);
         }
 
-        public bool LoadFrom(LocalSaves store, string slot)
+        private void ValidateFoot(Vector3 foot)
         {
-            var record = store.Load(slot, out bool backup);
-            var foot = record.Foot;
             if (Mathf.Abs(foot.x) > 15.5f || Mathf.Abs(foot.z) > 15.5f)
                 throw new InvalidDataException("落脚点越界。");
             var body = Motor.GetComponent<CharacterController>();
             foreach (var hit in Physics.OverlapCapsule(foot + Vector3.up * body.radius,
                 foot + Vector3.up * (body.height - body.radius), body.radius - 2 * body.skinWidth))
-                if (hit != body && hit.transform.IsChildOf(transform))
+                if (!hit.isTrigger && hit != body && hit.transform.IsChildOf(transform))
                     throw new InvalidDataException("落脚点被阻挡。");
+        }
+
+        public bool LoadFrom(LocalSaves store, string slot)
+        {
+            var record = store.Load(slot, out bool backup);
+            var foot = record.Foot;
+            ValidateFoot(foot);
 
             var next = NewSession();
             try
             {
                 next.Restore(record.World);
+                if ((profile != null) != (record.World.Version == Core.Data.WorldSnapshot.ConfiguredVersion))
+                    throw new InvalidDataException("存档规则与场景入口不匹配。");
                 if ((next.World.Battle != null) != EnableCombat ||
                     (next.World.Battle?.Stage == Core.Combat.Training.Meditating &&
                      !Core.Combat.Battle.AtCamp(new Core.Inventory.GroundPoint(Mathf.RoundToInt(foot.x*1000),Mathf.RoundToInt(foot.z*1000)))))
@@ -94,6 +101,7 @@ namespace KarmicCycle.Presentation
             confirmUntil = -1;
             Tick(Vector2.zero, false, 0, 0);
             previous.Dispose();
+            BindOutputs();
         }
 
         private void Attempt(Action action)
@@ -102,7 +110,7 @@ namespace KarmicCycle.Presentation
             catch (Exception e)
             {
                 status = clockFont ? "操作失败，保留当前进度。详见控制台" : "Failed. See Console.";
-                Debug.LogWarning("[MovementLab] " + e);
+                Debug.LogWarning("[Journey] " + e);
             }
         }
 
@@ -210,7 +218,7 @@ namespace KarmicCycle.Presentation
             Attempt(AutoSave);
         }
 
-        private void OnApplicationQuit() => SaveBeforeExit();
+        protected void OnApplicationQuit() => SaveBeforeExit();
 
         private void DrawSaveStatus()
         {

@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace KarmicCycle.Presentation
 {
-    public sealed partial class MovementLab
+    public partial class JourneyRuntime
     {
         private GameObject lootRoot, heldSword;
         private bool bagOpen;
@@ -28,14 +28,6 @@ namespace KarmicCycle.Presentation
         private PlayerInventory Pack => Game.World.Inventory;
         private GroundPoint FootPoint => new GroundPoint(Mathf.RoundToInt(Motor.transform.position.x * 1000),
             Mathf.RoundToInt(Motor.transform.position.z * 1000));
-
-        private static void SeedSupplies(GameSession session)
-        {
-            session.PlaceItem(Guid.NewGuid(), "lab.herb", ItemSpec.Herb, Grade.Fine, 6, new GroundPoint(-850, 350));
-            session.PlaceItem(Guid.NewGuid(), "lab.food", ItemSpec.Food, Grade.Common, 3, new GroundPoint(350, -1100));
-            session.PlaceItem(Guid.NewGuid(), "lab.sword", ItemSpec.Sword, Grade.Common, 1, new GroundPoint(1150, 950));
-            session.PlaceItem(Guid.NewGuid(), "lab.ore", ItemSpec.Ore, Grade.Common, 2, new GroundPoint(-2500, -2100));
-        }
 
         private void BindInventory()
         {

@@ -28,45 +28,49 @@ namespace KarmicCycle.Core.Combat
         public const float Reach = 1.85f, Bite = 1.35f, SpawnX = 3.95f, SpawnZ = 2.85f, Camp = -3f;
         public const string Reward = "trial.spirit-herb";
         private readonly BattleData state;
+        public BattleRules Rules { get; }
+        internal bool Configured { get; }
         private readonly WorldState world;
         public BattleData Capture() => state.Copy();
         public Training Stage => state.Stage;
-        public int Power => Stage == Training.Initiated ? 15 : 10;
-        public int MaxHealth => Stage == Training.Initiated ? 75 : 60;
-        public int MaxEnergy => Stage == Training.Initiated ? 30 : 0;
-        public int Cultivation => Stage == Training.Initiated ? 100 : 0;
-        public int Defense => Stage == Training.Initiated ? 5 : 0;
+        public int Power => Stage == Training.Initiated ? Rules.TrainedPower : Rules.InitialPower;
+        public int MaxHealth => Stage == Training.Initiated ? Rules.TrainedHealth : Rules.InitialHealth;
+        public int MaxEnergy => Stage == Training.Initiated ? Rules.TrainedEnergy : 0;
+        public int Cultivation => Stage == Training.Initiated ? Rules.Cultivation : 0;
+        public int Defense => Stage == Training.Initiated ? Rules.Defense : 0;
         public static bool AtCamp(GroundPoint p) => p.DistanceSquared(new GroundPoint(-3000,-3000)) <= 1500*1500;
-        internal Battle(WorldState owner)
+        internal Battle(WorldState owner, BattleRules? rules)
         {
+            Rules = rules ?? BattleRules.Standard;
+            Rules.Validate();
+            Configured = rules.HasValue;
             world = owner;
-            state = new BattleData { Enabled = true, Health = 60 };
+            state = new BattleData { Enabled = true, Health = Rules.InitialHealth };
             SpawnEnemy();
         }
 
         private void SpawnEnemy()
         {
             state.AttackDelay = state.Invulnerable = state.DodgeDelay = 0;
-            state.EnemyHealth = EnemyMax;
+            state.EnemyHealth = Rules.EnemyHealth;
             state.X = SpawnX;
             state.Z = SpawnZ;
             state.Windup = state.EnemyDelay = 0;
         }
 
         private static bool Range(float n, float min, float max) => n >= min && n <= max;
-        internal Battle(WorldState owner, BattleData data)
+        internal Battle(WorldState owner, BattleData data, BattleRules? rules) : this(owner, rules)
         {
-            world = owner;
             state = data.Copy();
             var traveller = world.Npcs.All.SingleOrDefault(n => n.Role == Role.Traveller);
             if (traveller == null || !data.Enabled || !Enum.IsDefined(typeof(Training),Stage) ||
                 state.Health < 1 || state.Health > MaxHealth || state.Energy < 0 || state.Energy > MaxEnergy ||
-                state.EnemyHealth < 0 || state.EnemyHealth > EnemyMax || state.Defeats < 0 ||
+                state.EnemyHealth < 0 || state.EnemyHealth > Rules.EnemyHealth || state.Defeats < 0 ||
                 state.Victories < 0 || state.Victories > 2 ||
                 !Range(state.X,0,4) || !Range(state.Z,0,5) ||
-                !Range(state.AttackDelay,0,.45f) || !Range(state.Invulnerable,0,.32f) ||
-                !Range(state.DodgeDelay,0,1.2f) || !Range(state.Windup,0,.55f) ||
-                !Range(state.EnemyDelay,0,.85f) || (state.Windup > 0 && state.EnemyDelay > 0))
+                !Range(state.AttackDelay,0,Rules.AttackCooldown) || !Range(state.Invulnerable,0,Rules.Invulnerability) ||
+                !Range(state.DodgeDelay,0,Rules.DodgeCooldown) || !Range(state.Windup,0,Rules.Windup) ||
+                !Range(state.EnemyDelay,0,Rules.EnemyCooldown) || (state.Windup > 0 && state.EnemyDelay > 0))
                 throw new ArgumentException("无效战斗数据。");
 
             var started = world.Journal.Has(traveller.Key,FactKind.PracticeStarted);
@@ -116,24 +120,24 @@ namespace KarmicCycle.Core.Combat
             var result = Impact.None;
             if (input == CombatInput.Dodge && state.DodgeDelay == 0)
             {
-                state.Invulnerable = .32f;
-                state.DodgeDelay = 1.2f;
+                state.Invulnerable = Rules.Invulnerability;
+                state.DodgeDelay = Rules.DodgeCooldown;
                 result = Impact.Dodge;
             }
             if (state.EnemyHealth == 0) return result;
             if ((input == CombatInput.Attack || input == CombatInput.SpiritStrike) && state.AttackDelay == 0)
             {
                 bool spell = input == CombatInput.SpiritStrike;
-                if (spell && state.Energy < 10) result = Impact.NoEnergy;
+                if (spell && state.Energy < Rules.SpiritCost) result = Impact.NoEnergy;
                 else
                 {
-                    if (spell) state.Energy -= 10;
-                    state.AttackDelay = .45f;
+                    if (spell) state.Energy -= Rules.SpiritCost;
+                    state.AttackDelay = Rules.AttackCooldown;
                     float length = MathF.Sqrt(forwardX*forwardX + forwardZ*forwardZ);
                     bool facing = distance < .001f || (length > 0 && dx*forwardX+dz*forwardZ >= .5f*distance*length);
-                    if (clear && facing && distance <= Reach)
+                    if (clear && facing && distance <= Rules.AttackReach)
                     {
-                        state.EnemyHealth = Math.Max(0,state.EnemyHealth - Power - (spell ? 5 : 0));
+                        state.EnemyHealth = Math.Max(0,state.EnemyHealth - Power - (spell ? Rules.SpiritBonus : 0));
                         if (state.EnemyHealth == 0)
                         {
                             state.Windup = 0;
@@ -150,10 +154,10 @@ namespace KarmicCycle.Core.Combat
             {
                 state.Windup = Reduce(state.Windup,dt);
                 if (state.Windup > 0) return result;
-                state.EnemyDelay = .85f;
-                if (!clear || distance > Bite || state.Invulnerable > 0)
+                state.EnemyDelay = Rules.EnemyCooldown;
+                if (!clear || distance > Rules.BiteRadius || state.Invulnerable > 0)
                     return result == Impact.None ? Impact.Evaded : result;
-                state.Health -= 15 - Defense;
+                state.Health -= Rules.EnemyDamage - Defense;
                 if (state.Health > 0) return Impact.Hurt;
                 state.Defeats++;
                 state.Health = MaxHealth;
@@ -162,20 +166,20 @@ namespace KarmicCycle.Core.Combat
                 return Impact.Defeat;
             }
 
-            if (clear && distance <= Bite)
+            if (clear && distance <= Rules.BiteRadius)
             {
-                if (state.EnemyDelay == 0) state.Windup = .55f;
+                if (state.EnemyDelay == 0) state.Windup = Rules.Windup;
                 return result;
             }
             // 固定练习区内追击，边界留出墙和石墩的碰撞半径。
-            bool chase = clear && distance <= 3.2f && x >= 0 && z >= 0 && x <= 4 && z <= 5;
+            bool chase = clear && distance <= Rules.DetectionRange && x >= 0 && z >= 0 && x <= 4 && z <= 5;
             float tx = chase ? x : SpawnX, tz = chase ? z : SpawnZ;
             dx = tx-state.X;
             dz = tz-state.Z;
             float travel = MathF.Sqrt(dx*dx + dz*dz);
             if (travel > .001f)
             {
-                float step = Math.Min(2.2f*dt, Math.Max(0, travel - (chase ? .95f : 0)));
+                float step = Math.Min(Rules.ChaseSpeed*dt, Math.Max(0, travel - (chase ? Math.Min(.95f,Rules.BiteRadius*.75f) : 0)));
                 state.X += step * dx/travel;
                 state.Z += step * dz/travel;
             }

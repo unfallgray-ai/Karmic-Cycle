@@ -8,14 +8,15 @@ namespace KarmicCycle.Core
 {
     public sealed partial class GameSession
     {
-        public void EnableBattle()
+        public void EnableBattle(BattleRules? rules = null)
         {
             Require(SessionState.Running);
             if (World.Battle != null) return;
             if (World.Npcs.All.Count(n => n.Role == Role.Traveller) != 1 ||
                 World.Journal.History.Any(f => f.Kind == Causality.FactKind.PracticeStarted))
                 throw new InvalidOperationException("需要独立的初战场景。");
-            World.Battle = new Battle(World);
+            World.Battle = new Battle(World, rules);
+            World.Journal.Duration = World.Battle.Rules.TrainingSeconds;
         }
 
         public Impact Fight(float seconds, GroundPoint foot, float facingX, float facingZ, bool clear, CombatInput input)

@@ -60,6 +60,7 @@ namespace KarmicCycle.Core.Causality
     public sealed class EventJournal
     {
         public const int PracticeSeconds = 3600;
+        public int Duration { get; internal set; } = PracticeSeconds;
         private readonly List<Fact> history = new List<Fact>();
         private readonly Dictionary<Guid, Fact> byId = new Dictionary<Guid, Fact>();
         private readonly Dictionary<(CharacterKey, FactKind), Fact> byKind =
@@ -133,7 +134,7 @@ namespace KarmicCycle.Core.Causality
 
         private void Queue(Fact start)
         {
-            decimal due = WorldCalendar.Check(start.At + PracticeSeconds);
+            decimal due = WorldCalendar.Check(start.At + Duration);
             if (!pending.TryGetValue(due, out var list)) pending.Add(due, list = new List<Fact>());
             list.Add(start);
         }
@@ -143,7 +144,7 @@ namespace KarmicCycle.Core.Causality
             if (person == null || person.Decision == Decision.Undecided ||
                 Has(person.Key, FactKind.PracticeStarted) || foot.InReach(person.Pose(new WorldDate(now)).Point))
                 return false;
-            WorldCalendar.Check(now + PracticeSeconds);
+            WorldCalendar.Check(now + Duration);
             Queue(Record(person.Key, FactKind.PracticeStarted, now, foot));
             return true;
         }
@@ -202,7 +203,7 @@ namespace KarmicCycle.Core.Causality
                 if (!row.Imported && ((!practice && at > npc.LastContact.Value) ||
                     point.InReach(npc.Pose(new WorldDate(at)).Point) == practice))
                     throw new ArgumentException("事件超出交互范围或时间。");
-                if (kind == FactKind.PracticeFinished && (at != parent.At + PracticeSeconds ||
+                if (kind == FactKind.PracticeFinished && (at != parent.At + Duration ||
                     point.DistanceSquared(parent.Point) != 0))
                     throw new ArgumentException("练习完成时刻或位置不匹配。");
                 if ((kind == FactKind.Freed || kind == FactKind.StillTrapped ||
@@ -228,7 +229,7 @@ namespace KarmicCycle.Core.Causality
                     throw new ArgumentException("事件与人物记忆不一致。");
                 var start = Get(key, FactKind.PracticeStarted);
                 if (start == null || Has(key, FactKind.PracticeFinished)) continue;
-                if (start.At + PracticeSeconds <= world.Clock.Seconds)
+                if (start.At + Duration <= world.Clock.Seconds)
                     throw new ArgumentException("已到期的练习缺少完成记录。");
                 Queue(start);
             }

@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using KarmicCycle.Core;
-using KarmicCycle.Core.Data;
 using KarmicCycle.Core.Inventory;
 using KarmicCycle.Core.Social;
 using KarmicCycle.Core.Causality;
@@ -11,7 +10,7 @@ using UnityEngine;
 
 namespace KarmicCycle.Presentation
 {
-    public sealed partial class MovementLab
+    public partial class JourneyRuntime
     {
         public bool EnableNpcs;
         public Npc Target { get; private set; }
@@ -25,10 +24,10 @@ namespace KarmicCycle.Presentation
         {
             foreach (var role in new[] { Role.Traveller, Role.Herbalist })
             {
-                Game.RegisterNpc(new CharacterKey(Game.World.Id, Guid.NewGuid()), role);
                 var root = Child(role.ToString()).transform;
                 models.Add(role, root);
                 bool traveller = role == Role.Traveller;
+                if (profile && AttachModel(traveller ? profile.Traveller : profile.Herbalist, root)) continue;
                 Shape("Robe", new Vector3(0,.72f,0), new Vector3(.61f,.64f,.51f),
                     traveller ? "386184" : "427B50", false, root, PrimitiveType.Capsule);
                 Shape("Head", new Vector3(0,1.51f,0), Vector3.one*.48f, "413333", false, root, PrimitiveType.Sphere);
@@ -74,7 +73,7 @@ namespace KarmicCycle.Presentation
                 var pose = npc.Pose(date);
                 var model = models[npc.Role];
                 model.position = Position(pose.Point);
-                model.localScale = pose.Activity == Routine.Trapped ? new Vector3(1,.57f,1) : Vector3.one;
+                model.localScale = (!profile || !profile.Traveller) && pose.Activity == Routine.Trapped ? new Vector3(1,.57f,1) : Vector3.one;
                 if (npc.Role == Role.Traveller) fallenLog.SetActive(!npc.Freed);
                 var direction = pose.Activity == Routine.Outbound ? Vector3.back : Vector3.forward;
                 if (Talking && Target == npc) direction = Motor.transform.position - model.position;
@@ -118,6 +117,7 @@ namespace KarmicCycle.Presentation
             historyOpen = false;
             bagOpen = false;
             Talking = true;
+            if (profile) PlayEffect(profile.Talk);
             dirty = true;
             reply = Game.World.Journal.Has(Target.Key, FactKind.ShortcutLearned)
                 ? TextFor("前方山林里有一条猎人留下的小道，走那里能少绕些路。", "There is an old hunter's trail through the woods. It saves a long detour.") :

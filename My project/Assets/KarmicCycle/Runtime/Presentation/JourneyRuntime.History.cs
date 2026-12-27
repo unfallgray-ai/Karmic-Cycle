@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace KarmicCycle.Presentation
 {
-    public sealed partial class MovementLab
+    public partial class JourneyRuntime
     {
         private bool historyOpen;
         private GUIStyle historyStyle;
@@ -31,8 +31,8 @@ namespace KarmicCycle.Presentation
             var start = journal.Get(npc.Key, FactKind.PracticeStarted);
             if (start != null)
             {
-                decimal remaining = start.At + EventJournal.PracticeSeconds - Game.World.Clock.Seconds;
-                return TextFor($"{(EnableCombat ? "打坐" : "练习")}剩余 {remaining} 秒，T 可推进一小时", $"Practice: {remaining}s left. T advances an hour");
+                decimal remaining = start.At + journal.Duration - Game.World.Clock.Seconds;
+                return TextFor($"{(EnableCombat ? "打坐" : "练习")}剩余 {remaining} 秒，T 可推进时间", $"Practice: {remaining}s left. T advances time");
             }
             return FootPoint.InReach(npc.Pose(Game.World.Clock.Date).Point)
                 ? TextFor("离开行人身边，再按 R 启动练习计时", "Move away from the traveller, then press R")

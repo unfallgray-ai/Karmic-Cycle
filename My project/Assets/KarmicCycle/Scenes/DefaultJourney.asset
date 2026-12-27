@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3979d0201826a78221d5821367170b24, type: 3}
+  m_Name: DefaultJourney
+  m_EditorClassIdentifier: KarmicCycle.Presentation::KarmicCycle.Presentation.JourneyProfile
+  MapId: first-road
+  HeroId: hero.wanderer
+  Map: {fileID: 0}
+  Player: {fileID: 0}
+  Traveller: {fileID: 0}
+  Herbalist: {fileID: 0}
+  Enemy: {fileID: 0}
+  Hud: {fileID: 0}
+  Rules:
+    InitialHealth: 60
+    TrainedHealth: 75
+    InitialPower: 10
+    TrainedPower: 15
+    TrainedEnergy: 30
+    Defense: 5
+    Cultivation: 100
+    TrainingSeconds: 3600
+    EnemyHealth: 30
+    EnemyDamage: 15
+    SpiritCost: 10
+    SpiritBonus: 5
+    AttackCooldown: 0.45
+    DodgeCooldown: 1.2
+    Invulnerability: 0.32
+    Windup: 0.55
+    EnemyCooldown: 0.85
+    AttackReach: 1.85
+    BiteRadius: 1.35
+    DetectionRange: 3.2
+    ChaseSpeed: 2.2

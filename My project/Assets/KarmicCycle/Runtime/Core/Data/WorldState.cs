@@ -55,7 +55,8 @@ namespace KarmicCycle.Core.Data
 
         public WorldSnapshot Capture() => new WorldSnapshot
         {
-            Version = WorldSnapshot.CurrentVersion,
+            Version = Battle?.Configured == true ? WorldSnapshot.ConfiguredVersion : WorldSnapshot.CurrentVersion,
+            Rules = Battle?.Configured == true ? Battle.Rules : default,
             Battle = Battle?.Capture(),
             History = Journal.Capture(),
             Npcs = Npcs.Capture(),
@@ -81,7 +82,7 @@ namespace KarmicCycle.Core.Data
         internal static WorldState Restore(WorldSnapshot snapshot)
         {
             if (snapshot == null) throw new ArgumentNullException(nameof(snapshot));
-            if (snapshot.Version < 1 || snapshot.Version > WorldSnapshot.CurrentVersion)
+            if (snapshot.Version < 1 || snapshot.Version > WorldSnapshot.ConfiguredVersion)
                 throw new ArgumentException("不支持的世界数据版本：" + snapshot.Version);
             if (snapshot.Characters == null) throw new ArgumentException("缺少角色列表。");
 
@@ -115,6 +116,16 @@ namespace KarmicCycle.Core.Data
             if (snapshot.Version < 4 && (snapshot.Npcs?.Length ?? 0) > 0)
                 throw new ArgumentException("旧版世界不能携带交互记录。");
             world.Npcs.Restore(world, snapshot.Version < 4 ? Array.Empty<Social.NpcData>() : snapshot.Npcs);
+            Combat.BattleRules? rules = null;
+            if (snapshot.Version == WorldSnapshot.ConfiguredVersion)
+            {
+                if (snapshot.Battle?.Enabled != true) throw new ArgumentException("配置档缺少战斗记录。");
+                snapshot.Rules.Validate();
+                rules = snapshot.Rules;
+                world.Journal.Duration = snapshot.Rules.TrainingSeconds;
+            }
+            else if (!snapshot.Rules.Equals(default(Combat.BattleRules)))
+                throw new ArgumentException("旧档不能携带自定义战斗配置。");
             if (snapshot.Version < 5)
             {
                 if ((snapshot.History?.Length ?? 0) != 0) throw new ArgumentException("旧版快照携带未知事件。");
@@ -125,7 +136,7 @@ namespace KarmicCycle.Core.Data
             {
                 if (snapshot.Version < 6 || world.Npcs.All.Count(n => n.Role == Social.Role.Traveller) != 1)
                     throw new ArgumentException("战斗场景人物或版本错误。");
-                world.Battle = new Combat.Battle(world, snapshot.Battle);
+                world.Battle = new Combat.Battle(world, snapshot.Battle, rules);
             }
             else if (world.Inventory.HasSource(Combat.Battle.Reward))
                 throw new ArgumentException("缺少灵草对应的战斗记录。");

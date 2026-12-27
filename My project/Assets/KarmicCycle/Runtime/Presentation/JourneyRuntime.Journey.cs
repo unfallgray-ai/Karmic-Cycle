@@ -8,7 +8,7 @@ using UnityEngine;
 
 namespace KarmicCycle.Presentation
 {
-    public sealed partial class MovementLab
+    public partial class JourneyRuntime
     {
         public bool FirstJourney;
         public bool JourneyMenu { get; private set; }
@@ -19,11 +19,34 @@ namespace KarmicCycle.Presentation
         public bool JourneyComplete => FirstJourney && Game.World.Battle.Capture().Victories == 2 &&
             Game.World.Journal.Has(Traveller.Key, FactKind.Revisited);
 
-        private void MoveToCamp()
+        private void MoveToEntry()
         {
-            Motor.RestorePose(View, CampFoot, Vector2.up);
-            Rig.Initialize(CampFoot);
+            Motor.RestorePose(View, StartFoot, Vector2.up);
+            Rig.Initialize(StartFoot);
             Tick(Vector2.zero, false, 0, 0);
+        }
+
+        private GameSession CreateSession()
+        {
+            var next = NewSession();
+            try
+            {
+                next.StartNew(PlayerDefinition);
+                next.AdvanceTime(8 * 3600);
+                SeedSupplies(next);
+                if (EnableNpcs)
+                {
+                    next.RegisterNpc(new CharacterKey(next.World.Id, Guid.NewGuid()), Role.Traveller);
+                    next.RegisterNpc(new CharacterKey(next.World.Id, Guid.NewGuid()), Role.Herbalist);
+                }
+                if (EnableCombat) next.EnableBattle(NewRules);
+                return next;
+            }
+            catch
+            {
+                next.Dispose();
+                throw;
+            }
         }
 
         public void BeginJourney()
@@ -33,14 +56,7 @@ namespace KarmicCycle.Presentation
             {
                 // 写入失败时保留旧世界，供玩家重新保存。
                 if (dirty) AutoSave();
-                var next = NewSession();
-                next.StartNew("test.hero");
-                next.AdvanceTime(8 * 3600);
-                SeedSupplies(next);
-                foreach (var role in models.Keys)
-                    next.RegisterNpc(new CharacterKey(next.World.Id, Guid.NewGuid()), role);
-                next.EnableBattle();
-                AttachWorld(next, CampFoot, Vector2.up, 1);
+                AttachWorld(CreateSession(), StartFoot, Vector2.up, 1);
             }
             started = true;
             JourneyMenu = confirmNew = false;
@@ -107,10 +123,11 @@ namespace KarmicCycle.Presentation
                 DrawJourneyMenu();
                 return;
             }
-            DrawBattle();
+            bool custom = hud && hud.isActiveAndEnabled && hud.ReplacesOverlay;
+            if (!custom) DrawBattle();
             if (bagOpen) DrawInventory();
             else if (historyOpen) DrawHistory();
-            else if (!Talking) DrawObjective();
+            else if (!Talking && !custom) DrawObjective();
             if (!historyOpen) DrawDialogue();
         }
 
@@ -194,6 +211,8 @@ namespace KarmicCycle.Presentation
         private void DrawObjective()
         {
             var battle = Game.World.Battle.Capture();
+            var rules = Game.World.Battle.Rules;
+            string power = $"{rules.InitialPower} → {rules.TrainedPower}";
             var npc = Traveller;
             bool visited = Game.World.Journal.Has(npc.Key, FactKind.Revisited);
             string title = TextFor("山道初遇","The traveller");
@@ -206,10 +225,10 @@ namespace KarmicCycle.Presentation
                 tip = npc.Freed ? TextFor("行人脱困，得知猎人小道","Rescued · Hunter trail learned") :
                     TextFor("行人仍受困，主路依旧畅通","Still trapped · Main path open");
             }
-            else if (visited) title = TextFor("再战山猪  ·  普攻 10 → 15","Rematch  ·  ATK 10 → 15");
+            else if (visited) title = TextFor($"再战山猪  ·  普攻 {power}", $"Rematch  ·  ATK {power}");
             else if (battle.Stage == Training.Initiated)
             {
-                title = TextFor("引气初成  ·  普攻 10 → 15","Initiated  ·  ATK 10 → 15");
+                title = TextFor($"引气初成  ·  普攻 {power}", $"Initiated  ·  ATK {power}");
                 tip = TextFor("回到蓝衣行人身边按 F，听听他的回应","Return to the blue traveller and press F");
             }
             else title = battle.Victories == 0 ? TextFor("山野初战","First hunt") : TextFor("灵草入定","Meditation");
@@ -218,7 +237,7 @@ namespace KarmicCycle.Presentation
             GUI.Label(new Rect(x+16,24,358,30),title,heading);
             GUI.Label(new Rect(x+16,54,358,28),tip,line);
             if (JourneyComplete) GUI.Label(new Rect(x+16,82,358,28),
-                TextFor("普攻 10 → 15    F5 存档    Esc 可重开另一线","ATK 10 → 15    F5 Save    Esc Replay"),line);
+                TextFor($"普攻 {power}    F5 存档    Esc 可重开另一线", $"ATK {power}    F5 Save    Esc Replay"),line);
         }
     }
 }

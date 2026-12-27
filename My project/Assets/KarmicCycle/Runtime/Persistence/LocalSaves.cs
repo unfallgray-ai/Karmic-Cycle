@@ -99,7 +99,7 @@ namespace KarmicCycle.Persistence
                 record.WorldId != world.WorldId || record.PlayerId != world.PlayerId ||
                 (IsAuto(slot) && slot != "auto-" + world.WorldId))
                 throw new NotSupportedException("槽位、模式或世界归属不匹配。");
-            if (world.Version > WorldSnapshot.CurrentVersion || world.Inventory?.Version > 1 ||
+            if (world.Version > WorldSnapshot.ConfiguredVersion || world.Inventory?.Version > 1 ||
                 (world.Clock != null && world.Clock.CalendarVersion > Core.Chronology.WorldCalendar.Version))
                 throw new NotSupportedException("存档版本较新，保留原件。");
             // JsonUtility 可能把旧快照缺失的引用展开为全零对象。不得丢弃实际时钟数据。

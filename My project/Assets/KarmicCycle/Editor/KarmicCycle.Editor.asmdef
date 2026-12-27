@@ -1,0 +1,5 @@
+{
+    "name": "KarmicCycle.Editor",
+    "references": ["KarmicCycle.Core", "KarmicCycle.Presentation"],
+    "includePlatforms": ["Editor"]
+}

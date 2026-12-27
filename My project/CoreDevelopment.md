@@ -287,3 +287,37 @@ Windows 11，GTX 1060 3GB，D3D11，关闭垂直同步，目标上限 120 FPS。
 整合场景将生命、灵力与成长属性分两行显示，保存状态下移。行囊提示三秒后隐藏，物品状态发生变化时立即清空旧提示。标题页预请求首屏常用字形，是否能减少首次进入游戏的卡顿尚未验证，长帧原因未定。
 
 Unity 6000.7.0f1 已重新构建 Builds/FirstJourney，核对了复制后的可执行文件、场景与表现层程序集。原始采样、分段统计、测试脚本和构建日志保留于 Builds/FirstJourney-Checks/RoundTwo。按暂停测试的安排，本次仅编译与打包，未重新运行游戏、自动化测试或性能采样，尚未正式验收归档。
+
+## 第十一阶段 · 核心程序工程化与正式资源接入准备（2026-12-27）
+
+### 入口与构建
+
+- 游戏从 Assets/KarmicCycle/Scenes/Boot.unity 启动。GameBootstrap 以 Single 模式异步切换到 JourneyWorld.unity。退出场景时销毁相机、输入及会话，GameBootstrap.ReturnToTitle() 可重新走启动流程。
+- JourneyRuntime 负责会话及场景间的绑定，首次开局与重开共用 CreateSession。GameSession 和 BattleRules 等规则代码继续置于纯 C# 的 KarmicCycle.Core。MovementLab 继承共用控制器，保留既有场景挂载、测试角色、练习物资和调速键。新场景不会投放测试用木剑、矿石、干粮和普通草药。
+- 编辑器菜单 Karmic Cycle → Validate Game Content 检查启动组件、场景配置、资源种类和规则范围。Build Game (Windows x64) 会先执行检查，再打包这两个场景，生成仓库根目录 Builds/KarmicCycle/KarmicCycle.exe。保留整个目录运行。原 Build First Journey 菜单和 Builds/FirstJourney 均保留，未修改项目默认构建列表。
+- 自定义脚本使用程序集定义时，引用 KarmicCycle.Presentation。需要访问 GameSession、Impact 等类型时另引 KarmicCycle.Core。
+
+### 资源交接
+
+入口配置位于 Assets/KarmicCycle/Scenes/DefaultJourney.asset。可通过 Create → Karmic Cycle → Journey Profile 新建配置，再赋给 JourneyWorld 根对象的 Profile。默认使用临时几何体、内置 HUD 和静音。接入某一类资源无需等其他类别完成。
+
+| 配置项 | 接入方法 |
+| --- | --- |
+| MapId / HeroId | 地图编号使用不超过 48 个小写字母、数字、连字符或下划线。角色定义编号默认 hero.wanderer。改变地图布局或存档语义时使用新地图编号 |
+| Map | 绑定根部挂 JourneyMap 的平面三维预制体。CampAnchor 必填，整体平移至 (-3,0,-3)。Entry 可选，决定新局出生点，留空使用落脚点。战败回营，读档恢复保存位置。出生点和落脚点应避开实体障碍 |
+| Player / Traveller / Herbalist / Enemy | 分别替换主角、行人、采药人和山猪。视觉预制体脚底为原点，面朝本地 +Z，1 单位为 1 米。碰撞、移动和旋转由控制器管理。禁用根运动，不要放入 Collider、Rigidbody、摄像机、AudioListener 或另一套控制器 |
+| 动画 | 模型根挂 JourneyAnimator，可指定子节点 Animator。可选参数为浮点 Speed，布尔 Meditating、Trapped、Windup，触发器 Attack、Hurt、Dodge。缺少参数时略过对应动作 |
+| 音效 | 直接绑定已有 AudioClip 到 Attack、Hurt、Dodge、Victory、Defeat、Talk、Breakthrough。未配置的事件静音 |
+| Hud | 预制体挂 JourneyHud 子类。Bind 在首次创建及替换会话后调用，Refresh 在游戏中刷新，OnImpact 接收战斗反馈。重写 ReplacesOverlay 可接管状态及目标栏。菜单、行囊、经历、交谈保留内置实现。可读取 Objective、SaveFeedback、ItemFeedback、Game 和 Motor |
+
+当前是单张平面关卡的接入接口。角色脚点 y=0，边界 x、z 各在 ±15.5 米内。保留行人 (0,1.5)、敌人 (3.95,2.85) 附近空间与通道，追击仍限定在原开放区。VillageWalk 使用独立二维坐标和控制器，未直接载入。大地图分区加载、坡面与复杂导航尚未实现。
+
+### 数值与存档
+
+Rules 提供 21 个战斗与修炼字段，含修炼秒数、成长属性、攻击消耗和冷却、扑击范围和追击速度。设置按值复制到新世界，打坐到期、读档后的事件校验、属性与 HUD 取同一世界的规则。
+
+旧场景沿用原目录和 v6 默认规则。新入口使用 Application.persistentDataPath/KarmicCycle/Journey-<MapId>，v7 存档保存规则。读旧进度时不会用配置资产的新数值覆盖存档内规则。两个入口互不导入，未迁移或改写玩家旧档。
+
+### 交付与验证范围
+
+Unity 6000.7.0f1 隔离副本完成编辑器编译、场景与配置构建前检查、Windows x64 打包。新增 BattleRulesTests 和 RuntimeContentTests，覆盖自定义数值、修炼中保存、错误配置、旧版兼容、独立游戏场景入口及地图锚点。依照暂停测试的安排，未运行这些用例、实机试玩或性能复测。正式美术与音频尚未绑定，本阶段不作为 V0.1 正式验收结论。
