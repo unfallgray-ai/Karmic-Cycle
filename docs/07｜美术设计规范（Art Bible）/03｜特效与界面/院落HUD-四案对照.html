@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>因果轮回 · 院落界面对照</title>
+<style>
+body{margin:0;background:#101719;color:#eee1c6;font:15px/1.5 "Microsoft YaHei",sans-serif}
+header,nav{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px}
+header{padding:12px;gap:20px}button{cursor:pointer;padding:7px 14px;border:1px solid #596661;background:#1e292a;color:inherit;font:inherit}
+button[aria-pressed=true]{background:#eadcbc;color:#192526}img{display:block;max-width:100%;max-height:calc(100dvh - 110px);margin:auto}footer{text-align:center;padding:8px;color:#bdb6a7}
+</style>
+<header><b>因果轮回　·　院落探索</b><nav></nav></header>
+<a target="_blank"><img></a>
+<footer>按 1–4 或左右方向键切换　·　点击图片查看原图</footer>
+<script>
+const titles=["A-写实器物","B-现代东方","C-手绘RPG","D-因果命轮"], nav=document.querySelector('nav'),img=document.querySelector('img');
+let index=0;
+function show(n){
+ index=(n+4)%4;
+ img.alt=titles[index];
+ img.src=img.parentNode.href='院落HUD-'+titles[index]+'-v01.png';
+ Array.from(nav.children).forEach((b,i)=>b.setAttribute('aria-pressed',i===index));
+}
+titles.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s.replace('-','　');b.onclick=()=>show(i);nav.append(b)});
+document.onkeydown=e=>{if(/^[1-4]$/.test(e.key))show(+e.key-1);if(e.key==='ArrowLeft')show(index-1);if(e.key==='ArrowRight')show(index+1)};
+show(0);
+</script></html>

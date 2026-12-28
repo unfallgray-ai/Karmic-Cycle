@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>因果轮回 · 人生所向</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#030f22;color:#ffedcd;font-family:KaiTi,STKaiti,serif;display:grid;min-height:100dvh;place-items:center}
+main{width:min(100vw,177.77dvh);aspect-ratio:16/9;position:relative;container-type:inline-size;overflow:hidden;font-size:1.24cqw;background:linear-gradient(0deg,#021023 0%,#04142cf5 10%,transparent 27%),linear-gradient(90deg,#03132999 36%,transparent 55%),url('开启人生-人生所向-底图-v01.png') center/cover}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:none;padding:0}
+button:hover,button:focus-visible{color:#fff2b5;text-shadow:0 0 .5em #ffa631}
+button:focus-visible{outline:1px solid #ffe59d}
+#wheel{position:absolute;left:2cqw;top:.4cqw;width:46cqw;height:46cqw;background:radial-gradient(circle,#051834ef 20%,#061730ab 53%,transparent 72%)}
+#dial{position:absolute;inset:0;width:100%;stroke:#e5bc70;stroke-width:.9;fill:none}
+#heart{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;pointer-events:none;gap:1.1cqw}
+header{width:25cqw;position:relative;display:grid;place-items:center;height:4.9cqw}
+header svg{position:absolute;width:100%;height:100%}
+h1{font-size:2.8cqw;margin:0;letter-spacing:.14em;padding-left:.14em;color:#ffdf93;text-shadow:0 0 1.5cqw #e79b47aa}
+small{font-size:1.05cqw;letter-spacing:.18em;color:#f6d598}
+#heart p{font-size:1.18cqw;line-height:1.85;text-align:center;margin:0;letter-spacing:.08em}
+.node{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;gap:.5cqw;width:7cqw;letter-spacing:.08em;text-shadow:0 1px 4px black,0 0 4px #031329,0 0 6px #031329}
+i{display:grid;place-items:center;width:3.85cqw;aspect-ratio:1;background:radial-gradient(#1a3b54,#04132a);border:1px solid #e4bf77;border-radius:50%;box-shadow:0 0 0 .2cqw #07182c,0 0 0 .24cqw #e4bf7780;color:#ffe1a2}
+.icon{width:2.5cqw;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.active i,.node:hover i{background:radial-gradient(#af6a27,#48230e);box-shadow:0 0 0 .2cqw #271809,0 0 0 .28cqw #ffdd89,0 0 1.8cqw #ffac30;transform:scale(1.12);color:#fff4bb}
+.active{color:#ffdb83}
+.node b{position:absolute;right:.65cqw;top:-.45cqw;border:1px solid #ffdf9c;border-radius:100%;background:#a03922;font-size:.95cqw;padding:.2em;color:white}
+.node b:empty{display:none}
+aside{position:absolute;right:0;bottom:10.3cqw;width:31cqw;text-align:center;padding:3.6cqw 2cqw 3.6cqw 4cqw;background:radial-gradient(ellipse at 62% 50%,#03162afc 15%,#03162aea 49%,transparent 73%);text-shadow:0 2px 4px #000}
+h2{display:flex;align-items:center;justify-content:center;gap:1cqw;font-size:2.25cqw;letter-spacing:.13em;color:#ffdc92;margin:.9cqw 0;font-weight:400}
+h2:before,h2:after{content:'';height:1px;width:4cqw;background:linear-gradient(90deg,transparent,#fcda8b)}
+h2:after{transform:rotate(180deg)}
+#quote{font-size:1.29cqw;line-height:1.7;margin:.7cqw 0}
+#tags{color:#f8dc9c;font-size:1.13cqw}
+#tags input{accent-color:#ffc45c}
+footer{position:absolute;bottom:0;left:3%;width:94%;height:8.8cqw;border-top:1px solid #e4bf776b;display:flex;justify-content:space-between;align-items:center}
+.pill{width:11cqw;border-radius:3em;padding:.46em;border:1px solid #e7be79;outline:1px solid #ae8d56;outline-offset:3px;background:#102540;font-size:1.36cqw}
+#next{background:linear-gradient(#fff1b8,#edb358);color:#492404;font-weight:bold;box-shadow:0 0 1.6cqw #feb95035}
+#slots{display:flex;gap:1.6cqw;align-items:center}
+.slot{border-bottom:1px solid #a18c68;padding:.6em .4em;width:14cqw;color:#ffe1a4}
+.slot[aria-pressed=true]{background:linear-gradient(transparent,#c6924252);border-color:#ffda82}
+.slot span{color:#fff1d6;margin-left:.9em}
+#hint{text-align:center;font-size:1.02cqw;color:#e8d8bd;margin-top:.85cqw}
+#slots>button:not(.slot){font-size:1.1cqw}
+dialog{background:#06182ff7;border:1px solid #ebc57d;border-radius:.8em;text-align:center;color:#ffe6b6;padding:2.5cqw}
+dialog::backdrop{background:#010919ac}
+</style>
+<main>
+<section id="wheel">
+<svg viewBox="-360 -360 720 720" id="dial"><circle r="292" opacity=".66"/><circle r="299" opacity=".5"/><circle r="213"/><circle r="205" opacity=".6"/><circle r="197" stroke-dasharray="2 9" opacity=".65"/></svg>
+<div id="heart"><small>开启人生　·　陆</small><header><svg viewBox="0 0 560 100" fill="none" stroke="#d8b470"><path d="M0 54h118m324 0h118M142 45Q280 -33 418 45M142 66Q280 124 418 66" opacity=".6"/><path fill="#ffe2a1" d="M88 45l3 7 9 2-9 2-3 7-3-7-9-2 9-2zM472 45l3 7 9 2-9 2-3 7-3-7-9-2 9-2z"/><circle cx="280" cy="6" r="6" fill="#f7d693"/><circle cx="255" cy="8" r="3"/><circle cx="305" cy="8" r="3"/><g transform="translate(280 92) rotate(45)" stroke="#ff5638" stroke-width="2.4"><rect x="-15" y="-5" width="30" height="10" rx="5"/><rect x="-5" y="-15" width="10" height="30" rx="5"/></g></svg><h1>人生所向</h1></header><p>此刻心中所向，<br>仅是少年时的一份向往。</p></div>
+</section>
+<aside aria-live="polite"><small id="who"></small><h2 id="title"></h2><p id="quote"></p><div id="tags"></div></aside>
+<footer><button class="pill" id="back">上一步</button>
+<div><div id="slots"><button class="slot" id="main">主要倾向<span></span></button><button id="swap" aria-label="交换主次" title="交换主次">⇄</button><button class="slot" id="sub">次要倾向<span></span></button><button id="random">随机推荐</button><button id="clear">清空</button></div>
+<div id="hint">点选命轮设置倾向，再点取消。仅影响创建推荐，不增加属性，也不限定职业。</div></div>
+<button class="pill" id="next">跳过　›</button></footer>
+<dialog id="end"><h2>天生所长</h2><p id="summary"></p><p>已到本次预览末尾，尚未写入存档。</p><button class="pill" id="close">返回调整</button></dialog>
+</main>
+<script>
+const $=id=>document.getElementById(id)
+const data=[
+['强健筋骨','力量、体魄、耐力','我想练出一身力气，往后家里的重活，都能挑得起来。','M5 14l7-8 4 2-2 5-3-1-1 6q6-5 11-1l2-6 4 2 1 11q-10 6-24-1zM11 18l-3 3'],
+['身轻如燕','身法、反应、行动能力','我想像檐下的燕子一样，掠过溪水，连鞋尖都沾不湿。','M2 6Q10 7 16 14L28 4Q26 14 20 18L26 27 16 22 6 28 11 18Q5 15 2 6Z'],
+['剑道之志','剑术、战斗、专注','我想有一把自己的剑，<br>去看看山外的天地。','M11 19L24 5 29 3 27 9 14 22M7 16L17 26M11 22L5 28M3 26L7 30M16 17L24 9'],
+['潜心问道','修炼、调息、入定','山中静下来时，我想听一听，自己的呼吸是怎么起落的。','M16 4Q6 16 16 25Q26 16 16 4ZM11 14L3 10Q3 26 16 26Q29 26 29 10L21 14M5 28H27'],
+['博学多识','学习、阅读、理解','若能读遍天下的书，该有多少故事可以讲给家人听。','M3 6Q10 4 16 8Q22 4 29 6V26Q22 24 16 28Q10 24 3 26ZM16 8V28M7 11L12 12M7 16L12 17M20 12L25 11M20 17L25 16'],
+['丹药之道','灵药、炼丹、药性','我想认清山里的药草，学会把它们炼成救人的丹药。','M8 10H24L21 14Q32 25 19 27H13Q0 25 11 14ZM11 7H21M16 7V3M7 16Q0 12 4 20L7 22M25 16Q32 12 28 20L25 22M16 17L19 21 16 24 13 21Z'],
+['匠心独具','炼器、材料、生产','我想亲手打出一件好用的器物，叫人用上十年也舍不得换。','M4 11L11 4 24 14 16 22ZM14 9L19 4 28 12 23 16M13 19L5 28 2 25 10 16'],
+['山野寻踪','探索、追踪、环境观察','我想沿着林间的足迹，找到那条藏在群山深处的小路。','M2 25L13 6 19 17 23 11 30 25ZM9 13L13 16 16 12M19 17L15 25M22 6a2 2 0 1 0 .1 0'],
+['广结善缘','社交、交往、人物关系','我想多交些朋友，走到哪儿，都能有人一起喝杯茶。','M11 5a5 5 0 1 0 .1 0M2 26Q3 17 11 17T20 26ZM20 6Q30 10 21 15M22 18Q29 18 30 26H24'],
+['经商谋生','交易、识货、经营','我想带着家乡的好东西走南闯北，做一门长久的生意。','M16 3a13 13 0 1 0 .1 0M16 6a10 10 0 1 0 .1 0M12 12H20V20H12Z'],
+['坚守本心','意志、专注、逆境应对','往后哪怕路难走，我也想守住心里认定的事。','M16 3Q16 9 5 10Q4 22 16 29Q28 22 27 10Q16 9 16 3ZM16 12Q7 22 16 23Q24 21 16 12Z'],
+['随缘而行','不指定推荐方向','不问天资，不择长短，<br>随缘入世。','M2 13H19Q29 13 26 6Q22 1 19 7M4 18H24Q31 18 28 24Q24 29 21 23M9 23H13Q19 23 15 29']
+]
+const params=new URLSearchParams(location.search)
+const person=(params.get('name')||'沈长安').slice(0,6)
+$('who').textContent=person+'　·　十六岁'
+let picks=[null,null],target=0,immersive=false,preview=2
+const nodes=[]
+for(let j=0;j<120;j++){
+ const size=j%10===5?12:j%5===0?8:4
+ $('dial').insertAdjacentHTML('beforeend','<g transform="rotate('+j*3+')"><path d="M0 -213v-'+size+'"/>'+(j%10===5?'<path fill="#ffda8a" d="M0 -282l4 -10 -4 -10 -4 10Z"/>':'')+'</g>')
+}
+data.forEach(([label,tags,quote,path],i)=>{
+ const a=i*Math.PI/6
+ const b=document.createElement('button')
+ b.className='node'
+ b.style.left=50+40.6*Math.sin(a)+'%'
+ b.style.top=52-40.6*Math.cos(a)+'%'
+ b.innerHTML='<i><svg class="icon" viewBox="0 0 32 32"><path d="'+path+'"/></svg></i>'+label+'<b></b>'
+ b.onmouseenter=b.onfocus=()=>show(i)
+ b.onclick=()=>choose(i)
+ $('wheel').append(b);nodes.push(b)
+})
+function show(i){
+ preview=i
+ const [name,tags,quote]=data[i]
+ $('title').textContent=name
+ $('quote').innerHTML=quote
+ $('tags').textContent=tags
+ if(i===11&&picks[0]===11){
+ $('tags').innerHTML='<label title="暂时隐藏随机自选天赋与具体属性，可随时恢复"><input type="checkbox"> 沉浸式创建 · 暂隐随机天赋与数值</label>'
+ const input=$('tags').firstChild.firstChild
+ input.checked=immersive
+ input.onchange=()=>immersive=input.checked
+ }
+ nodes.forEach((b,k)=>b.classList.toggle('active',k===i))
+}
+function render(i){
+ if(picks[0]!==11)immersive=false
+ nodes.forEach((b,k)=>{
+ const idx=picks.indexOf(k)
+ b.setAttribute('aria-pressed',idx>=0)
+ b.lastChild.textContent=idx===-1?'':k===11?'缘':idx?'次':'主'
+ })
+ ;['main','sub'].forEach((id,j)=>{
+ $(id).setAttribute('aria-pressed',target===j)
+ $(id).firstChild.nextSibling.textContent=picks[0]===11&&j?'不指定':data[picks[j]]?.[0]||'未选'
+ })
+ $('swap').disabled=picks.includes(11)||picks.every(v=>v===null)
+ $('next').textContent=picks.every(v=>v===null)?'跳过　›':'下一步　›'
+ show(i)
+}
+function choose(i){
+ const prev=picks.indexOf(i)
+ if(prev>=0){picks[prev]=null;target=prev}
+ else if(i===11){picks=[11,null];target=0}
+ else{
+ if(picks[0]===11)picks=[null,null]
+ picks[target]=i
+ if(picks[1-target]===null)target=1-target
+ }
+ render(i)
+}
+$('main').onclick=()=>{target=0;render(picks[0]??preview)}
+$('sub').onclick=()=>{target=1;render(picks[1]??preview)}
+$('swap').onclick=()=>{picks.reverse();render(picks[target]??preview)}
+$('clear').onclick=()=>{target=0;picks=[null,null];render(2)}
+$('random').onclick=()=>{
+ const a=Math.floor(Math.random()*11)
+ picks=[a,(a+1+Math.floor(Math.random()*10))%11];target=1;render(a)
+}
+$('back').onclick=()=>{if(params.has('from')&&history.length>1)history.back();else location.href='开启人生-过往岁月.html?part=8'}
+$('next').onclick=()=>{
+ const q=new URLSearchParams({from:'wish',name:person,primary:data[picks[0]]?.[0]||'',secondary:data[picks[1]]?.[0]||'',hidden:immersive?'1':'0'})
+ location.href='开启人生-天生所长.html?'+q
+}
+$('close').onclick=()=>$('end').close()
+render(2)
+</script></html>
+
+

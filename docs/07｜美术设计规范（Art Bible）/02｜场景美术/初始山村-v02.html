@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>命运 · 初始山村</title>
+<style>
+body{background:#142422;color:#f6eacb;margin:2vw auto;width:min(96vw,145vh);font:16px/1.6 system-ui}
+header,nav{display:flex;align-items:center;gap:1em;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:1em}
+strong{font: bold 24px SimSun,serif}small{color:#d6bb85}input{accent-color:#cb9147}
+main{position:relative}img,svg{display:block;width:100%}svg{position:absolute;inset:0}
+text{fill:#fff2cb;font:bold 22px SimSun,serif;text-anchor:middle}
+rect,circle{fill:#18332f;stroke:#ffe3a0;stroke-width:2}
+path{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:7;stroke-dasharray:12 12;filter:drop-shadow(0 1px 3px #251706)}
+p{margin:.6em 0;font-size:14px}b{color:#ffcd76}i{color:#88eadf;font-style:normal}
+</style>
+<header><strong>命运 · 初始山村　<small>溪谷全景 / 02</small></strong><nav><label><input type="checkbox" checked id="labels">地标</label><label><input type="checkbox" id="routes">路线</label></nav></header>
+<main><img src="初始山村-v02.png" alt="溪流沿村左侧穿过，中央为水井和晒谷场，右下老树旁有大路出村">
+<svg viewBox="0 0 1672 941">
+<g id="lines" style="display:none">
+<path stroke="#ffcd76" d="M332 515 L392 550 410 579 Q490 545 519 526 L628 508 737 543 829 514 874 530 Q877 558 926 591 T917 655 Q878 709 963 720 T1078 785 Q1120 850 1455 855 Q1590 857 1663 936"/>
+<path stroke="#88eadf" d="M207 598 Q254 565 310 596 L356 598 410 579 M628 508 Q565 444 661 390 L732 397 799 410 Q777 394 816 374 T831 332 L850 310 835 293 934 259 919 240 973 166 928 134 1020 89 970 69"/>
+</g><g id="pins"></g></svg></main>
+<p><b>送别与离村</b>　主角家 → 晒谷场南侧 → 村口老树 → 通往城镇的大路　　<i>溪边与山林</i>　木桥 → 院外岔路 → 水井 → 后山石阶</p>
+<small>布局草案 · 房屋归属和出口方向暂定。营地为商队驻村时的示意。实际可行走范围和地图尺寸待试走确定。</small>
+<script>
+const points=[['主角家',331,517],['女孩家',739,495],['水井',780,450],['晒谷场',855,452],['溪上木桥',250,589],['下游木桥',543,764],['村口老树',1283,789],['商队营地',1532,762],['往城镇',1564,871],['后山石阶',940,238],['梯田',1327,341],['水车',1162,469],['牧场',825,632]];
+document.getElementById('pins').innerHTML=points.map(([name,x,y])=>`<g transform="translate(${x} ${y})"><rect x="-65" y="-62" width="130" height="43" rx="6"/><text y="-33">${name}</text><circle r="7"/></g>`).join('');
+for(const [control,layer] of [['labels','pins'],['routes','lines']]){
+ const box=document.getElementById(control);
+ box.onchange=()=>document.getElementById(layer).style.display=box.checked?'':'none';
+ box.onchange();
+}
+</script></html>
+

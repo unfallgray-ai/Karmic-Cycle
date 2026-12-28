@@ -1,0 +1,3 @@
+内置 imagegen 初稿提示词（初稿有轮廓偏移，未用于计量）
+Convert this exact 2:1 game comparison image to a strict binary silhouette mask. Solid pure black filled people on solid pure white background. Preserve ALL SIXTEEN exact poses and their precise existing outlines, scale, and positions. 8 men across top row, 8 women across bottom row. Trace each original character in place from bun to toes including sleeves. Remove entire environment and all ground shadows to white. No internal lines or facial features, no shading, no labels. Do not move or redesign any figure. Preserve margins.
+最终验证图沿用上版透明素材与排版，去除投影，透明度达到128的像素为黑，其余为白。按相同格位计算黑色区域交并比。

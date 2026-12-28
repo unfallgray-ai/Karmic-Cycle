@@ -1,0 +1,49 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>人物簿 · 因果与命运</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100dvh;display:grid;place-content:center;background:#040d1a;color:#f8efd9;font:15px/1.55 "Microsoft YaHei";--art:url("人物簿-D-因果命轮-因果-v01.png");--new:url("人物簿-故人与旧识-v01.png");--line:#d4b47566;--gold:#ffda92}
+button,input,a,select{font:inherit;color:inherit;background:none;border:0;padding:0;text-decoration:none}button,a,select{cursor:pointer}button:hover,a:hover,button:focus-visible,a:focus-visible,select:focus-visible{outline:1px solid var(--gold);outline-offset:2px;color:var(--gold)}main{container-type:inline-size;width:min(100vw,calc((100dvh - 68px)*16/9));aspect-ratio:16/9;position:relative;background:radial-gradient(ellipse at 31% 59%,#244362,#0a1e38 43%,#061428 77%);overflow:hidden}nav{height:7%;padding:0 3.55% 0 21.9%;display:flex;background:var(--art) top/100% auto}nav a{flex:1}
+main{background:var(--art) center/100% 100%;font:1.55cqw/1.6 KaiTi,serif}nav{background:none}section,aside,#map,#plane,.hit,#zoom,.bar,.rows{position:absolute}section{inset:7% 39% 0 0}#map{inset:0;overflow:hidden}#plane{width:100cqw;height:56.25cqw;top:-3.94cqw;background:var(--art) center/100% 100%;transform-origin:32% 52%;transition:transform .28s}#map{clip-path:inset(0 0 11% 0)}.hit{border-radius:50%;transform:translate(-50%,-50%)}.hit:hover,.hit:focus-visible,.hit.on{box-shadow:0 0 1.4cqw #ffbc46, inset 0 0 1cqw #ffbc46;outline:1px solid #ffdb98}
+.bar,#zoom,footer,.actions,.row{display:flex;align-items:center}.bar{left:1.6cqw;top:1.35cqw;background:#081830;border:1px solid #bfa06388;border-radius:2cqw;padding:.18cqw}button{padding:.22cqw 1.05cqw;border-radius:2cqw}button.on,.red{color:#fff1ba;background:linear-gradient(#82402b,#601910);box-shadow:inset 0 0 0 1px #dba960}#zoom{bottom:4%;left:2.1cqw;gap:1.2cqw}#zoom button,#esc{width:2.7cqw;height:2.7cqw;padding:0}#esc{position:absolute;right:2.2%;bottom:3%;width:9cqw}
+aside{inset:9.8% 2.4% 9.3% 61.5%;border: .33cqw double #dbb874;background:linear-gradient(135deg,#153453,#061831 78%);padding:0 2.1cqw;overflow:hidden}.banner{height:14.9cqw;margin:0 -2cqw;background:linear-gradient(transparent 71%,#0e2541),var(--art) -62cqw -5.85cqw/100cqw 56.25cqw}h1,h2,p{margin:0;font-weight:400}h1{font-size:2.3cqw;letter-spacing:.18cqw;border-bottom:1px solid #bd9955}h2{font-size:1.58cqw;color:var(--gold);margin-top:1cqw}p{line-height:1.5}small{font:1.03cqw/1.6 "Microsoft YaHei";color:#b7d4e6}h2 small{border:1px solid #ba9f65;border-radius:1cqw;padding:.05cqw .7cqw;margin-left:1cqw;color:#ffe1a1}.actions{position:absolute;bottom:1.7cqw;left:2cqw;right:2cqw;justify-content:space-between;border-top:1px solid #bd995588;padding-top:1.1cqw}.red{padding:.35cqw 2cqw}.rows{inset:0;background:radial-gradient(ellipse at 15% 44%,#183958,#05142a 85%);padding:6.4cqw 2.6cqw 1cqw}.row{width:100%;border-radius:0;text-align:left;gap:1.5cqw;padding:.8cqw 1cqw;border-bottom:1px solid #cdaa6944}.row.on{background:#88613647;box-shadow:inset .25cqw 0 #edbe6d}.row span{flex:1}.row b{font-weight:400;color:#ffdc9d}.row small{display:block}.row i{font-style:normal;font-size:1.2cqw;color:#a5cfe9}.row.on i{color:#ffd79d}.rows>small{display:block;margin-bottom:1cqw}.rows input{border-bottom:1px solid #d6b76f;width:100%;margin-bottom:.55cqw;outline:none}.rows input::placeholder{color:#bbd0dc}.rows div{max-height:39cqw;overflow:auto;scrollbar-width:thin}footer{padding:10px 0;justify-content:center;font-size:14px;color:#b5c9d8;gap:16px;flex-wrap:wrap}.print main{width:100vw}.print footer,[hidden]{display:none!important}.print{overflow:hidden}@media(max-width:1050px){body:not(.print){display:block;overflow:auto}body:not(.print) main{min-width:1050px}}
+.hit.on{background:transparent}#map{background:#07162f}.bar{padding-right:1cqw}.bar button{padding-inline:1.25cqw}aside{right:1.35%}#plane{transform-origin:31% 46%}
+</style><main><nav></nav><section><div id="map"><div id="plane"></div></div><div id="zoom"><button aria-label="缩小" onclick="scaleBy(-1)"></button><button aria-label="复位" onclick="home()"></button><button aria-label="放大" onclick="scaleBy(1)"></button></div><div class="rows" hidden><small></small><input type="search" aria-label="搜索往事" placeholder="搜索人名、物件或地点"><div></div></div><div class="bar"></div></section><aside></aside><button id="esc" aria-label="返回" onclick="back()"></button></main><footer><button onclick="home()">恢复全图</button> 1–4 切换视图　·　Esc 返回　·　演示经历仅供试阅 <a href="人物簿-七页预览.html?page=5">因果原稿 ↗</a></footer>
+<script>
+const $=s=>document.querySelector(s),params=new URLSearchParams(location.search)
+const data=[
+['合力修桥','三年前','亲历','我扶稳横梁，陆青山把木钉一颗颗敲回桥板。','村民又能过河了。今春听到的山门消息，和修桥有没有关系，还说不准。','已证实',0,'陆青山',2],
+['春汛断桥','三年前','亲历','春汛过后，溪桥塌了两块木板。挑担的人到了桥头，只好折回去。','我和陆青山找来木料，决定先补上桥板。','已证实',0,'陆青山',0],
+['村民通行','三年前','亲历','最后一颗木钉敲实，挑担的村民试着走了一趟，桥板稳稳当当。','茶摊翁提来一壶热茶，和我们在石阶上坐到日落。','已证实',10,'茶摊翁',6],
+['重返山门？','今春','听闻','茶商说在山脚见过一位背剑青年，模样很像陆青山。','茶商没和他搭话。那人是谁、是否进了山门，都还无从确认。','待核实',0,'陆青山',0],
+['桥头一盏茶','四年前','亲历','初见陆青山那天，他请我喝了碗桂花茶。我说下回换我请。','桥修好了，茶却是老人送的。我还欠青山一盏。','未了',0,'陆青山',6],
+['渡口旧怨','去年秋天','亲历','三年前争执时，我磕坏了裴砚的剑鞘。去年在渡口重逢，他仍认定是我先动的手。','我想把当日的事说清楚。话还没说完，他便放下茶钱走了。','未了',7,'裴砚',0],
+['缺口茶碗','去年秋天','讣告','茶摊翁的儿子捎来讣告。老人已在秋初辞世。','桥头的茶摊收了。柜里那只缺口的茶碗，我一直留着。','已证实',10,'茶摊翁',4],
+['药箱寻人帖','今春','书信','秦掌柜寄来许郎中的寻人帖。去年夏天，我在山道受伤，是他替我包扎的。','我想找回许郎中。脚夫说最后见他是在北坡，尚无人证实他的去向。','未了',9,'许郎中',8],
+['北坡踪迹','去年冬天','听闻','商队脚夫说，他最后一次看见许郎中，是在北坡山道。','这条消息只能说明脚夫的说法，郎中后来去了哪里，仍待查证。','待核实',8,'秦掌柜',7]]
+const tabs=['因果图','往事','未了心愿','命运'],lists=[[],[4,1,0,2,5,6,8,3,7],[4,5,7],[0,5,6,7]],labels=['','依发生先后排列　·　亲历与转述分别记录','尚未兑现的约定与牵挂','当世转折　·　只记已经发生的变化']
+let view=0,id=0,z=0,historyStack=[]
+$('nav').innerHTML=['总览','修炼','装备','技艺','关系','因果','生平'].map((t,i)=>'<a aria-label="'+t+'" href="'+(['人物簿-属性交互.html','人物簿-功法交互.html','人物簿-行囊交互.html',null,'人物簿-关系交互.html','人物簿-因果交互.html'][i]||'人物簿-七页预览.html?page='+i)+'"></a>').join('')
+$('.bar').innerHTML=tabs.map((t,i)=>'<button onclick="show('+i+')">'+t+'</button>').join('')
+$('#plane').innerHTML=[[0,32,54,20,36],[1,13.4,30,13,23],[2,52.5,56,13,24],[3,52.3,25,11,20],[4,11.7,67,11,20]].map(([i,x,y,w,h])=>'<button class="hit" title="'+data[i][0]+'" aria-label="'+data[i][0]+'" style="left:'+x+'%;top:'+y+'%;width:'+w+'%;height:'+h+'%" onclick="pick('+i+')"></button>').join('')
+function scaleBy(d){z=Math.min(2,Math.max(-1,z+d));$('#plane').style.transform='scale('+(1+.045*z)+')'}
+function pick(k){if(id!==k)historyStack.push([view,id,$('input').value]);id=k;render()}
+function show(v){historyStack.push([view,id,$('input').value]);view=v;id=lists[v][0]??0;$('input').value='';render()}
+function home(){historyStack=[];view=id=z=0;scaleBy(0);$('input').value='';render()}
+function back(){if(historyStack.length){[view,id,$('input').value]=historyStack.pop();render()}else if(view||id||z||$('input').value)home();else location.href='人物簿-七页预览.html?page=5'}
+function linked(k){historyStack.push([view,id,$('input').value]);view=k<=4?0:1;id=k;$('input').value='';render()}
+function matches(){return lists[view].filter(k=>data[k].join(' ').includes($('input').value.trim()))}
+function render(){
+$('.rows').hidden=!view;$('#map').hidden=$('#zoom').hidden=!!view
+document.querySelectorAll('.bar button').forEach((b,i)=>b.classList.toggle('on',i===view))
+document.querySelectorAll('.hit').forEach((b,i)=>b.classList.toggle('on',i===id))
+$('.rows small').textContent=labels[view];$('input').hidden=view!==1
+$('.rows div').innerHTML=matches().map(k=>{let [name,time,src,a,b,state,p,who]=data[k];return '<button class="row '+(k===id?'on':'')+'" onclick="pick('+k+')"><b>'+time+'</b><span>'+(view===3?({0:'溪桥复通',5:'故人离席',6:'桥头茶摊歇业',7:'收到寻人帖'})[k]:name)+'<small>'+who+'　·　'+src+'</small></span><i>'+state+'　›</i></button>'}).join('')||'<p>未找到相关往事。</p><button onclick="show(1)">清除搜索</button>'
+if(view===3)$('.rows div').innerHTML+='<h2>轮回痕迹</h2><p>尚无可辨认的前世印记。</p><small>当世仍在继续，生平尚未收卷。</small>'
+if(id<0){$('aside').innerHTML='<h2>暂无记录</h2>';return}
+let [name,time,src,a,b,state,p,who,next]=data[id]
+$('aside').innerHTML=(id<=4||id===6?'<div class="banner"></div>':'<div style="padding:3cqw 0 2cqw;color:var(--gold)">◇　当世手记　／　'+who+'</div>')+'<h1>'+name+'</h1><h2>'+time+'<small>'+src+'</small></h2><p>'+a+'</p><h2>'+(state==='待核实'?'待核实':state==='未了'?'心愿':'后来')+'</h2><p>'+b+'</p><div class="actions"><button onclick="linked('+next+')">↗ '+data[next][0]+'</button><a class="red" href="人物簿-关系交互.html?person='+p+'">查看'+who+'</a></div>'
+}
+$('input').oninput=()=>{id=matches()[0]??-1;render()}
+document.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();back()}else if(e.target!==$('input')&&/^[1-4]$/.test(e.key))show(+e.key-1)}
+if(params.has('print'))document.body.className='print'
+show(({list:1,wish:2,fate:3})[params.get('v')]||0);historyStack=[]
+</script></html>

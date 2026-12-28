@@ -1,0 +1,31 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>故地重游 · 岁月对照</title>
+<style>
+body{max-width:1060px;margin:2em auto;padding:0 4vw;background:#f7f3e9;color:#253b38;font:16px/1.6 system-ui}h1{font: bold 2em serif;margin:0}button,a{color:#884232}button{background:none;border:1px solid #c4bdaa;border-radius:4px;padding:.4em .8em;margin:3px;font:inherit;cursor:pointer}button[aria-pressed=true]{background:#254d49;color:white}section{margin:12px auto;background-repeat:no-repeat;aspect-ratio:3/2;max-height:60vh;max-width:100%;box-shadow:0 3px 14px #36261822}nav,footer{text-align:center}small{color:#884232}header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}p{margin:.6em 0}
+</style><header><h1>故地重游</h1><a id="full" target="_blank">查看本组原稿 ↗</a></header>
+<p>选取一组，点击时段或用左右方向键切换。场景与人物均为概念推演。</p>
+<nav></nav><section role="img"></section><footer></footer><p id="note" aria-live="polite"></p>
+<script>
+const files=["06-初始山村四季-v01.png","06-水磨坊昼夜-v01.png","06-主角家百年修缮-v01.png","06-凡人一生-v01.png","06-宗门千年兴衰-v01.png"],groups=[["山村四季",["春","夏","秋","冬"],"沿着双桥找到右侧梯田。春水映天、夏秧铺绿、秋稻成熟、冬雪勾出田埂。雪后仍留出进村路。"],["磨坊昼夜",["清晨","正午","黄昏","深夜"],"晨雾散去后，柳影落在路面。黄昏檐灯亮起，深夜用窗光提示入口，月色勾出石涵和路沿。"],["主角家百年",["初访","十年后","五十年后","百年后"],"假设院落一直有人照料。木剑收起，柴棚换瓦，老桃树架起支撑，最后在树桩旁栽下新树。院门石阶和溪桥保留原位。"],["凡人一生",["7 岁","15 岁","25 岁","42 岁","62 岁","85 岁"],"以一位普通村民为例。眼下小痣、眉形和嘴角笑意贯穿六个年龄，面颊、下颌、发须与肩背逐渐变化。年龄为画稿参考。"],["宗门兴衰",["初建","鼎盛","衰败","千年遗迹"],"同在秋日，山门从木架到朱漆殿宇，再到荒废后的柱础。循石桥和演武场圆纹辨认旧址。"]];
+let g=0,t=-1;
+const sel=q=>document.querySelector(q);
+function buttons(q,labels,current,change){
+ let box=sel(q);box.replaceChildren();
+ labels.forEach((label,i)=>{let b=document.createElement('button');b.textContent=label;b.setAttribute('aria-pressed',i===current);b.onclick=()=>{change(i);render();sel(q).children[i].focus({preventScroll:true})};box.append(b)})
+}
+function render(){
+ const [title,stages,desc]=groups[g],n=stages.length/2,s=sel('section'),full=t<0;
+ buttons('nav',groups.map(x=>x[0]),g,i=>{g=i;t=-1});
+ buttons('footer',['全览',...stages],t+1,i=>t=i-1);
+ s.style.backgroundImage='url("'+files[g]+'")';
+ s.style.backgroundSize=full?'100% 100%':n*100+'% 200%';
+ s.style.backgroundPosition=full?'center':(t%n*100/(n-1))+'% '+(t<n?0:100)+'%';
+ s.style.aspectRatio=full?'3/2':String(3/n);
+ s.style.width='min(100%, '+(full?90:180/n)+'vh)';
+ s.setAttribute('aria-label',title+' · '+(full?'全览':stages[t]));
+ sel('#full').href=files[g];sel('#note').textContent=desc
+}
+document.onkeydown=e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key)||e.altKey||e.ctrlKey||e.metaKey)return;
+ e.preventDefault();let count=groups[g][1].length;t=t<0?(e.key==='ArrowRight'?0:count-1):(t+count+(e.key==='ArrowRight'?1:-1))%count;render();sel('footer').children[t+1].focus({preventScroll:true})};
+render()
+</script></html>

@@ -1,0 +1,79 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>人物簿 · 功法与招式</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100dvh;display:grid;place-content:center;background:#040e1b;color:#f7edd7;font:15px/1.5 "Microsoft YaHei",sans-serif;--g:#f6d38f;--j:#88e3d7;--line:#d3b37360;--art:url("人物簿-D-因果命轮-修炼-v01.png")}
+button,a{cursor:pointer;color:inherit;background:none;border:0;font:inherit;text-decoration:none;padding:0}button:focus-visible,button:hover,a:hover,a:focus-visible{outline:1px solid #ffe4a2;outline-offset:1px;background-color:#edce8720}button:disabled{opacity:.5;cursor:default}
+main{position:relative;container-type:inline-size;width:min(100vw,calc((100dvh - 72px)*16/9));aspect-ratio:16/9;background:var(--art) center/100% 100% no-repeat}nav{display:flex;height:7%;padding:0 3.55% 0 21.9%}nav a{flex:1}
+aside{position:absolute;inset:7% 0 0 52.7%;padding:1.1cqw 2.55cqw 1cqw 2.8cqw;background:linear-gradient(90deg,transparent,#0a1a32 7%,#102842 73%,#09192f);font-size:1.08cqw;line-height:1.45}
+header,.row,.tabs,.barrow,.actions,.split,footer,.choices,.roots,.keys{display:flex;align-items:center;justify-content:space-between;gap:.65cqw}h1,h2,h3,p{margin:0}h1,h2,h3,.tabs,.title,.big{font-family:SimSun,serif;font-weight:bold;letter-spacing:.07em}h1{font-size:2.3cqw}h2{font-size:1.48cqw}h3{font-size:1.22cqw}
+em{color:var(--g);font-style:normal}small{color:#bdd1dc;font-size:.96cqw}strong{color:var(--j);font-weight:500}.rank{font:1.16cqw SimSun;color:var(--g);border:1px solid #d6af68;padding:.21cqw .82cqw;box-shadow:inset 0 0 0 2px #10223b,inset 0 0 0 3px #a08558}
+.barrow{margin:.65cqw 0;font-variant-numeric:tabular-nums}.bar{flex:1;background:#041323;border:1px solid #b99d64aa;padding:.115cqw;border-radius:2cqw}.bar i{display:block;height:.5cqw;border-radius:1cqw;background:linear-gradient(90deg,#34888b,#8deadd);box-shadow:0 0 .4cqw #80ead555}.bar.gold i{background:linear-gradient(90deg,#ba8951,#ffdb90)}.barrow b{font-weight:500;min-width:2.6cqw;text-align:right}
+.tabs{border-block:1px solid var(--line);background:#08132970;margin:.9cqw 0 1.05cqw}.tabs button{flex:1;padding:.61cqw 0;font-size:1.26cqw;letter-spacing:.1em}.tabs button[aria-pressed=true],.choices button[aria-pressed=true]{color:#ffde96;background:linear-gradient(0deg,#c8a75e36,transparent);box-shadow:inset 0 -.13cqw #e8be72}
+.book{display:flex;align-items:center;gap:.85cqw;flex:1;text-align:left;border:1px solid #9e936964;padding:.48cqw .68cqw;background:#102540}.book i{width:4.6cqw;height:3.65cqw;background:var(--art) 71.25% 68.35%/1194% 855% no-repeat;border-radius:.3cqw}.book b{display:block;font:bold 1.17cqw SimSun;margin:.2cqw 0}.book:nth-child(2) i{filter:hue-rotate(-39deg)}.book small{color:var(--g)}
+.choices{margin:.85cqw 0;gap:.4cqw}.choices button{flex:1;border:1px solid #63769066;padding:.45cqw .2cqw;font-size:1cqw;border-radius:.2cqw}.paper{padding:1.13cqw 1.38cqw;color:#342c28;border:.24cqw double #907044;border-radius:.22cqw;background:radial-gradient(ellipse at 50% 20%,#fff5d9,#eddbb8 80%,#d2b386);box-shadow:0 .35cqw .95cqw #03091670;position:relative}
+.paper h2{color:#3b2b20}.paper small{color:#635239}.paper em{color:#913529}.seal{background:#993d2c;color:#fff0cf;font:bold 1cqw SimSun;padding:.24cqw .45cqw;outline:1px solid #983c30;outline-offset:2px}.paper p{margin:.72cqw 0;border-block:1px solid #a98c5e77;padding:.64cqw 0;font:1.17cqw/1.65 KaiTi,serif}.paper .row{margin:.36cqw 0}.paper .bar{background:#b49b73}.paper .bar i{background:linear-gradient(90deg,#326c68,#448e83);box-shadow:none}.paper .bar.gold i{background:linear-gradient(90deg,#995228,#ba803b)}
+.actions{margin-top:1cqw}.actions button,.btn,footer button{flex:1;border:1px solid #b79e6a;border-radius:.22cqw;padding:.6cqw .6cqw;background:#10233b;color:var(--g);white-space:nowrap}.actions .primary,.primary{background:linear-gradient(110deg,#f4d993,#d6b376);color:#282217;font-weight:600}.message{margin-top:.7cqw;color:#c6d9dd;font-size:1cqw;min-height:1.6em}.foot{position:absolute;bottom:1.15cqw;left:2.8cqw;right:2.55cqw;border-top:1px solid var(--line);padding-top:.56cqw}
+.roots{margin:1.35cqw .4cqw}.roots button{border-radius:1cqw;display:grid;gap:.4cqw;justify-items:center;font:bold 1.29cqw SimSun;padding:.3cqw .54cqw}.orb{display:block;aspect-ratio:1;width:5cqw;background:var(--art);border-radius:50%}.roots button[aria-pressed=true] .orb{outline:2px solid var(--g);outline-offset:.18cqw;box-shadow:0 0 1.32cqw #f9da8b8a}.roots button[aria-pressed=true]{color:var(--g)}
+.explain{padding:.95cqw 1.1cqw;background:#17334a;border-left:2px solid #caac72;margin-top:1.1cqw}.explain p{margin-top:.4cqw;font-size:1.04cqw;color:#cee0e7}.skillList{display:grid;gap:.44cqw;grid-template-columns:repeat(3,1fr);margin:.73cqw 0}.skillList button,.keys button{padding:.43cqw .5cqw;display:flex;align-items:center;gap:.5cqw;background:#081a31;border:1px solid #6f879980;border-radius:.25cqw;font-size:1.07cqw}.skillList button[aria-pressed=true],.keys button[aria-pressed=true]{background:#214252;border-color:#edc577;color:#ffe2a7}.skillList i,.keys i{width:2.05cqw}.skills{min-height:8.55cqw}.keys{margin:.78cqw 0}.keys button{flex:1;gap:.36cqw}.keys kbd{font:1.06cqw Georgia;color:#ffda90;padding:.15cqw}.pin{position:absolute;left:48.2%;border-radius:3cqw;width:4.6%;height:4.4%;background:transparent}.pin:hover{box-shadow:0 0 .8cqw #f9d68a}.hint{position:absolute;left:26%;bottom:5%;width:25%;background:#07192df5;border:1px solid #e2be80;color:#fff0cf;font-size:1.1cqw;padding:1cqw;box-shadow:0 0 1cqw #061828}
+footer{justify-content:center;gap:16px;color:#bfd0df;padding:9px 0;flex-wrap:wrap}footer button{flex:none;padding:5px 12px}footer a{color:var(--g)}.print main{width:100vw}.print footer{display:none}.print{overflow:hidden}
+@media(max-width:900px){body:not(.print){display:block;overflow:auto}body:not(.print) main{min-width:1024px}footer{font-size:13px}}
+.roots{margin:.58cqw .4cqw}.roots button{padding:.1cqw .54cqw}.explain{padding:.56cqw 1cqw;margin-top:.66cqw}.explain .actions{margin-top:.45cqw}.roots+.paper{padding-block:.78cqw}.roots+.paper p{margin:.4cqw 0}
+</style>
+<main><nav aria-label="人物簿"></nav><button class="pin" style="top:49.7%" aria-label="经脉说明" onclick="hint(0)"></button><button class="pin" style="top:62.7%" aria-label="丹田说明" onclick="hint(1)"></button><div class="hint" hidden></div>
+<aside><header><h1>沈行舟</h1><span class="rank">凝元初期</span></header><div id="level"></div><div class="tabs"></div><section></section><div class="foot row"><small>人物簿　/　修炼</small><button onclick="back()">Esc　返回功法</button></div></aside></main>
+<footer><a href="人物簿-属性交互.html">人物属性</a><a href="人物簿-行囊交互.html">装备与行囊</a><span>按 1–3 切页　·　点击经脉、丹田查看说明　·　离线演示数据</span><button onclick="reset()">重置样稿</button></footer>
+<script>
+const $=s=>document.querySelector(s),params=new URLSearchParams(location.search),tabs=['功法典藏','五行参悟','招式配置'],keys=['Q','E','R','F']
+const elements=['金','木','水','火','土'],traits=['锋线凝聚，适合沿直线贯出。','沿枝蔓生长，引导气息舒展。','顺势回转，沿弧面聚拢水流。','由点及面，灵力随焰舌向外扩散。','沉劲入地，沿裂纹托起岩块。']
+const books=[
+['归元诀','灵阶 · 中品','聚气一层','水、土',4,9,72,48,'引气归于丹田，吐纳之间反复凝练。运转平缓，适合作为日常主修。',[2,4]],
+['青木长生诀','灵阶 · 下品','聚气一层','木、水',3,7,58,35,'循草木荣枯调息。静坐林间，留意吐纳与枝叶起伏的节律。',[1,2]],
+['流金剑经','灵阶 · 上品','凝元初期','金',1,6,24,16,'以剑势引导灵力，先练收束，再练贯出。需要另行研习具体剑招。',[0]],
+['焚霄残卷','玄阶 · 下品','结丹初期','火',0,8,0,0,'残页止于行气图。尚缺前篇，当前境界也未达到修习要求。',[3]]]
+const skills=[
+['水弧','主动',2,35,3,68,'沿前方弧面推出水浪，浪头标示行进方向。'],
+['护体','主动',4,40,5,55,'凝聚土行灵力护住周身，抵挡来袭。'],
+['御剑','主动',0,60,4,46,'短距御使轻剑直击目标，不提供飞行能力。'],
+['闪避','主动',1,20,2,86,'借步法向侧面移动，避开扇形攻势。'],
+['火球术','主动',3,30,3,51,'向指定方向投出火球，在接触处迸发。'],
+['缠枝术','主动',1,25,5,32,'引动地面枝蔓，在目标附近收束。'],
+['剑心通明','被动',0,0,0,38,'持剑时生效。收束心神，保持剑势稳定。'],
+['春生','被动',1,0,0,46,'脱离战斗后调息时生效，辅助体力恢复。'],
+['咫尺天涯','神通',2,0,0,0,'尚未获得传承。需先习得此神通，才能查看施展条件。']]
+let page,book,major,minor,el,kind,skill,bar,memo,progress,insight
+function reset(){book=major=el=kind=skill=0;minor=1;bar=[0,1,2,3];progress=books.map(x=>x[6]);insight=books.map(x=>x[7]);show(0)}
+function hint(i){let h=$('.hint');h.hidden=false;h.textContent=['经脉　·　图中金线示意灵力运行路径。根骨影响经脉承载能力。','丹田　·　水滴标记灵力汇聚的位置。图示不代表灵根种类。'][i]}
+function back(){if(!$('.hint').hidden)$('.hint').hidden=true;else show(0)}
+function meter(l,n,g=false){return '<div class="barrow">'+l+'<div class="bar '+(g?'gold':'')+'"><i style="width:'+n+'%"></i></div><b>'+n+'%</b></div>'}
+function button(t,a,c='',off=false){return '<button class="'+c+'" onclick="'+a+'" '+(off?'disabled':'')+'>'+t+'</button>'}
+function choices(list,current,fn){return '<div class="choices">'+list.map((t,i)=>'<button aria-pressed="'+(i===current)+'" onclick="'+fn+'('+i+')">'+t+'</button>').join('')+'</div>'}
+function orb(i){return '<i class="orb" style="background-size:1672% 941%;background-position:'+100*([1027,1152,1279,1405,1533][i]-50)/1572+'% '+100*382/841+'%"></i>'}
+function msg(s){return '<div class="message" role="status">'+(memo||s)+'</div>'}
+function selectBook(i){book=i;show(0)}
+function change(primary){if(book===3)return;if(primary){if(book===minor)minor=major;major=book}else{if(book===major)major=minor;minor=book}draw('当前主修《'+books[major][0]+'》，辅修《'+books[minor][0]+'》。')}
+function learn(practice){if(book===3)return;let a=practice?progress:insight;a[book]=Math.min(100,a[book]+(practice?4:3));draw((practice?'演练一周天，功法熟练度':'研读一节，功法领悟度')+'更新至 '+a[book]+'%。角色修为单独记录。')}
+function library(){
+let [n,t,r,f,l,max,p,u,desc]=books[book],locked=book===3
+return '<div class="split">'+[major,minor].map((i,j)=>'<button class="book" onclick="selectBook('+i+')"><i></i><div><small>'+(j?'辅修':'主修')+' · 第 '+books[i][4]+' 层</small><b>'+books[i][0]+'</b></div></button>').join('')+'</div>'+choices(books.map(x=>x[0]),book,'selectBook')+
+'<div class="paper"><div class="row"><h2>《'+n+'》</h2><span class="seal">'+(locked?'残篇':book===major?'主修':book===minor?'辅修':'已习')+'</span></div><div class="row"><small>'+t+'　 /　'+f+'</small><small>'+(locked?'未修习':'第 '+l+' 层')+'　共 '+max+' 层</small></div><p>'+desc+'</p><div class="row"><b>修习条件</b><em>'+r+(locked?' · 缺前篇':' · 已满足')+'</em></div>'+meter('功法熟练',progress[book])+meter('功法领悟',insight[book],true)+'</div>'+
+'<div class="actions">'+button('设为主修','change(true)','primary',locked||book===major)+button('设为辅修','change(false)','',locked||book===minor)+button('演练','learn(true)','',locked||progress[book]===100)+button('研读','learn(false)','',locked||insight[book]===100)+'</div>'+msg(locked?'需补全前篇并达到结丹初期。':'主辅互换时保留已有进度。点击书册查看修习条件。')}
+function root(i){el=i;show(1)}
+function linkSkill(i){skill=i;kind=['主动','被动','神通'].indexOf(skills[i][1]);show(2)}
+function roots(){let list=books.map((x,i)=>x[9].includes(el)?i:-1).filter(i=>i>=0),match=skills.map((x,i)=>x[2]===el?i:-1).filter(i=>i>=0)
+return '<div class="row"><h2>五灵根</h2><small>学院初检 · 已知</small></div><div class="roots">'+elements.map((t,i)=>'<button aria-pressed="'+(i===el)+'" onclick="root('+i+')">'+orb(i)+t+'</button>').join('')+'</div><div class="paper"><div class="row"><h2>'+elements[el]+'行</h2><small>功法适配</small></div><p>'+traits[el]+'</p>'+list.map(i=>'<div class="row"><b>'+books[i][0]+'</b><small>'+(i===major?'主修':i===minor?'辅修':i===3?'残篇未补':'已习得')+'</small>'+button('查阅 ›','selectBook('+i+')')+'</div>').join('')+'</div><div class="explain"><h3>相关招式</h3><div class="actions">'+match.map(i=>button(skills[i][0]+' · '+skills[i][1],'linkSkill('+i+')')).join('')+'</div></div>'+msg('五行齐备仅表示具备对应灵根，招式仍需单独修习。')}
+function category(i){linkSkill([0,6,8][i])}
+function assign(i){if(page!==2||kind!==0)return
+let j=bar.indexOf(skill),was=bar[i];if(j>=0)bar[j]=was;bar[i]=skill
+draw(skills[skill][0]+'已配置到 '+keys[i]+(j>=0&&i!==j?'，'+skills[was][0]+'移至 '+keys[j]:'')+'。')}
+function tactics(){let [n,t,e,c,d,p,desc]=skills[skill]
+return choices(['主动招式','被动能力','神通'],kind,'category')+'<div class="skillList">'+skills.map(([name,type,j],i)=>type===t?'<button aria-pressed="'+(i===skill)+'" onclick="linkSkill('+i+')">'+orb(j)+name+'</button>':'').join('')+'</div><div class="paper"><div class="row"><h2>'+n+'</h2><small>'+elements[e]+'行 · '+t+'</small></div><p>'+desc+'</p>'+(kind===2?'<em>未习得 · 传承未获</em>':(kind?'': '<div class="row"><b>'+(skill===3?'体力':'灵力')+'消耗　'+c+'</b><small>冷却　'+d+' 秒</small></div>')+meter('单招熟练',p))+'</div><div class="row" style="margin-top:1.3cqw"><h3>战斗快捷栏</h3><small>消耗品 1、2 另行保留</small></div><div class="keys">'+bar.map((id,j)=>'<button '+(kind?'disabled':'')+' aria-pressed="'+(skill===id)+'" onclick="assign('+j+')"><kbd>'+keys[j]+'</kbd>'+orb(skills[id][2])+skills[id][0]+'</button>').join('')+'</div>'+msg(['选中招式，再点击目标键位。已在栏内的招式会交换位置。','被动能力按条件生效，不占用主动键位。','未习得的神通无法配置。'][kind])}
+function draw(s=''){memo=s;let a=document.activeElement,focus=$('section').contains(a)?[...$('section button')].indexOf(a):-1;$('section').innerHTML=[library,roots,tactics][page]();if(focus>=0)document.querySelectorAll('section button')[focus]?.focus({preventScroll:true})}
+function show(i){page=i;$('.hint').hidden=true;document.querySelectorAll('.tabs button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));draw()}
+$('nav').innerHTML=['总览','修炼','装备','技艺','关系','因果','生平'].map((t,i)=>'<a aria-label="'+t+'" title="'+t+'" href="'+(['人物簿-属性交互.html','#','人物簿-行囊交互.html'][i]||(i===4?'人物簿-关系交互.html':(i===5?'人物簿-因果交互.html':'人物簿-七页预览.html?page='+i)))+'"></a>').join('')
+$('nav a:nth-child(2)').onclick=e=>{e.preventDefault();show(0)}
+$('#level').innerHTML=meter('修为',46)+'<div class="row"><small>下一境界　凝元中期</small><small>突破条件　修为未满</small></div>'
+tabs.forEach((s,i)=>{let b=document.createElement('button');b.textContent=s;b.onclick=()=>show(i);$('.tabs').append(b)})
+document.onkeydown=e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.repeat)return;if(/^[1-3]$/.test(e.key))show(+e.key-1);if(e.key==='Escape')back();let k=keys.indexOf(e.key.toUpperCase());if(k>=0)assign(k)}
+if(params.has('print'))document.body.className='print'
+reset();if(params.get('view')==='roots')root(2);if(params.get('view')==='skills')linkSkill(4);if(params.get('view')==='locked')selectBook(3)
+</script></html>

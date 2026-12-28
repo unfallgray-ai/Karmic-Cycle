@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>因果轮回 · 天生所长</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#030e20;color:#fff0d6;font-family:KaiTi,STKaiti,serif;display:grid;min-height:100dvh;place-items:center}
+main{width:min(100vw,177.77dvh);aspect-ratio:16/9;position:relative;container-type:inline-size;font-size:1.26cqw;background:linear-gradient(0deg,#031126ed,transparent 23%),linear-gradient(90deg,transparent 36%,#031529d9 54%,#061830f7 72%,#041329fa),url('开启人生-天生所长-底图-v01.png') center/cover}
+button{color:inherit;cursor:pointer;background:none;border:none;font:inherit;padding:.35em .55em}
+button:hover,button:focus-visible{color:#ffe49f;text-shadow:0 0 .55em #ffbe57;outline:1px solid #edcf8e}
+section{position:absolute;right:4%;width:41%;top:4%;bottom:5%;display:flex;flex-direction:column;justify-content:space-between;text-align:center}
+small{letter-spacing:.16em;color:#edcb88;font-size:1.08cqw}
+header{position:relative;display:grid;place-items:center;height:5.6cqw;width:32cqw;margin:0 auto}
+header svg{position:absolute;width:100%;height:100%}
+h1{margin:0;font-size:3.3cqw;letter-spacing:.14em;padding-left:.14em;color:#ffe095;text-shadow:0 0 1.4cqw #ffb04166}
+h2{display:flex;align-items:center;justify-content:center;gap:1em;letter-spacing:.14em;font-size:1.35cqw;font-weight:400;color:#f1cf8c;margin:0}
+h2:before,h2:after{content:'';height:1px;flex:1;background:linear-gradient(90deg,transparent,#cfac6d)}
+h2:after{transform:rotate(180deg)}
+#fixed{display:grid;gap:1.4cqw;text-align:left}
+article{display:grid;align-items:center;grid-template-columns:6.6cqw auto;gap:1.1cqw}
+article svg{width:6.25cqw;filter:drop-shadow(0 0 .55cqw #eda73c3d)}
+h3{margin:0 0 .42cqw;font-size:1.68cqw;color:#ffdb89;letter-spacing:.12em;font-weight:400}
+p{margin:0;line-height:1.65}
+article p{font-size:1.19cqw;color:#e8e6de}
+aside{position:absolute;left:5%;bottom:5%;font-size:1.65cqw;line-height:1.9;text-shadow:0 2px 5px #000}
+footer{display:flex;justify-content:space-evenly;align-items:center}
+.pill{width:12cqw;border-radius:3em;border:1px solid #e7be79;outline:1px solid #ae8d56;outline-offset:3px;background:#102540;font-size:1.35cqw;padding:.46em}
+.gold,.gold:hover{background:linear-gradient(#fff1b8,#edb358);color:#492404;font-weight:bold;box-shadow:0 0 1.6cqw #feb95035}
+[hidden]{display:none!important}
+#panel{height:33cqw;display:flex;flex-direction:column;justify-content:space-between}
+#tabs,#tools,#filters{display:flex;justify-content:space-between;align-items:center}
+#tabs button{flex:1;font-size:1.35cqw}
+[aria-pressed=true]{background:linear-gradient(transparent,#c8964b55);color:#ffdf8c;box-shadow:0 1px #f3c679}
+#filters button,#tools button{font-size:1.06cqw}
+#list{height:20cqw;overflow:auto;display:grid;align-content:start;grid-template-columns:1fr 1fr;gap:.65cqw;scrollbar-color:#cfb078 #031324}
+#list button{border:1px solid #a88c5666;display:flex;align-items:center;padding:.65em .55em;text-align:left;min-height:4.3cqw;gap:.6cqw;background:#102842b3}
+#list button[aria-pressed=true]{border-color:#ffdb85;background:#61492877}
+#list em{font-size:1cqw;font-style:normal}
+#list b{margin-left:auto;font-weight:400}
+#tray{position:absolute;bottom:5%;left:3%;width:40%;background:linear-gradient(100deg,#041429fa,#06192cef);padding:1.45cqw 1.7cqw;border-block:1px solid #ba965d}
+#meter{display:flex;justify-content:space-between;align-items:center;color:#ffda8c;margin-bottom:1cqw}
+#meter b{font-size:1.8cqw}
+#chips{display:flex;gap:.6cqw;flex-wrap:wrap}
+#chips button{font-size:1.12cqw;border:1px solid #bea67480}
+#hint{font-size:1.08cqw;color:#f5d6a0;min-height:2.7em;line-height:1.4}
+dialog{width:39cqw;background:#06182ffb;border:1px solid #ebc57d;border-radius:.6em;text-align:center;color:#ffe6b6;padding:2.3cqw}
+dialog::backdrop{background:#010919a8}
+dialog p{margin:1.5em auto;white-space:pre-line}
+dialog button{margin:0 .6em}
+#history{max-height:28cqw;overflow:auto;margin:1em 0}
+#history button{display:block;width:95%;text-align:left;font-size:1.12cqw}
+</style>
+<main>
+<aside><small id="person"></small><br>有些本领，早在山里就学会了。</aside>
+<div id="tray" hidden><div id="meter"></div><div id="chips"></div></div>
+<section>
+<small>开启人生　·　柒</small><header><svg viewBox="0 0 560 100" fill="none" stroke="#d8b470"><path d="M0 54h118m324 0h118M142 45Q280 -33 418 45M142 66Q280 124 418 66" opacity=".6"/><path fill="#ffe2a1" d="M88 45l3 7 9 2-9 2-3 7-3-7-9-2 9-2zM472 45l3 7 9 2-9 2-3 7-3-7-9-2 9-2z"/><circle cx="280" cy="6" r="6" fill="#f7d693"/><circle cx="255" cy="8" r="3"/><circle cx="305" cy="8" r="3"/><g transform="translate(280 92) rotate(45)" stroke="#ff5638" stroke-width="2.4"><rect x="-15" y="-5" width="30" height="10" rx="5"/><rect x="-5" y="-15" width="10" height="30" rx="5"/></g></svg><h1>天生所长</h1></header>
+<h2 id="heading">已显现天赋</h2><div id="fixed"></div>
+<small id="free">四项天赋已随身显现，不占自选名额与点数</small>
+<div id="panel" hidden>
+<div id="tabs"></div><div id="filters"></div><div id="list"></div>
+<div id="tools"></div><div id="hint" role="status"></div></div>
+<footer><button class="pill" id="back">上一步</button><button class="pill gold" id="next">自选天赋　›</button></footer>
+</section>
+<dialog id="dlg"><h2 id="title"></h2><p id="text"></p><div id="history"></div><button id="cancel" class="pill">返回</button><button class="pill gold" id="ok">确认选择</button></dialog>
+</main>
+<script>
+const {traits,flaws,plans,fixed}={"traits":[{"n":"耐寒","c":1,"cat":"肉身"},{"n":"耐热","c":1,"cat":"肉身"},{"n":"水性良好","c":2,"cat":"肉身"},{"n":"饥寒耐受","c":2,"cat":"肉身"},{"n":"气息绵长","c":4,"cat":"肉身"},{"n":"百毒初抗","c":7,"cat":"肉身"},{"n":"胆气过人","c":1,"cat":"战斗"},{"n":"临危不乱","c":2,"cat":"战斗"},{"n":"进退有度","c":2,"cat":"战斗"},{"n":"战斗直觉","c":4,"cat":"战斗"},{"n":"兵器亲和","c":4,"cat":"战斗"},{"n":"剑道直觉","c":7,"cat":"战斗"},{"n":"静心","c":1,"cat":"修炼"},{"n":"善于调息","c":2,"cat":"修炼"},{"n":"入定迅速","c":2,"cat":"修炼"},{"n":"灵气敏感","c":4,"cat":"修炼"},{"n":"运气自如","c":4,"cat":"修炼"},{"n":"灵觉通明","c":7,"cat":"修炼"},{"n":"好记性","c":1,"cat":"学习"},{"n":"专心致志","c":2,"cat":"学习"},{"n":"善于总结","c":2,"cat":"学习"},{"n":"举一反三","c":4,"cat":"学习"},{"n":"博闻强识","c":4,"cat":"学习"},{"n":"一心多用","c":7,"cat":"学习"},{"n":"手脚麻利","c":1,"cat":"技艺"},{"n":"心灵手巧","c":2,"cat":"技艺"},{"n":"草木亲和","c":2,"cat":"技艺"},{"n":"丹火感知","c":4,"cat":"技艺"},{"n":"材料洞察","c":4,"cat":"技艺"},{"n":"匠心独具","c":7,"cat":"技艺"},{"n":"方向感","c":1,"cat":"探索"},{"n":"善于观察","c":2,"cat":"探索"},{"n":"耳聪目明","c":2,"cat":"探索"},{"n":"细致入微","c":4,"cat":"探索"},{"n":"寻踪辨迹","c":4,"cat":"探索"},{"n":"灵物感应","c":7,"cat":"探索"},{"n":"和颜悦色","c":1,"cat":"社交"},{"n":"平易近人","c":2,"cat":"社交"},{"n":"善解人意","c":2,"cat":"社交"},{"n":"察言观色","c":4,"cat":"社交"},{"n":"识货慧眼","c":4,"cat":"社交"},{"n":"知人善任","c":7,"cat":"社交"},{"n":"吃苦耐劳","c":1,"cat":"心性"},{"n":"沉着冷静","c":2,"cat":"心性"},{"n":"坚韧不拔","c":2,"cat":"心性"},{"n":"心无旁骛","c":4,"cat":"心性"},{"n":"宠辱不惊","c":4,"cat":"心性"},{"n":"守心如一","c":7,"cat":"心性"}],"flaws":[{"n":"不善水性","c":-1,"e":"涉深水容易耗力","r":"浅水练习、学习泅渡","cat":"缺陷"},{"n":"畏寒","c":-1,"e":"严寒环境适应慢","r":"御寒装备与长期适应","cat":"缺陷"},{"n":"畏热","c":-1,"e":"酷暑中耐受较差","r":"调整行程与耐热训练","cat":"缺陷"},{"n":"方向感较差","c":-1,"e":"陌生地形容易迷路","r":"地图、路标、辨向训练","cat":"缺陷"},{"n":"睡眠较浅","c":-1,"e":"嘈杂处休息易受打扰","r":"改善营地与作息","cat":"缺陷"},{"n":"不善辞令","c":-1,"e":"临场交涉较吃力","r":"长期交往与学习表达","cat":"缺陷"},{"n":"容易分心","c":-2,"e":"受扰时专注容易中断","r":"静心训练、减少干扰","cat":"缺陷"},{"n":"对疼痛敏感","c":-2,"e":"受伤后更难维持动作","r":"伤情处理与适应训练","cat":"缺陷"},{"n":"灵气适应较慢","c":-2,"e":"初学行气时需要更多适应","r":"循序调息，保持固定资质","cat":"缺陷"},{"n":"药性敏感","c":-2,"e":"更容易受药性刺激","r":"辨药、调整用药方式","cat":"缺陷"},{"n":"畏高","c":-2,"e":"临崖时行动受限","r":"在安全环境渐进适应","cat":"缺陷"},{"n":"神魂易疲","c":-3,"e":"持续用神时更快疲惫","r":"养神、分段运用神识","cat":"缺陷"}],"plans":{"强健筋骨":["气息绵长","饥寒耐受","坚韧不拔","水性良好"],"身轻如燕":["战斗直觉","进退有度","临危不乱","善于观察"],"剑道之志":["剑道直觉","专心致志","胆气过人"],"潜心问道":["灵气敏感","运气自如","善于调息"],"博学多识":["举一反三","博闻强识","善于总结"],"丹药之道":["丹火感知","草木亲和","细致入微"],"匠心独具":["匠心独具","心灵手巧","手脚麻利"],"山野寻踪":["寻踪辨迹","细致入微","耳聪目明"],"广结善缘":["察言观色","平易近人","善解人意","沉着冷静"],"经商谋生":["识货慧眼","察言观色","平易近人"],"坚守本心":["守心如一","坚韧不拔","吃苦耐劳"]},"fixed":[["天生神力","自幼便拥有远超同龄人的力气，寻常人难以搬动的重物，在你手中往往轻松许多。"],["筋骨强健","多年的山林生活与日常锻炼，让你的身体比大多数同龄人更加强健。"],["山林之子","山林对你而言并不陌生，你熟悉林中的道路、水源，以及许多野兽留下的痕迹。"],["野性直觉","有时候，即使尚未看见危险，你也会本能地察觉周围有些不对。"]]}
+const $=id=>document.getElementById(id),params=new URLSearchParams(location.search),person=(params.get('name')||'沈长安').slice(0,6)
+const prefs=['primary','secondary'].map(k=>Object.hasOwn(plans,params.get(k))?params.get(k):'')
+const icons=[
+'M26 52L31 40 41 30 51 34 48 42 40 39 39 50Q50 43 59 49L64 40 72 44 73 62Q50 74 26 62ZM39 50 34 56M56 32L62 24M64 34L71 30',
+'M50 23Q58 32 71 34V48Q70 65 50 76Q30 65 29 48V34Q42 32 50 23ZM50 35 60 49 50 64 40 49ZM50 35V64',
+'M24 64L45 31 60 54 66 45 78 64ZM36 45L44 49 50 42M60 54L53 64M60 31a5 5 0 1 0 .1 0M34 71H66',
+'M20 50Q50 17 80 50Q50 83 20 50ZM37 50a13 13 0 1 0 26 0a13 13 0 1 0 -26 0M50 42L54 50 50 58 46 50ZM50 22V29M50 71V78M31 28L35 33M69 28L65 33']
+$('fixed').innerHTML=fixed.map(([n,t],i)=>'<article><svg viewBox="0 0 100 100" fill="none" stroke="#e7bf71"><circle cx="50" cy="50" r="44" fill="#122944"/><circle cx="50" cy="50" r="39" stroke-dasharray="1 4"/><path d="M50 0L55 6 50 12 45 6ZM50 88L55 94 50 100 45 94Z" fill="#ffe6a9"/><path stroke="#ffe098" stroke-linejoin="round" stroke-width="2.3" d="'+icons[i]+'"/></svg><div><h3>'+n+'</h3><p>'+t+'</p></div></article>').join('')
+$('person').textContent=person+'　·　十六岁'
+const cats=[...new Set(traits.map(t=>t.cat))]
+const conflict={'不善水性':['水性良好'],'畏寒':['耐寒','饥寒耐受'],'畏热':['耐热'],'方向感较差':['方向感'],'容易分心':['专心致志','心无旁骛']}
+let selected=[],records=[],custom=false,tab=prefs.some(Boolean)?0:1,cat=0,hidden=params.get('hidden')==='1'
+const sum=a=>a.reduce((v,t)=>v+t.c,0)
+const positive=a=>a.filter(t=>t.c>0),negative=a=>a.filter(t=>t.c<0)
+const budget=a=>10+Math.min(4,-sum(negative(a)))
+const left=a=>budget(a)-sum(positive(a))
+function error(a){
+ if(new Set(a).size!==a.length)return '已选此项'
+ if(negative(a).length>2)return '最多选择两项缺陷'
+ if(positive(a).length>4)return '最多选择四项自选天赋'
+ if(a.filter(t=>t.c===7).length>1)return '极品天赋最多一项'
+ for(const f of negative(a))for(const t of positive(a))if(conflict[f.n]?.includes(t.n))return f.n+'与'+t.n+'互相抵消，请先移除一项'
+ if(left(a)<0)return '还差 '+(-left(a))+' 点，请先移除部分自选天赋'
+ return ''
+}
+function modal(title,text,cb){
+ $('history').replaceChildren();$('title').textContent=title;$('text').textContent=text
+ $('ok').hidden=!cb;$('ok').onclick=()=>{$('dlg').close();cb?.()};$('dlg').showModal()
+}
+$('cancel').onclick=()=>$('dlg').close()
+function toggle(t){
+ const adding=!selected.includes(t)
+ const a=adding?[...selected,t]:selected.filter(x=>x!==t)
+ if(error(a))return $('hint').textContent=error(a)
+ const apply=()=>{selected=a;render()}
+ if(adding&&t.c<0)modal(t.n+'　补 '+(budget(a)-budget(selected))+' 点',t.e+'。\n可通过'+t.r+'改善。\n缺陷合计最多补 4 点，是否接受？',apply)
+ else apply()
+}
+const rec=[...new Set(prefs.flatMap(k=>plans[k]||[]))].map(n=>traits.find(t=>t.n===n))
+function weight(t){return plans[prefs[0]]?.includes(t.n)?4:plans[prefs[1]]?.includes(t.n)?2:1}
+function generate(mode){
+ const a=mode===2?[...selected]:negative(selected)
+ while(positive(a).length<4){
+ const pool=traits.filter(t=>!error([...a,t]))
+ if(!pool.length)break
+ const weighted=pool.flatMap(t=>Array(mode===0?1:weight(t)).fill(t))
+ a.push(weighted[Math.floor(Math.random()*weighted.length)])
+ }
+ if(mode===2&&a.length===selected.length)return $('hint').textContent='当前组合没有可补充的天赋'
+ selected=a;records.unshift([...a]);records.length=Math.min(records.length,20);render()
+}
+function button(parent,label,action,active){
+ const b=document.createElement('button');b.textContent=label;b.onclick=action
+ if(active!==undefined)b.setAttribute('aria-pressed',active)
+ $(parent).append(b);return b
+}
+function historyView(){
+ modal('最近生成','仅保留最近 20 次随机结果，点选可恢复。')
+ records.forEach((a,i)=>button('history',(i+1)+'　'+a.map(t=>t.n).join(' · '),()=>{
+ $('dlg').close();selected=a.slice();render()
+ }))
+ if(!records.length)$('text').textContent='尚无随机记录'
+}
+function render(){
+ for(const id of ['tabs','filters','list','tools','chips'])$(id).replaceChildren()
+ if(hidden){
+ $('meter').textContent='沉浸式创建　·　随机自选天赋暂时隐藏'
+ $('chips').textContent='固定天赋仍然保留。'
+ $('hint').textContent='恢复显示后可以逐项调整天赋和缺陷。'
+ $('list').innerHTML='<p style="grid-column:1/-1;margin-top:6cqw">不问天资，不择长短，随缘入世。</p>'
+ button('tools','重新随机',()=>generate(0));button('tools','恢复显示',()=>{hidden=false;render()})
+ return
+ }
+ $('meter').innerHTML='<span>剩余　<b>'+left(selected)+'</b> / '+budget(selected)+' 点</span><span>自选 '+positive(selected).length+' / 4　缺陷 '+negative(selected).length+' / 2</span>'
+ if(!selected.length)$('chips').textContent='尚未选择，可自由搭配或随机生成。'
+ selected.forEach(t=>button('chips',t.n+' ×',()=>toggle(t)))
+ ;['倾向推荐','自选天赋','可选缺陷'].forEach((n,i)=>button('tabs',n,()=>{tab=i;$('list').scrollTop=0;render()},tab===i))
+ if(tab===1)cats.forEach((n,i)=>button('filters',n,()=>{cat=i;render()},cat===i))
+ else $('filters').textContent=tab===2?'自愿选择，最多两项，合计补点不超过 4 点':prefs.filter(Boolean).join('　·　')||'未指定倾向，可完全随机或自行选择'
+ const pool=tab===2?flaws:tab===1?traits.filter(t=>t.cat===cats[cat]):rec
+ for(const t of pool){
+ const b=button('list','',()=>toggle(t),selected.includes(t))
+ const [grade,color]=({1:['凡品','#fff'],2:['良品','#92e5b3'],4:['上品','#91ceff'],7:['极品','#d9afff']})[t.c]||['缺陷','#ffac8e']
+ b.innerHTML='<em style="color:'+color+'">'+grade+'</em>'+t.n+'<b>'+(selected.includes(t)?'✓ ':'')+(t.c<0?'+'+(-t.c):t.c)+' </b>'
+ b.title=t.e||t.cat+' · '+t.c+' 点'
+ }
+ if(!pool.length)button('list','前往自选',()=>{tab=1;render()})
+ button('tools','完全随机',()=>generate(0))
+ if(rec.length)button('tools','倾向随机',()=>generate(1))
+ button('tools','随机补全',()=>generate(2))
+ button('tools','历史',historyView)
+ button('tools','清空',()=>{selected=[];render()})
+ $('hint').textContent=tab===2?'点选查看影响，确认后生效。随机生成只会保留已确认的缺陷。':'极品限一项。随机补全保留已选项，重新随机替换正面天赋。'
+}
+function changePage(v){
+ custom=v
+ for(const id of ['fixed','free'])$(id).hidden=v
+ document.querySelector('aside').hidden=v
+ $('tray').hidden=$('panel').hidden=!v
+ $('heading').textContent=v?'天赋与缺陷':'已显现天赋'
+ $('back').textContent=v?'已显现天赋':'上一步'
+ $('next').textContent=v?'下一步　›':'自选天赋　›'
+ if(v){if(hidden&&!selected.length)generate(0);else render()}
+}
+$('back').onclick=()=>{if(custom)changePage(false);else if(params.has('from')&&history.length>1)history.back();else location.href='开启人生-人生所向.html'}
+$('next').onclick=()=>{
+ if(!custom)return changePage(true)
+ const q=new URLSearchParams({from:'talents',name:person,primary:params.get('primary')||'',secondary:prefs[1],hidden:hidden?'1':'0'})
+ if(!hidden)q.set('talents',selected.map(t=>t.n).join('、'))
+ location.href='开启人生-岁月成形.html?'+q
+}
+</script></html>
+
+

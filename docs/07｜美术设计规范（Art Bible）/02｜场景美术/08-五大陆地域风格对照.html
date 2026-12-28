@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>命运 · 五大陆地域风格对照</title>
+<style>
+*{box-sizing:border-box}body{background:#142321;color:#f5edda;max-width:2080px;margin:auto;padding:24px 3vw 42px;font:16px/1.6 system-ui}header,nav,aside,figcaption,section{display:flex;align-items:center;flex-wrap:wrap;gap:12px}header,figcaption{justify-content:space-between}header{border-bottom:1px solid #50615a;padding-bottom:18px}h1,h2,h3,p,figure{margin:0}h1,h2,h3{font-family:SimSun,serif}h1{font-size:32px;letter-spacing:4px}header small,b,a{color:#ebc888}a{font-size:14px}p,small{color:#c1cdc4}nav{margin:18px 0}button,select{font:inherit;background:#203731;border:1px solid #5b7269;color:inherit;padding:6px 14px;cursor:pointer;border-radius:5px}button[aria-pressed=true]{background:#f0d5a5;color:#182c27}input{accent-color:#b89252}label{cursor:pointer}aside{margin-bottom:18px}main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}figure{background:#1e312e;padding-bottom:14px}article{overflow:hidden;aspect-ratio:3/2}img{display:block;width:100%;transform:scale(var(--zoom,1));transform-origin:var(--point,center)}figcaption{padding:14px 18px 5px}h2{font-size:22px}figure p{padding:3px 18px;font-size:15px}footer{margin-top:22px;font-size:14px;color:#aabbb3}main.pair{grid-template-columns:repeat(2,minmax(0,1fr))}.gray img{filter:grayscale(100%)}section{align-content:center;background:#192c28;padding:25px}section h3{font-size:22px}section p{font-size:15px}main.pair section,[hidden]{display:none}span{display:inline-block;width:26px;height:12px;margin-right:3px}summary{cursor:pointer;color:#e1c392}details{padding:4px 18px 0;font-size:14px}details p{padding:4px 0}@media(max-width:1250px){main{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:740px){body{padding:16px}main,main.pair{grid-template-columns:1fr}h1{font-size:25px}nav{gap:7px}button,select{font-size:14px;padding:6px 8px}}
+</style>
+<header><div><small>因果轮回　／　命运　　美术研究 04</small><h1>五大陆地域风格</h1></div><div><button id="all" aria-pressed="true">五图总览</button> <button id="pair" aria-pressed="false">两图并排</button></div></header>
+<nav><button aria-pressed="true">全景</button><button>旅人与道路</button><button>远处地标</button><button>左侧环境</button><button>右侧环境</button><label><input type="checkbox" id="gray"> 灰度查看</label></nav>
+<aside hidden><label>左图 <select id="left"></select></label><label>右图 <select id="right"></select></label><button id="swap">交换左右</button></aside>
+<main></main>
+<footer>地域美术已选定 E 方案。五大陆共享东方修仙世界观，各地风貌随气候、五行、种族、资源与历史变化。画名、配色、服装和建筑为样张提案。青衣旅人仅作对照，五景机位与人物比例略有差异。</footer>
+<script>
+const scenes=[["东大陆-雾谷药渡","木","385d47 89a18b d7dbcc 555e62 ab7542","晨雾里，石桥把药铺、河埠和药圃连成一条街。","轻布交领、竹篓与收起的油纸伞适应潮湿河谷。采药人把山货带到渡口，修行资源进入寻常市集。"],["中心大陆-百门坊市","土","a47b46 e6cd9e 924a32 484039 91b19a","层叠台地托起宗门坊市，商旅沿环形广场分流。","用衣摆纹样、佩剑与成组着色区分宗门。环市悬玉是本轮地标构想，具体用途待定。"],["南大陆-潮港群帆","火","0c6073 37babb e9844a e6bd73 587139","强光照亮浅海，木栈桥把岸上的集市延伸到船边。","短褂、绑腿与斗笠适合装卸和涉水。人族与妖族同市，采珠和交易表现当地丰富的水属性资源。"],["西大陆-落日古渠","金","b56f43 e7b376 80554c 4c7064 326b71","绿洲依地下水渠而建，斜阳把商队的影子投向半埋的青铜遗构。","围巾遮沙，长衣防晒。古渠与青铜仪器采用相近纹样，暗示当地人仍在利用前代留下的设施。"],["北大陆-冰谷行灯","水","263447 637d9d b5c8df 428199 e8ab55","极夜里，车辙与灯火引路，短桥跨过冰隙，通往峡口。","居民以厚袄、毛边风帽和雪橇应对严寒。冰壁微光保留悬念，远处石门仅作古道地标。"]];
+const el=id=>document.getElementById(id),main=document.querySelector('main'),bar=document.querySelector('aside'),buttons=document.querySelectorAll('nav button');
+for(const s of [el('left'),el('right')]){
+ scenes.forEach(([name],i)=>s.add(new Option(name.replace('-',' · '),i)));
+ s.onchange=render;
+}
+el('left').value=0;el('right').value=2;
+function card(i){
+ const [name,elem,colors,scene,detail]=scenes[i],file='08-'+name+'-v01.png',parts=name.split('-');
+ return '<figure><article><img src="'+file+'" alt="'+parts.join(' ')+'"></article><figcaption><h2>'+parts[0]+' · '+elem+'</h2><a target="_blank" href="'+file+'">原图 ↗</a></figcaption><p>'+colors.split(' ').map(c=>'<span title="#'+c+'" style="background:#'+c+'"></span>').join('')+'　<b>'+parts[1]+'</b></p><p>'+scene+'</p><details><summary>衣着与修行</summary><p>'+detail+'</p></details></figure>'
+}
+function render(){
+ const ids=bar.hidden?[0,1,2,3,4]:[+el('left').value,+el('right').value];
+ main.innerHTML=ids.map(card).join('')+'<section><h3>先辨地形，再看五行</h3><p>东、南都有水。东看桥把两岸连成街，南看码头如何伸向海面。</p><p>中、西都有土石。中心大陆保留完整的建筑秩序，西大陆让风沙掩埋一部分古代结构。</p><p>北方看灯火之间的距离。路灯集中在桥头和避风处，让雪地里的归路依然可辨。</p></section>'
+}
+function mode(pair){bar.hidden=!pair;main.classList.toggle('pair',pair);el('all').setAttribute('aria-pressed',!pair);el('pair').setAttribute('aria-pressed',pair);render()}
+el('all').onclick=()=>mode(false);el('pair').onclick=()=>mode(true);
+el('swap').onclick=()=>{const v=el('left').value;el('left').value=el('right').value;el('right').value=v;render()};
+el('gray').onchange=e=>document.body.classList.toggle('gray',e.target.checked);
+buttons.forEach((b,i)=>b.onclick=()=>{buttons.forEach(x=>x.setAttribute('aria-pressed',b===x));main.style.setProperty('--zoom',[1,2.7,2,2,2][i]);main.style.setProperty('--point',['center','53% 88%','50% 0%','0% 50%','100% 50%'][i])});render()
+</script></html>

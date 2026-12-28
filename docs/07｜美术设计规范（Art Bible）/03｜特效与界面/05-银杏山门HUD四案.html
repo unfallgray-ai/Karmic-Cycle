@@ -1,0 +1,54 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>银杏山门 · 四案界面对照</title>
+<style>
+*{box-sizing:border-box}body{background:#101c20;color:#f4ead3;margin:0;font:15px/1.5 "Microsoft YaHei",sans-serif}article{margin:auto;width:min(96vw,calc((100dvh - 130px)*16/9));min-width:min(96vw,850px)}
+nav,footer{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:12px 0;justify-content:center}button{color:inherit;background:none;font:inherit;border:1px solid #58736c;padding:6px 12px;cursor:pointer;border-radius:4px}nav button[aria-pressed=true]{background:#f2dab0;color:#173032}footer{color:#c7d6d2}main{width:100%;aspect-ratio:16/9;position:relative;container-type:inline-size;background:url('../01｜角色美术/03-镜距-140.png') center/cover;overflow:hidden}#ui{font:1.15cqw/1.4 "Microsoft YaHei";--p:#13252be8;--gold:#f0cd8d;--line:#c7a670;--fg:#fff6dd;--sub:#d8e3db;--red:#d76b57;--jade:#74cbbc;color:var(--fg)}
+.panel{position:absolute;background:var(--p);padding:.95cqw 1.25cqw;border:1px solid var(--line);box-shadow:0 .18cqw .8cqw #09101455}
+.stats{left:1.7%;top:3%;width:21cqw}.place{right:1.7%;top:3%;display:flex;align-items:center;gap:.9cqw}.row,.meter,.actions,.quest button{display:flex;align-items:center;justify-content:space-between;gap:.7cqw}
+b{font:bold 1.45cqw/1.3 SimSun,serif;letter-spacing:.09em}small,.meter{font-size:1cqw;color:var(--sub)}em{color:var(--gold);font-style:normal}svg{display:block}
+.meter{margin-top:.45cqw;font-variant-numeric:tabular-nums;gap:.5cqw}.bar{flex:1;background:#9c988b55;height:.43cqw;overflow:hidden}.bar i{display:block;height:100%;width:86%;background:var(--red)}.sp i{width:64%;background:var(--jade)}.meter span{width:5.25cqw;white-space:nowrap;text-align:right}
+.quest{bottom:3%;right:1.7%;width:17.8cqw}.quest button{border:none;padding:0;width:100%;color:var(--gold)}.quest div{margin-top:.45cqw;font-size:1.1cqw}
+.actions{left:1.7%;bottom:3%;gap:1cqw;padding:.75cqw 1cqw}.actions button{display:grid;justify-items:center;position:relative;gap:.32cqw;font-size:1cqw;padding:0;border:none;min-width:3.2cqw}.actions svg{width:2.65cqw;height:2.65cqw;color:var(--gold);stroke:currentColor;stroke-width:1.45;stroke-linejoin:round;stroke-linecap:round;fill:none}.actions button:hover svg{transform:translateY(-8%)}kbd{position:absolute;font:600 .75cqw Arial;left:-.15cqw;top:-.2cqw;color:var(--fg);background:var(--p);border:1px solid var(--line);padding:.08cqw .23cqw;border-radius:15%}
+.map{bottom:17%;right:1.7%;width:9.6cqw;height:9.6cqw;padding:.32cqw;border-radius:50%;background:var(--p)}.map svg{width:100%;height:100%;border-radius:inherit}.map.big{width:23cqw;height:23cqw}
+#tip{position:absolute;bottom:5%;left:50%;transform:translateX(-50%);padding:.65cqw 1.4cqw;background:var(--p);border-bottom:2px solid var(--line)}
+.A .panel:not(.map){border:none;box-shadow:none;padding:.6cqw;background:linear-gradient(90deg,#0d1b20c9,#10202888 80%,transparent);text-shadow:0 1px 3px #000}
+.A .stats{width:18cqw}.A .map{width:7cqw;height:7cqw}.A .actions{gap:.5cqw}.A .actions svg{width:2cqw;height:2cqw}.A .place,.A .quest{background:linear-gradient(270deg,#0d1b20dc,#102028a3 85%,transparent)!important;padding-left:2cqw!important}.A .actions,.A .stats{padding-right:2cqw!important}
+#ui.B{--p:#f6e6c6;--fg:#302923;--sub:#4b4135;--gold:#893a2c;--line:#88663f;--jade:#367367;--red:#ac4231;font-family:KaiTi,SimSun,serif;font-weight:600}
+.B .panel{background:radial-gradient(ellipse at 40% 20%,#fff5df,#e5caa0);border:.28cqw double #745230;outline:1px solid #f5dfb5;outline-offset:.1cqw}.B .panel:not(.map):before,.B .panel:not(.map):after{content:"";position:absolute;width:.65cqw;height:.65cqw;border:.13cqw solid #854934;top:.2cqw;left:.2cqw}.B .panel:not(.map):after{inset:auto .2cqw .2cqw auto}.B .stats b:after{content:"印";background:#a03f31;color:#fff1cf;font:1cqw KaiTi;margin-left:.5cqw;padding:.12cqw}.B .stats{width:23cqw}.B .quest{width:20cqw}.B .actions button{min-width:3.8cqw}.B .bar{height:.6cqw}
+#ui.C{--p:#132333da;--fg:white;--gold:#9aedff;--line:#c6edff44;--sub:#e1eaf0;--jade:#5cd6ed;--red:#ff7880}.C .panel{border-radius:.95cqw;backdrop-filter:blur(12px)}.C b{font:600 1.28cqw "Microsoft YaHei";letter-spacing:0}.C .actions{gap:.5cqw}.C .actions button{background:#a7deff18;padding:.4cqw;border-radius:.55cqw;min-width:3.9cqw}.C .bar{border-radius:1cqw}
+#ui.D{--p:#102c2ce8;--line:#d1b177a6}.D .panel:not(.map){background:linear-gradient(112deg,#0c282af7,#204342eb);border-radius:.1cqw 1.1cqw .1cqw 1.1cqw;border-top:2px solid #e1c18b}.D .stats b:before,.D .quest b:before{content:"◆";color:#e07b59;font-size:.85cqw;margin-right:.48cqw}.D .bar{clip-path:polygon(0 0,100% 0,97% 100%,0 100%)}.D .actions svg{border:1px solid var(--line);border-radius:50%;padding:.25cqw}.D .map{outline:1px solid #f6ca81;outline-offset:.18cqw}
+.map.big{width:22cqw!important;height:22cqw!important}.print article{width:100%;min-width:0}.print nav,.print footer{display:none}[hidden]{display:none!important}
+</style>
+<article><nav></nav><main><div id="ui">
+<section class="stats panel"><div class="row"><b>沈青川</b><em>聚气 · 后期</em></div><div class="meter">气血<div class="bar"><i></i></div><span>860 / 1000</span></div><div class="meter sp">灵力<div class="bar"><i></i></div><span>320 / 500</span></div></section>
+<section class="place panel"><b>银杏山门</b><small>秋 · 辰时</small><em>☀ 晴</em></section>
+<button class="map panel" aria-label="切换地图大小"><svg viewBox="0 0 160 160">
+<rect width="160" height="160" fill="#455b4a"/><path fill="#346565" d="M90 160Q94 99 133 90L160 65V160"/><g stroke="#b9af8b" fill="#9a927b" stroke-width="7"><path d="M-2 19L80 80 145 19M0 131L80 80 123 129" fill="none"/><path d="M25 80L80 47 135 80 80 113Z"/></g>
+<ellipse cx="80" cy="80" rx="28" ry="16" fill="none" stroke="#e2c586" stroke-width="2"/>
+<g stroke="#402f27" stroke-width="2" fill="#904632"><path d="M84 45L101 32 136 51 119 64Z M20 112L41 102 72 119 53 131Z M16 55L34 41 52 52 35 65Z"/></g>
+<g fill="#dbab53"><circle cx="36" cy="34" r="11"/><circle cx="22" cy="56" r="9"/><circle cx="55" cy="29" r="9"/></g>
+<path d="M80 80L112 49" stroke="white" stroke-width="2" stroke-dasharray="3 4"/><path d="M112 39L121 49 112 59 103 49Z" fill="#ffdc77" stroke="#693b20" stroke-width="2"/><path d="M88 70L84 89 79 82 71 80Z" fill="#fff" stroke="#163a3b" stroke-width="2"/>
+<text x="80" y="18" text-anchor="middle" font-size="14" fill="white">北</text></svg></button>
+<section class="quest panel"><button id="task"><b>初入山门</b><span>−</span></button><div>前往山门，拜见执事</div></section>
+<section class="actions panel"></section><div id="tip" hidden></div></div></main>
+<footer><button id="hide">隐藏界面 H</button><button id="mini">小地图 M</button><button id="fold">任务 T</button><span>按 A–D 切换　·　点击图标预览　·　人物与任务均为示例</span></footer></article><script>
+const $=s=>document.querySelector(s),ui=$('#ui'),map=$('.map'),params=new URLSearchParams(location.search)
+const names=['A 极简沉浸','B 传统国风','C 现代轻量','D 国风融合']
+function set(s){ui.className=s;ui.hidden=false;$('#hide').textContent='隐藏界面 H';document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.textContent[0]===s))}
+names.forEach(n=>{let b=document.createElement('button');b.textContent=n;b.onclick=()=>set(n[0]);$('nav').append(b)})
+const actions=[
+['Q','神识','M4 24Q24 0 44 24Q24 48 4 24Z M31 24A7 7 0 1 1 17 24A7 7 0 1 1 31 24 M24 4V9 M24 39V44','神识 · 感知附近的气息'],
+['E','交互','M9 9H39Q43 9 43 14V30Q43 35 38 35H23L13 42V35H9Q5 35 5 30V14Q5 9 9 9Z M14 19H34 M14 26H27','交互 · 靠近弟子交谈'],
+['P','人物','M31 15A7 7 0 1 1 17 15A7 7 0 0 1 31 15 M7 41Q9 25 24 25Q39 25 41 41Z M16 27L28 41 M32 27L24 36','沈青川 · 聚气后期'],
+['I','行囊','M17 7L20 15Q5 27 10 37Q24 46 38 37Q43 27 28 15L31 7Z M16 15H32 M24 23L30 29 24 35 18 29Z','行囊 · 随身物品'],
+['1','御剑','M13 31L33 8 42 5 39 14 17 35Z M7 25L23 41 M7 41L15 33 M25 21L36 11','御剑 · 快捷栏示例'],
+['2','回春','M17 6H31V12H17Z M20 12V17C0 34 14 42 24 42S48 34 28 17V12 M12 28H36 M24 24V35 M19 29H29','回春丹 · 余 3 枚']]
+let timer
+for(const [key,name,path,msg] of actions){let b=document.createElement('button');b.innerHTML='<kbd>'+key+'</kbd><svg viewBox="0 0 48 48"><path d="'+path+'"/></svg>'+name;b.onclick=()=>{clearTimeout(timer);$('#tip').textContent=msg;$('#tip').hidden=false;timer=setTimeout(()=>$('#tip').hidden=true,1800)};$('.actions').append(b)}
+$('#hide').onclick=()=>{ui.hidden=!ui.hidden;$('#hide').textContent=ui.hidden?'显示界面 H':'隐藏界面 H'}
+$('#mini').onclick=()=>map.hidden=!map.hidden;map.onclick=()=>map.classList.toggle('big')
+$('#fold').onclick=$('#task').onclick=()=>{let x=$('.quest div');x.hidden=!x.hidden;$('#task span').textContent=x.hidden?'＋':'−'}
+document.onkeydown=e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;let k=e.key.toUpperCase();if(/^[ABCD]$/.test(k))set(k);else if(['H','M','T'].includes(k))$({H:'#hide',M:'#mini',T:'#fold'}[k]).click();else if(!ui.hidden)actions.forEach(([v],i)=>{if(k===v)$('.actions').children[i].click()})}
+if(params.has('print'))document.body.className='print'
+set(params.get('style')||'D')
+</script></html>

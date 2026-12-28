@@ -1,0 +1,56 @@
+内置 imagegen · 生活场景
+Edit IMAGE 1 into a beautiful finished 16:9 landscape in-game screenshot of a living Chinese xianxia sect. KEEP the original exact fixed 35-degree overhead isometric camera, the same entire courtyard framing with autumn ginkgo canopy, carved stone bench, lantern, terracotta gate stairs, pond, golden ginkgo paving medallion. Completely replace the 10 lined-up figures with a natural busy crowd of about 46 individually hand-painted adult disciples. CRITICAL: each person SAME SMALL SCREEN SIZE as image 1, around 13% of total frame height (7.6 people stacked vertically). No perspective enlargement of foreground figures. Reference 2 shows eight specific idle gestures and the matching sect garments. References 3 and 4 show range of male and female body types, USE ALL OF THEM. Roughly equal men and women. Distinct tall wiry, short stocky, sturdy athletic, broad muscular, standard, notably fat heavyset, and petite adults standing next to each other. Consistent ivory wide-sleeve robes with ink mountains, deep teal lapels and sash with tiny gold ginkgo crest, men's dark teal underskirt and black boots, women's light celadon pleated skirt and slippers, dark hair topknots, jade pins, a few gray haired elders. 
+Tell small stories through blocking, backs, profiles and three quarter views in every direction. At the center on the medallion two martial disciples in wide crouched open-palm sparring poses facing EACH OTHER with clear space between them. Loose uneven gathering of 12+ watching on the far side, mixed heights and builds, casual crossed arms, hand on hip, upright hands behind back, a few in front seen from back. A denser cluster of students on the right near steps listening to a tall elder with one vertical palm raised, one pupil shyly bowing. Left by bench small conversational trios gesturing to each other, a noticeably portly male disciple beside slim women. Lower foreground by pond a burly woman with arms folded and slender man with elbows out clasping hands in greeting, a few walkers crossing diagonally through open paths. Individual contact shadows cast right, feet grounded. Organic asymmetrical social groups, no rows, no grid, no parade, no cloned figures, no text, no UI. Quiet warm light, elegant naturalistic Chinese RPG illustration with intricate ink-edge brushwork. No flashy magic.
+
+背向素材
+Transparent landscape 2:1 sprite sheet exactly 8 isolated characters, strict equal 4 columns 2 rows. All full length seen FROM THE BACK facing toward screen UPPER RIGHT, 35 degree overhead isometric camera looking down at the hair bun. Reference for style and costume only. Realistic painterly Chinese xianxia disciples wearing ivory embroidered mountain wide sleeve robes, deep teal belt, hair topknot jade pin. Row one four different MEN seen from behind dark teal underrobe and boots: slender walking in mid stride, broad muscular arms folded, plump standing hands at sides, slim tall hands behind back. Row two four WOMEN seen from behind pale celadon pleated underskirt and slippers: slim walking, sturdy with hand on hip, plump with hands behind back, slender listening. Same height, transparent gaps around each, no shadows no text, no ground. Show backs of heads and backs of robes.
+
+固定比例图使用 V2 站姿、六体型素材、背向素材，演武场合成。五档为本次测试采样，非定稿。列依次为横纵坐标（乘3为像素），角色（m男 f女，A-H站姿、0-5体型、R背向），自然站立参考净高，镜像标志。
+274 182 mE 140 0
+353 185 fE 134 0
+204 141 mF 146 1
+229 128 fC 128 1
+249 116 m5 140 1
+277 112 fB 134 1
+301 104 mD 152 1
+323 113 f3 128 0
+346 110 mB 146 0
+371 119 fF 140 0
+395 135 m0 152 0
+195 168 fR1 140 0
+222 188 mR3 146 0
+241 229 fR2 134 0
+271 235 mR1 152 0
+300 245 fR3 128 0
+369 227 mR2 140 1
+397 202 fR3 146 1
+475 152 mH 152 0
+437 167 fG 134 1
+420 181 mR3 140 0
+451 193 fR3 128 0
+469 200 mR1 146 0
+493 195 fR2 134 1
+512 182 m4 140 0
+528 170 fC 134 0
+503 164 fB 140 0
+126 181 m2 134 1
+160 170 fD 146 0
+143 204 fR3 128 0
+91 202 mR0 146 0
+179 234 f0 134 0
+199 248 mC 140 0
+161 266 mR1 152 0
+327 294 mR0 140 0
+352 283 fR0 134 0
+424 244 f5 134 0
+392 262 mG 146 1
+450 258 fR3 140 1
+240 304 fH 140 1
+279 320 mR3 152 1
+303 341 fR1 128 1
+406 99 fB 134 0
+450 112 mR0 146 0
+529 106 mB 152 0
+64 214 fR0 128 0
+214 310 f2 134 1
+186 323 mR2 146 0

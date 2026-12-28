@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>命运 · 仙凡世界四景对照</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:22px 2.5vw 32px;max-width:2100px;background:#172523;color:#f5eedb;font:16px/1.6 system-ui}header,nav,aside,figcaption{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,figcaption{justify-content:space-between}h1{font:700 30px SimSun,serif;letter-spacing:3px;margin:0}small,p,a{color:#becbbf}b,strong{color:#efcb80}button,select{background:#233937;color:inherit;border:1px solid #58716a;padding:6px 13px;border-radius:5px;font:inherit;cursor:pointer}button[aria-pressed=true]{background:#e8c67c;color:#222f2c}nav{margin:16px 0}aside{margin-bottom:14px}main{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}main.pair{grid-template-columns:repeat(2,1fr)}figure{margin:0;min-width:0}article{overflow:hidden;aspect-ratio:3/2;position:relative}img{width:100%;display:block;transform-origin:var(--point,center);transform:scale(var(--scale,1))}figcaption{padding:6px 0}a{font-size:14px}p{font-size:14px}label{cursor:pointer}input{accent-color:#d5ad60}[hidden]{display:none}body.gray img{filter:grayscale(1)}@media(max-width:950px){main{grid-template-columns:repeat(2,1fr)}}@media(max-width:640px){main,main.pair{grid-template-columns:1fr}body{font-size:14px}header{gap:14px}}
+</style>
+<header><h1>从人间到仙境　<small>四景对照</small></h1><strong>主画风 A · 细腻写实国风　／　仙凡表现 E · 渐进式多层次幻想</strong><div><button id="all" aria-pressed="true">四图总览</button> <button id="two" aria-pressed="false">两图并排</button></div></header>
+<nav id="focus"><button aria-pressed="true">全景</button><button>人物与路面</button><button>前路与地标</button><button>右侧环境</button><button>左侧环境</button><label><input type="checkbox" id="gray">灰度查看</label></nav>
+<aside hidden><label>左图 <select id="left"></select></label><label>右图 <select id="right"></select></label><button id="swap">交换左右</button></aside>
+<main></main>
+<p>四幅概念图都以青衣旅人和秋日树色为参照，人物比例与机位略有差异。建议先用灰度查看地形和路线，再切回彩色观察光影。建筑和地标为美术提案。</p>
+<script>
+const names=["凡人山村","凡人城镇","修仙宗门","上古仙境"],id=s=>document.getElementById(s),main=document.querySelector('main'),bar=document.querySelector('aside'),letter=i=>'ABCD'[i];
+for(const select of [id('left'),id('right')]){
+ names.forEach((n,i)=>select.add(new Option(letter(i)+' · '+n,i)));
+ select.onchange=draw;
+}
+id('right').value=1;
+function draw(){
+ const items=bar.hidden?[0,1,2,3]:[+id('left').value,+id('right').value];
+ main.innerHTML=items.map(i=>{
+ const src='仙凡-'+letter(i)+'-'+names[i]+'.png';
+ return '<figure><article><img src="'+src+'" alt="'+names[i]+'"></article><figcaption><span><b>'+letter(i)+'</b>　'+names[i]+'</span><a href="'+src+'" target="_blank">查看原图 ↗</a></figcaption></figure>'
+ }).join('');
+}
+function mode(pair){bar.hidden=!pair;main.classList.toggle('pair',pair);id('two').setAttribute('aria-pressed',pair);id('all').setAttribute('aria-pressed',!pair);draw()}
+id('two').onclick=()=>mode(true);id('all').onclick=()=>mode(false);
+id('swap').onclick=()=>{const v=id('left').value;id('left').value=id('right').value;id('right').value=v;draw()};
+id('gray').onchange=e=>document.body.classList.toggle('gray',e.target.checked);
+const buttons=document.querySelectorAll('#focus button');
+buttons.forEach((btn,i)=>btn.onclick=()=>{
+ buttons.forEach(b=>b.setAttribute('aria-pressed',b===btn));
+ main.style.setProperty('--scale',[1,2.7,2.8,2.4,2.6][i]);
+ main.style.setProperty('--point',['center','50% 88%','29% 22%','97% 5%','0% 100%'][i]);
+});draw()
+</script></html>

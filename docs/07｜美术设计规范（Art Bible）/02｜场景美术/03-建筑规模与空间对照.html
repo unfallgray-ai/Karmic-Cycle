@@ -1,0 +1,32 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>命运 · 建筑规模与空间对照</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:24px 3vw;max-width:1810px;background:#142522;color:#f5eeda;font:16px/1.65 system-ui}header,nav,aside,figcaption{display:flex;align-items:center;flex-wrap:wrap;gap:12px}header,figcaption{justify-content:space-between}h1,h2,p,figure{margin:0}h1,h2{font-family:SimSun,serif}h1{font-size:31px}h2{font-size:22px}p,small{color:#c6cfc6}header{border-bottom:1px solid #52675b;padding-bottom:16px}b,a,header small{color:#eac786}a{font-size:14px}nav,aside{margin:18px 0}button,select{font:inherit;background:#243c36;color:inherit;border:1px solid #607b6d;border-radius:5px;cursor:pointer;padding:6px 13px}button[aria-pressed=true]{background:#f1d49b;color:#16352f}main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}main.two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:1250px;margin:auto}figure{background:#203631;padding-bottom:16px}.art{aspect-ratio:1;background-size:300% 200%;background-repeat:no-repeat}.wide{grid-column:1/-1}.wide .art{aspect-ratio:3/2}.palace{background-size:contain;background-color:#0d1917}figcaption{padding:12px 16px 4px}figure p{padding:1px 16px;font-size:15px}footer{font-size:14px;margin-top:22px;color:#b5c1b6}[hidden]{display:none}body.gray .art{filter:grayscale(1)}input{accent-color:#cba965}label{cursor:pointer}@media(max-width:1030px){main{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:660px){main,main.two{grid-template-columns:1fr}body{padding:16px;font-size:14px}h1{font-size:25px}nav{gap:7px}}
+</style>
+<header><div><small>命运　／　美术研究 05</small><h1>建筑规模与空间对照</h1></div><p>看入口、院落和道路如何组织一处地方。</p></header>
+<nav><button aria-pressed="true">凡人六景</button><button>修行七景</button><button>任选两景</button><label><input id="gray" type="checkbox"> 灰度查看</label></nav>
+<aside hidden><label>左图 <select id="left"></select></label><label>右图 <select id="right"></select></label><button id="swap">交换左右</button></aside>
+<main></main>
+<footer>画面取景远近不同，不可直接换算占地。县城、郡城用于比较城池形态，皇宫为城内建筑群。修行七景比较用途和空间组织，编号仅表示图序。地点数量与可进入建筑预算沿用原设定。</footer>
+<script>
+const data=[["山村","院落与田地","溪流、田埂与小桥串起独立农院，入院前能看见劳作空间。","夯土、竹篱、茅草与旧瓦"],["集镇","沿街成市","铺面沿岸连续排布，河埠接货，街道留给挑夫和行人。","木楼、布篷、石桥与驳岸"],["县城","单层城围","从田地穿过门洞便能望见公署。短主街连接民宅与公共院落。","灰砖、瓦顶与素石台阶"],["郡城","多街区枢纽","跨过护城河后，主街分向仓储、居住和商业街区。高塔帮助辨认方向。","厚城墙、重檐门楼与石桥"],["王城","河海门户","纵深主轴串联多重城门和宫城，港区沿东海岸展开。远景表现城市整体。","灰瓦街坊、石砌城防与宫城金顶"],["皇宫","王城内的礼仪空间","用宽阔前庭、分层台阶和对称廊庑强调仪式。人物队列帮助判断大殿尺度。","朱漆、金瓦与浅色石栏"],["散修洞府","独居修炼","小径尽头只留一处可停留的平台。药圃和石座顺着岩壁安放。","天然岩面、原木与粗石"],["修仙家族","同族聚居","外门、内院和家族正堂层层递进，日常起居围绕共同庭院。","灰瓦、粉墙与木构门厅"],["修仙学院","集体授业","讲堂正对开敞庭院，廊道连接各处。用学员的朝向提示授课位置。","木廊、石坪与水榭"],["小型宗门","单峰驻地","入山石阶通往同一片演武场，正殿贴近练功场地。","当地山石、素瓦与木柱"],["大型宗门","分峰协作","各峰独立成院，跨谷长桥组织往来。远处屋脊提示下一处目的地。","石桥、重檐建筑与崖台"],["圣地","仪式与静修","让水面与留白占据更大面积，单一通路把视线带向核心建筑。","浅色石材、青瓦与水面倒影"],["上古仙宫","超凡空间","通过悬空台地和跨越云海的道路改变尺度，人物脚下的落点保持清晰。","风化玉石、青铜与古金饰边"]],files=["03-凡人建筑六景-v01.png","03-修行建筑六景-v01.png","03-上古仙宫-v01.png"];
+const el=id=>document.getElementById(id),main=document.querySelector('main'),bar=document.querySelector('aside'),tabs=document.querySelectorAll('nav button');
+let mode=0;
+for(const s of [el('left'),el('right')]){
+ data.forEach(([name],i)=>s.add(new Option(name,i)));
+ s.onchange=render
+}
+el('left').value=9;el('right').value=10;
+function card(i){
+ const [name,type,note,material]=data[i],file=files[Math.floor(i/6)],pos=i===12?'center':(i%3*50)+'% '+(i%6<3?0:100)+'%';
+ return '<figure class="'+(i===12&&mode!==2?'wide':'')+'"><div role="img" aria-label="'+name+'" class="art '+(i===12?'palace':'')+'" style="background-image:url('+file+');background-position:'+pos+'"></div><figcaption><h2>'+name+'</h2><a target="_blank" href="'+file+'">查看原稿 ↗</a></figcaption><p><b>'+type+'</b>　'+material+'</p><p>'+note+'</p></figure>'
+}
+function render(){
+ bar.hidden=mode!==2;main.classList.toggle('two',mode===2);
+ const ids=mode===0?[0,1,2,3,4,5]:mode===1?[6,7,8,9,10,11,12]:[+el('left').value,+el('right').value];
+ tabs.forEach((b,i)=>b.setAttribute('aria-pressed',i===mode));
+ main.innerHTML=ids.map(card).join('')
+}
+tabs.forEach((b,i)=>b.onclick=()=>{mode=i;render()});
+el('swap').onclick=()=>{const v=el('left').value;el('left').value=el('right').value;el('right').value=v;render()};
+el('gray').onchange=e=>document.body.classList.toggle('gray',e.target.checked);render()
+</script></html>

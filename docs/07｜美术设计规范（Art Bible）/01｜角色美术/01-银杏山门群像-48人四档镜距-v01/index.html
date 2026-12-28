@@ -1,0 +1,10 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>银杏山门 · 48 人镜距对照</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#10282a;color:#ffedc6;font:16px system-ui}header,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{padding:14px 2%;justify-content:space-between}button{font:inherit;color:inherit;background:transparent;border:1px solid #648281;border-radius:6px;padding:6px 12px;cursor:pointer}button[aria-pressed=true]{color:#173739;background:#f4d299}main{height:calc(100dvh - 122px);overflow:auto;background:#0b1c1d}img{width:100%;height:100%;object-fit:contain;display:block}main.full img{width:1920px;height:1080px;margin:auto}footer{padding:10px 2%;font-size:14px;color:#cbddd9}</style>
+<header><strong>银杏山门　/　48 人同屏</strong><nav><button>100 px</button><button>120 px</button><button>140 px</button><button>160 px</button></nav><label><input type="checkbox"> 原始尺寸</label></header>
+<main><img src="140.png" alt="宗门演武场"></main><footer>按 1–4 切换镜距　·　固定机位与站位　·　原始尺寸下可滚动查看细节</footer>
+<script>
+const buttons=[...document.querySelectorAll('button')],box=document.querySelector('main'),pic=document.querySelector('img');
+function show(i){pic.src=(100+i*20)+'.png';buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))}
+buttons.forEach((b,i)=>b.onclick=()=>show(i));document.onkeydown=e=>{if(/^[1-4]$/.test(e.key))show(+e.key-1)};
+document.querySelector('input').onchange=e=>{box.classList.toggle('full',e.target.checked);box.scrollLeft=(box.scrollWidth-box.clientWidth)/2;box.scrollTop=(box.scrollHeight-box.clientHeight)/2};show(2)
+</script></html>

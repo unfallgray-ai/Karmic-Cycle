@@ -1,0 +1,111 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>人物簿 · 装备与行囊</title>
+<style>
+*{box-sizing:border-box}body{margin:0;display:grid;place-content:center;min-height:100dvh;background:#040e1b;color:#f6ecd4;font:15px/1.5 "Microsoft YaHei",sans-serif;--ink:#091933;--gold:#f4d092;--aqua:#79e2d3;--line:#9e916c77;--art:url("人物簿-D-因果命轮-装备与背包-v01.png")}
+main{width:min(100vw,calc((100dvh - 64px)*16/9));aspect-ratio:16/9;container-type:inline-size;background:radial-gradient(ellipse at 32% 67%,#143753,transparent 65%),linear-gradient(130deg,#061324,#0b1f3b 65%,#091527);position:relative}
+button,select,input,a{font:inherit;color:inherit;text-decoration:none}button,a,select{cursor:pointer}button,select,input{background:#091931af;border:1px solid #63738a88;padding:.44em .72em;border-radius:.25em}button:hover,a:hover,button:focus-visible,select:hover{outline:1px solid var(--gold);color:#ffe4a4}button:disabled{opacity:.5;cursor:default}button[aria-pressed=true],.primary{border-color:#ecd18e;background:#f2d29a;color:#192a3e}.primary:hover,button[aria-pressed=true]:hover{color:#101d2a}select option{background:#112541}nav{height:7.25%;background:var(--art) top/100% auto;display:flex;padding:0 3.6% 0 21.9%}nav a{flex:1}
+.layout{height:92.75%;display:grid;grid-template-columns:34% 36% 30%;font-size:1.02cqw}
+.hero{background:center/cover;position:relative;border-right:1px solid var(--line)}#heroName{position:absolute;bottom:0;left:0;right:0;text-align:center;padding:1.6cqw 0 1.1cqw;background:linear-gradient(transparent,#071326 48%)}h1,h2,h3,p{margin:0}h1,h2,h3,.serif{font-family:SimSun,serif;letter-spacing:.08em}h1{font-size:1.88cqw}h2{font-size:1.57cqw}h3{font-size:1.22cqw}small{font-size:.96cqw;color:#b6cada}.gold,em{color:var(--gold);font-style:normal}.slots{position:absolute;left:1.4cqw;top:21%;display:grid;gap:.6cqw}.slot{background:#0a1c33ed;border:1px solid #be9f68;border-radius:50%;width:4.2cqw;height:4.2cqw;display:grid;place-content:center;position:relative;padding:0;box-shadow:0 0 0 .13cqw #081731}.slot span{font-size:.78cqw;position:absolute;bottom:-.07cqw;left:50%;transform:translateX(-50%);background:#0a1829;color:#f4ddb5;border-radius:1cqw;padding:0 .34cqw;white-space:nowrap}.slot.active{box-shadow:0 0 1cqw #eab253;border-color:#ffe3a6}
+.bag{padding:1.45cqw 1.35cqw 0}.row,.toolbar,.filters,.gauges label,footer{display:flex;align-items:center;justify-content:space-between;gap:.5cqw}.toolbar{margin:.94cqw 0}.toolbar input{width:45%;min-width:0}.toolbar select{width:33%}.toolbar button{flex:1}.filters{border-bottom:1px solid var(--line);margin-bottom:.9cqw}.filters button{padding:.42cqw .2cqw;flex:1;background:none;border:none;border-radius:0;color:#ccd7e2}.filters button[aria-pressed=true]{color:var(--gold);border-bottom:2px solid var(--gold);background:linear-gradient(transparent,#bf92402b)}.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:.55cqw;min-height:24.7cqw;align-content:start}.item{height:5.74cqw;position:relative;display:grid;place-content:center;justify-items:center;padding:0;border-color:#8797a474;background:linear-gradient(#081429,#152a44);box-shadow:inset 0 -.11cqw var(--quality,#576982)}.item.active{border-color:#f7d083;box-shadow:0 0 .55cqw #f2c67b66,inset 0 0 .55cqw #e8af5633}.item span{font-size:.88cqw;line-height:1.3}.item sup{position:absolute;top:.1cqw;right:.2cqw;font-size:.83cqw;color:white;text-shadow:0 1px 2px black}.item u{position:absolute;left:.16cqw;top:.08cqw;text-decoration:none;font-size:.8cqw;color:#fcd283}.item.blank{opacity:.32}.icon{display:block;border-radius:50%;background-image:var(--art);background-repeat:no-repeat;width:3.9cqw;aspect-ratio:1;flex-shrink:0}.slot .icon{width:3.38cqw}.gauges{border-top:1px solid var(--line);padding-top:.55cqw;margin-top:.65cqw}.gauges label{font-size:1cqw;margin:.43cqw 0}.gauges b{font-weight:400;width:6cqw;text-align:right;font-variant-numeric:tabular-nums}.track{flex:1;height:.48cqw;background:#071428;border-radius:.7cqw;overflow:hidden}.track i{display:block;height:100%;background:linear-gradient(90deg,#428d98,#79e4d1);border-radius:1cqw}.gauges label:first-child i{background:linear-gradient(90deg,#b18c50,#f2d498)}
+.detail{margin:1.44cqw 1.6cqw 1.44cqw 0;padding:1.5cqw;background:linear-gradient(145deg,#152e49aa,#06162bd9);border:1px solid #b5955e;outline:1px solid #aa956544;outline-offset:-.35cqw;display:flex;flex-direction:column;min-width:0}.focus{display:flex;align-items:center;gap:1.2cqw}.focus .icon{width:6.6cqw}.focus h2{margin-bottom:.5cqw}.rule{height:1px;background:linear-gradient(90deg,transparent,#dec18b,transparent);margin:1.05cqw 0;position:relative}.rule:after{content:"";position:absolute;left:49%;top:-.24cqw;width:.45cqw;height:.45cqw;background:#102442;border:1px solid #efce8c;transform:rotate(45deg)}
+table{border-collapse:collapse;width:100%;font-size:1cqw;text-align:right;margin:.5cqw 0}td,th{font-weight:400;border-bottom:1px solid #abc8df33;padding:.42cqw .12cqw}td:first-child,th:first-child{text-align:left;color:#b4c4d5}th{color:var(--gold)}.up{color:var(--aqua)}.down{color:#ffa994}.detail p{margin:.56cqw 0;color:#c9d8e7;line-height:1.65}.commands{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:.56cqw}.wide{grid-column:1/-1}.message{font-size:.99cqw;color:var(--gold);margin:.6cqw 0}footer{padding:8px 0;color:#b5c9db;justify-content:center;gap:18px;flex-wrap:wrap}footer a{color:#e4c48d}.print footer{display:none}.print main{width:100vw}.print{overflow:hidden}
+@media(max-width:900px){body:not(.print){display:block;overflow:auto}body:not(.print) main{min-width:1050px}footer{padding:12px}}
+</style>
+<main><nav aria-label="人物簿"></nav><div class="layout"><div class="hero"><div class="slots"></div><div id="heroName"></div></div>
+<section class="bag"><div class="row"><h2>随身行囊</h2><div><button id="bag">布背包</button> <button id="store">储物袋</button></div></div>
+<div class="toolbar"><input id="search" type="search" aria-label="搜索物品" placeholder="按名称搜索"><select id="quality" aria-label="品质"></select><button id="sort">整理</button></div>
+<div class="filters"></div><div class="grid"></div><div class="gauges"></div><div class="row"><small id="count"></small><button id="bulk">批量移动</button></div></section>
+<section class="detail" aria-live="polite"></section></div></main>
+<footer><a href="人物簿-属性交互.html">人物属性</a><span>离线样稿 · 数据为示例 · 刷新后重置</span><button id="reset">恢复初始行装</button><a href="人物簿-七页预览.html?page=2">查看原稿 ↗</a></footer>
+<script>
+const $=s=>document.querySelector(s),grades=['粗制','下品','中品','上品','极品','无瑕'],colors=['#929694','#afb8c3','#6ac8ad','#76bcff','#cd98ef','#f4cd79'],names=['布背包','储物袋','已穿戴']
+const data=[
+['青锋短剑','武器',3,2,3,1,16,'山门试剑所得。剑身轻薄，剑穗仍系着旧结。'],
+['养气葫芦','法宝',3,.6,2,1,6,'山门小集购得。佩挂于腰侧，尚未认主。'],
+['回春丹','丹药',2,.1,.3,3,0,'从药铺购得的小瓶丹药。'],
+['山参','灵药',4,.2,.4,1,0,'采自山间背阴处，根须完整。'],
+['白露花','灵药',2,.05,.15,6,0,'清晨采于溪旁，花瓣尚有余香。'],
+['青叶草','灵药',1,.05,.1,12,0,'药园收获，已用麻绳束好。'],
+['玄铁矿','材料',2,4,1,1,0,'山道拾得，虽小却沉。'],
+['山果','生活',1,.2,.3,3,0,'村口果树采摘，可作路粮。'],
+['浮云佩','饰品',3,.2,.2,1,4,'集市换得，玉面刻有流云。'],
+['清风符','符箓',3,.05,.1,2,0,'山门符堂所制。'],
+['吐纳诀','功法',2,.3,.5,1,0,'师兄所赠的手抄卷。'],
+['靛蓝布','材料',1,.8,2,1,0,'旧衣铺购得，可用来缝补衣衫。'],
+['束口钱袋','生活',2,.4,.5,1,0,'随身零钱，系带磨损。'],
+['麻绳','材料',0,.6,1,1,0,'山脚杂货铺购得。'],
+['朱果','灵药',3,.1,.1,9,0,'谷中采得，果皮鲜红。'],
+['旧剑残片','材料',0,.5,.3,1,0,'在废弃剑炉旁发现，断口处留有一道刻痕。'],
+['木剑','武器',2,1,3,1,8,'哥哥留下的木剑。剑柄被常年的练习磨得发亮。'],
+['青布长衫','防具',2,1,2,1,5,'村中裁制的常服。'],
+['束腰带','腰带',2,.3,.3,1,1,'旧布缝制，挂着一只小香囊。'],
+['行路靴','足部',2,.7,1,1,2,'离家前新纳的鞋底。'],
+['护身玉','饰品',2,.1,.2,1,2,'旧玉一枚，边角已磨圆。'],
+['云纹法衣','防具',3,1.6,3,1,9,'山门领得的法衣，穿戴后替换外衫。'],
+['寒铁锭','材料',4,7,2,1,0,'铁匠铺精炼的重锭，放入布包前应先检查承重。']]
+const slots=['武器','防具','腰带','足部','饰品','法宝'],categories=['全部','装备','丹药','灵药','材料','其他']
+let items,bag,sel,preview,cat,batch,chosen,msg,historyOpen
+const equipped=t=>items.find(o=>o.loc===2&&o.type===t)
+function icon(id){let [x,y,r]=id<16?[672+id%5*102,291+Math.floor(id/5)*106,80]:[[121,354,77],[120,471,78],[136,587,79],[133,705,76],[974,398,79],[135,471,76],[772,397,80]][id-16]
+if(id===21)x=120
+if([4,5,7,14].includes(id)){y-=6;r=68}
+return '<i class="icon" style="background-size:'+167200/r+'% '+94100/r+'%;background-position:'+100*(x-r/2)/(1672-r)+'% '+100*(y-r/2)/(941-r)+'%"></i>'}
+function reset(){items=data.map(([name,type,q,w,v,n,p,origin],id)=>({id,name,type,q,w,v,n,p,origin,loc:id>=16&&id<=20?2:[10,14,21,22].includes(id)?1:0,locked:false,fav:false,logs:[]}));bag=cat=0;sel=items[0];batch=preview=historyOpen=false;chosen=new Set;msg='';$('#search').value='';$('#quality').value='';render()}
+function filtered(){return items.filter(o=>o.loc===bag&&(!cat||(cat===1?slots.includes(o.type):cat===5?!slots.includes(o.type)&&!categories.includes(o.type):o.type===categories[cat]))&&o.name.includes($('#search').value.trim())&&(!$('#quality').value||grades[o.q]===$('#quality').value))}
+const fmt=n=>+n.toFixed(2)
+function loads(location=o=>o.loc){let w=[0,0,0],v=[0,0,0];for(let o of items){let l=location(o);w[l]+=o.w*o.n;v[l]+=o.v*o.n}
+return [v[0],w[0],v[1],w[0]+w[2]+1].map(fmt)}
+const limits=[24,16,36,25],labels=['背包容积','背包承重','储物空间','人物负重']
+function plan(m){let a=loads(o=>m.has(o)?m.get(o):o.loc);let bad=a.findIndex((x,i)=>x>limits[i]);if(bad>=0)return labels[bad]+'超限（'+a[bad]+' / '+limits[bad]+'）'
+for(let [o,l] of m)if(o.locked)return o.name+'已锁定，请先解锁'
+for(let [o,l] of m){o.logs.push(names[o.loc]+' → '+names[l]);o.loc=l}
+return ''}
+function selectItem(id){let o=items.find(x=>x.id===id);if(batch){if(o.loc===2||o.locked)return;chosen.has(id)?chosen.delete(id):chosen.add(id)}else sel=o;preview=historyOpen=false;msg='';render()}
+function transfer(){let list=batch?items.filter(o=>chosen.has(o.id)):[sel];if(!list.length)return;let error=plan(new Map(list.map(o=>[o,1-bag])));if(error){msg=error;render();return}
+msg='已移至'+names[1-bag]+' · '+list.length+' 组';batch=false;chosen.clear();preview=historyOpen=false;sel=filtered()[0];render()}
+function wear(){let old=equipped(sel.type),put=sel.loc!==2,m=new Map([[sel,put?2:bag]]);if(put&&old)m.set(old,sel.loc)
+let error=plan(m);msg=error||(put?'已装备':'已卸下')+sel.name;preview=false;render()}
+function btn(t,action,cl='',disabled=false){return '<button class="'+cl+'" onclick="'+action+'" '+(disabled?'disabled':'')+'>'+t+'</button>'}
+function compare(o,old){let stat={武器:'攻击',防具:'防御',饰品:'灵力',法宝:'灵力',腰带:'防御',足部:'防御'}[o.type]
+function diff(n,reverse=false){return n?'<span class="'+((n>0)!==reverse?'up':'down')+'"> '+(n>0?'↑':'↓')+Math.abs(n)+'</span>':''}
+return '<h3>装备对比</h3><table><tr><th>属性</th><th>'+(old?.name||'空位')+'</th><th>'+o.name+'</th></tr><tr><td>品质</td><td>'+(old?grades[old.q]:'—')+'</td><td>'+grades[o.q]+'</td></tr><tr><td>'+stat+'</td><td>'+(old?.p||0)+'</td><td>'+o.p+diff(o.p-(old?.p||0))+'</td></tr><tr><td>重量</td><td>'+(old?.w||0)+'</td><td>'+o.w+diff(fmt(o.w-(old?.w||0)),true)+'</td></tr></table>'}
+function detail(){let o=sel
+if(batch)return '<h2>批量移动</h2><div class="rule"></div><p>已选 '+chosen.size+' 组 · 移入'+names[1-bag]+'</p><small>点击物品选取整组。锁定物品会跳过，任一容量超限时全部保留原位。</small><p>'+items.filter(x=>chosen.has(x.id)).map(x=>x.name).join('、')+'</p><div class="message">'+msg+'</div><div class="commands">'+btn('全选可移动项','allItems()')+btn('确认移动','transfer()','primary',!chosen.size)+btn('取消','toggleBulk()','wide')+'</div>'
+if(!o)return '<h2>物品详情</h2><div class="rule"></div><p>'+(msg||'当前列表没有可选物品。')+'</p>'+btn('清除筛选','clearFilter()')
+let eq=o.loc===2,gear=slots.includes(o.type),old=equipped(o.type),can=gear&&!eq,weapon=o.type==='武器'
+return '<div class="focus">'+icon(o.id)+'<div><h2>'+o.name+'</h2><em style="color:'+colors[o.q]+'">'+grades[o.q]+'</em>　'+o.type+'<br><small>'+names[o.loc]+' · '+o.n+' 件</small></div></div><div class="rule"></div>'+
+(can?compare(o,old):'<h3>物品信息</h3><p>总重　'+fmt(o.w*o.n)+' 斤　　 容积　'+fmt(o.v*o.n)+' 升</p>'+(eq?'<p>当前穿戴 · '+o.type+'　加成 +'+o.p+'</p>':''))+
+'<div class="row"><small>整组 '+fmt(o.w*o.n)+' 斤 · '+fmt(o.v*o.n)+' 升</small><em>'+(o.locked?'已锁定':'可用')+'</em></div><div class="rule"></div><div class="row"><h3>器物往事</h3>'+btn(historyOpen?'收起':'记录 '+o.logs.length,'historyOpen=!historyOpen;render()')+'</div><p>'+o.origin+'</p>'+(historyOpen?'<small style="display:block;max-height:4cqw;overflow:auto">'+(o.logs.slice().reverse().join('<br>')||'暂无移动记录')+'</small>':can&&old?'<small>现装备 · '+old.name+'　'+old.origin.split('。')[0]+'</small>':'')+
+'<div class="message">'+msg+'</div><div class="commands">'+btn(o.locked?'解锁':'锁定','sel.locked=!sel.locked;msg=String();render()')+btn(o.fav?'★ 已收藏':'☆ 收藏','sel.fav=!sel.fav;render()')+
+(can&&weapon?btn(preview?'取消预览':'持剑预览','preview=!preview;render()'):'')+
+(can?btn('确认换装','wear()','primary'+(weapon?'':' wide'),o.locked||old?.locked):'')+(!eq?btn('移入'+names[1-bag],'transfer()','wide',o.locked):['饰品','法宝'].includes(o.type)?btn('卸至'+names[bag],'wear()','wide',o.locked):btn('查看替换装备','cat=1;filterChange()','wide'))+'</div>'}
+function render(){let focus=document.activeElement?.id
+let weapon=preview?sel:equipped('武器')
+$('.hero').style.backgroundImage='url("行囊-'+(weapon.id===0?'青锋':'木剑')+'-v01.png")'
+$('#heroName').innerHTML='<h2>沈行舟　<small class="gold">凝元初期</small></h2><small>'+(preview?'试穿中 · 尚未换装':'已装备')+'　'+weapon.name+'</small>'
+$('.slots').innerHTML=slots.map(t=>{let o=equipped(t);return o?'<button class="slot '+(o===sel?'active':'')+'" onclick="selectItem('+o.id+')" title="'+o.name+'" aria-label="'+t+' '+o.name+'">'+icon(o.id)+'<span>'+t+'</span></button>':'<button class="slot" onclick="slotFilter(\''+t+'\')">＋<span>'+t+'</span></button>'}).join('')
+$('#bag').setAttribute('aria-pressed',!bag);$('#store').setAttribute('aria-pressed',!!bag)
+$('.filters').innerHTML=categories.map((x,i)=>'<button aria-pressed="'+(cat===i)+'" onclick="cat='+i+';filterChange()">'+x+'</button>').join('')
+let list=filtered()
+$('.grid').innerHTML=list.map(o=>'<button id="item'+o.id+'" onclick="selectItem('+o.id+')" aria-label="'+o.name+' '+grades[o.q]+'" title="'+o.name+' · '+grades[o.q]+'" style="--quality:'+colors[o.q]+'" class="item '+((batch?chosen.has(o.id):sel===o)?'active':'')+'" '+(batch&&o.locked?'disabled':'')+'>'+icon(o.id)+'<span>'+o.name+'</span><sup>'+(o.n>1?'×'+o.n:'')+'</sup><u>'+(o.locked?'锁':'')+(o.fav?'★':'')+(chosen.has(o.id)?'✓':'')+'</u></button>').join('')+'<div class="item blank"></div>'.repeat(Math.max(0,20-list.length))
+let l=loads();$('.gauges').innerHTML=(bag?[2,3]:[0,1,3]).map(i=>'<label>'+labels[i]+'<div class="track"><i style="width:'+l[i]/limits[i]*100+'%"></i></div><b>'+l[i]+' / '+limits[i]+(i%2?' 斤':' 升')+'</b></label>').join('')+(bag?'<small>袋中物品不计入人物负重</small>':'')
+$('#count').textContent=list.length+' 组物品 · '+(batch?'已选 '+chosen.size+' 组':'容器自重共 1 斤')
+$('#bulk').textContent=batch?'退出批量':'批量移动';$('.detail').innerHTML=detail()
+if(focus&&document.getElementById(focus))document.getElementById(focus).focus({preventScroll:true})
+}
+function filterChange(){chosen.clear();sel=filtered()[0];historyOpen=preview=false;msg='';render()}
+function clearFilter(){cat=0;$('#quality').value=$('#search').value='';filterChange()}
+function slotFilter(t){let o=items.find(o=>o.type===t&&o.loc!==2);if(o){bag=o.loc;batch=false;clearFilter();selectItem(o.id)}}
+function toggleBulk(){batch=!batch;filterChange()}
+function allItems(){chosen=new Set(filtered().filter(x=>!x.locked).map(x=>x.id));msg='';render()}
+$('#bulk').onclick=toggleBulk
+$('#quality').innerHTML=['全部品质',...grades].map((q,i)=>'<option value="'+(i?q:'')+'">'+q+'</option>').join('')
+$('#search').oninput=$('#quality').onchange=filterChange
+$('#bag').onclick=()=>{bag=0;batch=false;filterChange()};$('#store').onclick=()=>{bag=1;batch=false;filterChange()}
+$('#sort').onclick=()=>{items.sort((a,b)=>b.fav-a.fav||b.q-a.q||a.id-b.id);msg='已按收藏、品质整理';render()}
+$('#reset').onclick=reset
+$('nav').innerHTML=['总览','修炼','装备','技艺','关系','因果','生平'].map((n,i)=>'<a aria-label="'+n+'" title="'+n+'" href="'+(i===0?'人物簿-属性交互.html':i===1?'人物簿-功法交互.html':i===2?'#':(i===4?'人物簿-关系交互.html':(i===5?'人物簿-因果交互.html':'人物簿-七页预览.html?page='+i)))+'"></a>').join('')
+document.onkeydown=e=>{if(e.key==='Escape'){if(batch)toggleBulk();else if(preview||historyOpen){preview=historyOpen=false;render()}else clearFilter()}}
+const params=new URLSearchParams(location.search);if(params.has('print'))document.body.className='print'
+reset();if(params.has('preview')){preview=true;render()}if(params.has('storage'))$('#store').click()
+</script></html>

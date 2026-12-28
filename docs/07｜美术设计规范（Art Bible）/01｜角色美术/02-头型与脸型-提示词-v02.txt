@@ -1,0 +1,36 @@
+内置 imagegen，以 V1 男女原图分别为参考。
+Edit this exact reference portrait sheet into V2 for a realistic historical Chinese RPG. Preserve the 3 columns by 4 rows of TWELVE adult Chinese men, same order, ages 28–35, complexion, neutral expression, hairstyle brushed flat back showing hairline and ears, understated traditional collar, soft light, warm fine colored pencil watercolor on parchment, consistent scale. Strict front view. FULL top of each head to neck, equal square cells, generous vertical separation and no overlap. Portrait canvas 3:4. Keep faces grounded, living, non-idealized, different individuals, no makeup or beard. MAIN EDIT: strengthen the bone contour contrasts dramatically while anatomically plausible. Change actual face length, forehead, cheek and jaw widths and chin, not just shading. Especially separate the similar faces from the previous sheet. Do not print any labels, numbers, borders, letters or lines.
+Row 1 left to right:
+F01 medium length regular oval with round curved jaw and medium chin, balanced proportions.
+F02 VERY circular short face with full curved cheeks and round small chin, absolutely no jaw corners.
+F03 very long lean narrow face with high forehead, long midface and narrow rounded lower jaw. 
+Row 2:
+F04 very broad unmistakable SQUARE, near vertical sides extending out to very wide angular jaw corners and broad flat chin, cheekbones flush.
+F05 long RECTANGLE, parallel straight sides and elongated lower third, very clear right angle jaw corners and flat wide chin unlike F03.
+F06 SHORT stocky rounded square with low forehead, broad flat base and rounded visible jaw corners unlike F02.
+Row 3:
+F07 pronounced DIAMOND, narrow temples, wide prominent cheekbone points, hollow beneath, sharp taper to small chin.
+F08 soft heart, wide rounded forehead, subtle widow's peak, full rounded upper cheeks gently curving inward to little rounded chin.
+F09 PEAR, unmistakable narrow temples and relatively small forehead opening out toward a strong wide heavy lower jaw, widest at mandibular angles.
+Row 4:
+F10 long slender egg shape with smooth continuous curved narrowing from temples to delicate elongated chin, longer than F01.
+F11 short inverted triangle: broad straight squared forehead, flat cheeks, crisp straight diagonal jawlines tapering rapidly to a V-point chin, visibly different from round F08.
+F12 angular HEXAGON: widest by far across prominent lateral cheekbones, noticeable step inward below cheekbones then narrower angular jaw and short flat chin. Strongly distinguish from F04. Keep human proportions.
+
+Edit this exact reference portrait sheet into V2 for a realistic historical Chinese RPG. Preserve the 3 columns by 4 rows of TWELVE adult Chinese women, same order, ages 28–35, complexion, neutral expression, hairstyle brushed flat back showing hairline and ears, understated traditional collar, soft light, warm fine colored pencil watercolor on parchment, consistent scale. Strict front view. FULL top of each head to neck, equal square cells, generous vertical separation and no overlap. Portrait canvas 3:4. Keep faces grounded, living, non-idealized, different individuals, no makeup or beard. MAIN EDIT: strengthen the bone contour contrasts dramatically while anatomically plausible. Change actual face length, forehead, cheek and jaw widths and chin, not just shading. Especially separate the similar faces from the previous sheet. Do not print any labels, numbers, borders, letters or lines.
+Row 1 left to right:
+F01 medium length regular oval with round curved jaw and medium chin, balanced proportions.
+F02 VERY circular short face with full curved cheeks and round small chin, absolutely no jaw corners.
+F03 very long lean narrow face with high forehead, long midface and narrow rounded lower jaw. 
+Row 2:
+F04 very broad unmistakable SQUARE, near vertical sides extending out to very wide angular jaw corners and broad flat chin, cheekbones flush.
+F05 long RECTANGLE, parallel straight sides and elongated lower third, very clear right angle jaw corners and flat wide chin unlike F03.
+F06 SHORT stocky rounded square with low forehead, broad flat base and rounded visible jaw corners unlike F02.
+Row 3:
+F07 pronounced DIAMOND, narrow temples, wide prominent cheekbone points, hollow beneath, sharp taper to small chin.
+F08 soft heart, wide rounded forehead, subtle widow's peak, full rounded upper cheeks gently curving inward to little rounded chin.
+F09 PEAR, unmistakable narrow temples and relatively small forehead opening out toward a strong wide heavy lower jaw, widest at mandibular angles.
+Row 4:
+F10 long slender egg shape with smooth continuous curved narrowing from temples to delicate elongated chin, longer than F01.
+F11 short inverted triangle: broad straight squared forehead, flat cheeks, crisp straight diagonal jawlines tapering rapidly to a V-point chin, visibly different from round F08.
+F12 angular HEXAGON: widest by far across prominent lateral cheekbones, noticeable step inward below cheekbones then narrower angular jaw and short flat chin. Strongly distinguish from F04. Keep human proportions.

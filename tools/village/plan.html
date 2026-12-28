@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>命运 · 初始山村规划</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;background:#112622;color:#f8edcd;font:15px/1.65 system-ui;max-width:2000px;padding:2vw}
+header,nav,footer{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+header{justify-content:space-between;margin-bottom:1em}h1{font:700 30px SimSun,serif;margin:0}
+small,footer{color:#c5cab7}main{display:grid;grid-template-columns:minmax(0,1fr) 285px;gap:18px}
+figure{margin:0;position:relative;align-self:start}img,svg{width:100%;display:block}svg{position:absolute;inset:0}
+aside{background:#1c352e;padding:16px;display:flex;flex-direction:column;min-height:0}
+#list{height:clamp(215px,calc(54vw - 390px),820px);overflow:auto;scrollbar-color:#b4a377 #1c352e}
+button{color:inherit;border:none;background:none;cursor:pointer;font:inherit;text-align:left;width:100%;padding:6px 8px;border-bottom:1px solid #385147}
+button:hover,button.on{background:#36574b}b,h2{color:#f6cc80}b{display:inline-block;width:48px}h2,p{margin:0 0 8px}article{min-height:148px}
+input{accent-color:#c89842}g[data-id]{cursor:pointer}rect{stroke:#ffefc6;stroke-width:2}
+text{fill:white;font:bold 18px system-ui;text-anchor:middle}
+g.on rect,g[data-id]:hover rect{fill:#ffd275;stroke:#492a14;stroke-width:4}g.on text,g[data-id]:hover text{fill:#301f12}
+polyline{fill:none;stroke:#ffdc78;stroke-width:6;stroke-linejoin:round;stroke-linecap:round;filter:drop-shadow(0 1px 2px #273427)}
+footer{margin-top:12px;font-size:14px}select{padding:6px;background:#142823;color:inherit;border:1px solid #677764;margin-bottom:9px}
+@media(max-width:900px){main{grid-template-columns:1fr}article{min-height:auto}#list{height:235px}body{padding:14px}}
+</style>
+<header><div><h1>初始山村　<small>溪谷全图</small></h1><small>布局草案 03　／　8 × 6 屏　／　18 户 · 3 座公共建筑 · 14 处地标</small></div>
+<nav><label><input type="checkbox" id="marks" checked>地点编号</label><label><input type="checkbox" id="roads">试走路线</label><label><input type="checkbox" id="grid">屏幕分区</label></nav></header>
+<main><figure><img src="初始山村-v02.png" alt="初始山村全景"><svg viewBox="0 0 1672 941">
+<g id="lines" style="display:none"></g><g id="cells" style="display:none"></g><g id="pins"></g></svg></figure>
+<aside><article id="info" aria-live="polite"></article>
+<select id="filter" aria-label="筛选地点"><option value="">所有地点</option><option value="H">住户</option><option value="B">公共建筑</option><option value="P">地标与出口</option><option value="in">拟开放室内</option></select><div id="list"></div></aside></main>
+<footer>H 住户　·　B 公共建筑　·　P 地标　｜　坐标从左上角起算，单位为标准镜距像素。概念图按比例定位，格线表示屏数。建筑归属和路线待试走调整。</footer>
+<script>
+const {sites,paths}=PLAN_DATA;
+const el=id=>document.getElementById(id);
+el('lines').innerHTML=paths.map(r=>'<polyline points="'+r.points.map(p=>p.x+','+p.y).join(' ')+'"/>').join('');
+for(let i=0;i<48;i++)el('cells').innerHTML+='<rect x="'+i%8*209+'" y="'+Math.floor(i/8)*941/6+'" width="209" height="'+941/6+'" fill="none" opacity=".7"/>';
+for(const [a,b] of [['marks','pins'],['roads','lines'],['grid','cells']]){
+ el(a).onchange=()=>el(b).style.display=el(a).checked?'':'none'; el(a).onchange();
+}
+function show(s){
+ el('info').innerHTML='<h2>'+s.id+'　'+s.name+'</h2><p>'+s.owner+' · '+s.use+'</p><small>落脚点　'+Math.round(s.x*15360/1672)+'，'+Math.round(s.y*6480/941)+'<br>'+(s.inside?'规划可进入 · 本版仅到门前':s.id[0]=='P'?'室外节点':'仅外观与门前互动规划')+'</small>';
+ document.querySelectorAll('[data-id]').forEach(n=>n.classList.toggle('on',n.dataset.id===s.id));
+}
+function render(){
+ const f=el('filter').value,items=sites.filter(s=>f==='in'?s.inside:s.id.startsWith(f));
+ el('pins').innerHTML=items.map(s=>'<g data-id="'+s.id+'" transform="translate('+s.x+' '+s.y+')"><title>'+s.name+'</title><rect x="-24" y="-15" width="48" height="30" rx="8" fill="'+({H:'#244535',B:'#87452d',P:'#274d67'}[s.id[0]])+'"/><text y="6">'+s.id+'</text></g>').join('');
+ el('list').innerHTML=items.map(s=>'<button data-id="'+s.id+'"><b>'+s.id+'</b>'+s.name+'</button>').join('');
+ document.querySelectorAll('[data-id]').forEach(n=>n.onclick=()=>{
+ show(items.find(s=>s.id===n.dataset.id));
+ if(n.closest('svg'))el('list').querySelector('.on').scrollIntoView({block:'nearest'});
+ });
+ el('list').scrollTop=0;show(items[0]);
+}
+el('filter').onchange=render;render();
+</script></html>

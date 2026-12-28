@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>因果轮回 · 过往岁月</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#020d1b;color:#fff2da;font-family:KaiTi,STKaiti,serif;display:grid;min-height:100dvh;place-items:center}
+main{width:min(100vw,177.77dvh);aspect-ratio:16/9;position:relative;container-type:inline-size;background:#04142b;overflow:hidden;font-size:1.24cqw}
+#scene{position:absolute;right:0;top:0;width:72%;height:84%;background-size:206% 206%}
+.early{background-image:url('开启人生-过往岁月-山林-v01.png')}
+.late{background-image:url('开启人生-过往岁月-山村-v01.png')}
+#shade{position:absolute;inset:0;background:linear-gradient(0deg,#041329 14%,#041329f5 19%,transparent 40%),linear-gradient(90deg,#041329 16%,#041329fb 28%,#041329a3 37%,transparent 56%),linear-gradient(175deg,#0b1e3899,transparent 36%)}
+#stars{position:absolute;inset:0;pointer-events:none}
+article{position:absolute;left:4.5%;top:6%;width:29%;text-align:center}
+small{color:#efcd8f;letter-spacing:.22em;font-size:1.1cqw}
+header{position:relative;height:5.7cqw;display:grid;place-items:center;margin:1.25cqw 0 4cqw}
+header svg{position:absolute;width:100%;height:100%;overflow:visible}
+h1{font-size:3.23cqw;letter-spacing:.14em;padding-left:.14em;color:#ffdd91;text-shadow:0 0 1.6cqw #fca84a66}
+h1,h2,p{margin:0}
+h2{font-weight:400;color:#ffdf9e;font-size:2.2cqw;letter-spacing:.14em;margin:1cqw 0 1.6cqw}
+#age{display:flex;align-items:center;gap:1cqw;justify-content:center;color:#dcc399}
+#age:before,#age:after{content:"";width:6cqw;height:1px;background:linear-gradient(90deg,transparent,#b58b49)}
+#age:after{transform:rotate(180deg)}
+p{font-size:1.43cqw;line-height:2;letter-spacing:.04em;text-align:left;text-indent:2em;padding:0 1.5cqw;text-shadow:0 1px 4px #000}
+button{background:none;border:none;color:inherit;font:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid #ffe3ae}
+button:hover{color:#fff1b9;text-shadow:0 0 .7em #ffc15e}
+nav{position:absolute;top:70%;left:5%;width:90%;display:flex;justify-content:space-around}
+nav:before{content:'';position:absolute;top:2.36cqw;width:106%;height:1px;background:linear-gradient(90deg,transparent,#e7c37d 10% 90%,transparent)}
+nav button{position:relative;width:12.5%;padding:0;display:grid;justify-items:center;gap:.88cqw;color:#e9dec8;font-size:1.14cqw}
+i{display:block;width:4.7cqw;height:4.7cqw;border:2px solid #c5ac79;border-radius:50%;background-size:282% 210%;outline:1px solid #ad9366;outline-offset:.22cqw;box-shadow:0 0 0 .3cqw #071427;transition:transform .2s;filter:brightness(.8)}
+[aria-current=true] i,nav button:hover i{filter:none;transform:scale(1.15);border-color:#fff0b8;outline-color:#ffdf91;box-shadow:0 0 1.6cqw #ffad32}
+[aria-current=true]{color:#ffda84;text-shadow:0 0 1em #f6be5e}
+[aria-current=true]:after{content:'◆';position:absolute;top:-1.9cqw;color:#ffe3a6;font-size:1cqw}
+footer{position:absolute;bottom:4%;left:4.5%;right:4.5%;display:flex;align-items:center;justify-content:space-between}
+footer button,dialog button{width:12.4cqw;border-radius:3em;padding:.47em;border:1px solid #e7be79;outline:1px solid #ae8d56;outline-offset:3px;background:#102540;font-size:1.36cqw}
+#next,dialog button:last-child{background:linear-gradient(#fff1b8,#edb358);color:#492404;font-weight:bold;box-shadow:0 0 1.6cqw #feb95035}
+footer div{display:flex;align-items:center;gap:2cqw;color:#efd59c}
+footer div button{border:none;outline:none;background:none;width:auto;font-size:1.2cqw}
+#prev:disabled{opacity:.35;cursor:default}
+dialog{width:48cqw;background:#06182ff7;border:1px solid #ebc57d;border-radius:.8em;text-align:center;color:#ffe6b6;padding:2cqw}
+dialog::backdrop{background:#010919ac}
+dialog p{margin-bottom:1.5em;font-size:1.3cqw;color:#f9ecd6}
+dialog button{margin:0 1cqw}
+</style>
+<main>
+<div id="scene"></div><div id="shade"></div>
+<svg id="stars" viewBox="0 0 1600 900" fill="#ffe6a5"></svg>
+<article><small>开启人生　·　伍</small><header><svg viewBox="0 0 560 100" fill="none" stroke="#d8b470"><path d="M0 54h118m324 0h118M142 45Q280 -33 418 45M142 66Q280 124 418 66" opacity=".6"/><path fill="#ffe2a1" d="M88 45l3 7 9 2-9 2-3 7-3-7-9-2 9-2zM472 45l3 7 9 2-9 2-3 7-3-7-9-2 9-2z"/><circle cx="280" cy="6" r="6" fill="#f7d693"/><circle cx="255" cy="8" r="3"/><circle cx="305" cy="8" r="3"/><g transform="translate(280 92) rotate(45)" stroke="#ff5638" stroke-width="2.4"><rect x="-15" y="-5" width="30" height="10" rx="5"/><rect x="-5" y="-15" width="10" height="30" rx="5"/></g></svg><h1>过往岁月</h1></header>
+<div aria-live="polite"><div id="age"></div><h2 id="chapter"></h2><p id="story"></p></div></article>
+<nav aria-label="八段回忆"></nav>
+<footer><button id="back">上一步</button><div><button id="prev">‹　上一段</button><span id="count"></span><button id="short">简略回顾　◇</button></div><button id="next"></button></footer>
+<dialog id="brief"><h2>过往岁月</h2>
+<p>小时候，我住在山洞里。后来，果子吃完了，我独自在林子里过了好些日子。八岁那年，我烧得迷迷糊糊，只记得一个姑娘远去的身影。</p>
+<p>爷爷奶奶收养了我。我学会说话，跟着哥哥在村里长大。十四岁那年，哥哥离开了村子。这两年，我在家里帮忙干活，也没落下练功。</p>
+<button id="resume">逐段回顾</button><button id="finish">人生所向　›</button></dialog>
+</main>
+<script>
+const $=id=>document.getElementById(id)
+const memories=[
+['五岁以前','掌心的果子','洞里很暗。我记得一只暖和的手，把果子放到我手里。还有一阵笃、笃、笃的响声。是什么在响呢？'],
+['五岁左右','空荡的山洞','我把最后一颗果子留了好久。天黑了又亮，洞口的藤蔓动了好多回。我等的那只手，一直没再伸过来。'],
+['五至八岁','林间藏身','饿了，就在林子里找吃的。听见枯枝被踩断的声音，我会赶紧躲到树后，连气也不敢大口喘。'],
+['八岁','雾里的背影','那天我烧得厉害，隐约听见有人说话。我费了好大的劲才睁开眼，只看见一个姑娘远去的身影。'],
+['八至十岁','家门初开','爷爷奶奶把我接回了家。那时候，我还不大会说话。奶奶指着碗说一个字，我也跟着念一个字。'],
+['十至十四岁','溪边的笑声','哥哥说，捉鱼得沉住气。我刚把手伸进水里，他就掬了一捧水泼过来。鱼全跑了，我们俩倒是笑了半天。'],
+['十四岁左右','送到村口','哥哥背着行囊走了。我站在村口，等他回头就冲他挥手。后来，山路拐了个弯，我就看不见他了。'],
+['十四至十六岁','炊烟又起','这两年，我早起练拳，上山打柴。傍晚背着柴往家走，远远看见灶房升起炊烟，就知道该加快脚步了。']]
+const nav=document.querySelector('nav')
+let current=0
+function paint(el,k,thumb){
+ el.className=k<4?'early':'late'
+ const x=thumb?(k%2?92:8):(k%2?99:1)
+ el.style.backgroundPosition=x+'% '+(k%4>1?99:1)+'%'
+}
+function show(k){
+ current=k
+ paint($('scene'),k,false)
+ const [age,title,body]=memories[k]
+ $('age').textContent=age
+ $('chapter').textContent=title
+ $('story').textContent=body
+ $('count').textContent='0'+(k+1)+' / 08'
+ $('prev').disabled=!k
+ $('next').textContent=k===7?'人生所向　›':'下一段　›'
+ Array.from(nav.children).forEach((b,i)=>b.setAttribute('aria-current',i===k))
+}
+memories.forEach(([age,title],k)=>{
+ const b=document.createElement('button'),pic=document.createElement('i')
+ paint(pic,k,true);b.append(pic,age);b.title=title;b.onclick=()=>show(k);nav.append(b)
+})
+for(let j=0;j<115;j++){
+ const x=(j*307)%625,y=(j*j*73+17)%880
+ $('stars').insertAdjacentHTML('beforeend','<circle cx="'+x+'" cy="'+y+'" r="'+(.45+j%5*.26)+'" opacity="'+(.12+j%6*.08)+'"/>')
+}
+const params=new URLSearchParams(location.search)
+$('back').onclick=()=>{if(params.has('name')&&history.length>1)history.back();else location.href='开启人生-镜中容貌.html'}
+$('prev').onclick=()=>show(current-1)
+$('short').onclick=()=>$('brief').showModal()
+$('resume').onclick=()=>$('brief').close()
+function finish(){
+ $('brief').close()
+ location.href='开启人生-人生所向.html?from=memory&name='+encodeURIComponent(params.get('name')||'沈长安')
+}
+$('finish').onclick=finish
+$('next').onclick=()=>current===7?finish():show(current+1)
+document.onkeydown=e=>{
+ if(document.querySelector('dialog[open]'))return
+ if(e.key==='ArrowLeft'&&current)show(current-1)
+ if(e.key==='ArrowRight'&&current<7)show(current+1)
+}
+show(Math.max(0,Math.min(7,parseInt(params.get('part'),10)-1||0)))
+</script></html>
+

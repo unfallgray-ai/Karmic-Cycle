@@ -1,0 +1,64 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>人物簿 · 人物属性</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100dvh;display:grid;place-content:center;background:#050e1d;color:#f9edd4;font:15px/1.55 "Microsoft YaHei",sans-serif}
+button,a{font:inherit;color:inherit;background:none;cursor:pointer;border:none;text-decoration:none;padding:0}button:hover,a:hover,button:focus-visible,a:focus-visible{color:#ffdf95;background:#f6cf7914;outline:1px solid #d5b16b}
+main{position:relative;container-type:inline-size;width:min(100vw,calc((100dvh - 92px)*16/9));aspect-ratio:16/9;overflow:hidden;background:#091932 url("人物簿-D-因果命轮-总览-v01.png") center/100% 100% no-repeat}
+nav{position:absolute;inset:0 0 auto 21.9%;height:7%;display:flex}nav a{width:13.65%;display:block}nav a:hover{box-shadow:inset 0 -2px #f2cc79}
+aside{position:absolute;top:7.1%;bottom:0;right:0;width:49%;padding:1.8cqw 3.9cqw 1.2cqw 4.6cqw;background:linear-gradient(90deg,transparent,#0a1b33 8%,#091a34 100%);font:1.18cqw/1.55 "Microsoft YaHei";color:#f5eddc}
+aside:before{content:"";position:absolute;inset:0 0 0 9%;background:radial-gradient(ellipse at 70% 15%,#1c38566b,transparent 60%),linear-gradient(0deg,#1b3d545c,transparent 36%);pointer-events:none}
+#sheet{position:relative;z-index:1}header,.line,.metrics,.tabs,.values,.attribute,.switch,footer,.meter,.pills{display:flex;align-items:center;justify-content:space-between}
+h1,h2,h3,p{margin:0}h1,h2,h3,.tabs,.serif{font-family:SimSun,serif;font-weight:bold;letter-spacing:.09em}h1{font-size:2.85cqw;line-height:1.25}h2{font-size:1.55cqw}h3{font-size:1.29cqw}em,small{color:#b4ccda;font-style:normal;font-size:1.03cqw}.gold,.seal{color:#f3d18c}.seal{padding:.14cqw .85cqw;border:1px solid #dbbd7e;font:1.25cqw SimSun;letter-spacing:.14em;box-shadow:inset 0 0 0 .15cqw #11273d,inset 0 0 0 .19cqw #a99060}
+.metrics{margin:.7cqw 0 1cqw}.metrics em{margin-right:.6cqw}.metrics b{font-weight:400}.tabs{border-block:1px solid #ae995d7a;padding:.18cqw 0;background:#03132342}.tabs button{width:24.7%;padding:.51cqw .2cqw;font-size:1.25cqw;letter-spacing:.12em}
+.tabs button[aria-pressed=true]{color:#ffe1a0;background:linear-gradient(0deg,#c8ab672b,transparent);box-shadow:inset 0 -.13cqw #ecc777}
+.line{margin:1.32cqw 0 .83cqw}.line h2:before{content:"◆";font-size:.85cqw;color:#d6ad69;margin-right:.6cqw;vertical-align:.14cqw}
+.meter{gap:1cqw;margin:.7cqw 0}.meter svg{width:1.5cqw;height:1.5cqw;fill:currentColor}.meter span{letter-spacing:.12em}.meter b{font-size:1.12cqw;font-weight:500;font-variant-numeric:tabular-nums;min-width:3.2cqw;text-align:right}
+.track{flex:1;padding:.11cqw;border:1px solid #baac86a6;border-radius:1cqw;background:#041225}.track div{height:.65cqw;border-radius:1cqw;background:linear-gradient(90deg,color-mix(in srgb,currentColor 70%,#301414),currentColor);box-shadow:0 0 .55cqw color-mix(in srgb,currentColor 34%,transparent)}
+.values,.attribute{padding:.82cqw 0;border-bottom:1px solid #9baec02b}.values em{margin-right:.7cqw}.sep{height:1px;background:linear-gradient(90deg,#b99c6055,#ecd29b99,#b99c6055);margin:1.2cqw 0;position:relative}.sep:after{content:"";position:absolute;width:.38cqw;height:.38cqw;left:50%;top:50%;transform:translate(-50%,-50%) rotate(45deg);background:#112541;border:1px solid #dabc7a}
+.pills{gap:.7cqw}.pills button{flex:1;display:grid;text-align:left;background:#1a354f82;border:1px solid #53667988;padding:.63cqw .9cqw;border-radius:.2cqw}.pills button:hover{border-color:#d7b977}.pills b{font-size:1.13cqw;color:#f3dfb6;font-weight:500}
+.detail{padding:1.05cqw 1.25cqw;background:linear-gradient(100deg,#1a4354aa,#12304c66);border-left:.16cqw solid #d7be82;margin:1.3cqw 0}.detail p{font-size:1.08cqw;line-height:1.75;color:#d8e5e6;margin-top:.44cqw}
+.attribute{width:100%;text-align:left;padding:.92cqw .65cqw;gap:1cqw}.attribute em{flex:1}.attribute[aria-pressed=true]{background:#a6d4d415;box-shadow:inset .13cqw 0 #e4bf77}.attribute strong{font: bold 1.27cqw SimSun}.attribute span{color:#e7cea1;font-size:1.07cqw}
+.roots{display:flex;justify-content:space-around;margin:1.4cqw 0}.roots button{font: bold 1.65cqw SimSun;border:1px solid currentColor;border-radius:50%;width:4.4cqw;aspect-ratio:1;outline-offset:.24cqw;background:radial-gradient(circle,#739aa43d,transparent)}.roots button[aria-pressed=true]{outline:1px solid currentColor;box-shadow:inset 0 0 1.6cqw #ffe3a534}
+.bottom{position:absolute;bottom:1.2cqw;left:4.6cqw;right:3.9cqw;display:flex;align-items:center;justify-content:space-between;font-size:1.04cqw;border-top:1px solid #bda36755;padding-top:.72cqw}.bottom button{color:#e6ca90}
+footer{padding:9px 0;gap:10px;color:#bfd2db;justify-content:center;flex-wrap:wrap}.switch{border:1px solid #64788a;border-radius:5px;overflow:hidden}.switch button,footer a{padding:5px 12px}.switch button[aria-pressed=true]{background:#ecd4a1;color:#112331}
+.print main{width:100vw}.print footer{display:none}.print{overflow:hidden}body.early nav{background:#091a31;align-items:center;justify-content:center;color:#ffe3aa;font:1.55cqw SimSun;letter-spacing:.33em;border-bottom:1px solid #c9a660}
+@media(max-width:850px){body:not(.print){display:block}body:not(.print) main{width:100%;aspect-ratio:auto;padding-top:92vw;background-size:185% auto;background-position:0 -8vw}body:not(.print) nav{display:none}body:not(.print) aside{position:relative;width:49%;inset:auto;transform:scale(2.04);transform-origin:top left;background:#091a34;height:52cqw;margin-bottom:54.1cqw}footer{font-size:13px}}
+</style>
+<main><nav aria-label="人物簿分页"></nav><aside><div id="sheet"><header><h1>沈行舟</h1><div class="seal" id="realm"></div></header><div class="metrics" id="summary"></div><div class="tabs"></div><section aria-live="polite"></section></div><div class="bottom"><small id="hint"></small><button id="back">Esc　返回总览</button></div></aside></main>
+<footer><div class="switch"><button>十六岁 · 未检测</button><button>凝元期 · 已检测</button></div><span>按 1–4 切换属性　·　立绘沿用原稿，数据为示例</span><a href="人物簿-七页预览.html?page=0">七页原稿 ↗</a></footer>
+<script>
+const $=s=>document.querySelector(s),params=new URLSearchParams(location.search),tabs=['概况','生命','根骨资质','灵根'],nav=['总览','修炼','装备与背包','技艺','关系','因果','生平']
+let young=params.has('early'),tab=Number(params.get('tab'))||0,attr=0,element=0
+if(![0,1,2,3].includes(tab))tab=0
+const attrs=[
+['根骨','修炼潜力','上佳','影响肉身成长、经脉承载与修炼基础。根骨上佳的修士也需要锻炼，才能把潜力转化为当前体魄。'],
+['体质','身体性质','凡体','观察身体对环境和药性的适应。当前能辨认的体质为凡体，强健程度另看体魄。'],
+['体魄','当下强健程度','强健','影响气血上限、自然恢复与伤势承受。日常劳作和锻炼都能改变体魄。'],
+['悟性','领悟与推演','查看','影响理解功法、领悟招式和推演新用法的能力。悟性可在后天学习中提高。'],
+['心性','意志与执念','查看','经历和选择会改变心境。同一段往事，可能成为日后坚持的理由，也可能留下难解的执念。']]
+const elems=[['金','#f0d895','锋线与尖角','飞剑沿直线贯出，剑锋提示来向。'],['木','#9bd7af','枝蔓与分叉','根须贴地生长，枝条在目标周围收束。'],['水','#8ecff4','流线与弧面','水弧横扫，白沫勾出推进的浪头。'],['火','#ff9984','焰舌与火芯','火势沿扇面展开，余烬随风散开。'],['土','#e7b17c','块面与裂纹','地面先出现裂线，随后岩壁分段升起。']]
+function line(t,s=''){return '<div class="line"><h2>'+t+'</h2><small>'+s+'</small></div>'}
+function value(k,v){return '<div><em>'+k+'</em><b>'+v+'</b></div>'}
+function row(a,b,c,d){return '<div class="values">'+value(a,b)+value(c,d)+'</div>'}
+function note(t,p){return '<div class="detail"><h3 class="gold">'+t+'</h3><p>'+p+'</p></div>'}
+const icons=['M12 1C10 7 4 11 4 15a8 8 0 0016 0C20 11 14 6 12 1','M12 2Q4 10 12 17Q20 10 12 2M2 8Q2 21 12 21Q10 12 2 8M22 8Q22 21 12 21Q14 12 22 8','M14 1L3 14H10L8 23L21 9H14Z','M12 1L21 12 12 23 3 12Z']
+function meter(i,n){let c=['#fa8a77','#7ee1d7','#ffca69','#e9ce8c'][i];return '<div class="meter"><svg viewBox="0 0 24 24" style="color:'+c+'"><path d="'+icons[i]+'"/></svg><span>'+['气血','灵力','体力','修为'][i]+'</span><div class="track"><div style="color:'+c+';width:'+n+'%"></div></div><b>'+n+'%</b></div>'}
+function overview(){return line('身体状态','伤势　无　　疾病　无')+(young?meter(0,100)+meter(2,95):meter(0,82)+meter(1,64)+meter(2,90))+'<div class="sep"></div>'+line('修炼基础',young?'尚未入门':'凝元初期')+(young?'':meter(3,46))+'<div class="pills">'+[['根骨','上佳',2],['体质','凡体',2],['灵根',young?'尚未检测':'五灵根',3]].map(([k,v,i],j)=>'<button onclick="attr='+(j===1?1:0)+';show('+i+')"><small>'+k+'　›</small><b>'+v+'</b></button>').join('')+'</div>'+(young?note('初入山村','身体强健，气血旺盛。可在学院完成首次灵根检测。'):line('随身装备','当前穿戴')+row('武器','木剑','衣装','青布长衫'))}
+function life(){return line('生命状态',young?'依自身感受判断':'依当前境界估算')+(young?row('年龄','十六岁','身体','强健')+row('气血','旺盛','精神','充沛')+note('生机勃勃','近日精神充沛，行走山路也不易疲乏。'):row('实际年龄','23 岁','剩余寿元','约七百年')+row('肉身','强健','神魂','稳固')+row('伤势','无','疾病','无')+note('寿元感知','凝元期可粗略估算自身余寿。往后的伤势、修炼和突破都可能改变这一估计。'))+line('当下体力')+meter(2,young?95:90)}
+function quality(){return line('根骨与资质','选择一项查看影响')+attrs.map(([t,k,v],i)=>'<button class="attribute" aria-pressed="'+(i===attr)+'" onclick="attr='+i+';draw()"><strong>'+t+'</strong><em>'+k+'</em><span>'+v+'　›</span></button>').join('')+note(attrs[attr][0],attrs[attr][3])}
+function roots(){if(young)return line('灵根','尚未检测')+note('等待初检','前往学院接受灵根检测。检测完成后，可在这里查看自身灵根。')
+let [n,c,f,s]=elems[element];return line('五灵根','学院初检 · 已知')+'<div class="roots">'+elems.map(([t,col],i)=>'<button style="color:'+col+'" aria-pressed="'+(i===element)+'" onclick="element='+i+';draw()">'+t+'</button>').join('')+'</div>'+note(n+'行术法　·　'+f,s)+line('后天培养')+row('灵根种类','固定','属性亲和','可培养')+'<p style="font-size:1.05cqw;padding-top:.9cqw;color:#c0d5df">灵根影响灵气感应、吸收与转化。修行中还可以培养纯度、属性亲和及五行协调。</p>'}
+
+function draw(){let active=document.activeElement,inside=$('section').contains(active);$('section').innerHTML=[overview,life,quality,roots][tab]();if(inside)$('section button[aria-pressed=true]')?.focus({preventScroll:true})}
+function show(i){tab=i;document.body.classList.toggle('early',young);$('#realm').textContent=young?'凡人':'凝元初期';$('#summary').innerHTML=value('年龄',young?'16 岁':'23 岁')+value('性别','男')+(young?value('状态','生机勃勃'):value('余寿','约七百年'))
+$('nav').innerHTML=young?'初入山村　·　人物属性':nav.map((t,j)=>'<a title="'+t+'" aria-label="'+t+'" href="'+(j===1?'人物簿-功法交互.html':j===2?'人物簿-行囊交互.html':j?(j===4?'人物簿-关系交互.html':(j===5?'人物簿-因果交互.html':'人物簿-七页预览.html?page='+j)):'?tab=0')+'"></a>').join('')
+document.querySelectorAll('.tabs button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+document.querySelectorAll('.switch button').forEach((b,j)=>b.setAttribute('aria-pressed',j===Number(!young)))
+$('#hint').textContent=young?'初识自身　·　十六岁':'人物簿　/　'+tabs[i]
+$('#back').hidden=!i;draw()}
+tabs.forEach((s,i)=>{let b=document.createElement('button');b.textContent=s;b.onclick=()=>{attr=element=0;show(i)};$('.tabs').append(b)})
+document.querySelectorAll('.switch button').forEach((b,i)=>b.onclick=()=>{young=!i;attr=element=0;show(tab)})
+$('#back').onclick=()=>show(0)
+document.onkeydown=e=>{if(e.altKey||e.ctrlKey||e.metaKey)return;if(/^[1-4]$/.test(e.key))show(+e.key-1);if(e.key==='Escape')show(0)}
+if(params.has('print'))document.body.classList.add('print');show(tab)
+</script></html>

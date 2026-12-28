@@ -1,0 +1,95 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>人物簿 · 故人与旧识</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100dvh;display:grid;place-content:center;background:#040d1a;color:#f8efd9;font:15px/1.55 "Microsoft YaHei";--art:url("人物簿-D-因果命轮-关系-v01.png");--new:url("人物簿-故人与旧识-v01.png");--line:#d4b47566;--gold:#ffda92}
+button,input,a,select{font:inherit;color:inherit;background:none;border:0;padding:0;text-decoration:none}button,a,select{cursor:pointer}button:hover,a:hover,button:focus-visible,a:focus-visible,select:focus-visible{outline:1px solid var(--gold);outline-offset:2px;color:var(--gold)}main{container-type:inline-size;width:min(100vw,calc((100dvh - 68px)*16/9));aspect-ratio:16/9;position:relative;background:radial-gradient(ellipse at 31% 59%,#244362,#0a1e38 43%,#061428 77%);overflow:hidden}nav{height:7%;padding:0 3.55% 0 21.9%;display:flex;background:var(--art) top/100% auto}nav a{flex:1}
+section,aside{position:absolute;top:9.5%;bottom:3%;font-size:1.06cqw}section{left:2%;width:57%}aside{left:61%;right:2%;padding:1.45cqw 1.85cqw;background:linear-gradient(150deg,#183651bb,#071731 74%);border:1px solid #c9aa6f;outline:1px solid #b4965d66;outline-offset:-.35cqw}
+header,.tabs,.line,footer,.filters,.legend,.bottom,.identity,.controls{display:flex;align-items:center;gap:.65cqw;justify-content:space-between}
+.tabs,.search,select,.controls button,.bottom button,footer button{border:1px solid #b29e786e;background:#07152bbd;border-radius:.25cqw}
+.tabs button,.search,select,.controls button,.bottom button{padding:.4cqw .85cqw;white-space:nowrap}.tabs button{font:bold 1.17cqw SimSun;letter-spacing:.1em;padding:.65cqw 1.15cqw}.tabs button[aria-pressed=true]{color:#ffd986;box-shadow:inset 0 -2px #e4b563;background:#97805236}
+.search{width:16.7cqw}input::placeholder{color:#a7bccb}select{width:10.4cqw}option{background:#10223b}
+.filters{margin:.75cqw 0 .3cqw;border-bottom:1px solid var(--line);padding-bottom:.5cqw}.filters button{padding:.18cqw .65cqw;color:#b6cddd}.filters button[aria-pressed=true]{color:#ffdaa2;background:#ccac6323;border-radius:2cqw}
+#stage{height:39.6cqw;position:relative;overflow:auto;scrollbar-color:#787c78 transparent;scrollbar-width:thin}.sky{position:absolute;inset:0;overflow:hidden;background:radial-gradient(1px 1px at 33% 41%,#fbe6b5aa,transparent) 0 0/3.7cqw 3.5cqw,radial-gradient(1px 1px at 62% 13%,#aaccff99,transparent) 0 0/2.3cqw 3.14cqw;mask-image:linear-gradient(transparent,#000 15%,#000 90%,transparent)}
+svg{position:absolute;inset:0;width:100%;height:100%}.face{display:block;background-repeat:no-repeat;border-radius:50%;width:var(--sz,5.6cqw);aspect-ratio:1;flex-shrink:0;border:2px solid #d3b477;box-shadow:0 0 0 .2cqw #0b1d35,0 0 0 .25cqw #a89c7766}
+.node{position:absolute;transform:translate(-50%,-50%);display:grid;justify-items:center;border-radius:50%}.node span{position:absolute;top:87%;white-space:nowrap;padding:.05cqw .64cqw;background:#0b192e;border:1px solid var(--line);border-radius:1.5cqw;font:bold 1.05cqw/1.55 SimSun;letter-spacing:.06em}.node[aria-pressed=true] .face{border-color:#ffe5a1;box-shadow:0 0 0 .22cqw #9c6125,0 0 0 .32cqw #ffd987,0 0 1.6cqw #ffba55}.node[aria-pressed=true] span{background:#802b24;color:#fff2c7;border-color:#edad6e}.self{--sz:9cqw;left:50%;top:49%}.self span{font-size:1.34cqw}
+.legend{margin-top:.22cqw;color:#c6d6de;font-size:.93cqw}.legend i{display:inline-block;width:1.65cqw;vertical-align:middle;border-top:2px solid #daac68;margin-right:.3cqw}.legend i+span{margin-right:1cqw}
+h1,h2,p{margin:0}h1,h2,.serif{font-family:SimSun,serif;font-weight:bold;letter-spacing:.08em}h1{font-size:2.05cqw;line-height:1.4}h2{font-size:1.38cqw}small{font-size:.96cqw;color:#aec8d9}em{font-style:normal;color:var(--gold)}.identity{--sz:8.8cqw;justify-content:start;gap:1.5cqw}.identity p{margin:.4cqw 0;color:#f4d6a0}.identity .face{border:2px solid #e7c17a}.stamp{background:#9c382d;color:#fff1cb;border:1px solid #edb580;padding:.08cqw .4cqw;font-size:.94cqw;letter-spacing:.03em;vertical-align:middle}
+.note{padding:.82cqw 1cqw;margin:1.1cqw 0;background:linear-gradient(90deg,#274662,#132b46);border-left:.16cqw solid #ccab69}.note p{margin-top:.3cqw;font-size:1.07cqw;line-height:1.65}.line{border-bottom:1px solid var(--line);padding-bottom:.47cqw;margin-bottom:.6cqw}
+.events{border-left:1px solid #b49865;margin-left:.48cqw;padding-left:1.3cqw;max-height:17.6cqw;overflow:auto;scrollbar-width:thin}.entry{position:relative;padding:.1cqw 0 .82cqw}.entry:before{content:"◆";position:absolute;color:#f4cb82;left:-1.24cqw;font-size:.8cqw;top:.4cqw}.entry p{margin-top:.18cqw;line-height:1.6}.tag{display:inline-block;border:1px solid #83c9c088;color:#9bded2;padding:0 .46cqw;font-size:.91cqw;border-radius:.26cqw;margin-left:.6cqw}.rumor{color:#ffd089;border-color:#b2935d}
+.bottom{position:absolute;bottom:1.5cqw;left:1.85cqw;right:1.85cqw;border-top:1px solid var(--line);padding-top:.85cqw}.bottom .red{background:linear-gradient(#922e21,#6e211f);border-color:#dcb275;color:#ffe9b8;padding:.46cqw 1.3cqw}.listrow{width:98%;--sz:3.24cqw;display:grid;grid-template-columns:4.5cqw 10cqw 12cqw 1fr 7cqw;align-items:center;text-align:left;padding:.65cqw;border-bottom:1px solid #b498662f}.listrow[aria-pressed=true],.eventbtn[aria-pressed=true]{background:#284565aa;box-shadow:inset .17cqw 0 #e8bf78}.listrow b{font:bold 1.18cqw SimSun}.eventbtn{width:98%;display:grid;grid-template-columns:6.2cqw 5cqw 1fr;align-items:center;text-align:left;gap:.3cqw;--sz:3.35cqw;padding:.65cqw .7cqw;border-bottom:1px solid #ac946944}.eventbtn p{margin-top:.17cqw}.empty{padding:5cqw;text-align:center}.empty button{margin-top:1cqw;color:var(--gold)}.controls{justify-content:start}.controls button{font-size:.96cqw;padding:.22cqw .58cqw}
+footer{padding:10px 0;justify-content:center;font-size:14px;color:#b5c9d8;gap:16px;flex-wrap:wrap}footer button{padding:4px 11px}footer a{color:#f5d290}.print main{width:100vw}.print footer{display:none}.print{overflow:hidden}
+@media(max-width:960px){body:not(.print){display:block;overflow:auto}body:not(.print) main{min-width:1050px}}
+</style><main><nav aria-label="人物簿"></nav>
+<section><header><div class="tabs"></div><input type="search" class="search" placeholder="搜索人物、旧物或地点" aria-label="搜索人物、旧物或地点"><select aria-label="按消息状态筛选"><option>全部状态</option><option>有音讯</option><option>待核实</option><option>失联</option><option>失踪</option><option>已故</option></select></header>
+<div class="filters"></div><div id="stage"></div><div class="legend"></div></section><aside aria-live="polite"></aside></main>
+<footer><button onclick="reset()">恢复全图</button><span>1–3 切换视图　·　Esc 返回　·　人物与经历含演示内容</span><a href="人物簿-七页预览.html?page=4">关系原稿 ↗</a></footer>
+<script>
+const $=s=>document.querySelector(s),params=new URLSearchParams(location.search)
+const types=['全部','亲属','师承','情感','恩怨','势力','故人'],views=['关系图','人物列表','时间线']
+const records=[
+['陆青山','好友','银杏山门','待核实',[3,5],'茶商说他可能回了山门。我还没见到他，最后一次见面是在溪桥。',[[1,'今春','听闻','茶商在山脚歇脚，说见过一个背剑的青年，像是陆青山。'],[6,'三年前','亲历','溪桥塌了两块木板。我扶着横梁，他一颗颗把木钉敲回去。'],[7,'四年前','亲历','在桥头茶摊初见。他请我喝茶，我答应下回换我请。']]],
+['师父','授业恩师','银杏山门','有音讯',[2,5],'上次在演武场请益，师父让我先把收势练稳。',[[0,'今日','亲历','我练到第七式，师父敲了敲我的后脚跟，说：“先站稳。”'],[5,'两年前','亲历','山门内行拜师礼，师姐替我接过空茶盏。']]],
+['奶奶','家人 · 养育之恩','故乡山村','有音讯',[1],'上封家书写着桃花开了。信里还夹了一小片晾干的花瓣。',[[1,'今春','家书','奶奶托人捎信，嘱我春寒时别急着换薄衫。'],[8,'七年前','亲历','离家那天，她替我把包袱拆开，又塞了一双鞋。']]],
+['哥哥','一起长大的兄长','故乡山村','失联',[1,6],'最后见他时，他背着弓走过村口的桥。此后我没再收到确切消息。',[[9,'九年前','亲历','哥哥十八岁那年出门历练。我追到桥边，又陪他走了一段。'],[10,'儿时','亲历','他把木剑递给我，教我握剑时别把指节攥得发白。']]],
+['师姐','同门 · 师姐','银杏山门','有音讯',[2,5],'今日晨课见过师姐。她把借去的手抄卷放回了书案。',[[0,'今日','亲历','在演武场合练，她提醒我留意对手的起手。'],[5,'两年前','亲历','拜师那天，她领我认了从山门到藏书阁的路。']]],
+['爷爷','家人 · 养育之恩','故乡山村','有音讯',[1],'家书中提到爷爷把院门修好了。',[[1,'今春','家书','奶奶说，爷爷换了门轴，院门终于不响了。'],[10,'儿时','亲历','雨后，他牵着我，沿溪边一块一块认回家的踏脚石。']]],
+['青梅竹马','邻家旧友','故乡山村','有音讯',[3],'她在信里画了一支木簪，连簪尾没磨平的那一角都画了出来。',[[2,'去年冬天','书信','她问我，系在剑柄上的那根草绳还在不在。'],[8,'七年前','亲历','离村前，我亲手削了一支木簪给她。簪尾还有些粗糙。'],[10,'儿时','亲历','我们常在溪边捡碎石，比谁打的水漂更远。']]],
+['裴砚','旧怨 · 尚未和解','山道渡口','有音讯',[4],'上次在渡口相遇，他仍认为我当年先动了手。',[[3,'去年秋天','亲历','我提起护送药箱一事，他放下茶钱，独自离席。'],[6,'三年前','亲历','渡口争执中，我磕坏了他的剑鞘。']]],
+['秦掌柜','同行 · 商队领队','青篷商队','有音讯',[5],'最近一封来信从渡口寄出，提到商队仍在寻人。',[[1,'今春','书信','她寄来一张寻人启事，问我可曾见过随队的郎中。'],[4,'去年夏天','亲历','我替商队押送药箱到渡口，秦掌柜清点后给了收条。']]],
+['许郎中','恩人 · 随队医师','青篷商队','失踪',[4,5,6],'商队已报失踪。失踪前有人见他朝山道走去，去向尚未证实。',[[1,'今春','书信','秦掌柜寄来寻人启事，附有他随身药箱的画样。'],[2,'去年冬天','听闻','商队脚夫说，最后一面是在北坡山道。'],[4,'去年夏天','亲历','山道遇险，他用随身的药替我包扎手臂。']]],
+['茶摊翁','桥头旧识','溪桥茶摊','已故',[6],'家属已寄来讣告。那只缺口茶碗，我还收着。',[[3,'去年秋天','讣告','老人之子捎来讣告，说父亲已于秋初辞世。'],[6,'三年前','亲历','修桥那天，他提着一壶热茶来，在石阶上坐到日落。'],[7,'四年前','亲历','在老人的茶摊遇见陆青山。那天的茶里有一股桂花香。']]]
+]
+const coords=[[880,373,136],[564,226,129],[264,366,130],[300,651,130],[798,653,128]],positions=[[77,30],[49,12],[22,31],[10,56],[68,14],[30,14],[25,80],[86,77],[66,85],[90,52],[46,86]],colors=['#d9b176','#d6b16f','#84c6dd','#df8f98','#eca178','#98c8bb','#b8bdc9']
+let view=0,group=0,id=0,trace=false,reverse=false,solo=-1,step=0
+function face(k){if(k>=5)return '<i class="face" style="background-image:var(--new);background-size:300% 200%;background-position:'+((k-5)%3*50)+'% '+(k>=8?100:0)+'%"></i>'
+let [x,y,z]=k<0?[555,493,195]:coords[k];return '<i class="face" style="background-image:var(--art);background-size:'+167200/z+'% '+94100/z+'%;background-position:'+100*(x-z/2)/(1672-z)+'% '+100*(y-z/2)/(941-z)+'%"></i>'}
+function match(){if(solo>=0)return [solo];let q=$('input').value.trim(),s=$('select').selectedIndex;return records.map((r,k)=>k).filter(k=>{let r=records[k];return(!group||r[4].includes(group))&&(!s||r[3]===$('select').value)&&[r[0],r[1],r[2],r[5],keeps[k],...r[6].flatMap(e=>e.slice(1))].join(' ').includes(q)})}
+function graph(ids){let svg='<div class="sky"></div><svg viewBox="0 0 1000 700" preserveAspectRatio="none" fill="none"><defs><radialGradient id="glow"><stop stop-color="#f5d795" stop-opacity=".25"/><stop offset="1" stop-color="#f5d795" stop-opacity="0"/></radialGradient></defs><circle cx="500" cy="343" r="235" fill="url(#glow)"/>'
+for(let r of [95,104,174,258,315,326])svg+='<circle cx="500" cy="343" r="'+r+'" stroke="#c6a673" opacity=".48" stroke-dasharray="'+(r===174||r===315?'3 7':'none')+'"/>'
+for(let a=0;a<360;a+=5)svg+='<path d="M500 17v'+(a%30===0?15:5)+'" transform="rotate('+a+' 500 343)" stroke="#dab16b" opacity=".6"/>'
+let pos=k=>{let [x,y]=positions[k];return [10*x,7*y]}
+for(let [a,b] of [[1,4],[2,5],[3,5],[0,10],[8,9]])if(ids.includes(a)&&ids.includes(b))svg+='<path d="M'+pos(a)+' L'+pos(b)+'" stroke="#aec7cb" stroke-width="1.8" stroke-dasharray="5 6"/>'
+for(let k of ids)svg+='<path d="M500 343 L'+pos(k)+'" stroke="'+(k===id?'#ff8664':colors[records[k][4][0]])+'" stroke-width="'+(k===id?3.6:1.65)+'"/>'
+return svg+'</svg><div class="node self">'+face(-1)+'<span>沈行舟</span></div>'+ids.map(k=>'<button class="node" style="left:'+positions[k][0]+'%;top:'+positions[k][1]+'%" aria-pressed="'+(id===k)+'" onclick="pick('+k+')" title="'+records[k][1]+'">'+face(k)+'<span>'+records[k][0]+'</span></button>').join('')}
+function tag(s){return '<span class="tag '+(s==='听闻'?'rumor':'')+'">'+s+'</span>'}
+function listing(ids){if(view===1)return ids.map(k=>{let [n,t,p,s]=records[k];return '<button class="listrow" aria-pressed="'+(id===k)+'" onclick="pick('+k+')">'+face(k)+'<b>'+n+'</b><small>'+t+'</small>'+p+'<em>'+s+'</em></button>'}).join('')
+return ids.flatMap(k=>records[k][6].map(e=>[k,...e])).sort((a,b)=>(a[1]-b[1])*(reverse?-1:1)).map(([k,i,date,s,p])=>'<button class="eventbtn" aria-pressed="'+(id===k)+'" onclick="pick('+k+')"><em>'+date+'</em>'+face(k)+'<div><b>'+records[k][0]+'</b>'+tag(s)+'<p>'+p+'</p></div></button>').join('')}
+function pick(k){id=k;trace=false;draw(true)}
+function reset(){solo=-1;view=group=id=0;trace=reverse=false;$('input').value='';$('select').selectedIndex=0;draw()}
+function show(i){view=i;trace=false;draw()}
+function details(){
+if(trace&&id>=0)return traceCard(id);if(id<0)return '<h2>往来记录</h2><div class="note">更换筛选条件后选择人物。</div>'
+let [name,t,place,state,groups,news,events]=records[id],links=[[10],[4],[5],[5],[1],[2,3],[],[],[9],[8],[0]][id]
+return '<div class="identity">'+face(id)+'<div><h1>'+name+'　<span class="stamp">'+state+'</span></h1><p>'+t+'</p><small>相关地点或势力　·　'+place+'</small></div></div><div class="note"><small>最近消息　/　'+events[0][1]+'　·　'+events[0][2]+'</small><p>'+news+'</p></div><div class="line"><h2>'+(trace?'往事追溯':'往来记录')+'</h2><small>'+(trace?'从早到晚 · 仅列已知事件':'从近到远 · '+events.length+' 条')+'</small></div><div class="events">'+(trace?[...events].reverse():events).map(([i,d,s,p])=>'<div class="entry"><em>'+d+'</em>'+tag(s)+'<p>'+p+'</p></div>').join('')+'</div>'+
+(links.length?'<div class="controls"><small>相关人物</small>'+links.map(k=>'<button onclick="follow('+k+')">'+records[k][0]+' ›</button>').join('')+'</div>':'')+
+'<div class="bottom"><button onclick="focusPerson()">只看此人</button><button class="red" onclick="step=0;trace=true;detailsOnly()">'+(trace?'返回记录':'追溯往事')+'</button></div>'}
+function detailsOnly(){$('aside').innerHTML=details()}
+function focusPerson(){solo=id;group=0;$('select').selectedIndex=0;$('input').value='';view=2;trace=reverse=false;draw()}
+function follow(k){reset();pick(k)}
+const keeps=['溪桥木钉','晨课茶盏','信中花瓣','旧木剑','手抄卷','门轴','木簪与草绳','剑鞘','药箱收条','寻人启事','缺口茶碗']
+function traceCard(k){
+let [name,t,place,state,groups,news,events]=records[k],e=events[events.length-1-step]
+return '<div class="identity">'+face(k)+'<div><h1>'+name+'</h1><p>旧物　·　'+keeps[k]+'</p><small>回忆　'+(step+1)+' / '+events.length+'</small></div></div><div class="line" style="margin-top:2cqw"><h2>'+e[1]+'</h2>'+tag(e[2])+'</div><div style="background:#eeddbc;color:#33291f;padding:1.5cqw;font:1.3cqw/1.9 KaiTi,serif;border:.28cqw double #a5844f">'+e[3]+'</div><div class="note"><small>消息依据</small><p>'+({'听闻':'他人转述，仍待核实。','家书':'以家书所述为限，不能据此推知今日近况。','书信':'信中记录的是写信时的消息。','讣告':'家属寄来讣告，已确认辞世。','亲历':'我亲身经历的往事。'})[e[2]]+'</p></div><div class="controls"><button '+(step?'':'disabled')+' onclick="step--;detailsOnly()">上一则</button><button '+(step<events.length-1?'':'disabled')+' onclick="step++;detailsOnly()">下一则</button></div><div class="bottom"><small>从早到晚 · 已知经历</small><button class="red" onclick="trace=false;detailsOnly()">返回记录</button></div>'
+}
+function draw(keep=false){
+$('input').placeholder=solo<0?'搜索人物、旧物或地点':'仅看'+records[solo][0]+' · 输入新搜索';let ids=match(),stage=$('#stage'),y=keep?stage.scrollTop:0
+if(!ids.includes(id)){id=ids[0]??-1;trace=false}
+document.querySelectorAll('.tabs button').forEach((b,k)=>b.setAttribute('aria-pressed',k===view))
+document.querySelectorAll('.filters button').forEach((b,k)=>b.setAttribute('aria-pressed',k===group))
+stage.innerHTML=!ids.length?'<div class="empty">没有符合条件的旧识。<br><button onclick="reset()">清除筛选</button></div>':view?listing(ids):graph(ids)
+stage.scrollTop=y
+$('.legend').innerHTML='<span>共 '+ids.length+' 人</span>'+(view===0?'<span><i></i>与我相识　<i style="border-top-style:dashed;border-color:#aec7cb"></i>彼此关联　<i style="border-color:#ff8664"></i>当前选择</span>':view===2?'<button onclick="reverse=!reverse;draw()">'+(reverse?'最早在前':'最近在前')+' ⇅</button>':'<span>人物　·　关系　·　关联地点或势力　·　消息状态</span>')+'<button onclick="reset()">全部重置 ↺</button>'
+detailsOnly()}
+function buttons(selector,list,func){list.forEach((t,k)=>{let b=document.createElement('button');b.textContent=t;b.onclick=()=>func(k);$(selector).append(b)})}
+$('nav').innerHTML=['总览','修炼','装备','技艺','关系','因果','生平'].map((n,i)=>'<a title="'+n+'" aria-label="'+n+'" href="'+(['人物簿-属性交互.html','人物簿-功法交互.html','人物簿-行囊交互.html',null,'#'][i]||(i===5?'人物簿-因果交互.html':'人物簿-七页预览.html?page='+i))+'"></a>').join('')
+$('nav a:nth-child(5)').onclick=e=>{e.preventDefault();reset()}
+buttons('.tabs',views,show);buttons('.filters',types,k=>{solo=-1;group=k;trace=false;draw()})
+$('input').oninput=$('select').onchange=()=>{solo=-1;trace=false;draw()}
+document.onkeydown=e=>{if(e.ctrlKey||e.altKey||e.metaKey)return;if(e.key==='Escape'){if(trace){trace=false;detailsOnly()}else reset();return}if(!e.target.matches('input,select')&&/^[1-3]$/.test(e.key))show(+e.key-1)}
+if(params.has('person')&&records[Number(params.get('person'))])id=Number(params.get('person'))
+if(params.get('v')==='trace'){id=6;trace=true;step=1}
+if(params.has('print'))document.body.className='print'
+if(params.get('v')==='list')view=1
+if(params.get('v')==='memory'){group=6;view=1;id=10}
+if(params.get('v')==='time'){view=2;id=6;group=3}
+draw()
+</script></html>

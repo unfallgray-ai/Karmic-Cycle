@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>山河图 · 主角家</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100dvh;display:grid;place-items:center;background:#030c19;color:#fff1cf;font-family:SimSun,serif}
+main{container-type:inline-size;width:min(100vw,177.78dvh);aspect-ratio:16/9;background:radial-gradient(ellipse at 64% 0,#153459,#04142a 68%);display:grid;grid-template:8% 84% 8% / 71% 29%;overflow:hidden}
+header,footer,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:1cqw}
+header,footer{grid-column:1/-1;border-block:1px solid #cdad6e;padding:0 1.7cqw;font-size:1.27cqw}
+strong{letter-spacing:.22em;font-size:2.1cqw}button,a{color:inherit;background:none;cursor:pointer;border:0;font:inherit;padding:.36em .62em;text-decoration:none}
+button:hover,a:hover,button:focus-visible,.on{color:#ffda7d;background:#dbad5521;outline:1px solid #d2af68}
+nav{font-size:1.55cqw;gap:2cqw}nav .on{background:none;outline:none;border-bottom:2px solid #ffd175;text-shadow:0 0 14px orange}
+figure{position:relative;margin:0;overflow:hidden}img{width:100%;height:100%;display:block}
+#pins button{position:absolute;transform:translate(-50%,-50%);background:#08192ef0;border:1px solid #ebc582;border-radius:1.6em;font-size:1.15cqw;box-shadow:0 2px 6px #0009;white-space:nowrap}
+#pins .point{width:1.74cqw;height:1.74cqw;padding:0;font:1cqw Georgia;line-height:1}
+#pins .door{color:#96f4dc;border-color:#96f4dc}#pins .on,#pins button:hover{background:#802d22;color:#fff5cf;outline-offset:.19cqw;box-shadow:0 0 1cqw #ffb342;z-index:3}
+aside{border-left:1px solid #ceac6e;padding:1.6cqw 1.7cqw;font-size:1.18cqw;display:flex;flex-direction:column;gap:.8cqw;overflow:auto;scrollbar-width:thin}
+h1,h2,p{margin:0}h1{font-size:2.2cqw;font-weight:500}h2{font-size:1.45cqw;color:#ffdc90}p{line-height:1.55;color:#e2ded3}
+small{font:1.02cqw "Microsoft YaHei";color:#b9ccdf}em{color:#ff7057;font-style:normal}hr{width:100%;border:0;border-top:1px solid #c3a06888;margin:.25cqw 0}
+#list{display:grid;grid-template-columns:1fr 1fr;gap:.42cqw}
+#list button{text-align:left;font-size:1.03cqw;background:#18334d70;padding:.52em .3em;white-space:nowrap;border:1px solid #7f9daf44;border-radius:.2em}
+#list span{font:1cqw Georgia;color:#ecbf75;margin-right:.35em}
+#people{margin-top:auto;padding:.65em;background:#132d47;border-left:2px solid #cdab73;font-size:1.05cqw;line-height:1.75}
+#people button{padding:0 .3em;color:#f6dba8}
+footer button,footer a{border:1px solid #a68d60;border-radius:.4em}
+</style>
+<main>
+<header><strong><em>◇</em> 山河图</strong><nav><a href="山河图-预览.html">世界</a><a href="山河图-预览.html#1">大陆</a><a href="山河图-预览.html#2">区域</a><button class="on" onclick="show('院落')">内部</button></nav><button onclick="back()">Esc　返回</button></header>
+<figure><img alt=""><div id="pins"></div></figure>
+<aside><small>东大陆　›　故乡山村　›　主角家</small><div class="line"><h1 id="room"></h1><small id="count"></small></div>
+<hr><h2 id="focusName"></h2><p id="detail"></p><div id="list"></div>
+<div id="people"><small>十六岁生辰 · 晨间位置示意</small><br><button onclick="show('主角卧房')">主角 · 卧房</button>　<button onclick="show('厨房')">奶奶 · 厨房</button></div></aside>
+<footer><a href="山河图-预览.html#2">‹ 故乡山村</a><div><button onclick="show('院落')">院落俯视</button>　<button onclick="show('外观')">院落外观</button>　<button id="toggle">隐藏标记</button></div><small>点击房名进入 · 选择编号查看陈设</small></footer>
+</main>
+<script src="山河图-主角家数据.js"></script>
+<script>
+const q=s=>document.querySelector(s),pins=q('#pins'),list=q('#list');
+const info={'哥哥的木剑':'靠在床头墙边，梦醒时还没有拿起。','布鞋':'起床后可在床边穿上布鞋。','铜镜':'对镜整理头发。','衣柜与粗布外衣':'从衣柜取出外衣，再去堂屋吃早饭。','纪念物木箱':'草绳、旧药瓶、钱袋和兽皮收在一起。','哥哥的空位':'右边的凳子拉开了，碗里却没有盛饭。','练剑空地':'院心留给练剑。木剑开局放在主角卧房。','桃树':'桃树下可以晒药，旁边是晒药架。','晒药架':'在这里翻晒和整理药草。','爷爷的柴刀':'家人取走后，架上暂时没有柴刀。','水缸':'从村中水井挑水，送回家中备用。','生辰长寿面':'靠门的一碗长寿面还冒着热气。','哥哥卧房':'哥哥的旧物仍留在屋里。'};
+Object.assign(info,{
+ '爷爷做的木床':'爷爷亲手做的床。床边放着醒来后要穿的布鞋。','束发布条':'在铜镜前束起头发。','木制背篓':'主角自己的背篓，与家中的竹制药篓分开收放。','未完成的山村地图':'摊在窗下书桌上，旁边放着笔墨。','锻体法手抄本':'在书桌前翻看手抄本。','纸张与笔墨':'画山村地图用的纸笔。',
+ '衣箱里的第一件衣服':'八岁入村后，奶奶为主角缝的第一件衣服。','木刨与工具箱':'主角进门那天，爷爷动手为他做了一张小床。','小床旧址':'刚来村里的那一年，弟弟的小床放在这里。','多放的一副碗筷':'哥哥的位置前留着一副碗筷。','锅里的热汤':'长寿面已经上桌，奶奶正要盛汤。','门口小木凳':'坐在这里，能看见奶奶在灶前忙碌的背影。','扁担与木桶':'从院门出去，向村中水井挑水。院中陈设仅示意日常活动。','劈柴墩与斧头':'劈柴前，先确认身旁留有挥斧的空地。'
+});
+let current='院落',last='院落';
+function back(){if(current==='院落')location.href='山河图-预览.html#2';else show(current==='外观'?'院落':last)}
+function show(name){
+ if(name==='院落'||name==='外观')last=name;
+ current=name;
+ const {items,notes}=rooms[name],overview=name==='院落'||name==='外观';
+ const file=({院落:'主角家去屋顶俯视图',外观:'主角家完整院落'})[name]||name+'概念图';
+ q('img').src='../02｜场景美术/H01-'+file+'-v01.png';q('img').alt=name;
+ q('#room').textContent=({院落:'主角家',外观:'院落外观'})[name]||name;
+ q('#count').textContent=overview?'六间屋舍':'室内陈设';
+ q('#focusName').textContent=overview?'梦醒山村':notes[0];q('#detail').textContent=name==='外观'?'院中木剑仅示意练剑活动。梦醒时，木剑靠在主角卧房床头。':notes[1];
+ pins.replaceChildren();list.replaceChildren();
+ items.forEach(([x,y,label],i)=>{
+  const pin=document.createElement('button'),row=document.createElement('button'),num=String(i+1).padStart(2,'0');
+  const dest=rooms[label]?label:label.startsWith('通往')?label.slice(2).replace('老人卧房','爷爷奶奶卧房'):null;
+  const exit=['院门','溪上桥','过桥往西岸','往村中水井'].includes(label);
+  const big=!!dest||label==='院门';
+  pin.title=label;pin.setAttribute('aria-label',label);pin.textContent=big?label:num;pin.className=(big?'':'point ')+(exit||label.startsWith('通往')?'door':'');
+  pin.style.left=Math.min(96,Math.max(4,x/15.36))+'%';pin.style.top=Math.min(96,Math.max(4,y/10.24))+'%';
+  row.innerHTML='<span>'+num+'</span>'+label;
+  row.onclick=pin.onclick=()=>{
+   if(dest){show(dest);return}
+   if(exit){location.href='山河图-预览.html#2';return}
+   for(const el of [list,pins])Array.from(el.children).forEach((b,k)=>b.classList.toggle('on',i===k));
+   q('#focusName').textContent=label;
+   q('#detail').textContent=info[label]||name+' · '+(overview?'院内地标':'陈设位置')+'　'+num;
+  };
+  pins.append(pin);list.append(row)
+ })
+}
+q('#toggle').onclick=()=>{pins.hidden=!pins.hidden;q('#toggle').textContent=pins.hidden?'显示标记':'隐藏标记'};
+window.onkeydown=e=>{if(e.key==='Escape')back()};
+show('院落');
+</script></html>

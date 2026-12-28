@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>因果轮回 · 镜中容貌</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#030e20;color:#fff0d3;font-family:KaiTi,STKaiti,serif;display:grid;min-height:100dvh;place-items:center}
+main{width:min(100vw,177.78dvh);aspect-ratio:16/9;container-type:inline-size;position:relative;background:linear-gradient(90deg,transparent 48%,#071831a8 58%,#06152bf7 66%,#071a35 100%),url('开启人生-镜中容貌-底图-v01.png') center/cover}
+section{position:absolute;right:3.2%;width:35.4%;top:3%;bottom:3%;font-size:1.36cqw;display:flex;flex-direction:column;justify-content:space-between}
+header{display:flex;align-items:center;justify-content:center;position:relative;height:6.2cqw}
+header svg{position:absolute;width:100%;height:100%;overflow:visible}
+h1{margin:0;font-size:3.45cqw;font-weight:bold;letter-spacing:.17em;padding-left:.17em;color:#ffdc8b;text-shadow:0 0 1cqw #ffb34159,0 2px 3px #241303}
+.memory{position:absolute;bottom:0;width:61%;padding:5cqw 0 2cqw 4cqw;background:linear-gradient(0deg,#041026fa,#041026b0 48%,transparent);font-size:1.52cqw;line-height:1.8;mask-image:linear-gradient(90deg,black 82%,transparent)}
+.memory b{font-size:1.25cqw;color:#fbd18b;letter-spacing:.24em}
+.row,footer,.tools,.preview{display:flex;align-items:center;gap:.65cqw}
+.row label{letter-spacing:.15em;white-space:nowrap;color:#f7db9f}
+button,input{font:inherit;color:inherit}
+input[type=text]{background:#020d1d9e;border:1px solid #bca270;min-width:0;flex:1;border-radius:.32em;padding:.29em .7em;font-size:1.6cqw}
+button{cursor:pointer;border:1px solid #af945d;border-radius:.36em;padding:.4em .68em;background:#0e2441;font-size:1.18cqw;white-space:nowrap}
+button:hover,button[aria-pressed=true],button:focus-visible,input:focus{outline:1px solid #fee1a3;box-shadow:0 0 10px #f7bf5159;color:#ffda83}
+button:disabled{opacity:.5;cursor:default}
+input[type=checkbox]{accent-color:#ffc764;width:1.08cqw;height:1.08cqw;vertical-align:middle}
+.link{font-size:1.16cqw;color:#e6d7bd;display:flex;align-items:center;justify-content:space-between}
+.tools{justify-content:space-between}.tools button{font-size:1.13cqw;flex:1;background:#091c36}
+h2{display:flex;align-items:center;gap:1em;color:#efd193;letter-spacing:.18em;font-weight:400;font-size:1.33cqw;margin:0}
+h2:before,h2:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,#e3bd7d)}
+h2:after{transform:rotate(180deg)}
+.preview{font-size:1.4cqw;line-height:1.9}
+.preview b{font-weight:400;color:#f6cd80;border-right:1px solid #876a3a;padding-right:1em}
+.preview mark{background:none;color:#ffde96}
+footer{justify-content:center;gap:2cqw}
+footer button{font-size:1.42cqw;width:12.8cqw;border:1px solid #ffd68b;outline:1px solid #c49a58;outline-offset:3px;border-radius:1.5em}
+.primary{background:linear-gradient(#fff2b8,#eeb85c);color:#402004;font-weight:bold;box-shadow:0 0 18px #f0bc5e66}
+.primary:hover,.primary:focus-visible{color:#512400}
+dialog{max-height:80dvh;width:min(480px,92vw);color:#fff0cf;background:#071b33;border:1px solid #e2b967;border-radius:12px;padding:24px;font-size:20px}
+dialog::backdrop{background:#020b19bd}dialog button{font-size:18px;margin:6px}dialog h3{margin:0 0 16px;color:#ffda89}
+dialog img{width:100%}dialog.wide{width:min(1100px,95vw)}
+#message{color:#f8d292;font-size:1.03cqw}
+@media(max-aspect-ratio:1/1){main{width:100vw;aspect-ratio:auto;background:linear-gradient(transparent 30vw,#06152b 63vw),url('开启人生-镜中容貌-底图-v01.png') left top/120% auto no-repeat,#06152b;padding:60vw 0 8vw}.memory{top:36vw;bottom:auto;font-size:3.2vw;width:100%;mask-image:none;background:none;text-shadow:0 1px 4px black}.memory b{font-size:3vw}section{position:static;width:92%;margin:auto;gap:3vw;font-size:4vw}header{height:15vw}h1{font-size:8vw}.tools button,.link,#message{font-size:3vw}.preview,h2,button,input[type=text]{font-size:3.7vw}input[type=checkbox]{width:3vw;height:3vw}footer button{font-size:4vw;width:35vw}footer{gap:7vw}}
+main{background:#04142a;overflow:hidden;font-size:1.28cqw}
+#art,.shade{position:absolute;inset:0;width:100%;height:100%;transform-origin:49.5% 0;transition:transform .45s}
+.shade{background:linear-gradient(90deg,#031225fa,#051833ec 16%,transparent 34%,transparent 62%,#05162df2 74%,#021126fc),linear-gradient(0deg,#03112891,transparent 16%)}
+aside,section{position:absolute;top:4%;bottom:5%;display:flex;flex-direction:column;justify-content:space-between}
+aside{left:2%;width:23%;text-align:center}section{right:2.5%;width:25%}
+h1{font-size:2.6cqw}header{height:4.3cqw}
+small{letter-spacing:.22em;color:#f1cd87}
+#choices{display:grid;gap:.6cqw;margin:0 2cqw}
+#choices button{position:relative;letter-spacing:.18em;border:0;background:linear-gradient(90deg,transparent,#24426280,transparent);padding:.62em 0}
+#choices button:before{content:'◇';position:absolute;left:9%;color:#dbbf81}
+#choices button[aria-pressed=true]{outline:none;background:linear-gradient(90deg,transparent,#a98141a8,transparent);color:#ffdf92;border-image:linear-gradient(90deg,transparent,#ffdf93,transparent) 1;border-block:1px solid}
+#choices button[aria-pressed=true]:before{content:'◆';color:#ffe1a1;text-shadow:0 0 .6em gold}
+#choices.many{gap:.24cqw}#choices.many button{padding:.38em 0}
+#tabs,.actions,#view{display:flex;justify-content:space-between}
+#tabs button,.actions button,#view button,.item button{border:none;background:transparent;font-size:1.13cqw;padding:.5em}
+#tabs svg{display:block;width:2.5cqw;margin:0 auto .55em}
+#tabs button[aria-pressed=true],#view button[aria-pressed=true]{outline:none;background:linear-gradient(transparent,#97713570);box-shadow:0 1px #ffdf97;color:#ffdb88}
+#fields{height:27cqw;display:grid;grid-auto-rows:1fr}
+.item{display:grid;align-items:center;grid-template-columns:32% 13% 29% 13% 13%;border-bottom:1px solid #ccb48342}
+.item b{text-align:center;color:#ffe0a2;font-weight:400}
+.item button{font-size:1.6cqw;color:#e7ca8f;padding:.1em}
+.item svg{width:1.25cqw;vertical-align:middle}
+.item button[aria-pressed=true]{color:#ff925e;outline:none}
+.actions{border-block:1px solid #caa56766;padding:.35em 0}
+#view{position:absolute;bottom:5%;left:50%;transform:translateX(-50%);background:#031731ed;border:1px solid #d6b373;border-radius:3em;padding:.22em .9em;gap:.6em}
+#view button{padding:.4em 1em}
+#note{text-align:center;font-size:1.08cqw;color:#dac9a7}
+footer button{width:10.6cqw}
+</style>
+<main><img id="art" src="开启人生-镜中容貌-底图-v01.png"><div class="shade"></div>
+<aside><small>开启人生　·　肆</small><header><svg viewBox="0 0 560 100" fill="none" stroke="#d8b470"><path d="M0 54h118m324 0h118M142 45Q280 -33 418 45M142 66Q280 124 418 66" opacity=".6"/><path fill="#ffe2a1" d="M88 45l3 7 9 2-9 2-3 7-3-7-9-2 9-2zM472 45l3 7 9 2-9 2-3 7-3-7-9-2 9-2z"/><circle cx="280" cy="6" r="6" fill="#f7d693"/><circle cx="255" cy="8" r="3"/><circle cx="305" cy="8" r="3"/><g transform="translate(280 92) rotate(45)" stroke="#ff5638" stroke-width="2.4"><rect x="-15" y="-5" width="30" height="10" rx="5"/><rect x="-5" y="-15" width="10" height="30" rx="5"/></g></svg><h1>镜中容貌</h1></header>
+<h2 id="group"></h2><div id="choices"></div>
+<h2 id="person"></h2><footer><button id="back">上一步</button></footer></aside>
+<div id="view"></div>
+<section><div id="tabs"></div><h2 id="title"></h2><div id="fields"></div>
+<div class="actions"><button id="random">随机</button><button id="undo">撤销</button><button id="reset">恢复默认</button><button id="save">保存外貌</button></div>
+<div id="note">锁定的部位在随机时保持不变</div>
+<footer><button class="primary" id="next">下一步</button></footer></section></main>
+<script>
+const $=id=>document.getElementById(id), split=s=>s.split(' ')
+const tabs=split('面容 毛发 身体 特征 神态 衣装'), titles=split('面部塑造 束发梳理 身体塑造 细部特征 眉目神情 初始穿搭')
+const icons=['M5 6Q12 -1 19 6L18 15Q12 26 6 15Z M7 10h3m4 0h3m-7 6h4','M4 20Q1 5 12 5T20 20M5 15Q11 12 12 6Q13 12 19 13M9 5Q12 -2 15 5','M9 3Q12 8 15 3L21 7 17 11 16 21H8L7 11 3 7Z','M12 2Q13 11 21 12Q13 13 12 22Q11 13 3 12Q11 11 12 2ZM18 4h5m-2 -2v5','M2 12Q12 1 22 12Q12 23 2 12ZM8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0','M8 3L2 8 4 14 7 12 6 21H18L17 12 20 14 22 8 16 3 12 4ZM8 3L14 11M16 3L7 15H17']
+const fields=['脸型 眉形 眼形 鼻型 嘴型 耳型 下巴','发型 刘海 发髻 发色','身高 肩宽 肌肉 身体比例','肤色 雀斑 小痣','眉势 目光 嘴角','粗布里衣 粗布外衣 长裤 腰带 布鞋 发带 主色 辅色'].map(split)
+const groups=['清秀少年 山野少年 温润少年 俊朗少年 沉静少年','清瘦 精瘦 匀称 健壮 魁梧 敦实','山村少年 林间行者 清溪少年 田间日常 山野习武 灯下读书 寒山暮色 粗布长衫'].map(split)
+const options={身高:'较矮 偏矮 适中 偏高 较高',发色:'乌黑 墨棕 深褐',主色:'青灰 松绿 藏蓝 灰褐 靛青',辅色:'米白 浅灰 深褐',肤色:'自然 白皙 小麦 古铜',雀斑:'无 浅 淡褐',小痣:'无 眼下 颊边'}
+const defaults=[[3,7,5,4,2,1,2],[2,3,1,1],[3,3,3,3],[1,1,1],[2,2,2],[1,3,2,1,1,2,1,1]]
+let tab=0,view=0,state={values:structuredClone(defaults),selected:[0,2,0],locks:{}},historyList=[]
+const person=(new URLSearchParams(location.search).get('name')||'沈长安').slice(0,6)
+$('person').textContent=person+' · 十六岁'
+const svg=d=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.35"><path d="'+d+'"/></svg>'
+function btn(parent,label,fn,active,title){
+ const b=document.createElement('button');b.innerHTML=label;b.onclick=fn
+ if(active!==null)b.setAttribute('aria-pressed',active)
+ if(title)b.setAttribute('aria-label',title)
+ parent.append(b)
+}
+function edit(fn){historyList.push(structuredClone(state));fn();render()}
+function max(t,i){return options[fields[t][i]]?.split(' ').length||(t===2?5:8)}
+function change(t,i,v){if(!state.locks[t+'-'+i])state.values[t][i]=v}
+function render(){
+ const group=tab===5?2:tab===2?1:0
+ $('group').textContent=['人物预设','身体类型','推荐搭配'][group]
+ $('title').textContent=titles[tab]
+ for(const id of ['choices','tabs','fields','view'])$(id).replaceChildren()
+ $('choices').className=group===2?'many':''
+ groups[group].forEach((name,k)=>btn($('choices'),name,()=>edit(()=>{
+ state.selected[group]=k
+ for(const t of [[0,1,3,4],[2],[5]][group])defaults[t].forEach((v,i)=>change(t,i,1+(v-1+Math.abs(k-[0,2,0][group])*(i+1)+(group===1&&k<2?1:0))%max(t,i)))
+ }),state.selected[group]===k))
+ tabs.forEach((name,t)=>btn($('tabs'),svg(icons[t])+name,()=>{tab=t;render()},t===tab))
+ fields[tab].forEach((name,i)=>{
+ let row=document.createElement('div'),key=tab+'-'+i,v=state.values[tab][i],locked=!!state.locks[key],m=max(tab,i)
+ row.className='item';row.innerHTML='<span>'+name+'</span>'
+ const step=n=>edit(()=>change(tab,i,1+(v-1+n+m)%m))
+ btn(row,'‹',()=>step(-1),null,'上一个'+name)
+ row.lastChild.disabled=locked
+ const val=document.createElement('b');val.textContent=options[name]?.split(' ')[v-1]||String(v).padStart(2,'0');row.append(val)
+ btn(row,'›',()=>step(1),null,'下一个'+name);row.lastChild.disabled=locked
+ btn(row,svg('M5 10H19V21H5Z M8 10V7a4 4 0 0 1 8 0'+(locked?'V10':'')+' M12 14v3'),()=>edit(()=>state.locks[key]=!locked),locked,'锁定'+name)
+ $('fields').append(row)
+ })
+ split('全身 近景 头像').forEach((name,k)=>btn($('view'),name,()=>{view=k;$('art').style.transform='scale('+[1,2,4][k]+')';render()},k===view))
+ $('undo').disabled=!historyList.length
+}
+$('random').onclick=()=>edit(()=>fields[tab].forEach((_,i)=>change(tab,i,1+Math.floor(Math.random()*max(tab,i)))))
+$('undo').onclick=()=>{state=historyList.pop();render()}
+$('reset').onclick=()=>edit(()=>{state.values[tab]=[...defaults[tab]];fields[tab].forEach((_,i)=>delete state.locks[tab+'-'+i]);state.selected[tab===5?2:tab===2?1:0]=tab===2?2:0})
+$('save').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({person,...state},null,2)],{type:'application/json'}));a.download=person+'-外貌预览.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+$('back').onclick=()=>{if(location.search.includes('name=')&&history.length>1)history.back();else location.href='开启人生-名姓由来.html'}
+$('next').onclick=()=>location.href='开启人生-过往岁月.html?name='+encodeURIComponent(person)
+render()
+</script></html>
+
+
+

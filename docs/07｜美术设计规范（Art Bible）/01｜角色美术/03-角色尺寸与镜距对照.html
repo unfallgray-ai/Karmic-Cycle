@@ -9,8 +9,8 @@
 <main>
 <small>因果轮回　／　01-09　人物美术试样</small>
 <h1>一位修士，三种画面尺度</h1>
-<p>中列为正式基准，左右两列仅作对照。先看持剑手与衣袖，再看小框里的角色占屏比例。此页可预览全部倍率，游戏内按玩法限制范围。</p>
-<header><label>目标视口<select id="res"></select></label><label>显示倍率<input id="zoom" type="range" min="40" max="150" value="100"><output id="pct"></output></label><button id="reset">恢复默认</button></header>
+<p>日常默认约 116.67%，1080P 下中列为 140 px。选择「基准」可核对 120 px。中列为正式基准，左右两列仅作对照。先看持剑手与衣袖，再看小框里的角色占屏比例。此页可预览全部倍率，游戏内按玩法限制范围。</p>
+<header><label>目标视口<select id="res"></select></label><label>显示倍率<input id="zoom" type="range" min="40" max="150" step="0.01" value="116.67"><output id="pct"></output></label><button id="reset">恢复默认</button></header>
 <nav id="presets" aria-label="镜距预设"></nav>
 <section id="cards" aria-live="polite"></section>
 <footer><p>红尺代表目标高度，按头顶到足底估算。图中发髻和动作会产生少量偏差。上图按 CSS 像素展示，受系统缩放、设备像素比与浏览器缩放影响。大图可横向滚动。</p><p>小框表示完整视口，绿条表示角色高度。固定纵向视野，横向按屏幕比例展开。素材取自成年修士体态对照图的中间持剑姿态，放大时可能变软，仅用于尺度比较。此页未模拟游戏贴图、动画或相机。</p></footer>
@@ -18,7 +18,7 @@
 <script>
 const by=id=>document.getElementById(id), res=by('res'),zoom=by('zoom');
 for(const s of ['1280×720','1280×800','1920×1080','1920×1200','2560×1440','3440×1440','3840×2160'])res.add(new Option(s,s));
-for(const [n,t] of [[40,'经营'],[50,'经营'],[65,'御剑'],[80,'野外'],[100,'标准'],[125,'交互'],[150,'近看']]){
+for(const [n,t] of [[40,'经营'],[50,'经营'],[65,'御剑'],[80,'野外'],[100,'基准'],[116.67,'日常'],[125,'交互'],[150,'近看']]){
  const b=document.createElement('button');b.textContent=t+' '+n+'%';b.dataset.n=n;b.onclick=()=>{zoom.value=n;render()};by('presets').append(b)
 }
 function render(){
@@ -26,11 +26,11 @@ function render(){
  by('pct').textContent=z+'%';
  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===z));
  by('cards').innerHTML=[96,120,144].map((v,i)=>{
- const ratio=v*z/108000,px=Math.round(h*ratio),k=px/274;
+ const ratio=v*(z===116.67?7/6:z/100)/1080,px=Math.round(h*ratio),k=px/274;
  return '<article><b>'+['A　广域','正式基准','C　近景'][i]+'</b><br>基准 '+v+' px<div class="stage"><div class="row" style="height:'+Math.max(176,Math.ceil(h*144*z/108000*1.17)+30)+'px;padding-bottom:'+20*k+'px"><div class="ruler" style="height:'+px+'px"></div><div class="figure" style="width:'+340*k+'px;height:'+315*k+'px;margin-bottom:-'+20*k+'px;background-size:'+1536*k+'px '+1024*k+'px;background-position:-'+596*k+'px -'+709*k+'px"></div></div></div><b>约 '+px+' px</b> · '+(ratio*100).toFixed(1)+'% 屏高<div class="frame" style="aspect-ratio:'+w+'/'+h+'"><div class="mark" style="height:'+ratio*100+'%"></div></div></article>'
  }).join('')
 }
-function reset(){res.value='1920×1080';zoom.value=100;render()}
+function reset(){res.value='1920×1080';zoom.value=116.67;render()}
 res.onchange=zoom.oninput=render;by('reset').onclick=reset;reset()
 </script>
 </html>

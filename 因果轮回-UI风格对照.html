@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>因果轮回 · 界面风格对照</title>
+<style>
+*{box-sizing:border-box}body{background:#141b1b;color:#e5ddcb;margin:0 auto;width:min(96vw,150vh);font:15px/1.6 "Microsoft YaHei",sans-serif}header,footer,nav,.row{display:flex;align-items:center;gap:1em;flex-wrap:wrap}header,footer{justify-content:space-between;padding:16px 0}nav{gap:5px}button,select{background:#222e2e;color:inherit;border:1px solid #45504c;padding:8px 12px;font:inherit;cursor:pointer}button:hover,button[aria-pressed=true]{background:#e8d9b8;color:#222c2a}strong,h2,b{font-family:STSong,SimSun,serif;letter-spacing:.1em}strong{font-size:22px}small{color:#b8b3a5}
+main{position:relative;aspect-ratio:16/9;overflow:hidden;container-type:inline-size;isolation:isolate;--base:#f3ebd8f7;--fg:#292e2c;--line:#98825d;--hp:#ae4033;--mp:#267565;--sp:#97640d}
+img{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+section{position:absolute;font-size:1.43cqw;color:var(--fg);background:var(--base);padding:1.2em 1.5em;box-shadow:0 .3em 1.5em #1018184d;outline:1px solid var(--line);outline-offset:-.45em}
+.paper section{background:repeating-linear-gradient(95deg,#85632a07 0 1px,transparent 1px 5px),var(--base);border-left:.28em solid #724637}
+.paper .hero:before,.paper .book:before{content:"";position:absolute;left:.55em;top:10%;height:80%;border-left:.18em dotted #896643}
+.ink,.jade{--fg:#fff4dc;--line:#b89a61;--hp:#e77a68;--mp:#82dac4;--sp:#efcc7d;--base:#14282bf2}
+.ink section:not(.book){outline:none;box-shadow:none;background:linear-gradient(100deg,#111e20fa 12%,#132829e8 76%,#14292b00);padding:.85em 3em .85em 1.2em;border-left:2px solid var(--line);clip-path:polygon(0 0,95% 3%,88% 10%,100% 15%,94% 55%,99% 85%,88% 88%,96% 96%,0 100%)}
+.ink .place{background:linear-gradient(-90deg,#152325f5 65%,transparent)!important;padding-right:2em!important;border:0!important}
+.ink .book{background:#f3ebd8fa;color:#202628}
+.jade section{background:radial-gradient(ellipse at top left,#305955f9,#122528fa 78%);border:1px solid #b89a61;outline-color:#b89a6177;clip-path:polygon(0 .9em,.9em 0,calc(100% - .9em) 0,100% .9em,100% calc(100% - .9em),calc(100% - .9em) 100%,.9em 100%,0 calc(100% - .9em))}
+.hero{top:4%;left:2.4%;width:26%}.place{top:4%;right:2.4%;text-align:right}.keys{bottom:4%;left:2.4%}b{font-size:1.36em}i{font:1.1em SimSun,serif;background:#a4382b;color:#fff4dc;padding:.24em;outline:1px solid #ffebc4;outline-offset:-3px}.jade i{border-radius:50%;background:#205350;color:#ffdf99;outline-color:#c6af7d;padding:.45em}
+.bar{display:flex;align-items:center;gap:.6em;margin-top:.45em;font-size:.9em;font-variant-numeric:tabular-nums}.bar span{flex:1;height:.43em;background:linear-gradient(to right,var(--c) var(--v),#998f7955 var(--v))}.jade .bar span{outline:1px solid #baa16e;outline-offset:2px}
+kbd{border:1px solid var(--line);padding:.1em .4em;margin-right:.5em}
+.book{right:2.4%;top:4%;width:35%;padding:2em 2.2em;line-height:1.85}.book h2{font-size:1.7em;margin:0 0 .7em;border-bottom:1px solid var(--line);padding-bottom:.4em}.book p{margin:.6em 0 1.2em}.book label{color:#954036;font-weight:bold}.jade label{color:#e0c38b}
+main:not(.battle) .fight,.battle .walk,main:not(.reading) .book,.reading .place{display:none}
+@media(max-width:850px){body{font-size:13px}header,footer{gap:8px}button,select{padding:5px}}
+</style>
+<header><strong>因果轮回</strong><nav id="themes"><button>一　素纸行记</button><button>二　黛墨留白</button><button>三　青玉金线</button></nav>
+<select aria-label="场景" id="scene"><option>主角家院落</option><option>初始山村</option><option>山门春晨</option><option>山门夏雨</option><option>山门秋暮</option><option>山门冬夜</option></select></header>
+<main id="stage"><img alt="项目场景概念图" id="art">
+<section class="hero"><div class="row"><i>剑</i><b>沈行舟</b></div>筑基初期
+<div class="bar">气血<span style="--c:var(--hp);--v:82%"></span>82</div>
+<div class="bar fight">灵力<span style="--c:var(--mp);--v:64%"></span>64</div>
+<div class="bar fight">体力<span style="--c:var(--sp);--v:90%"></span>90</div></section>
+<section class="place"><b id="place"></b><div id="time"></div></section>
+<section class="keys"><div class="walk"><kbd>V</kbd>神识探查　 <kbd>C</kbd>人物簿</div><div class="fight"><kbd>1</kbd>斩风　 <kbd>2</kbd>御气　 <kbd>3</kbd>回春　 <kbd>Q</kbd>丹药</div></section>
+<section class="book"><h2>人物簿　<i>识</i></h2><b>陆青山</b>　筑基初期<p>生平　　往来　　因果</p><label>亲历 · 三年前</label><p>春汛冲断了山门前的木桥。陆青山挽起衣袖，同我把桥板一块块捞回岸边。</p><label>听闻 · 今春</label><p>渡口的茶商说，他又回了山门。此后还未见过他。</p></section></main>
+<footer><nav id="modes"><button>探索</button><button>战斗</button><button>人物簿</button></nav><small>视觉试样　·　人物、见闻与按键均为示意，画面内控件仅作展示</small></footer>
+<script>
+const get=id=>document.getElementById(id), stage=get('stage'), scene=get('scene'), art=get('art');
+let theme=1,mode=0;
+function render(){
+ stage.className=['paper','ink','jade'][theme]+' '+['','battle','reading'][mode];
+ for(const [id,index] of [['themes',theme],['modes',mode]])Array.from(get(id).children).forEach((b,i)=>{b.setAttribute('aria-pressed',i===index);b.onclick=()=>{if(id==='themes')theme=i;else mode=i;render()}});
+}
+scene.onchange=()=>{
+ const n=scene.selectedIndex;
+ art.src='docs/07｜美术设计规范（Art Bible）/02｜场景美术/'+(['H01-主角家完整院落-v01','初始山村-v02'][n]||'06-山门溪桥四季光影')+'.png';
+ Object.assign(art.style,{width:n<2?'100%':'202%',height:n<2?'100%':'202%',left:n>=2&&n%2?'-102%':'0',top:n>=4?'-102%':'0'});
+ get('place').textContent=['自家庭院','初始山村'][n]||'山门溪桥';
+ get('time').textContent=['春 · 辰时 · 晴','春 · 午时 · 晴','春 · 卯时 · 晴','夏 · 未时 · 雨','秋 · 酉时 · 晴','冬 · 子时 · 雪'][n];
+};scene.onchange();render();
+</script></html>

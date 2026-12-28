@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>因果轮回 · 五景合看</title>
+<style>
+body{background:#14252a;color:#f1e9d7;margin:2vw auto;width:94%;max-width:1540px;font:16px/1.6 system-ui}h1{font:600 1.7em serif;margin:0}button,a{color:#f1ce93}button{background:none;border:1px solid #577471;border-radius:4px;padding:.5em .75em;font:inherit;cursor:pointer;margin:.3em .3em .3em 0}button[aria-pressed=true]{background:#e9d6ad;color:#182e30}header,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}main{position:relative;width:100%;overflow:hidden;line-height:0;margin:.75rem auto}img{width:100%;display:block}[hidden]{display:none!important}#over{position:absolute;inset:0;height:100%;object-fit:fill}#rule{position:absolute;left:50%;top:60%;width:12px;height:11.1111%;background:linear-gradient(90deg,transparent 42%,white 42% 58%,transparent 58%);border-block:2px solid white;box-sizing:border-box;filter:drop-shadow(1px 1px 1px black);cursor:move;touch-action:none}#split{width:100%;margin:0}#edge{position:absolute;top:0;height:100%;width:2px;background:#fff9}label{margin-right:1em}p{margin:.6rem 0}small{color:#bed1ca}input{accent-color:#daae69}body:has(#gray:checked) img{filter:grayscale(1)}
+</style><header><h1>因果轮回 · 五景合看</h1><div><label><input type="checkbox" id="gray">灰度</label><label><input type="checkbox" id="ruler">显示可拖动身高尺</label><a id="raw" target="_blank">原图 ↗</a></div></header>
+<nav></nav><main><img id="base"><img id="over"><div id="edge"></div><div id="rule" hidden></div></main>
+<input id="split" type="range" min="0" max="100" value="50" aria-label="左右对照分界"><p id="caption"></p>
+<small>白尺占画高的 1/9，对应 1080p 下成人约 120 px。可拖到人物旁比较。两组对照按画幅叠放，机位有差异。概念稿不含完整游戏界面。</small>
+<script>
+const files=["综合-01-初入山村-v01.png","综合-02-踏入仙途-v01.png","综合-03-修士斗法-v01.png","综合-04-百年归乡-v01.png","综合-05-遗迹残忆-v01.png"],info=[["初入山村","沿院门走向堂屋，左侧晒菜，右侧劈柴。少年约占画高 16%，适合看家人动作。"],["踏入仙途","沿灯柱登阶，左转过桥，右侧进入石坪。主角约占画高 13%，可作为探索气氛参考。"],["修士斗法","主角动作高度约占画高 11%。右上火扇与左下水弧方向明确，交锋处水花遮住部分预警弧线。"],["百年归乡","老树桩旁新桃开花。白发老人只作重逢示例，未指定身份或寿元。"],["遗迹残忆","倒影止于池岸，石路仍然清楚。帝袍是主观残影，建议只在触发片段时呈现。"],["院落对照","左为初访，右为百年后。拖动滑块，观察桃树、柴棚和地面。门柱与房檐有偏移。"],["石坪对照","左为探索，右为斗法。石坪明显扩宽，栏杆和台阶发生偏移。下一轮应锁定一张底图再叠加角色和术法。"]],el=id=>document.getElementById(id),nav=document.querySelector('nav'),main=document.querySelector('main'),split=el('split'),rule=el('rule')
+function slide(){el('over').style.clipPath='inset(0 '+(100-split.value)+'% 0 0)';el('edge').style.left=split.value+'%'}
+function show(i){
+ const pair=i>4,a=pair?i-5:i,b=pair?a+ (a===0?3:1):i;
+ el('base').src=files[b];el('base').alt=info[b][0];el('over').src=files[a];el('over').alt=info[a][0]
+ for(const x of [split,el('over'),el('edge')])x.hidden=!pair
+ el('raw').hidden=pair;el('raw').href=files[i]||files[a];el('caption').textContent=info[i][1]
+ Array.from(nav.children).forEach((x,j)=>x.setAttribute('aria-pressed',i===j));split.value=50;slide()
+}
+info.forEach(([name],i)=>{let b=document.createElement('button');b.textContent=name;b.onclick=()=>show(i);nav.append(b)})
+split.oninput=slide;el('ruler').onchange=e=>rule.hidden=!e.target.checked
+rule.onpointerdown=e=>rule.setPointerCapture(e.pointerId)
+rule.onpointermove=e=>{if(!rule.hasPointerCapture(e.pointerId))return;let r=main.getBoundingClientRect();rule.style.left=Math.min(r.width-12,Math.max(0,e.clientX-r.left-6))+'px';rule.style.top=Math.min(8/9,Math.max(0,(e.clientY-r.top)/r.height-1/18))*100+'%'}
+show(0)
+</script></html>

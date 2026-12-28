@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>因果轮回 · 岁月成形</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#020d1c;color:#ffefd4;font-family:KaiTi,STKaiti,serif;display:grid;min-height:100dvh;place-items:center}
+main{position:relative;container-type:inline-size;width:min(100vw,177.77dvh);aspect-ratio:16/9;overflow:hidden;font-size:1.24cqw;background:#05162d}
+#art,#shade{position:absolute;inset:0}
+#art{width:56.25%;background-size:205% 205%}
+.village{background-image:url('开启人生-岁月成形-山村-v01.png')}
+.woods{background-image:url('开启人生-岁月成形-山林-v01.png')}
+#shade{background:linear-gradient(90deg,transparent 31%,#06173066 43%,#05162dfc 55%,#061a34 76%,#031329),linear-gradient(0deg,#031127 0%,#02142ad9 11%,transparent 38%)}
+aside{position:absolute;left:4%;bottom:5%;width:43%;text-shadow:0 2px 5px #07101f}
+small{font-size:1.1cqw;letter-spacing:.13em;color:#f9d68f}
+h2{font-size:2.45cqw;letter-spacing:.14em;margin:.72cqw 0;color:#ffe5a6}
+p{text-wrap:balance;margin:0;font-size:1.32cqw;line-height:1.8}
+section{position:absolute;right:3.4%;width:43%;top:2.8%;bottom:4.5%;display:flex;flex-direction:column;justify-content:space-between;text-align:center}
+header{position:relative;width:31cqw;height:5.6cqw;margin:auto;display:grid;place-items:center}
+header svg{position:absolute;width:100%;height:100%}
+h1{font-size:3.12cqw;letter-spacing:.14em;padding-left:.14em;color:#ffdf94;margin:0;text-shadow:0 0 1.25cqw #ffb13575}
+button{cursor:pointer;color:inherit;background:none;font:inherit;border:0;padding:.4em .6em}
+button:enabled:hover,button:focus-visible{color:#ffe299;text-shadow:0 0 .6em #ffad3a;outline:1px solid #ffe4a3}
+button:disabled{opacity:.35;cursor:default}
+.flex,footer{display:flex;align-items:center;justify-content:space-between}
+#tabs button{width:9cqw;font-size:1.32cqw}
+[aria-pressed=true]{color:#ffe499;box-shadow:0 1px #e8c573;background:linear-gradient(transparent,#98703666)}
+#meter{color:#f9d58d;display:flex;align-items:center;gap:1cqw}
+#meter b{font-weight:400;font-size:1.65cqw}
+i{display:inline-block;width:.72cqw;height:.72cqw;transform:rotate(45deg);margin:.25cqw;border:1px solid #d6b773}
+i.on{background:#ffdb86;box-shadow:0 0 .6cqw #ffbd4c99}
+#table{height:28cqw;display:flex;flex-direction:column}
+.row{display:grid;grid-template-columns:28% 19% 30% 23%;align-items:center;flex:1;border-bottom:1px solid #af955a45}
+.row:first-child{font-size:1.08cqw;color:#d4bf92;flex:.86}
+.row.current{background:linear-gradient(90deg,#7c5d2e15,#b880354d,#76562215);color:#ffe3a0}
+.row .name{letter-spacing:.1em;position:relative}
+.current .name:before{content:"✦";position:absolute;left:.3em;color:#ffe298}
+.step{display:flex;align-items:center;justify-content:space-between}
+.step button{border:1px solid #d7bc77aa;width:1.85cqw;height:1.85cqw;padding:0;border-radius:50%;color:#ffdb8d;line-height:1}
+.step span{color:#ffdc87}
+.row strong{font-weight:400}
+#note,#actions button,#base button,#base{font-size:1.07cqw}
+#note{color:#ebce91;line-height:1.5}
+#actions{border-block:1px solid #c49b5d59}
+#base{color:#efd596}
+footer{justify-content:center;gap:3cqw}
+.pill{width:12.6cqw;border-radius:3em;padding:.45em;border:1px solid #e7be79;outline:1px solid #ae8d56;outline-offset:3px;background:#102540;font-size:1.35cqw}
+.gold,.gold:hover{background:linear-gradient(#fff1b8,#edb358);color:#492404;font-weight:bold;box-shadow:0 0 1.6cqw #feb95035}
+dialog{width:46cqw;background:#06192efc;border:1px solid #d4ad68;border-radius:.6em;text-align:center;color:#ffe6b6;padding:2cqw}
+dialog::backdrop{background:#010919b0}
+dialog p{white-space:pre-line;margin:1em auto}
+[hidden]{display:none!important}
+</style>
+<main>
+<div id="art"></div><div id="shade"></div>
+<aside><small id="who"></small><h2 id="chapter"></h2><p id="line"></p></aside>
+<section>
+<div><small>开启人生　·　捌</small><header><svg viewBox="0 0 560 100" fill="none" stroke="#d8b470"><path d="M0 54h118m324 0h118M142 45Q280 -33 418 45M142 66Q280 124 418 66" opacity=".6"/><path fill="#ffe2a1" d="M88 45l3 7 9 2-9 2-3 7-3-7-9-2 9-2zM472 45l3 7 9 2-9 2-3 7-3-7-9-2 9-2z"/><circle cx="280" cy="6" r="6" fill="#f7d693"/><circle cx="255" cy="8" r="3"/><circle cx="305" cy="8" r="3"/><g transform="translate(280 92) rotate(45)" stroke="#ff5638" stroke-width="2.4"><rect x="-15" y="-5" width="30" height="10" rx="5"/><rect x="-5" y="-15" width="10" height="30" rx="5"/></g></svg><h1>岁月成形</h1></header></div>
+<div class="flex"><div id="tabs"><button id="story">岁月回顾</button><button id="stats">数值塑造</button></div><div id="meter" aria-live="polite"></div></div>
+<div id="base" class="flex" hidden><span id="total"></span><button id="normal">标准模板</button><button id="roll">随机基础</button></div>
+<div id="table"></div>
+<div class="flex" id="actions"><button id="recommend">推荐分配</button><button id="random">随机分配</button><button id="fill">随机补全</button><button id="undo">撤销</button><button id="reset">全部重置</button></div>
+<div id="note" role="status"></div>
+<footer><button class="pill" id="back">上一步</button><button class="pill gold" id="next"></button></footer>
+</section>
+<dialog id="dlg"><h2>确认此生</h2><p id="summary"></p><button id="close" class="pill">返回调整</button></dialog>
+</main>
+<script>
+const $=id=>document.getElementById(id),params=new URLSearchParams(location.search)
+const person=(params.get('name')||'沈长安').slice(0,6)
+const names='力量 体魄 耐力 身法 反应 感知 精神 意志'.split(' ')
+const titles='柴薪满院 寒暑不辍 山路迢迢 林间嬉戏 动静之间 草木有声 灯下旧书 风雪如常'.split(' ')
+const lines=['小时候，爷爷总把最细的柴枝留给我。后来，我一趟趟往家抱柴，爷爷就坐在檐下替我数。','从春天的第一场雨，到屋檐挂满冰凌，我总在院里把那几招拳脚再练一遍。','山路弯了又弯。头一回走要歇上好几趟，后来背着满筐山货也能一气走回村口。','溪边哪块石头会晃，哪根树枝够得着，我闭上眼也记得。','草尖刚一动，野兔就窜了出去。等我扑到跟前，它早已拐了个弯。','草叶朝哪边倒，泥上留下几枚蹄印，林子里刚刚来过谁，都有迹可循。','灯芯噼啪一响，我才发觉夜深了。可翻过这一页，后头的故事又叫人放不下。','山风把脚印一枚枚吹平。我紧了紧背篓的绳子，朝村口那盏灯走去。']
+const freq=['寻常经历','时常如此','多年坚持']
+const standard=[16,18,17,14,14,15,11,16],cost=[0,1,3],empty=()=>Array(8).fill(0)
+const plans={'强健筋骨':[0,0,1,1],'身轻如燕':[3,3,4,4],'剑道之志':[3,3,0,4,5],'潜心问道':[6,6,7,7],'博学多识':[6,6,5,5],'丹药之道':[6,6,5,4,7],'匠心独具':[5,5,0,4,6],'山野寻踪':[5,5,3,4,2],'广结善缘':[5,5,6,7,4],'经商谋生':[6,6,5,5],'坚守本心':[7,7,6,2,1]}
+const prefs=['primary','secondary'].map(k=>params.get(k)).filter(n=>Object.hasOwn(plans,n))
+const sum=a=>a.reduce((x,y)=>x+y,0),balance=a=>6-sum(a.map(v=>cost[v])),pick=a=>a[Math.floor(Math.random()*a.length)]
+const bases=[],allocations=[]
+for(let n=0;n<3**8;n++){
+ const a=standard.map((_,i)=>Math.floor(n/3**i)%3)
+ if(sum(a)===8&&a.filter(x=>x===2).length<=2)bases.push(standard.map((v,i)=>v+a[i]-1))
+ if(!balance(a))allocations.push(a)
+}
+let base=standard,points=empty(),focusIndex=0,numeric=false,hidden=params.get('hidden')==='1',historyList=[]
+function recommend(){
+ if(!prefs.length)return pick(allocations)
+ const result=empty(),order=plans[prefs[0]]
+ order.forEach(i=>result[i]++)
+ if(prefs[1]){
+ const secondary=plans[prefs[1]],add=secondary.find(i=>!result[i])
+ const drop=order.slice().reverse().find(i=>result[i]===1&&!secondary.includes(i))
+ if(add!==undefined&&drop!==undefined){result[drop]--;result[add]++}
+ }
+ return result
+}
+function choose(i){
+ focusIndex=i
+ $('art').className=i<4?'village':'woods'
+ $('art').style.backgroundPosition=(i%2?99:1)+'% '+(i>1&&i%4>=2?99:1)+'%'
+ $('who').textContent=person+'　·　山村八年　／　'+freq[points[i]]
+ $('chapter').textContent=titles[i]
+ $('line').textContent=lines[i]
+ document.querySelectorAll('.entry').forEach((row,j)=>row.classList.toggle('current',i===j))
+}
+function apply(a,b=base,msg=''){
+ if(balance(a)<0||a.some(x=>x<0||x>2))return
+ historyList.unshift([points,base]);historyList.length=Math.min(20,historyList.length)
+ points=a;base=b;render(msg)
+}
+function step(i,n){
+ const a=points.slice();a[i]+=n
+ if(a[i]<0||a[i]>2||balance(a)<0)return
+ focusIndex=i;apply(a)
+}
+function render(msg=''){
+ const rest=balance(points)
+ $('story').setAttribute('aria-pressed',!numeric)
+ $('stats').setAttribute('aria-pressed',numeric)
+ $('meter').innerHTML='剩余点数 <span>'+Array.from({length:6},(_,i)=>'<i class="'+(i<rest?'on':'')+'"></i>').join('')+'</span><b>'+rest+'</b>'
+ $('base').hidden=!numeric
+ $('total').textContent=hidden?'基础与总量暂隐':'基础 121　当前 '+(121+sum(points))
+ $('normal').textContent=hidden?'恢复显示':'标准模板'
+ $('table').innerHTML='<div class="row">'+(numeric?['属性','已有基础','自由提升','最终属性']:['山村经历','所长','投入程度','经历频率']).map(s=>'<span>'+s+'</span>').join('')+'</div>'
+ points.forEach((v,i)=>{
+ const row=document.createElement('div'),label=numeric?names[i]:titles[i]
+ row.className='row entry'
+ const value=numeric?'+'+v:[0,1].map(j=>'<i class="'+(j<v?'on':'')+'"></i>').join('')
+ row.innerHTML='<button class="name">'+label+'</button><span>'+(numeric?(hidden?'—':base[i]):names[i])+'</span><div class="step"><button aria-label="减少'+label+'">−</button><span>'+value+'</span><button aria-label="增加'+label+'">＋</button></div><strong>'+(numeric?(hidden?'—':base[i]+v):freq[v])+'</strong>'
+ const [name,less,more]=row.querySelectorAll('button')
+ name.onclick=()=>choose(i)
+ less.disabled=v===0;more.disabled=v===2||rest<v+1
+ less.onclick=()=>step(i,-1);more.onclick=()=>step(i,1)
+ row.title=titles[i]+' · '+freq[v]+'　累计消耗 '+cost[v]+' 点　'+(v===2?'本项已满':'下次消耗 '+(v+1)+' 点')
+ row.onclick=e=>{if(!e.target.closest('button'))choose(i)}
+ $('table').append(row)
+ })
+ $('note').textContent=msg||'第一格消耗 1 点，第二格再消耗 2 点。余点保留为「未尽之潜」。'
+ $('next').textContent=rest?'保留 '+rest+' 点继续':'下一步　›'
+ $('undo').disabled=!historyList.length
+ $('fill').disabled=!rest
+ $('recommend').disabled=!prefs.length
+ $('recommend').title=prefs.join(' · ')||'未指定人生倾向'
+ $('random').textContent=params.get('primary')==='随缘而行'?'随缘塑造':'随机分配'
+ choose(focusIndex)
+}
+$('normal').onclick=()=>{if(hidden){hidden=false;render()}else apply(points,standard)}
+$('roll').onclick=()=>apply(points,pick(bases),'基础值已重新生成，自由投入保持不变。')
+$('stats').onclick=()=>{numeric=true;render()}
+$('story').onclick=()=>{numeric=false;render()}
+$('recommend').onclick=()=>apply(recommend(),base,'已按「'+prefs.join(' · ')+'」推荐，可继续调整。')
+$('random').onclick=()=>apply(pick(allocations))
+$('fill').onclick=()=>apply(pick(allocations.filter(a=>a.every((v,i)=>v>=points[i]))))
+$('undo').onclick=()=>{[points,base]=historyList.shift();render()}
+$('reset').onclick=()=>apply(empty())
+$('back').onclick=()=>{if(params.has('from')&&history.length>1)history.back();else location.href='开启人生-天生所长.html'}
+$('next').onclick=()=>{
+ const talents=params.get('talents')
+ $('summary').textContent=[person+'　·　十六岁',prefs.join(' · '),hidden?'基础属性与随机天赋暂时隐藏':talents,hidden?'':'当前属性总量　'+(121+sum(points)),names.map((n,i)=>points[i]?n+' +'+points[i]:'').filter(Boolean).join('　'),'未尽之潜　'+balance(points)+' 点','本次预览到此结束，尚未生成正式存档。'].filter(Boolean).join('\n')
+ $('dlg').showModal()
+}
+$('close').onclick=()=>$('dlg').close()
+render()
+</script></html>
+

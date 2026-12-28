@@ -1,0 +1,77 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>因果轮回 · 五种情境</title>
+<style>
+*{box-sizing:border-box}body{background:#101c20;color:#f4ead3;margin:0;font:15px/1.5 "Microsoft YaHei",sans-serif}article{margin:auto;width:min(96vw,calc((100dvh - 130px)*16/9));min-width:min(96vw,850px)}
+nav,footer{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:12px 0;justify-content:center}button{color:inherit;background:none;font:inherit;border:1px solid #58736c;padding:6px 12px;cursor:pointer;border-radius:4px}nav button[aria-pressed=true]{background:#f2dab0;color:#173032}footer{color:#c7d6d2}main{width:100%;aspect-ratio:16/9;position:relative;container-type:inline-size;background:url('../01｜角色美术/03-镜距-140.png') center/cover;overflow:hidden}#ui{font:1.15cqw/1.4 "Microsoft YaHei";--p:#13252be8;--gold:#f0cd8d;--line:#c7a670;--fg:#fff6dd;--sub:#d8e3db;--red:#d76b57;--jade:#74cbbc;color:var(--fg)}
+.panel{position:absolute;background:var(--p);padding:.95cqw 1.25cqw;border:1px solid var(--line);box-shadow:0 .18cqw .8cqw #09101455}
+.stats{left:1.7%;top:3%;width:21cqw}.place{right:1.7%;top:3%;display:flex;align-items:center;gap:.9cqw}.row,.meter,.actions,.quest button{display:flex;align-items:center;justify-content:space-between;gap:.7cqw}
+b{font:bold 1.45cqw/1.3 SimSun,serif;letter-spacing:.09em}small,.meter{font-size:1cqw;color:var(--sub)}em{color:var(--gold);font-style:normal}svg{display:block}
+.meter{margin-top:.45cqw;font-variant-numeric:tabular-nums;gap:.5cqw}.bar{flex:1;background:#9c988b55;height:.43cqw;overflow:hidden}.bar i{display:block;height:100%;width:86%;background:var(--red)}.sp i{width:64%;background:var(--jade)}.meter span{width:5.25cqw;white-space:nowrap;text-align:right}
+.quest{bottom:3%;right:1.7%;width:17.8cqw}.quest button{border:none;padding:0;width:100%;color:var(--gold)}.quest div{margin-top:.45cqw;font-size:1.1cqw}
+.actions{left:1.7%;bottom:3%;gap:1cqw;padding:.75cqw 1cqw}.actions button{display:grid;justify-items:center;position:relative;gap:.32cqw;font-size:1cqw;padding:0;border:none;min-width:3.2cqw}.actions svg{width:2.65cqw;height:2.65cqw;color:var(--gold);stroke:currentColor;stroke-width:1.45;stroke-linejoin:round;stroke-linecap:round;fill:none}.actions button:hover svg{transform:translateY(-8%)}kbd{position:absolute;font:600 .75cqw Arial;left:-.15cqw;top:-.2cqw;color:var(--fg);background:var(--p);border:1px solid var(--line);padding:.08cqw .23cqw;border-radius:15%}
+.map{bottom:17%;right:1.7%;width:9.6cqw;height:9.6cqw;padding:.32cqw;border-radius:50%;background:var(--p)}.map svg{width:100%;height:100%;border-radius:inherit}.map.big{width:23cqw;height:23cqw}
+#tip{position:absolute;bottom:5%;left:50%;transform:translateX(-50%);padding:.65cqw 1.4cqw;background:var(--p);border-bottom:2px solid var(--line)}
+#ui.D{--p:#102c2ce8;--line:#d1b177a6}.D .panel:not(.map){background:linear-gradient(112deg,#0c282af7,#204342eb);border-radius:.1cqw 1.1cqw .1cqw 1.1cqw;border-top:2px solid #e1c18b}.D .stats b:before,.D .quest b:before{content:"◆";color:#e07b59;font-size:.85cqw;margin-right:.48cqw}.D .bar{clip-path:polygon(0 0,100% 0,97% 100%,0 100%)}.D .actions svg{border:1px solid var(--line);border-radius:50%;padding:.25cqw}.D .map{outline:1px solid #f6ca81;outline-offset:.18cqw}
+.map.big{width:22cqw!important;height:22cqw!important}.print article{width:100%;min-width:0}.print nav,.print footer{display:none}[hidden]{display:none!important}
+
+#ui button:hover{filter:brightness(1.24)}#ui .btn{padding:.55cqw .89cqw;font-size:1.08cqw;border-color:var(--line);background:#102a29;color:#f3e6ca}#ui .primary{background:#e6c994;color:#173534;font-weight:bold}button:disabled{opacity:.55;cursor:default}
+.stats{width:22cqw}.title{left:2%;top:4%}.target{top:3%;left:37%;width:26%}.target .bar{margin-top:.6cqw}
+#ui .danger{right:2%;bottom:4%;border-left:.3cqw solid #ff9d75}.danger em{color:#ffbe95}
+#ui .dialog{bottom:4%;left:12%;width:76%;padding:1.4cqw 2cqw;background:linear-gradient(100deg,#0a2627fa,#193936fa);border-bottom:2px solid #ddb46e}
+.dialog p{font:1.42cqw/1.7 KaiTi,serif;margin:.75cqw 0 1.1cqw}.options{justify-content:flex-end;display:flex;gap:.9cqw}
+#ui .scroll{width:29%;top:12%;right:4%;padding:2cqw;background:linear-gradient(150deg,#122c2df7,#142e2ff2);outline:1px solid #eac48777;outline-offset:-.48cqw}
+.scroll h2{font:2cqw SimSun;margin:.8cqw 0;color:#ffe6af}.scroll p,.ledger p{line-height:1.7;margin:.8cqw 0;color:#e3eadb}
+.steps{display:flex;justify-content:space-between;margin:1.4cqw 0 1cqw;border-bottom:1px solid #e3bd7d55}.steps span{padding:.65cqw .15cqw;color:#bfc8bf;font-size:1.02cqw}.steps .now{border-bottom:.2cqw solid #e9c384;color:#ffe19e}
+.ring{margin:1.4cqw auto;display:grid;place-items:center;width:9.5cqw;aspect-ratio:1;border:1px solid #e6cd91;border-radius:50%;outline:1px solid #e6cd9166;outline-offset:.45cqw;background:radial-gradient(closest-side,#163737 89%,transparent 91%),conic-gradient(#90e5ca var(--prog),#365c59 0);font:1.8cqw SimSun;color:#fce6b7}
+#ui .ledger{width:21%;left:1.8%;top:17%;padding:1.3cqw}.ledger .btn{width:100%;margin:.35cqw 0;display:flex;justify-content:space-between}.ledger .row{margin-top:.8cqw}
+#ui .pin{position:absolute;padding:.38cqw .88cqw;background:#102c2cea;color:#ffdea6;font-size:1.04cqw;border-color:#e1bd73;border-radius:2cqw;transform:translate(-50%,-100%)}.pin:after{content:"";position:absolute;top:100%;left:48%;border:.45cqw solid transparent;border-top-color:#e1bd73}
+#ui .report{bottom:3%;right:1.8%;width:22%}.report p{margin:.5cqw 0;font-size:1.05cqw}.notice{border-top:1px solid #ddc48a66;padding-top:.65cqw;margin:.9cqw 0}
+#tip{z-index:3;max-width:40%;text-align:center}footer{font-size:14px}nav button{padding:5px 10px}
+</style><article><nav></nav><main><div id="ui" class="D"></div></main>
+<footer><button id="hide">隐藏界面 H</button><button id="reset">重置当前情境</button><span id="help"></span>　·　离线样稿，数值与剧情为示例</footer></article>
+<script>
+const $=s=>document.querySelector(s),ui=$('#ui'),params=new URLSearchParams(location.search)
+const names=['日常探索','实时斗法','故人重逢','打坐突破','宗门经营'],pics=['../01｜角色美术/03-镜距-140.png','../00｜整体画风对照/综合-03-修士斗法-v01.png','../00｜整体画风对照/综合-04-百年归乡-v01.png','05-静修台底图-v01.png','../01｜角色美术/03-镜距-60.png']
+const explore="\n<section class=\"stats panel\"><div class=\"row\"><b>沈青川</b><em>聚气 · 后期</em></div><div class=\"meter\">气血<div class=\"bar\"><i></i></div><span>860 / 1000</span></div></section>\n<section class=\"place panel\"><b>银杏山门</b><small>秋 · 辰时</small><em>☀ 晴</em></section>\n<button class=\"map panel\" aria-label=\"切换地图大小\"><svg viewBox=\"0 0 160 160\">\n<rect width=\"160\" height=\"160\" fill=\"#455b4a\"/><path fill=\"#346565\" d=\"M90 160Q94 99 133 90L160 65V160\"/><g stroke=\"#b9af8b\" fill=\"#9a927b\" stroke-width=\"7\"><path d=\"M-2 19L80 80 145 19M0 131L80 80 123 129\" fill=\"none\"/><path d=\"M25 80L80 47 135 80 80 113Z\"/></g>\n<ellipse cx=\"80\" cy=\"80\" rx=\"28\" ry=\"16\" fill=\"none\" stroke=\"#e2c586\" stroke-width=\"2\"/>\n<g stroke=\"#402f27\" stroke-width=\"2\" fill=\"#904632\"><path d=\"M84 45L101 32 136 51 119 64Z M20 112L41 102 72 119 53 131Z M16 55L34 41 52 52 35 65Z\"/></g>\n<g fill=\"#dbab53\"><circle cx=\"36\" cy=\"34\" r=\"11\"/><circle cx=\"22\" cy=\"56\" r=\"9\"/><circle cx=\"55\" cy=\"29\" r=\"9\"/></g>\n<path d=\"M80 80L112 49\" stroke=\"white\" stroke-width=\"2\" stroke-dasharray=\"3 4\"/><path d=\"M112 39L121 49 112 59 103 49Z\" fill=\"#ffdc77\" stroke=\"#693b20\" stroke-width=\"2\"/><path d=\"M88 70L84 89 79 82 71 80Z\" fill=\"#fff\" stroke=\"#163a3b\" stroke-width=\"2\"/>\n<text x=\"80\" y=\"18\" text-anchor=\"middle\" font-size=\"14\" fill=\"white\">北</text></svg></button>\n<section class=\"quest panel\"><button id=\"task\"><b>初入山门</b><span>−</span></button><div>前往山门，拜见执事</div></section>\n<section class=\"actions panel\"></section>"
+const actions=[
+['Q','神识','M4 24Q24 0 44 24Q24 48 4 24Z M31 24A7 7 0 1 1 17 24A7 7 0 1 1 31 24 M24 4V9 M24 39V44','神识 · 感知附近的气息'],
+['E','交互','M9 9H39Q43 9 43 14V30Q43 35 38 35H23L13 42V35H9Q5 35 5 30V14Q5 9 9 9Z M14 19H34 M14 26H27','交互 · 靠近弟子交谈'],
+['P','人物','M31 15A7 7 0 1 1 17 15A7 7 0 0 1 31 15 M7 41Q9 25 24 25Q39 25 41 41Z M16 27L28 41 M32 27L24 36','沈青川 · 聚气后期'],
+['I','行囊','M17 7L20 15Q5 27 10 37Q24 46 38 37Q43 27 28 15L31 7Z M16 15H32 M24 23L30 29 24 35 18 29Z','行囊 · 随身物品'],
+['1','御剑','M13 31L33 8 42 5 39 14 17 35Z M7 25L23 41 M7 41L15 33 M25 21L36 11','御剑 · 快捷栏示例'],
+['2','回春','M17 6H31V12H17Z M20 12V17C0 34 14 42 24 42S48 34 28 17V12 M12 28H36 M24 24V35 M19 29H29','回春丹 · 余 3 枚']]
+
+const help=['M 地图　T 任务　E 交谈','按 Q、E、R、F、1、2 试用快捷栏','选择对白，或查看原景','逐步演示两种冲关结果','点选地点并调整派驻人数']
+let mode=0,timer,loop,hp,mp,energy,enemy,cool,chat,stage,failed,people,pick
+function btn(label,act,primary=false,disabled=false){return '<button class="btn '+(primary?'primary':'')+'" onclick="'+act+'" '+(disabled?'disabled':'')+'>'+label+'</button>'}
+function toast(s){clearTimeout(timer);let t=$('#tip');t.hidden=false;t.textContent=s;timer=setTimeout(()=>t.hidden=true,2200)}
+function bar(label,val,max,color){return '<div class="meter">'+label+'<div class="bar"><i style="width:'+100*val/max+'%;background:'+color+'"></i></div><span>'+val+' / '+max+'</span></div>'}
+function slots(combat){
+const items=combat?[['Q','水弧',2],['E','护体',4],['R','御剑',4],['F','闪避',0],['1','回春',5],['2','凝神',3]]:actions.map(([k,n],i)=>[k,n,i])
+items.forEach(([k,n,i],j)=>{let b=document.createElement('button');b.innerHTML='<kbd>'+k+'</kbd><svg viewBox="0 0 48 48"><path d="'+(combat&&j===0?'M6 30Q16 6 39 16Q19 15 19 33Q27 40 42 25Q30 51 6 30Z':combat&&j===1?'M24 5L42 13Q40 34 24 43Q8 34 6 13Z M24 13V33':actions[i][2])+'"/></svg>'+n;b.dataset.key=k;b.onclick=()=>combat?cast(j):j===1?go(2):toast(actions[i][3]);$('.actions').append(b)})
+}
+function fight(){return '<section class="panel stats"><div class="row"><b>沈青川</b><em>聚气 · 后期</em></div>'+bar('气血',hp,1000,'#e67b69')+bar('灵力',mp,500,'#72d5bd')+bar('体力',energy,100,'#e7ca81')+'</section><section class="panel target"><div class="row"><em>◇ 锁定</em><b>试剑弟子</b><small>'+enemy+'%</small></div><div class="bar"><i style="width:'+enemy+'%"></i></div></section><section class="panel actions"></section><section class="panel danger"><em>◇　火诀 · 扇形来袭</em><div>沿扇面侧缘闪避　<small>F</small></div></section>'}
+function tick(){if(mode!==1)return;document.querySelectorAll('.actions button').forEach((b,j)=>{let s=Math.max(0,Math.ceil((cool[j]-Date.now())/1000));b.disabled=s>0;b.firstChild.textContent=s?s+'s':b.dataset.key})}
+function cast(j){if(cool[j]>Date.now())return;let cost=[35,40,60,0,0,0][j];if(mp<cost||j===3&&energy<20)return toast('余量不足，可用凝神恢复');mp-=cost;if(j===3)energy-=20;if(j===4)hp=Math.min(1000,hp+120);if(j===5){mp=Math.min(500,mp+150);energy=Math.min(100,energy+40)}
+if(j===0||j===2)enemy=Math.max(0,enemy-(j===0?12:18));cool[j]=Date.now()+[3,5,4,2,6,5][j]*1000;render();if(enemy)toast(['水弧 · 灵力 −35','护体 · 灵力 −40','御剑 · 灵力 −60','闪避 · 体力 −20','回春 · 恢复气血','凝神 · 恢复灵力与体力'][j])}
+
+function talk(){let lines=['你也认得这棵桃树？小时候我总坐在树下，听祖父讲那个背着木剑出门的少年。','老树没熬过那年冬天。这棵小的，是我拿它最后一颗桃核种出来的。','祖父说，那少年练剑，第一回就削断了晾衣绳。你怎么也笑了？']
+return '<section class="panel dialog"><div class="row"><b>院中老人</b><small>故乡 · 桃树下</small></div><p>'+lines[chat]+'</p><div class="options">'+(chat?btn('再问一句','chat=0;render()')+btn('告辞','go(0)',true):btn('那少年后来呢？','chat=2;render()')+btn('老桃树还在吗？','chat=1;render()',true))+'</div></section>'}
+function practice(){
+let steps=['准备','聚气','冲关','结果','巩固'],titles=['静心入定','灵气汇聚','冲击瓶颈',failed?'冲关受阻':'破境初成','稳固境界'],desc=['收敛心神，调整呼吸。待气息平稳后，引灵气入体。','山间灵气随吐纳汇聚。放缓呼吸，让灵气沿经脉运转。','气息渐急，灵力开始波动。选择下方分支预览两种结果。',failed?'灵气散去，暂时停留在原境界。先调息休养，再作打算。':'气息趋于平稳，新的境界尚需巩固。','灵气渐渐收敛，周天运转已稳。可以结束这次修炼。']
+return '<section class="panel title"><b>静修台</b>　<small>秋 · 辰时</small></section><section class="panel scroll"><div class="row"><em>◇　吐纳修行</em><small>聚气后期 → 圆满</small></div><h2>'+titles[stage]+'</h2><div class="ring" style="--prog:'+((stage+1)*20)+'%">'+steps[stage]+'</div><div class="steps">'+steps.map((s,i)=>'<span class="'+(stage===i?'now':'')+'">'+s+'</span>').join('')+'</div><p>'+desc[stage]+'</p><div class="options">'+(stage===2?btn('预览受阻','failed=true;stage=3;render()')+btn('预览成功','stage=3;render()',true):stage===4||failed?btn('重新演示','go(3)')+btn('结束修炼','go(0)',true):btn('开始修炼|尝试冲关||巩固境界'.split('|')[stage],'stage++;render()',true))+'</div></section>'}
+function manage(){const sites=['山门','演武场','藏书阁','灵池'],pos=[[68,35],[50,40],[29,66],[78,74]],jobs=['轮值巡守','带领晨练','整理典籍','照料灵鱼'],free=24-people.reduce((a,b)=>a+b,0)
+return '<section class="panel title"><b>银杏山门</b>　<em>宗门事务</em>　<small>秋 · 辰时</small></section><section class="panel ledger"><div class="row"><b>弟子派驻</b><em>共 24 人</em></div><p>待命　'+free+' 人</p>'+sites.map((s,i)=>btn(s+'<span>'+people[i]+' 人</span>','pick='+i+';render()',i===pick)).join('')+'<div class="notice"><small>选中地点后，可在右下调整人手。</small></div></section>'+sites.map((s,i)=>'<button class="pin" style="left:'+pos[i][0]+'%;top:'+pos[i][1]+'%" onclick="pick='+i+';render()">'+(i===pick?'◆ ':'')+s+' · '+people[i]+'</button>').join('')+'<section class="panel report"><div class="row"><b>'+sites[pick]+'</b><em>'+jobs[pick]+'</em></div><p>当前派驻　'+people[pick]+' 人</p><div class="row">'+btn('− 召回一人','people[pick]--;render()',false,!people[pick])+btn('＋ 派驻一人','people[pick]++;render()',true,!free)+'</div></section>'}
+function render(){
+clearInterval(loop);ui.innerHTML=[()=>explore,fight,talk,practice,manage][mode]()+'<div id="tip" hidden></div>'
+if(mode===0){slots(false);$('.map').onclick=()=>$('.map').classList.toggle('big');$('#task').onclick=()=>{let x=$('.quest div');x.hidden=!x.hidden;$('#task span').textContent=x.hidden?'＋':'−'}}
+if(mode===1){slots(true);if(!enemy){$('.danger').innerHTML='<em>切磋结束</em>　'+btn('再试一次','go(1)');$('.actions').hidden=true}else{tick();loop=setInterval(tick,250)}}}
+function visible(v){ui.hidden=!v;$('#hide').textContent=v?'隐藏界面 H':'显示界面 H'}
+function go(i){mode=i;hp=610;mp=320;energy=72;enemy=68;cool=Array(6).fill(0);chat=stage=0;failed=false;people=[4,8,3,4];pick=1;visible(true)
+$('main').style.backgroundImage='url("'+pics[i]+'")';$('#help').textContent=help[i];document.querySelectorAll('nav button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));render()}
+names.forEach((n,i)=>{let b=document.createElement('button');b.textContent='0'+(i+1)+'　'+n;b.onclick=()=>go(i);$('nav').append(b)})
+$('#hide').onclick=()=>visible(ui.hidden);$('#reset').onclick=()=>go(mode)
+document.onkeydown=e=>{if(e.ctrlKey||e.altKey||e.metaKey||e.repeat)return;let k=e.key.toUpperCase();if(k==='H')return visible(ui.hidden);if(ui.hidden)return;if(!mode&&k==='M')$('.map').hidden=!$('.map').hidden;if(!mode&&k==='T')$('#task').click();if(/^[QERFPI12]$/.test(k)&&!(mode===1&&!enemy))document.querySelector('[data-key="'+k+'"]')?.click()}
+if(params.has('print'))document.body.className='print'
+go([1,2,3,4,5].includes(+params.get('scene'))?+params.get('scene')-1:0)
+</script></html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>因果轮回 · 人物簿</title>
+<style>
+body{margin:0;background:#050e1e;color:#ecd9ac;font:14px/1.6 "Microsoft YaHei",sans-serif;min-height:100dvh;display:grid;place-content:center}
+main{width:min(100vw,calc((100dvh - 66px)*1.777));position:relative;aspect-ratio:16/9}
+img{width:100%;height:100%;display:block}
+button{position:absolute;background:transparent;border:none;cursor:pointer;top:0;height:7%;border-radius:6px}
+button:hover,button:focus-visible{background:#ffdb851a;outline:1px solid #ffdc86;outline-offset:-2px}
+footer{text-align:center;padding:8px 0;color:#b5bfd1}strong{color:#f7da98}
+</style>
+<main><img alt=""><nav aria-label="人物簿"></nav><div id="links"></div></main>
+<footer><strong id="page" aria-live="polite"></strong>　点击顶栏或按 1–7、← → 切页　·　Esc 返回<br>概念图预览　·　<a style="color:#f7da98" href="人物簿-属性交互.html">打开可交互属性页</a></footer>
+<script>
+const names=['总览','修炼','装备与背包','技艺','关系','因果','生平'];
+const image=document.querySelector('img'),nav=document.querySelector('nav'),links=document.querySelector('#links');
+const historyStack=[];
+const requested=new URLSearchParams(location.search).get('page');
+let current=/^[0-6]$/.test(requested)?Number(requested):3;
+function button(parent,label,action,x,w,y=0,h=7){
+ const b=document.createElement('button');
+ b.setAttribute('aria-label',label);b.title=label;b.onclick=action;
+ Object.assign(b.style,{left:x+'%',width:w+'%',top:y+'%',height:h+'%'});
+ parent.append(b);
+}
+names.forEach((name,i)=>button(nav,name,()=>go(i),21.9+i*10.65,10.65));
+function go(i,save=true){
+ if(save && current!==i)historyStack.push(current);
+ current=i;
+ image.src='人物簿-D-因果命轮-'+names[i]+'-v01.png';
+ image.alt='人物簿 · '+names[i];
+ document.querySelector('#page').textContent=image.alt;
+ Array.from(nav.children).forEach((b,j)=>b.setAttribute('aria-current',i===j?'page':'false'));
+ links.replaceChildren();
+ if(i===4)button(links,'追溯因果',()=>go(5),69,21,81,8);
+ if(i===5)button(links,'查看人物',()=>go(4),69,21,77,8);
+ if(i===6){
+  button(links,'追溯因果',()=>go(5),57,23,81,8);
+  button(links,'陆青山',()=>go(4),34,17,79,14);
+ }
+ button(links,'返回',back,89,11,89,10);
+}
+function back(){go(historyStack.pop()??0,false)}
+document.onkeydown=e=>{
+ if(e.ctrlKey||e.altKey||e.metaKey)return;
+ if(/^[1-7]$/.test(e.key))go(Number(e.key)-1);
+ if(e.key==='ArrowLeft')go((current+6)%7);
+ if(e.key==='ArrowRight')go((current+1)%7);
+ if(e.key==='Escape')back();
+};
+go(current);
+</script></html>

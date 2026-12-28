@@ -1,0 +1,3 @@
+银杏山门 48 人固定镜距对照
+原图 1920×1080，140 px。其余三档围绕原图中心等比缩放，160 px 为插值放大，100 和 120 px 外围由内置 imagegen 补景，原人物沿用同一图层。detail.png 按原像素裁取门前人群。
+Outpaint only the blank white margins of this 16:9 image. Lock the existing painting to its EXACT current pixel position and scale (middle 71.43% width and height). Do NOT zoom, crop, reframe or move the original image at all. Fill ALL white borders seamlessly with continuation of the Chinese isometric RPG scenery: lush yellow ginkgo canopy top left, same Chinese tiled gate roof top right, stone paths and garden left, foreground roof with red maple leaves below, extending turquoise koi pond and rocks bottom right. No new people, NO changes to center, no text, keep the exact fine painterly style, full bleed.

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>山河图 · 故乡山村</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#031126;color:#fff2d4;display:grid;place-items:center;height:100dvh;font-family:SimSun,serif}
+main{width:min(100vw,177.78dvh);aspect-ratio:16/9;container-type:inline-size;display:grid;grid-template-rows:8% 84% 8%;overflow:hidden;background:radial-gradient(ellipse at 55% 0,#153557,#041229 75%)}
+header,footer,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:1cqw}
+header,footer{padding:0 2cqw;font-size:1.3cqw;border-block:1px solid #c5a36b}
+strong{font-size:2.2cqw;letter-spacing:.2em}em{font-style:normal;color:#ff7858}button,select{font:inherit;color:inherit;border:0;background:transparent;cursor:pointer;padding:.35em .6em}
+button:hover,button:focus-visible,button[aria-pressed=true]{color:#ffdb86;text-shadow:0 0 12px #e69426}
+nav button{font-size:1.7cqw;letter-spacing:.15em;padding:.45em 1em}nav .on{color:#ffda8c;box-shadow:inset 0 -2px #ffd98b;text-shadow:0 0 12px #ec9925}
+#clip{position:relative;overflow:hidden;touch-action:none;cursor:grab}#atlas{position:absolute;top:-9.52%;width:100%;height:119.04%;background:url('../02｜场景美术/初始山村-v02.png') center/100% 100%;transform-origin:center}
+svg{position:absolute;width:100%;height:100%;pointer-events:none}
+#atlas button{position:absolute;transform:translate(-50%,-50%) scale(var(--inv,1));display:grid;place-items:center;padding:0;width:1.75cqw;height:1.75cqw;border-radius:50%;background:#081d32;border:.12cqw solid #f7d296;box-shadow:0 2px 5px #000b;font-size:1.18cqw;color:#ffe1a1;line-height:1}
+#atlas .land{color:#8df3dc;border-color:#98e6d8}#atlas .active{color:white;background:#972b22;outline:.14cqw solid #ffc85b;outline-offset:.24cqw;z-index:5;box-shadow:0 0 1.2cqw .3cqw #ffbd44}
+#atlas button:hover,#atlas button:focus-visible{z-index:9;background:#874219}
+#atlas b{position:absolute;top:130%;padding:.32em .7em;white-space:nowrap;border-radius:2em;border:1px solid #d0aa67;background:#04172bf5;font-size:1.14cqw;color:#fff5dc;box-shadow:0 2px 7px #0009;pointer-events:none}
+#atlas .up b{top:auto;bottom:130%}
+#atlas button:not(.major,.active,:hover,:focus-visible) b{display:none}
+#atlas .active b{background:#5f211e;border-color:#ffd384}
+#crumb,aside{position:absolute;z-index:12;background:linear-gradient(125deg,#04172bf7,#102d47f5);border:1px solid #ebc980;box-shadow:0 .3cqw 1cqw #0007}
+#crumb{top:3%;left:1.6%;padding:.55em 1em;border-radius:2em;font-size:1.2cqw}
+aside{width:21cqw;right:1.7%;bottom:4%;padding:1cqw 1.4cqw;border-radius:.7cqw;font-size:1.2cqw;outline:1px solid #bd9863;outline-offset:-.35cqw;cursor:default}
+aside.left{right:auto;left:1.7%}
+h2{margin:0;color:#ffdc95;letter-spacing:.1em;font-size:1.8cqw}
+p{margin:.6em 0;line-height:1.45}#desc{border-top:1px solid #af9054;padding-top:.65em}
+#kind{color:#b4dcd6;font-size:1.07cqw}#locate,select{border:1px solid #e1bb75;border-radius:.4em;background:#092039}
+#locate{width:100%;margin-top:.2em;color:#ffdb91}footer button{border:1px solid #8c805e;border-radius:1.4em}
+footer{font-size:1.15cqw}small{color:#ccd8d8;font-size:1.02cqw}
+#atlas{top:0;height:100%;background-size:100% 100%}
+#atlas button.edgeL b{left:0}#atlas button.edgeR b{right:0}
+#atlas button{font-family:SimSun,serif}
+#atlas button svg{width:72%;height:72%;position:static}
+#roads{stroke-width:2.1;stroke-dasharray:6 4;filter:drop-shadow(0 1px 1px #824900)}
+header strong{display:flex;gap:.6em;align-items:center}header strong svg{position:static;width:2.2cqw;height:2.2cqw}
+footer button[aria-pressed=false]{opacity:.55;text-decoration:line-through}
+</style>
+<main>
+<header><strong><svg viewBox="-18 -18 36 36" fill="none" stroke="#ff5c38" stroke-width="2.5"><g transform="rotate(45)"><rect x="-15" y="-5" width="30" height="10" rx="5"/><rect x="-5" y="-15" width="10" height="30" rx="5"/></g><path d="M0 -15L15 0 0 15 -15 0Z"/></svg>山河图</strong><nav><button onclick="leave(0)">世界</button><button onclick="leave(1)">大陆</button><button class="on" onclick="resetView()">区域</button></nav><button onclick="back()">Esc　返回</button></header>
+<div id="clip"><div id="atlas"><svg viewBox="0 0 1672 941" preserveAspectRatio="none"><g id="roads" fill="none" stroke="#ffe095" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".88"></g></svg></div>
+<div id="crumb">东大陆　›　故乡山村</div>
+<aside><div class="row"><h2 id="title"></h2><button aria-label="收起地点详情" onclick="panel.hidden=true">×</button></div><span id="kind"></span><p id="desc"></p><p id="owner"></p><button id="locate">定位此处</button></aside></div>
+<footer><div class="row"><button onclick="zoom(z/1.4)">−</button><button onclick="resetView()">全图</button><button onclick="zoom(z*1.4)">＋</button></div>
+<div class="row" id="filters"></div><select id="pick" aria-label="查找地点"></select><small>全图示意 · 住址非实时位置</small></footer>
+</main>
+<script>
+const data={"sites":[{"id":"H01","x":330,"y":520,"name":"主角家","owner":"爷爷、奶奶与主角","use":"梦醒、晒药与练剑","inside":true},{"id":"H02","x":730,"y":504,"name":"青梅家","owner":"同龄女孩一家","use":"隔田相望，沿田埂来往","inside":true},{"id":"H03","x":665,"y":447,"name":"村长家","owner":"村长一家","use":"村务与来客","inside":true},{"id":"H04","x":750,"y":387,"name":"郎中家","owner":"郎中一家","use":"问诊与采药","inside":true},{"id":"H05","x":875,"y":399,"name":"杂货铺","owner":"货郎一家","use":"日常补给","inside":true},{"id":"H06","x":935,"y":429,"name":"铁匠铺","owner":"铁匠一家","use":"修理农具","inside":true},{"id":"H07","x":915,"y":496,"name":"木匠家","owner":"木匠一家","use":"木具与桥梁维修","inside":true},{"id":"H08","x":142,"y":407,"name":"猎户家","owner":"猎户一家","use":"山林狩猎","inside":true},{"id":"H09","x":312,"y":261,"name":"茶农家","owner":"茶农一家","use":"山坡茶园","inside":false},{"id":"H10","x":356,"y":367,"name":"菜农家","owner":"菜农一家","use":"溪畔菜地","inside":false},{"id":"H11","x":690,"y":127,"name":"采药人家","owner":"采药人一家","use":"后山药草","inside":true},{"id":"H12","x":870,"y":224,"name":"樵夫家","owner":"樵夫一家","use":"林间小径","inside":false},{"id":"H13","x":965,"y":76,"name":"守山人家","owner":"守山人一家","use":"山道尽头","inside":false},{"id":"H14","x":1116,"y":152,"name":"果农家","owner":"果农一家","use":"山地果园","inside":false},{"id":"H15","x":1442,"y":254,"name":"竹匠家","owner":"竹匠一家","use":"竹林与编织","inside":false},{"id":"H16","x":1540,"y":395,"name":"稻农东院","owner":"稻农甲家","use":"东侧高田","inside":false},{"id":"H17","x":1455,"y":504,"name":"稻农南院","owner":"稻农乙家","use":"下层水田","inside":false},{"id":"H18","x":1255,"y":441,"name":"磨坊人家","owner":"磨坊主一家","use":"照看水车","inside":true},{"id":"B01","x":735,"y":166,"name":"祠堂","owner":"全村共用","use":"祭祖与议事","inside":true},{"id":"B02","x":1398,"y":272,"name":"粮仓","owner":"村民共管","use":"储粮","inside":false},{"id":"B03","x":1160,"y":483,"name":"水磨坊","owner":"磨坊主照管","use":"磨粮与水车","inside":true},{"id":"P01","x":780,"y":451,"name":"水井","owner":"公共区域","use":"探索","inside":false},{"id":"P02","x":852,"y":449,"name":"晒谷场","owner":"公共区域","use":"探索","inside":false},{"id":"P03","x":253,"y":584,"name":"溪上桥","owner":"公共区域","use":"探索","inside":false},{"id":"P04","x":545,"y":748,"name":"下游桥","owner":"公共区域","use":"探索","inside":false},{"id":"P05","x":1282,"y":792,"name":"村口老树","owner":"公共区域","use":"探索","inside":false},{"id":"P06","x":1512,"y":777,"name":"商队营地","owner":"公共区域","use":"探索","inside":false},{"id":"P07","x":1640,"y":918,"name":"往城镇","owner":"公共区域","use":"探索","inside":false},{"id":"P08","x":43,"y":441,"name":"荒林入口","owner":"公共区域","use":"探索","inside":false},{"id":"P09","x":932,"y":256,"name":"后山石阶","owner":"公共区域","use":"探索","inside":false},{"id":"P10","x":1340,"y":351,"name":"梯田","owner":"公共区域","use":"探索","inside":false},{"id":"P11","x":820,"y":636,"name":"牧场","owner":"公共区域","use":"探索","inside":false},{"id":"P12","x":53,"y":625,"name":"山林猎径","owner":"公共区域","use":"探索","inside":false},{"id":"P13","x":1014,"y":86,"name":"采药坡","owner":"公共区域","use":"探索","inside":false},{"id":"P14","x":500,"y":771,"name":"溪边浅滩","owner":"公共区域","use":"探索","inside":false}],"paths":[{"width":32,"points":[{"x":330,"y":520},{"x":405,"y":582},{"x":520,"y":525},{"x":623,"y":508},{"x":738,"y":544},{"x":830,"y":513},{"x":876,"y":532},{"x":944,"y":614},{"x":904,"y":684},{"x":936,"y":718},{"x":1034,"y":743},{"x":1105,"y":807},{"x":1240,"y":839},{"x":1460,"y":855},{"x":1586,"y":875},{"x":1640,"y":918}]},{"width":18,"points":[{"x":730,"y":504},{"x":738,"y":544}]},{"width":26,"points":[{"x":623,"y":508},{"x":596,"y":464},{"x":622,"y":418},{"x":723,"y":406},{"x":800,"y":407},{"x":900,"y":431},{"x":981,"y":468},{"x":964,"y":499},{"x":876,"y":532}]},{"width":18,"points":[{"x":665,"y":447},{"x":622,"y":418}]},{"width":18,"points":[{"x":750,"y":387},{"x":723,"y":406}]},{"width":18,"points":[{"x":875,"y":399},{"x":900,"y":431}]},{"width":18,"points":[{"x":935,"y":429},{"x":900,"y":431}]},{"width":18,"points":[{"x":915,"y":496},{"x":964,"y":499}]},{"width":26,"points":[{"x":723,"y":406},{"x":780,"y":451},{"x":852,"y":449},{"x":900,"y":431}]},{"width":18,"points":[{"x":780,"y":451},{"x":744,"y":466},{"x":803,"y":484},{"x":830,"y":513}]},{"width":18,"points":[{"x":405,"y":582},{"x":319,"y":598},{"x":253,"y":584},{"x":190,"y":596},{"x":113,"y":529},{"x":136,"y":489},{"x":55,"y":435},{"x":43,"y":441}]},{"width":18,"points":[{"x":55,"y":435},{"x":142,"y":407}]},{"width":18,"points":[{"x":190,"y":596},{"x":53,"y":625}]},{"width":18,"points":[{"x":738,"y":544},{"x":648,"y":588},{"x":637,"y":657},{"x":665,"y":716},{"x":545,"y":748},{"x":500,"y":771}]},{"width":18,"points":[{"x":665,"y":716},{"x":820,"y":636},{"x":944,"y":614}]},{"width":18,"points":[{"x":520,"y":525},{"x":477,"y":458},{"x":417,"y":433},{"x":356,"y":367},{"x":397,"y":370},{"x":383,"y":285},{"x":312,"y":261}]},{"width":18,"points":[{"x":477,"y":458},{"x":622,"y":418}]},{"width":18,"points":[{"x":800,"y":407},{"x":824,"y":371},{"x":823,"y":337},{"x":855,"y":310},{"x":837,"y":289},{"x":932,"y":256},{"x":918,"y":239},{"x":970,"y":169},{"x":929,"y":134},{"x":1014,"y":86},{"x":965,"y":76}]},{"width":18,"points":[{"x":918,"y":239},{"x":870,"y":224},{"x":782,"y":202},{"x":813,"y":170},{"x":735,"y":166},{"x":692,"y":169},{"x":690,"y":127}]},{"width":18,"points":[{"x":970,"y":169},{"x":1060,"y":184},{"x":1116,"y":152}]},{"width":18,"points":[{"x":981,"y":468},{"x":1030,"y":448},{"x":1008,"y":406},{"x":1080,"y":340},{"x":1200,"y":308},{"x":1340,"y":351},{"x":1398,"y":272},{"x":1442,"y":254},{"x":1486,"y":263},{"x":1510,"y":300},{"x":1503,"y":405},{"x":1540,"y":395},{"x":1455,"y":504},{"x":1336,"y":466},{"x":1255,"y":441},{"x":1160,"y":483}]},{"width":18,"points":[{"x":1255,"y":441},{"x":1335,"y":409},{"x":1340,"y":351}]},{"width":18,"points":[{"x":1160,"y":483},{"x":1090,"y":491},{"x":964,"y":499}]},{"width":18,"points":[{"x":1240,"y":839},{"x":1282,"y":792},{"x":1512,"y":777},{"x":1460,"y":855}]},{"width":18,"points":[{"x":1510,"y":300},{"x":1487,"y":361},{"x":1503,"y":405},{"x":1455,"y":504}]}]};
+const q=s=>document.querySelector(s),clip=q('#clip'),atlas=q('#atlas'),panel=q('aside'),pick=q('#pick');
+let x=0,y=0,z=1,selected,drag,moved=false;
+const categories=['住宅','商铺','公用','地标'],keys=['⌂','商','亭','◇'];
+function type(s){return ['H05','H06'].includes(s.id)?1:({H:0,B:2,P:3})[s.id[0]]}
+function leave(n){if(parent===window)location.href=n===3?'山河图-主角家.html':'山河图-预览.html#'+n;else parent.postMessage('atlas:'+n,'*')}
+const enter=document.createElement('button');
+enter.textContent='进入院落　›';enter.style.cssText='width:100%;background:#85412c;border:1px solid #efca80;border-radius:.4em;margin-top:.6em';
+enter.onclick=()=>leave(3);panel.append(enter);
+function back(){if(z>1)resetView();else leave(1)}
+function paint(){
+ const clamp=(a,b)=>Math.max(-b,Math.min(a,b));
+ x=clamp(x,(z-1)*clip.clientWidth/2);y=clamp(y,(z*atlas.clientHeight-clip.clientHeight)/2);
+ atlas.style.transform='translate('+x+'px,'+y+'px) scale('+z+')';
+ atlas.style.setProperty('--inv',1/z);
+ if(selected)panel.classList.toggle('left',x+z*(selected.x/1672-.5)*clip.clientWidth>clip.clientWidth*.22);
+}
+function zoom(v){z=Math.max(1,Math.min(5,v));paint()}
+function resetView(){x=y=0;zoom(1)}
+function focusSite(){z=2.5;x=(.5-selected.x/1672)*clip.clientWidth*z;y=(.5-selected.y/941)*atlas.clientHeight*z;paint()}
+function choose(s){
+ selected=s;panel.hidden=false;pick.value=s.id;
+ enter.hidden=s.id!=='H01';
+ q('#title').textContent=s.name;q('#kind').textContent=categories[type(s)]+'　·　故乡山村';
+ q('#desc').textContent=s.use;q('#owner').textContent=s.owner;
+ for(const item of data.sites)item.pin.classList.toggle('active',item===s);
+ paint()
+}
+for(const path of data.paths){
+ const line=document.createElementNS('http://www.w3.org/2000/svg','polyline');
+ line.setAttribute('points',path.points.map(p=>p.x+','+p.y).join(' '));q('#roads').append(line)
+}
+const major='H01 H05 H08 H09 H14 B01 B03 P03 P04 P11 P10 P05 P08'.split(' ');
+for(const s of data.sites){
+ const pin=s.pin=document.createElement('button');pin.style.left=s.x/16.72+'%';pin.style.top=s.y/9.41+'%';
+ const paths=['M2 11L12 3L22 11M5 9V21H19V9M10 21V14H14V21','M3 10L5 4H19L21 10Q18 15 15 10Q12 15 9 10Q6 15 3 10M5 12V21H19V12M10 21V16H14V21','M2 9Q8 9 12 3Q16 9 22 9L19 11H5ZM7 12V20M17 12V20M3 21H21M12 1V4','M12 2L21 12L12 22L3 12ZM12 9V15M9 12H15'];
+ pin.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="'+paths[type(s)]+'"/></svg>';pin.title=s.name;
+ if(s.x<85)pin.classList.add('edgeL');if(s.x>1590)pin.classList.add('edgeR');
+ const label=document.createElement('b');label.textContent=s.name;pin.append(label);
+ if(major.includes(s.id))pin.classList.add('major');
+ if(type(s)===3)pin.classList.add('land');
+ if(s.y>745||s.id==='H05')pin.classList.add('up');
+ pin.onclick=()=>{if(!moved)choose(s)};atlas.append(pin);
+ pick.add(new Option(s.name,s.id))
+}
+[...categories,'道路'].forEach((name,i)=>{
+ const b=document.createElement('button');b.textContent=(keys[i]||'━')+' '+name;b.setAttribute('aria-pressed','true');
+ b.onclick=()=>{
+  const off=b.getAttribute('aria-pressed')==='true';b.setAttribute('aria-pressed',!off);
+  if(i===4)q('#roads').style.display=off?'none':'';
+  else for(const s of data.sites)if(type(s)===i){s.pin.style.display=off?'none':'';if(off&&selected===s)panel.hidden=true}
+ };q('#filters').append(b)
+});
+pick.onchange=()=>{const s=data.sites.find(t=>t.id===pick.value);if(s.pin.style.display==='none')q('#filters').children[type(s)].click();choose(s);focusSite()};
+q('#locate').onclick=focusSite;
+clip.onwheel=e=>{e.preventDefault();const r=clip.getBoundingClientRect(),a=e.clientX-r.left-r.width/2,b=e.clientY-r.top-r.height/2,n=Math.max(1,Math.min(5,z*(e.deltaY<0?1.2:1/1.2)));x=a-(a-x)*n/z;y=b-(b-y)*n/z;zoom(n)};
+clip.onpointerdown=e=>{moved=false;if(!e.target.closest('aside'))drag=[e.clientX,e.clientY,x,y]};
+clip.onpointermove=e=>{if(!drag||!e.buttons)return;const dx=e.clientX-drag[0],dy=e.clientY-drag[1];if(Math.hypot(dx,dy)>4){moved=true;clip.setPointerCapture(e.pointerId);x=drag[2]+dx;y=drag[3]+dy;paint()}};
+window.onpointerup=window.onpointercancel=()=>drag=null;
+window.onkeydown=e=>{moved=false;if(e.key==='Escape')back();if(e.target!==pick&&['1','2'].includes(e.key))leave(Number(e.key)-1)};
+window.onresize=paint;choose(data.sites[0]);panel.hidden=true;
+function locateFromHash(){
+ const site=data.sites.find(s=>s.id===location.hash.slice(1));
+ if(site){pick.value=site.id;pick.onchange()}
+}
+window.addEventListener('hashchange',locateFromHash);
+locateFromHash();
+</script></html>
