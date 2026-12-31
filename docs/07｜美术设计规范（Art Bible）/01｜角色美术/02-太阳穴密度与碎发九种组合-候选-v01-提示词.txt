@@ -1,0 +1,20 @@
+NEW SQUARE 3 columns by 3 rows equal grid, exactly nine full portraits, same Chinese adult clean shaven man top row as references. Same face repeated 9 times. Maintain realistic hand-painted ancient Chinese RPG illustration, same 45 degree front three quarter left view, near ear on viewer right, entire dark high bun and jade band, chin and gray collar, ivory paper. Each head fills one square. No lines or writing. Image 1 reference for temple hair DENSITY and image 2 for stray wisps. Change only the small triangular TEMPLE above ear and outside eyebrow. Constant hairline position and short sideburn. Two independent variables:
+Each ROW changes density of combed-back roots in the temple band just INSIDE the hairline:
+TOP row all three have very sparse pale translucent fine hair with lots of skin showing between strands, like reference 1 first column.
+MIDDLE row medium density, some skin.
+BOTTOM row very dense DARK opaque hair right up to the edge, no skin through roots.
+Each COLUMN changes flyaways extending OUTSIDE edge of temple onto bare skin:
+Left column always tidy smooth brushed-back edge, no stray hairs.
+Center column natural scattered little groups of short feathery irregular baby hairs above eyebrow tail.
+Right column several clearly visible longer loose fine wisps curling over side of forehead down next to outer eyebrow, no further than outer eye. No bangs.
+Ensure top left is sparse but combed neat, bottom right fully opaque dark roots with conspicuous wispy stray hair outside edge. No other changes.
+NEW SQUARE 3 columns by 3 rows equal grid, exactly nine full portraits, same Chinese adult woman bottom row as references. Same face repeated 9 times. Maintain realistic hand-painted ancient Chinese RPG illustration, same 45 degree front three quarter left view, near ear on viewer right, entire dark high bun and jade band, chin and gray collar, ivory paper. Each head fills one square. No lines or writing. Image 1 reference for temple hair DENSITY and image 2 for stray wisps. Change only the small triangular TEMPLE above ear and outside eyebrow. Constant hairline position and short sideburn. Two independent variables:
+Each ROW changes density of combed-back roots in the temple band just INSIDE the hairline:
+TOP row all three have very sparse pale translucent fine hair with lots of skin showing between strands, like reference 1 first column.
+MIDDLE row medium density, some skin.
+BOTTOM row very dense DARK opaque hair right up to the edge, no skin through roots.
+Each COLUMN changes flyaways extending OUTSIDE edge of temple onto bare skin:
+Left column always tidy smooth brushed-back edge, no stray hairs.
+Center column natural scattered little groups of short feathery irregular baby hairs above eyebrow tail.
+Right column several clearly visible longer loose fine wisps curling over side of forehead down next to outer eyebrow, no further than outer eye. No bangs.
+Ensure top left is sparse but combed neat, bottom right fully opaque dark roots with conspicuous wispy stray hair outside edge. No other changes.
