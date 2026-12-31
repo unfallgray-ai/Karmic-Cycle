@@ -904,6 +904,37 @@ main:has(#talk[open]) .ui{visibility:hidden}
 #lineage .cross footer button{padding:.54em .86em}
 #lineage .cross .pair button{font-size:1.02cqw;padding:.26em .84em}
 #lineage .cross button:disabled{opacity:.48;cursor:default}
+#breath{width:88cqw;height:46.4cqw;padding:.5cqw;text-align:left;background:radial-gradient(ellipse at 56% 0,#1b4151,#04162c 73%);border-radius:.3cqw;box-shadow:inset 0 0 0 .27cqw #091727,inset 0 0 0 .34cqw #af925c,0 1cqw 4cqw #0009}
+#breath::backdrop{background:#010d1eca}
+#breath[open]{display:grid;grid-template-columns:24cqw 39.7cqw 1fr}
+#breath figure{margin:0;position:relative;background:linear-gradient(#03142644,transparent 40%,#02152905 66%,#031426ed),url('04-神魂离体与存续-v01.png') var(--frame) center/304% 100%;border-right:1px solid #cfa861}
+#breath figure.bridge{background:linear-gradient(transparent 60%,#011327e8),url('04-北境地府与轮回意象-v01.png') left center/cover}
+#breath figure.faint{filter:saturate(.4) brightness(.75)}
+#breath figcaption{position:absolute;bottom:2cqw;left:1.9cqw;font:2.45cqw KaiTi;letter-spacing:.15em;text-shadow:0 2px 5px black;color:#ffe1a5}
+#breath article,#breath aside{display:flex;flex-direction:column;padding:2cqw 2.1cqw}
+#breath aside{background:#03152e80;border-left:1px solid #cfa86166;padding-inline:1.5cqw}
+#breath header,#breath nav,#breath footer,#breath .lifeRow{display:flex;align-items:center;justify-content:space-between}
+#breath header{font:1.56cqw KaiTi;letter-spacing:.16em;color:#ffdf9e}
+#breath small{display:block;font:1.06cqw KaiTi;letter-spacing:.09em;color:#9de6d8}
+#breath figcaption small{margin-bottom:.65cqw}
+#breath button{margin:0;font-size:1.12cqw;padding:.53em .92em}
+#breath nav{margin:1.32cqw 0 2.35cqw;border-block:1px solid #cfa86166}
+#breath nav button{border:none;border-radius:0;padding:.82em 0;flex:1;color:#b7d5e0;letter-spacing:.1em}
+#breath nav [aria-pressed=true]{background:linear-gradient(transparent,#a676395e);box-shadow:inset 0 -.15cqw #ffd787;color:#ffdf9e}
+#breath h2{font:2.35cqw KaiTi;letter-spacing:.12em;color:#ffe1a5;margin:.68cqw 0 1.1cqw}
+#breath p{font-size:1.25cqw;line-height:1.85;margin:.65cqw 0 1cqw;color:#d1e4ef;white-space:normal}
+#breath .lifeRow{min-height:3.45cqw;font-size:1.14cqw;border-bottom:1px solid #c8a46540;color:#c5dfea}
+#breath .lifeRow b{font-weight:400;color:#ffdfaa}
+#breath .tip{font-size:1.09cqw;color:#92e0ce;margin:1.2cqw 0 0}
+#breath footer{margin-top:auto;gap:.66cqw;justify-content:flex-end}
+#breath footer button:last-child{color:#122035;background:linear-gradient(#ffebae,#d19c52);font-weight:bold;text-shadow:none}
+#breath #breathClose{border:none;font-size:1.6cqw;padding:0}
+#breath .seal{position:relative;width:15cqw;align-self:center;margin:1.6cqw auto;color:var(--soulColor)}
+#breath .seal svg{display:block;width:100%;filter:drop-shadow(0 0 .55cqw #6bdbed66)}
+#breath .seal span{position:absolute;inset:0;display:grid;place-content:center;font:2.1cqw KaiTi;letter-spacing:.12em}
+#breath aside small{margin-top:auto;text-align:center;font-size:1.04cqw}
+#breath aside .lifeRow{min-height:3.66cqw}
+#breath .lifeRow em{font-style:normal;color:var(--soulColor)}
 </style>
 <main id="app">
 <div id="earth" hidden></div><div id="twilight"></div><div id="lamps"><i style="left:41.05%"></i><i style="left:67.45%"></i></div>
@@ -1030,7 +1061,7 @@ main:has(#talk[open]) .ui{visibility:hidden}
 <section><header>洞府经营<button id="estateX" aria-label="关闭">×</button></header><nav id="eTabs"></nav>
 <div id="eBody"></div><p id="eNote" role="status"></p><footer id="eActions"></footer></section></dialog><dialog id="sect" aria-label="栖霞剑宗"><figure><figcaption><b>栖霞剑宗</b><span id="sectDate"></span></figcaption><div id="sectMap"></div><div id="sectStock"></div></figure>
 <section><header><span>宗门事务<small id="sectRole"></small></span><button id="sectX" aria-label="关闭">×</button></header><nav id="sectTabs"></nav>
-<div id="sectBody"></div><p id="sectNote" role="status"></p><footer id="sectActions"></footer></section></dialog><dialog tabindex="-1" id="lineage" aria-label="师承录"></dialog></main>
+<div id="sectBody"></div><p id="sectNote" role="status"></p><footer id="sectActions"></footer></section></dialog><dialog tabindex="-1" id="lineage" aria-label="师承录"></dialog><dialog id="breath" tabindex="-1" aria-label="生死之间"></dialog></main>
 <script>
 const $=id=>document.getElementById(id)
 const icons=[
@@ -1370,6 +1401,34 @@ const pupilLessons=[
  ['站稳','他向前迈了一步，身子却先探出半尺。你想起顾长老当年敲过你的脚跟。','收回前脚。先站稳，再出剑。','他沿着石阶走了几遍，步子渐渐有了分寸。'],
  ['留力','一剑递出，他来不及转身，眼看就要撞上院墙。','剑到七分就收，给自己留一步。','他收剑转身，稳稳接住了第二招。']]
 const pupilAnswers=['正因为重要，才想交给你。','借给你的，记得回来还我。','等你有了自己的剑，再还给我。','那就让它自己选吧。','也好，你应该有一柄自己的剑。','收回旧剑，另赠一件装备。']
+// 独立情境试阅。页签切换假设，不参与切磋或存档判定。
+const breathCases=[
+ ['洞府遇险','命悬一线','灯焰晃了一下。你听见有人在外面拍打石门，想要回应，却连指尖也抬不起来。',['所在之地','大世界 · 听泉别院','救援机会','同门已至石门外','当前处境','气息微弱 · 尚能救治'],'先看救援能否赶上。此刻仍有生机。','濒死','重伤','仍在体内','尚存','未尽',[['若救援不及',2],['同门施救',1]]],
+ ['同门施救','一息尚存','门开了。有人扶住你的肩，轻轻唤了两声。再睁眼时，案上的灯芯已经换过。',['救治结果','已脱离险境','后续调养','伤势未愈 · 暂停练剑','身份与因果','沿用当世记录'],'这次援救保住了原身，余寿继续计算。','获救','重伤趋稳','仍在体内','尚存','未尽',[['回看遇险',0],['结束试阅',-1]]],
+ ['救援未及','肉身陨落','石门终于打开。灯还亮着，蒲团上的人却已没有气息。你仍听得清同门的脚步。',['死因','洞府重伤 · 救援未及','元婴状态','已稳固 · 可携神魂离体','地点限制','未受封锁'],'神魂仍能独立存续。先离开原身，再寻庇护。','离体','生机已绝','意识尚清','尚存','未尽',[['回看遇险',0],['元婴离体',3]]],
+ ['神魂离体','月光穿过指间','你试着扶住石案，手却穿了过去。案角一枚玉佩泛起微光，回应着你的神识。',['可用能力','神识探查 · 传念求援','暂不可用','肉身武技 · 普通物品','可寄宿之物','案上护魂玉佩'],'魂体尚未稳固。若未能及时找到庇护，仍有消散的风险。','游离','已陨落','离体未稳','尚存','未尽',[['若神魂消散',7],['寄宿玉佩',4]]],
+ ['法宝寄宿','玉中一灯','你循着玉纹收拢散开的神识。门外的风声远了，同门却听见了你传来的第一句话。',['寄宿法宝','护魂玉佩 · 契合','神魂损伤','暂时稳住 · 尚未痊愈','外援','同门愿代寻重塑材料'],'玉佩能暂护神魂。重塑仍需相应功法、材料和同门协助。','寄宿','已陨落','玉佩中暂栖','尚存','未尽',[['回看离体',3],['托同门备料',5]]],
+ ['重塑肉身','重铸筋骨','数月后，同门带回所需灵物，依照重塑功法在玉佩旁布下阵法。',['生命类灵物','奠定生机 · 已备','骨骼与血肉材料','构筑新身 · 已备','经脉类材料','疏通灵力 · 已备','神魂类灵物','辅助融合 · 已备'],'本例无特殊血脉需求。重塑不会重置寿元，神魂旧伤仍在。','待塑','尚未重塑','寄宿玉佩','尚存','持续消耗',[['暂留玉中',4],['开始重塑',6]]],
+ ['重塑完成','新身初醒','你伸手托住灯盏。这一次，掌心有了重量。刚想运气，手腕便传来一阵细微的刺痛。',['肉身与经脉','融合成功 · 尚需适应','修炼状态','暂时虚弱 · 需调养','记忆与师承','延续原有经历'],'这是重塑成功的示例。新身沿用原有寿元与因果，神魂损伤仍需修复。','存续','新身初成','已融合 · 有损','尚存','不重置',[['回看材料',5],['结束试阅',-1]]],
+ ['存续已尽','魂散灯残','玉佩的光一点点暗下去。最后一缕神识散入夜色，石室里再也没有回应。',['残魂与寄宿','未留下可存续的残魂','外力救助','已无救援机会','当世记录','生平收卷 · 因果留存'],'本例真灵尚存，符合轮回条件。特殊情境可另看真灵破灭。','终世','已陨落','已消散','尚存','当世已终',[['若真灵破灭',9],['查看归途',8]]],
+ ['当世终结','真灵归途','长桥尽处，灯火一盏盏没入白雾。身后的一生留在了岁月里。',['生命本源','真灵已入轮回','原身','不可再复生','下一世','身份与行囊不自动继承'],'长桥是轮回意象。跨世游玩留待第二部《轮回》。','轮回','已陨落','已消散','归入轮回','当世已终',[['回看魂散',7],['结束试阅',-1]]],
+ ['特殊情境','真灵破灭','最后一点光也消失了。故人仍记得石室里的那个人，玉佩却再也不会回应。',['特殊判定','已确认生命本源彻底消亡','当世','无法继续存续','后续轮回','无法转生'],'仅演示特殊判定成立后的结果。普通神魂消散不会据此判定真灵破灭。','破灭','已陨落','已消散','彻底破灭','当世已终',[['回看魂散',7],['结束试阅',-1]]]
+]
+function showBreath(i=0){
+ const d=$('breath'),[part,title,story,rows,note,seal,body,soul,spirit,life,buttons]=breathCases[i]
+ const row=(name,v)=>'<div class="lifeRow"><b>'+name+'</b>'+v+'</div>'
+ const jade='<svg aria-label="护魂玉佩" viewBox="0 0 180 210" style="position:absolute;width:12cqw;left:6cqw;bottom:8.2cqw;filter:drop-shadow(0 0 14px #5cffe9)"><defs><linearGradient id="jadeStone" x2=".8" y2="1"><stop stop-color="#ddfff0"/><stop offset=".35" stop-color="#48af98"/><stop offset=".6" stop-color="#117278"/><stop offset="1" stop-color="#98fff0"/></linearGradient></defs><g fill="none" stroke="#f4cf82" stroke-width="2"><path d="M90 54C52 12 116 8 90 47C64 8 128 12 90 54M83 141L74 195M89 141V203M96 141L105 192" stroke="#b2472c" stroke-width="5"/><path d="M90 41L139 90L90 139L41 90Z" stroke-width="6" stroke="#083b41"/><circle cx="90" cy="90" r="34" stroke="url(#jadeStone)" stroke-width="31"/><circle cx="90" cy="90" r="50"/><circle cx="90" cy="90" r="19"/>'+[0,90,180,270].map(a=>'<g transform="rotate('+a+' 90 90)"><path d="M64 64Q90 29 116 64Q90 49 64 64M90 35L96 43L90 52L84 43Z" fill="#ffe7a2"/><path d="M61 77Q68 60 79 67Q86 74 76 77L71 73"/></g>').join('')+'<circle cx="90" cy="153" r="6" fill="#207e73"/></g></svg>'
+ const group=i<2?0:i<4?1:i<7?2:3
+ const dial='<svg viewBox="0 0 160 160" fill="none" stroke="currentColor"><circle cx="80" cy="80" r="77" stroke-width=".6"/><circle cx="80" cy="80" r="71" stroke-width="6" stroke-dasharray="1 3.46"/><circle cx="80" cy="80" r="63" stroke-width=".6"/><path d="M80 23Q90 48 137 80Q90 112 80 137Q70 112 23 80Q70 48 80 23Z" opacity=".52"/><circle cx="80" cy="80" r="45" stroke-width=".75"/>'+[0,90,180,270].map(a=>'<path transform="rotate('+a+' 80 80)" d="M80 2L85 13L80 23L75 13Z" fill="#ffdf9d" stroke="#ffdf9d"/>').join('')+'</svg>'
+ d.style.setProperty('--frame',i<=1||i===6?'0%':i===2?'50%':'100%')
+ d.style.setProperty('--soulColor',i===0||i===9?'#ffab88':i===8||i===6?'#ffdc91':'#89e2da')
+ d.innerHTML='<figure class="'+(i===8?'bridge':i===7||i===9?'faint':'')+'">'+(i===4?jade:'')+'<figcaption><small>沈行舟　·　元婴期试阅</small>生死之间</figcaption></figure><article><header>生死与存续<small>独立情境试阅</small></header><nav aria-label="切换试阅情境">'+['濒死救援','肉身陨落','法宝寄宿','当世终结'].map((n,j)=>'<button aria-pressed="'+(j===group)+'">'+n+'</button>').join('')+'</nav><small>◇　'+part+'</small><h2>'+title+'</h2><p>'+story+'</p>'+rows.map((v,j)=>j%2?'':row(v,rows[j+1])).join('')+'<p class="tip">'+note+'</p><footer></footer></article><aside><header>命轮观照<button id="breathClose" aria-label="关闭试阅">×</button></header><div class="seal">'+dial+'<span>'+seal+'</span></div>'+row('肉身',body)+row('神魂','<em>'+soul+'</em>')+row('真灵',spirit)+row('寿元',life)+'<small>情境切换不改变当前存档</small></aside>'
+ $('breathClose').onclick=()=>d.close()
+ d.querySelectorAll('nav button').forEach((b,j)=>b.onclick=()=>showBreath([0,2,4,7][j]))
+ buttons.forEach(([t,n])=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>n<0?d.close():showBreath(n);d.querySelector('footer').append(b)})
+ if(!d.open)d.showModal()
+ d.focus()
+}
 function freshEcho(){return {page:0,node:3,relic:false,witness:false,memory:'',proof:0}}
 let riverEcho=freshEcho()
 function showRiver(page=riverEcho.page){
@@ -3485,7 +3544,7 @@ $('mini').onclick=()=>{nav=!nav;navigate()}
 $('map').onclick=()=>act(3)
 $('dest').onclick=()=>walkTo(0)
 $('pickup').onclick=collectFloor
-$('help').onclick=()=>modal('界面演示','U 宗门　X 洞府　G 药园　S 灵兽　L 本命　O 养护　Z 炼器　A 炼丹　D 功法与术法　P 配招　U 切换预设（切磋中）\\n'.replace('\\n','\n')+kitText('1 探索　2 交互　3 切磋　H 隐藏界面　T 状态对照　J 结算预览　N 故友　K 手记\nM 院落地图，滚轮缩放，拖动平移。点击晨练收起追踪，Y 查看时辰天气，院中按 R 静修。\n点击金色标记靠近，Tab 切换，I 详情，E 拾取或查看。\n\nQ 斜斩　W 格挡　E 疾步　R 回春散\nL 状态效果　B 飘字对照　X 护盾\nTab 锁定　F 预警演练　G 招式五态\nW 格挡后按 Q 破防　Esc 收招。\n\n本页为独立样稿，角色、数值和冷却只作演示。'))
+$('help').onclick=()=>modal('界面演示','U 宗门　X 洞府　G 药园　S 灵兽　L 本命　O 养护　Z 炼器　A 炼丹　D 功法与术法　P 配招　U 切换预设（切磋中）\\n'.replace('\\n','\n')+kitText('1 探索　2 交互　3 切磋　H 隐藏界面　T 状态对照　J 结算预览　Shift+J 生死试阅　N 故友　K 手记\nM 院落地图，滚轮缩放，拖动平移。点击晨练收起追踪，Y 查看时辰天气，院中按 R 静修。\n点击金色标记靠近，Tab 切换，I 详情，E 拾取或查看。\n\nQ 斜斩　W 格挡　E 疾步　R 回春散\nL 状态效果　B 飘字对照　X 护盾\nTab 锁定　F 预警演练　G 招式五态\nW 格挡后按 Q 破防　Esc 收招。\n\n本页为独立样稿，角色、数值和冷却只作演示。'),state===2?[]:[['生死之间',()=>showBreath()]])
 const visitState={tea:1,cash:16,rope:1,bought:false,bridge:false,lesson:false}
 function guestInventory(){
  const v=visitState
@@ -3632,7 +3691,7 @@ $('bye').onclick=()=>$('talk').close()
 function mode(i){win=false;if(i===1)return walkTo(swordTaken||pact.pin&&pact.stage==='pack'?1:0);change(i)}
 modes.forEach((n,i)=>$('switch').children[i].onclick=()=>mode(i))
 document.onkeydown=e=>{
- if($('lineage').open)return
+ if($('breath').open||$('lineage').open)return
  if($('sect').open){
   if(!e.repeat&&!$('bagRisk').open&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&e.target.tagName!=='SELECT'){
    if(e.key.toUpperCase()==='U')$('sect').close()
@@ -3688,7 +3747,7 @@ document.onkeydown=e=>{
  if(state===1&&e.key.toUpperCase()==='I')return inspectFloor()
  if(state!==2&&e.key.toUpperCase()==='K')return journal()
  if(state!==2&&e.key.toUpperCase()==='N')return meet()
- if(state!==2&&e.key.toUpperCase()==='J')return settle()
+ if(state!==2&&e.key.toUpperCase()==='J')return e.shiftKey?showBreath():settle()
  if(state===2&&e.key.toUpperCase()==='L')return $('fxShow').click()
  if(state===2&&e.key.toUpperCase()==='B')return $('hitShow').click()
  if(state===2&&e.key.toUpperCase()==='X')return $('ward').click()
@@ -3741,6 +3800,8 @@ if(['灵感关','辨认灵息','突破成功','冲关失利','冲关准备不足
   if(entry!=='辨认灵息')$('senseGo').click()
  }
 }
+const breathDemo=["濒死救援","同门施救","肉身陨落","神魂离体","法宝寄宿","重塑肉身","新身初醒","魂散灯残","真灵归途","真灵破灭"].indexOf(entry)
+if(breathDemo>=0)showBreath(breathDemo)
 const echoDemo=["因果回环","轮回结算","前世遗物","故人重逢","记忆残片","跨世线索","旧册查证"].indexOf(entry)
 if(echoDemo>=0){
  const forward=()=>$('lineage').querySelector('footer button:last-child').click()
