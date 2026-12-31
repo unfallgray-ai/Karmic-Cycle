@@ -1,0 +1,29 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>仙凡营造 · 建筑七景</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#1c3949,#050f20 85%);color:#efddb9;font:clamp(14px,1vw,22px)/1.65 "Microsoft YaHei",sans-serif;min-height:100dvh;display:grid;align-content:center}main{width:min(94vw,174vh);margin:auto}header,footer,section,nav{display:flex;align-items:center;gap:.8em;flex-wrap:wrap}header,footer{padding:1em 0}b,h2{font:2.1em KaiTi;letter-spacing:.13em}em{font-style:normal;color:#f37551}i{flex:1}small,footer{color:#afc7ce}button,a,select{border:1px solid #a48c5d99;background:#091b2d;color:#f8e5bd;cursor:pointer;text-decoration:none;padding:.42em .85em;font:inherit;border-radius:3px}button:hover,a:hover,button:focus-visible,[aria-pressed=true]{border-color:#ffd894;background:#763424}#board{display:grid;grid-template-columns:repeat(12,1fr);gap:1em}#board button{grid-column:span 3;padding:0;overflow:hidden;text-align:left}#board button:nth-child(n+5){grid-column:span 4}figure{position:relative;margin:0}svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 1px 2px #000);pointer-events:none}img{width:100%;display:block;aspect-ratio:16/9}section{padding:.8em;border-top:1px solid #ad905977;gap:.5em}strong{font:1.32em KaiTi}section small{margin-left:auto}u{color:#c29f63;text-decoration:none;font-family:Georgia}article,.pair>div{background:#08192f;border:1px solid #be9b60}article{display:grid;grid-template-columns:73% 27%;align-items:center}aside{padding:1.4em}h2{margin:.25em 0;color:#ffda90}p{margin:.2em 0 1em;color:#dee4e7}nav{margin-top:1em}nav button{flex:1}label{color:#e5bc75}footer{font-size:.9em}.pair{display:grid;grid-template-columns:1fr 1fr;gap:1em}.pair aside{padding:1em}.pair p{margin:0}.pair select{font-size:1.1em}#tools{display:flex;flex-wrap:wrap;gap:.45em}
+@media(max-width:1100px){#board{grid-template-columns:repeat(2,1fr)}#board button:nth-child(n){grid-column:span 1}article{display:block}nav button{min-width:21%}}
+@media(max-width:700px){#board,.pair{grid-template-columns:1fr}header small{display:none}b{font-size:1.5em}header,nav{gap:.5em}nav button{min-width:40%}}
+</style><main><header><b><em>※</em> 仙凡营造</b><small>建筑七景　／　从村口到云上</small><i></i><div id="tools"></div></header><div id="content"></div><footer><a href="03-建筑规模与空间对照.html">‹ 建筑规模与空间</a><a href="../03｜特效与界面/天地异象-东陆六景.html">天地异象</a><a href="../01｜角色美术/仙凡衣冠-二十四人.html">仙凡衣冠 ↗</a><i></i>图序仅供比较　·　路线为示意　·　取景尺度有差异</footer></main>
+<script>
+const names=["凡人山村","凡人城镇","世俗王城","修仙坊市","普通宗门","顶级仙门圣地","上古仙界遗迹"],files=["../00｜整体画风对照/仙凡-A-凡人山村.png","../00｜整体画风对照/仙凡-B-凡人城镇.png","../02｜场景美术/文明-世俗王城-v01.png","../02｜场景美术/08-中心大陆-百门坊市-v01.png","../00｜整体画风对照/仙凡-C-修仙宗门.png","../02｜场景美术/文明-顶级仙门圣地-v01.png","../02｜场景美术/文明-上古仙界遗迹-v01.png"]
+const rows=[
+['井边散院','夯土墙、旧灰瓦、竹篱','几户人家围着井台留出空场。低矮的屋檐后面还能看见田埂和晒谷的地方。','从溪边走到井台，再向左穿过竹篱缺口。','M517 710 Q520 550 340 526 Q262 470 290 379 L344 310'],
+['临水长街','木挑楼、布篷、青石驳岸','沿街二层木楼连成一片，铺面朝街，货船靠岸。拱桥把长街接到对岸。','沿河岸向前，在第一排铺面尽头左转上桥。','M580 710 Q502 498 354 342 Q256 217 171 252 L98 331'],
+['宫城中轴','灰砖城台、朱漆、金瓦','三座门洞分开人流，仪仗和层层屋脊把视线引向正殿。海港与民宅留在轴线两侧。','沿仪仗之间的石道前行，穿中门可望见第二重台阶。','M552 788 Q502 681 500 562'],
+['环台交易','石铺地、铜饰、青玉灵器','百门坊市的摊棚围着一座灵器台。商旅在外圈卸货，修士能够绕台看货。','过桥进入广场，沿圆台右侧绕向后排商铺。','M550 717 Q577 608 682 561 Q729 481 638 411'],
+['依山筑院','山石台基、青瓦、木门','石桥连接两段山路。演武场就设在山腰平台上，经过山门才进入内院。','沿石阶在演武场边左折，顺桥面穿过山门。','M574 725 Q475 623 380 486 Q320 323 169 267'],
+['浮峰连殿','白石雕栏、青釉瓦、鎏金脊饰','云层下方露出浮峰底部。主殿居中，两翼以长桥相接，门内的白衣弟子显出月门的尺度。','沿桥栏转向左前方，穿过月门。远处殿宇另有桥接。','M596 748 Q552 602 361 516 Q206 468 237 388'],
+['残门断柱','风化浮雕、残釉、苔石','右侧殿门坍毁，断柱和残存的龙纹台基仍能说明旧殿的体量。树根沿着石缝攀上栏杆。','沿完整石阶向左上行，从仅存的门洞进入。右侧废墟外是云海。','M647 750 L593 591 L493 524 L477 446 L419 376']]
+const q=s=>document.querySelector(s),btn=(s,f,on=false)=>'<button aria-pressed="'+on+'" onclick="'+f+'">'+s+'</button>'
+let page=-1,route=false,pair=[4,5]
+function fig(j){return '<figure><img src="'+files[j]+'" alt="'+names[j]+'">'+(route?'<svg viewBox="0 0 1000 1000" preserveAspectRatio="none"><path d="'+rows[j][4]+'" fill="none" stroke="#1b2836" stroke-width="9" opacity=".8"/><path d="'+rows[j][4]+'" fill="none" stroke="#ffe28b" stroke-width="5" stroke-linecap="round" stroke-dasharray="11 10"/></svg>':'')+'</figure>'}
+function detail(j,side){let r=rows[j];return '<aside>'+(side?'':'<small>第 0'+(j+1)+' 景　·　'+r[0]+'</small><h2>'+names[j]+'</h2>')+'<label>'+r[1]+'</label><p>'+r[2]+'</p><label>入口与通路</label><p>'+r[3]+'</p>'+(side?'':'<a target="_blank" href="'+files[j]+'">查看原画 ↗</a>')+'</aside>'}
+function show(j=page){page=j
+q('#tools').innerHTML=btn('七景总览','show(-1)',j===-1)+btn('并排比较','show(-2)',j===-2)+btn(route?'隐藏路线':'显示路线','route=!route;show()',route)
+let box=q('#content')
+if(j===-1)box.innerHTML='<div id="board">'+names.map((n,k)=>'<button onclick="show('+k+')">'+fig(k)+'<section><u>0'+(k+1)+'</u><strong>'+n+'</strong><small>'+rows[k][0]+'</small></section></button>').join('')+'</div>'
+else if(j===-2)box.innerHTML='<div class="pair">'+pair.map((k,s)=>'<div><section><select aria-label="'+(s?'右':'左')+'侧场景" onchange="pair['+s+']=+this.value;show()">'+names.map((n,x)=>'<option value="'+x+'" '+(x===k?'selected':'')+'>'+n+'</option>').join('')+'</select><i></i>'+btn('单图查看','show('+k+')')+'</section>'+fig(k)+detail(k,true)+'</div>').join('')+'</div>'
+else{pair=[j,j===6?5:j+1];box.innerHTML='<article>'+fig(j)+detail(j,false)+'</article><nav>'+names.map((n,k)=>btn(n,'show('+k+')',k===j)).join('')+'</nav>'}}
+document.onkeydown=e=>{if(e.key==='Escape')show(-1);if(page>=0&&e.key==='ArrowRight')show((page+1)%7);if(page>=0&&e.key==='ArrowLeft')show((page+6)%7)}
+route=location.search.includes('routes');show(location.search.includes('pair')?-2:-1)
+</script></html>
