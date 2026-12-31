@@ -1,0 +1,19 @@
+Create a new 5:2 landscape painted character sheet using ONLY COLUMN THREE of the supplied reference for the two models. Repeat the center-column man five times above, the center-column woman five times below. Exactly 10 adult Chinese bald heads in strict 90 degree left-facing profile. Same scale and positions as reference, warm rice paper, grey collar, finely painted natural skin. No words, no diagrams. 
+NEW VARIABLE: local curvature of the middle forehead. All ten must have the same moderately receding overall slope as column THREE. Keep the brow point and upper forehead transition point fixed, like a bowstring with fixed ends. Upper forehead at 80 pixels above brow stays 40 pixels to the RIGHT of brow in ALL columns. Only curve between these points varies. From left to right in both rows:
+1 slightly CONCAVE forehead. Above the brow ridge contour sweeps inward to right forming a shallow visible hollow before rounding out at upper forehead. 
+2 FLAT forehead. A straight diagonal plane from brow to upper forehead, no hollow or roundness.
+3 NORMAL forehead. Copy reference column 3, subtle convexity.
+4 FULL forehead. Visible smooth outward arc in the middle.
+5 ROUND forehead. Pronounced smoothly domed convex arc pushing leftward midway up the forehead then curving back toward the exact same upper forehead point. 
+Emphasize the progression of hollow to flat to convex skin silhouette. Natural human anatomical range. Keep face, ears, head tilt, brow, nose, chin, eyes, crown, occiput and neutral expression identical within each row. No hair, no marks, no lines.
+
+Wide 5:2 landscape character art, TWO rows of FIVE Chinese historical painted shaved adult human profiles, all facing LEFT, same man five times in top row, same woman five times in bottom row. Copy only the rightmost profile from first and second rows of reference, same warm fine rendering, cream paper, grey robe collar. Uniform scale and spacing. Each portrait fills its square cell with full head. No text. 
+Study of the hollow JUST ABOVE THE EYEBROW. Use the very SAME slightly receding forehead angle, SAME height and SAME skull for all. Imagine five copies with different soft tissue filling a small dip above the brow. 
+FIRST head each row: obvious scoop-shaped depression in the outline just above a prominent brow ridge. Concave inset silhouette like a shallow spoon hollow in the forehead, visible valley above eyebrow followed by a rounded upper forehead. 
+SECOND: smaller hollow smoothing to a completely straight flat slanted plane.
+THIRD: natural reference.
+FOURTH: softly bulging mid forehead.
+FIFTH: quite rounded, smoothly convex middle forehead. 
+All five upper foreheads end at the exact same point relative to nose. No tilting or rotating. Keep faces identical below eyebrows. Avoid bulging entire skull. No diagrams.
+
+Retouch the first sheet. Keep all ten left-facing portraits and exact composition. Change the first column of both rows to soften the deep indentation above eyebrows by 65 percent, make it subtle and smooth. Keep second and third columns natural and unchanged. For column four and five of BOTH rows replace foreheads with the visibly fuller rounded foreheads from columns 4 and 5 in the second reference. Specifically round OUT the silhouette above the brow of the far right man and woman, convex in the middle, a continuous C shaped soft bulge with no bump above the brow. No change below brows. No text.
