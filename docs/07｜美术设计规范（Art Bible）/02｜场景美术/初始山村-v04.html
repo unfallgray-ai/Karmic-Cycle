@@ -10,8 +10,9 @@ body.out :is(header,section,p,footer,#tip){display:none}body.out main,body.out f
 <header><h1>星落山村</h1><small>春晨　／　18 户　·　3 处公共建筑　·　14 个地标</small><i></i><nav id="zooms"></nav></header>
 <figure><canvas aria-label="星落山村春日全图，西有双桥和荒林，北上后山，东有水磨梯田，村南经老树和商队营地通往城镇。"></canvas><span hidden id="tip"></span></figure>
 <section><nav><select id="loc" aria-label="定位全部地点"></select><button id="jump">到此处</button></nav><nav id="hot"></nav><i></i><nav id="layers"></nav></section>
+<section id="tour"><nav><button id="prev">← 上一处</button><button id="here">日常巡视</button><button id="next">下一处 →</button></nav><small id="count"></small><i></i><nav id="version"></nav></section>
 <p id="info" aria-live="polite">正在绘制山村…</p>
-<footer><a href="初始山村-全图说明.md">全图说明</a><a href="初始山村-全图-v01.png">高清全图</a><a href="初始山村-全图-编号-v01.png">编号图</a><a href="山村综合比例验证-v01.html">比例验证</a><i></i><small>点选地点　·　拖动平移　·　滚轮缩放　·　Esc 返回全图</small></footer>
+<footer><a href="初始山村-日常巡视.md">巡视记录</a><a href="初始山村-全图说明.md">全图说明</a><a href="初始山村-全图-v02.png">高清全图</a><a href="初始山村-全图-编号-v02.png">编号图</a><a href="山村综合比例验证-v01.html">比例验证</a><i></i><small>点选地点　·　拖动平移　·　滚轮缩放　·　Esc 返回全图</small></footer>
 </main><script>
 const q=s=>document.querySelector(s),cn=q('canvas'),g=cn.getContext('2d',{alpha:false})
 const {sites,paths}={"sites":[{"id":"H01","x":330,"y":520,"name":"主角家","owner":"爷爷、奶奶与主角","use":"梦醒、晒药与练剑","inside":true},
@@ -175,9 +176,113 @@ for(const [x,y,r] of banks){
 }
 layers.sort((a,b)=>a.depth-b.depth)
 
+const landSizes={
+ bamboo:[135,50],bush:[43,24],rock:[73,29],grass:[70,18],
+ home:[512,136],tile:[512,136],straw:[512,136],herb:[465,136],forge:[430,140],shop:[460,130],
+ hall:[604,146],barn:[490,150],mill:[568,144],shed:[266,96],old:[265,84],tree:[104,56],peach:[55,38],tent:[254,104],ox:[112,40],grain:[135,76],fence:[188,16],wall:[344,38],well:[118,60],bucket:[23,18],bench:[91,27],cart:[156,59],horse:[118,43]
+}
+function baseOf(o){
+ if(!landSizes[o.type])return null
+ const [w,h]=landSizes[o.type]
+ const dx={tile:-40,straw:52,mill:-94,herb:20,cart:-29,horse:22}[o.type]||0
+ const d=o.type==='mill'?22: ['home','tile','straw','forge','herb','shop','hall','barn'].includes(o.type)?33:0
+ return {x:o.x+(dx*o.k)*(o.flip?-1:1),y:o.y-(h*o.k/2+d),a:w*o.k/2,b:h*o.k/2}
+}
+function nearBase(b,x,y){
+ return Math.hypot(Math.max(0,Math.abs(x-b.x)-b.a),Math.max(0,Math.abs(y-b.y)-b.b))
+}
+function scan(layers,paths){
+ const fixed=layers.map(o=>({o,b:baseOf(o)})).filter(i=>i.b)
+ const hits=[]
+ for(const [p,r] of paths.entries()){
+  let m=new Map()
+  for(let j=1;j<r.points.length;j++){
+   const a=r.points[j-1],b=r.points[j],dx=(b.x-a.x)*X,dy=(b.y-a.y)*Y,n=Math.ceil(Math.hypot(dx,dy)/6)
+   for(let i=0;i<=n;i++){
+    const x=a.x*X+dx*i/n,y=a.y*Y+dy*i/n
+    for(const t of fixed){
+     if(Math.abs(x-t.b.x)>t.b.a+130||Math.abs(y-t.b.y)>t.b.b+130)continue
+     const gap=nearBase(t.b,x,y)-r.width*4
+     if(gap<0&&(!m.has(t)||gap<m.get(t).gap))m.set(t,{p,o:t.o,gap,x,y})
+    }
+   }
+  }
+  hits.push(...m.values())
+ }
+ return hits
+}
+// 巡视修订只作用于本页。以图层名称和原落脚点识别部件，不改变地点编号。
+const adjustments={
+ home:[[338,503,338,498],[348,362,348,359],[1123,148,1124,143],[1464,503,1417,471]],
+ tile:[[737,504,712,496],[660,443,670,441],[309,259,309,254],[965,71,965,67],[1263,440,1256,411]],
+ herb:[[748,385,748,379],[668,124,667,120]],
+ straw:[[910,495,915,489],[870,219,872,206],[1470,249,1470,244]],
+ hall:[[756,165,758,158]],barn:[[1384,269,1373,260]],mill:[[1190,476,1175,458]],
+ forge:[[947,425,947,420]],shop:[[863,394,862,389]],
+ grain:[[319,530,309,521],[337,535,309,548],[355,528,366,514],[828,440,827,475],[849,435,847,476],[863,453,858,490],[838,458,868,474],[1400,300,1351,273],[1420,295,1435,283],[1538,411,1564,413],[1290,461,1236,431]],
+ bucket:[[354,542,302,529],[767,457,780,429],[789,452,801,435],[719,511,720,502]],
+ well:[[776,447,790,433]],
+ wall:[[374,555,412,546],[391,551],[307,550,304,562],[712,518,688,503],[761,522,770,509],[899,519],[953,521],[137,419,163,437],[312,276,289,274],[782,177,753,200],[1060,168,1048,159],[1515,411,1532,447],[1460,523],[639,466,643,468]],
+ fence:[[643,460],[1576,399],[696,517],[717,520],[760,519],[874,508,876,503],[892,514],[911,640,872,659],[784,650,785,677],[806,653,806,665],[373,372,321,381],[334,269,351,251],[990,81,933,87],[895,229,891,214],[1495,259,1527,275],[1288,450,1306,474],[1506,809],[1483,811,1450,819],[1489,513,1440,478],[685,453,683,465]],
+ shed:[[390,534,394,520],[947,508],[105,407,95,389],[1079,161,1069,150],[1220,443,1217,427],[1503,520,1500,527]],
+ peach:[[639,451,590,408],[419,580,435,535],[584,438,582,457],[1089,185,1109,196],[693,502,675,490]],
+ tree:[[84,394,61,390],[590,489,568,479],[765,685,754,696]],
+ bench:[[102,417,89,407],[1265,800,1241,794],[803,429,817,434]],
+ ox:[[830,633,810,615],[859,628,856,615]],
+ old:[[1280,785,1279,775]],
+ stones:[[341,523,342,522],[344,542,357,540],[349,560,374,556],[362,575,389,571],[910,510,926,500],[1166,493,1153,486]],
+ steps:[[1188,492,1172,474]],
+ man:[[828,626,830,619],[884,402,890,398],[931,441,895,443],[1181,489,1178,481],[796,451,810,457],[876,457,886,459]],
+ boy:[[731,508,730,515],[756,451,772,451]],
+ tent:[[1438,771,1438,763],[1484,771,1484,761],[1530,771,1530,760]]
+}
+function revise(list){
+ const result=[]
+ for(const o of list){
+  const change=adjustments[o.type]?.find(([x,y])=>Math.abs(x-o.x/X)<.01&&Math.abs(y-o.y/Y)<.01)
+  if(!change){result.push(o);continue}
+  if(change.length===4)result.push({...o,x:change[2]*X,y:change[3]*Y,depth:change[3]})
+ }
+ return result.sort((a,b)=>a.depth-b.depth)
+}
+const reviewed=revise(layers)
+
+const walk=paths.map((r,i)=>{const points=r.points.slice()
+ if(i===2)points.splice(3,0,{x:636,y:387},{x:690,y:386})
+ if(i===3)points.splice(1,0,{x:620,y:452})
+ return {width:r.width,points}
+})
+const natural=new Set(['rock','bush','bamboo','grass'])
+const obstacles=arr=>arr.filter(o=>!natural.has(o.type))
+const beforeHits=scan(obstacles(layers),paths)
+const afterHits=scan(obstacles(reviewed),walk)
+const blocked=new Set(scan(reviewed.filter(o=>natural.has(o.type)),walk).map(h=>h.o))
+const newHouses=houses.map(([x,y],i)=>{
+ const d=adjustments[roofs[i][0]]?.find(a=>a[0]===x&&a[1]===y)
+ return d?d.slice(2):[x,y]
+})
+// 将门前支路接回原有地点，主路与桥面分开着色。
+const newLinks=newHouses.map(([x,y],i)=>[[[x,y],[sites[i].x,sites[i].y]],13])
+for(const [i,r] of walk.entries()){
+ const pts=r.points.map(s=>[s.x,s.y])
+ if(i===10){newLinks.push([pts.slice(0,2),17],[pts.slice(3),17]);continue}
+ if(i===13){newLinks.push([pts.slice(0,4).concat([[609,736]]),17]);continue}
+ if(i===17){newLinks.push([pts.slice(0,5),17]);continue}
+ if(i===22)continue
+ newLinks.push([pts,r.width*1.03])
+}
+newLinks.push([[[1640,918],[1672,941]],26])
+const currentLayers=reviewed.filter(o=>!blocked.has(o)&&!(natural.has(o.type)&&((o.x/X>1250&&o.x/X<1395&&o.y/Y>460&&o.y/Y<505)||(o.x/X>1310&&o.x/X<1365&&o.y/Y>282&&o.y/Y<325))))
+let revised=!args.has('old'), ruler=false
+const visiting=args.has('tour')
+const tourOrder='H01 P03 P08 H08 P12 H09 H10 H03 H04 P01 P02 H05 H06 H07 H02 B01 H11 H12 P09 H13 P13 H14 P10 B02 H15 H16 H17 H18 B03 P11 P04 P14 P05 P06 P07'.split(' ')
+const notes={
+ H01:'晒垫与水桶分到院门两侧，出院的主路向东南延伸。',H02:'前墙分开，朝南的门道通往田埂。',H03:'两段改线提案在此会合。北巷绕过屋基，南侧支路接回家门。',H04:'门阶退至支路尽头，屋后是进山方向。',H05:'铺面与巷口分开，检查东南侧转角。',H06:'炉台后退，作坊南侧保留支路。',H07:'移走路口的柴棚与围挡，保留南侧溪岸。',H08:'猎径旁的石凳移到屋侧，错开院墙。',H09:'院前篱笆让出东南侧田埂。',H10:'东侧篱笆挪到西边，避开茶坡岔道。',H11:'检查采药人家和祠堂间的上下层入口。',H12:'门槛后退，给进山路留出净宽。',H13:'篱笆移至西侧，东侧通采药坡。',H14:'花树与柴棚分列弯道两边。',H15:'竹匠家与粮仓相邻，入口分开。',H16:'田埂分叉处移走石墙与晒具。',H17:'南院移到田埂西北侧，东边两条路在原入口会合。',H18:'房屋往北退，保留往磨坊与梯田的岔口。',
+ B01:'祠堂前横向步道与石阶分开。',B02:'粮仓向西北退，避开竹匠家门前的路。',B03:'水车与平台退至支路北侧。西边溪岸仍需复核。',P01:'井栏和桶退到巷道北边，取水者可在井前停步。',P02:'晒具集中在南侧，穿行路线与晒谷区域分开。',P03:'桥面与两岸的连接按原位置保留。观察桥上人物与扶手的高度。',P04:'下游桥顺河岸斜向展开，留意西侧浅滩。',P05:'树根北移，石凳让开斜向步道。',P06:'前排帐篷北移，车辙一侧的篱笆留出缺口。',P07:'主路沿图右下方出村。',P08:'入口和猎径在林边分开。',P09:'台阶与道路投影仍有偏差，需细化岩坡。',P10:'田埂仍需沿水田边缘细画，路线仅表示连接。',P11:'牛和围栏让开往下游桥的斜路。',P12:'沿林间支路向西南，检查岔口。',P13:'采药坡的上山折返段保持畅通。',P14:'浅滩在下游桥西端，水线尚未验证。'
+}
 const offsets=[[6,22],[12,44],[0,15],[-45,-71],[-12,-60],[75,-37],[12,33],[12,21],[-20,23],[-5,24],[-72,-5],[-17,24],[-73,-43],[17,27],[75,-59],[26,26],[24,30],[41,-41],[3,24],[-66,0],[15,39],[0,-31],[0,29],[9,31],[23,-36],[-27,27],[25,25],[-39,-38],[28,55],[48,3],[41,-33],[15,-36],[-3,30],[47,14],[56,11],[-39,27]]
-const target=args.get('place')
-let current=point(target)||sites[0],cx=W/2,cy=H/2,zoom=0,markers=args.get('out')==='key',grid=false,routes=false,camp=true,humans=true,ready=false,bounds,buttons=[]
+const target=args.get('place')||(visiting?'H01':null)
+let current=point(target)||sites[0],cx=W/2,cy=H/2,zoom=0,markers=args.get('out')==='key',grid=false,routes=args.has('lines'),camp=true,humans=true,ready=false,bounds,buttons=[]
 function rgba(c){g.fillStyle=c}
 function oval(x,y,w,h,c){
  g.beginPath();g.ellipse(x,y,w,h,0,0,Math.PI*2);rgba(c);g.fill()
@@ -203,8 +308,8 @@ function bridges(){
  }
 }
 function objects(){
- for(const {type,x,y,k,flip,scope} of layers){
-  if((scope&&!camp)||(!humans&&['boy','man'].includes(type)))continue
+ for(const {type,x,y,k,flip,scope} of (revised?currentLayers:layers)){
+  if((scope&&!camp)||(['boy','man'].includes(type)&&(!humans||(ruler&&zoom>=.6&&Math.hypot(x-current.x*X,y-current.y*Y)<86))))continue
   const [i,s,t,w,h,u,v,sy,sx=sy]=parts[type],ww=w*sx*k,hh=h*sy*k
   if(!inView(x,y,Math.max(ww,hh)))continue
   const thin=['boy','man','horse','ox','bucket','bench','grain','fence','wall','bamboo'].includes(type)
@@ -221,17 +326,17 @@ function ground(){
  g.drawImage(art[0],0,0,W,H)
  if(!floorTexture){floorTexture=g.createPattern(art[6],'repeat');floorTexture.setTransform(new DOMMatrix().scale(.78))}
  g.save();g.fillStyle=floorTexture
- for(const [x,y,rx,ry] of [...houses.map(([x,y],i)=>[x,y-4,i===0?60:37,17]),[349,530,65,30],[807,448,102,43],[812,477,42,28]]){
+ for(const [x,y,rx,ry] of [...(revised?newHouses:houses).map(([x,y],i)=>[x,y-4,i===0?60:37,17]),[349,530,65,30],[807,448,102,43],[812,477,42,28]]){
   if(!inView(x*X,y*Y,1100))continue
   for(let j=0;j<8;j++){
    g.globalAlpha=.16;g.beginPath();g.ellipse(x*X,y*Y,rx*X*(.79+j*.06),ry*Y*(.7+j*.10),0,0,Math.PI*2);g.fill()
   }
  }
  g.restore();seed=37863
- for(const [line,width] of links){
-  if(!camp&&line[0][0]===1244)continue
-  const edge=width*7
-  g.globalAlpha=.18;for(let j=8;j>0;j--)stroke(line,floorTexture,edge*(.48+j*.13));g.globalAlpha=1
+ for(const [line,width] of (revised?newLinks:links)){
+  if(!camp&&[1244,1240].includes(line[0][0]))continue
+  const edge=width*(revised?8:7)
+  g.globalAlpha=revised?.125:.18;for(let j=8;j>0;j--)stroke(line,floorTexture,edge*(.48+j*(revised?.092:.13)));g.globalAlpha=1
   for(let j=1;j<line.length;j++){
    const [x,y]=line[j-1],[a,b]=line[j],dx=(a-x)*X,dy=(b-y)*Y,len=Math.hypot(dx,dy)
    for(let k=0;k<len*.24;k++){
@@ -269,11 +374,28 @@ function draw(){
   g.stroke()
  }
  if(routes){
-  for(const path of paths){
+  for(const [idx,path] of (revised?walk:paths).entries()){
    const l=path.points.map(o=>[o.x,o.y])
    stroke(l,'#1a23379c',Math.max(5*pixel/z,path.width*8))
    stroke(l,path.width===32?'#ffce66':path.width===26?'#fef1c7':'#92ffe4',Math.max(2*pixel/z,13))
+   if(revised&&(idx===2||idx===3))stroke(idx===2?l.slice(2,6):l,'#ff896d',Math.max(2*pixel/z,14))
   }
+ }
+ if(ruler&&zoom>=.6){
+  const rx=current.x*X,ry=current.y*Y
+  g.save()
+  g.translate(rx,ry)
+  oval(0,0,33,10,'#ffeabcaa')
+  const [i,s,t,w,h,u,v,sy]=parts.man
+  g.drawImage(art[i],s,t,w,h,(s-u)*sy,(t-v)*sy,w*sy,h*sy)
+  for(const [height,dx,c] of [[120,40,'#fff2bf'],[172*2/3,-40,'#8affea']]){
+   g.beginPath();g.moveTo(dx,0);g.lineTo(dx,-height)
+   for(const dy of [0,-height]){g.moveTo(dx-7,dy);g.lineTo(dx+7,dy)}
+   g.strokeStyle='#0f2b29';g.lineWidth=5;g.stroke();g.lineWidth=2;g.strokeStyle=c;g.stroke()
+   box(dx-23,-height-30,46,24,'#142b26ef',c)
+   g.font='bold 16px Microsoft YaHei';g.textBaseline='middle';g.textAlign='center';rgba(c);g.fillText(dx<0?'172':'180',dx,-height-18)
+  }
+  g.restore()
  }
  g.resetTransform()
  const sc=zoom?pixel*.97:pw/1850
@@ -287,7 +409,7 @@ function draw(){
   const tag=p.id+' '+p.name,tw=g.measureText(tag).width+17*sc,th=26*sc
   const [a,b]=offsets[i],tx=Math.max(tw/2+1,Math.min(pw-tw/2-1,px+a*X*(zoom?.14*pixel:z))),ty=Math.max(th/2+1,Math.min(ph-th/2-1,py+b*Y*(zoom?.21*pixel:z)))
   buttons.push({p,px,py,tx,ty,tw,th})
-  if(!markers)continue
+  if(!markers||(ruler&&p===current&&zoom>=.6))continue
   g.lineWidth=3*sc;g.strokeStyle='#162723';g.beginPath();g.moveTo(px,py);g.lineTo(tx,ty);g.stroke();g.lineWidth=1.5*sc;g.strokeStyle=color;g.stroke()
   oval(px,py,5*sc,5*sc,'#22332c');oval(px,py,3.6*sc,3.6*sc,color)
   box(tx-tw/2,ty-th/2,tw,th,sel?'#893f25':'#102920f2',color,4*sc)
@@ -307,15 +429,17 @@ const hot=['H01','P01','P03','P09','B03','P06']
 function refresh(){
  menu('#zooms',['全村','片区','街巷','标准 120','日常 140'],zooms.map(v=>v===zoom),i=>setZoom(zooms[i]))
  menu('#hot',hot.map(id=>point(id).name),hot.map(id=>zoom&&id===current.id),i=>focusAt(point(hot[i]),zoom||.6))
- menu('#layers',['编号','路线','分屏','人物','商队'],[markers,routes,grid,humans,camp],i=>{
+ menu('#layers',['编号','路线','分屏','人物','商队','人高尺'],[markers,routes,grid,humans,camp,ruler],i=>{
   if(i===0)markers=!markers;if(i===1)routes=!routes;if(i===2)grid=!grid
-  if(i===3)humans=!humans;if(i===4)camp=!camp
+  if(i===3)humans=!humans;if(i===4)camp=!camp;if(i===5){ruler=!ruler;if(ruler&&zoom<.6)focusAt(current,7/6)}
  })
  const p=current
+ menu('#version',['原图','巡视修订'],[!revised,revised],i=>revised=!!i)
+ q('#count').textContent=(tourOrder.indexOf(p.id)+1)+' / 35　'+(routes?'道路投影　·　主路 256　巷道 208　支路 144 px'+(revised?'　·　橙红为改线提案':''):'同机位切换原图与修订')
  q('#loc').value=p.id
- q('#info').textContent=zoom?[p.id+' '+p.name,p.owner,p.use,'标准坐标 ('+Math.round(p.x*X)+', '+Math.round(p.y*Y)+')'].join('　·　'):'星落山村　／　8 × 6 标准屏　·　从左侧溪桥沿村道向东，经井台和晒谷场，向南绕过牧场，沿老树下的大路往城镇。'
+ q('#info').textContent=zoom?[p.id+' '+p.name,p.use,revised?notes[p.id]:'原图与原试走路线。切换到巡视修订可在相同位置比较。'].join('　·　'):'星落山村　／　8 × 6 标准屏　·　从左侧溪桥沿村道向东，经井台和晒谷场，向南绕过牧场，沿老树下的大路往城镇。'
  q('#tip').hidden=!zoom
- q('#tip').textContent='1080P　成年 '+Math.round(120*zoom)+' px　·　少年 '+Math.round(120*172/180*zoom)+' px'
+ q('#tip').textContent=(ruler&&zoom>=.6?'脚点试放　·　标尺 cm　／　':'')+'1080P　成年 '+Math.round(120*zoom)+' px　·　少年 '+Math.round(120*172/180*zoom)+' px'
 }
 function setZoom(level){
  if(!zoom&&level){cx=current.x*X;cy=current.y*Y}
@@ -353,10 +477,18 @@ cn.onwheel=e=>{
  if(next){const nz=next*cn.height/1080;cx=x+ax/z-(old?(ax-cn.width/2)/nz:0);cy=y+ay/z-(old?(ay-cn.height/2)/nz:0)}
  draw()
 }
-document.onkeydown=e=>{if(e.key==='Escape'){setZoom(0);draw()}}
+function visit(step){
+ const i=tourOrder.indexOf(current.id)
+ focusAt(point(tourOrder[(i+step+35)%35]),7/6);draw()
+}
+q('#prev').onclick=()=>visit(-1);q('#here').onclick=()=>visit(0);q('#next').onclick=()=>visit(1)
+document.onkeydown=e=>{
+ if(e.target.tagName==='SELECT')return
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();visit(e.key==='ArrowRight'?1:-1)}
+ if(e.key==='Escape'){setZoom(0);ruler=false;draw()}}
 window.addEventListener('resize',repaint)
 window.loaded=Promise.all(art.map(i=>new Promise((resolve,reject)=>{if(i.complete){i.naturalWidth?resolve():reject(Error(i.src))}else{i.onload=resolve;i.onerror=reject}}))).then(()=>{
- ready=true;if(point(target))focusAt(point(target),args.has('daily')?7/6:1)
+ ready=true;if(point(target))focusAt(point(target),(args.has('daily')||visiting)?7/6:1)
  draw();document.title='星落山村 · 春日全图'
 }).catch(e=>{q('#info').textContent='图层未载入，请将本页与地图素材保存在同一目录。';throw e})
 </script></body></html>
