@@ -9,20 +9,20 @@
 </style></head><body><main>
 <header><h1>溪上桥与西岸岔路</h1><small>P03　／　初始山村 · 春晨</small><i></i><nav id="modes"></nav></header>
 <svg id="map" viewBox="0 0 1672 941" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="由桃树旁过木桥向西，在白纹岩下分道。西北往荒林与猎户家，西南通山林猎径。">
-<image width="1672" height="941" href="P03-溪上桥与西岸岔路-v01.png"/>
+<image id="scene" width="1672" height="941" href="P03-溪上桥与西岸岔路-v02.png"/>
 <g id="survey"></g><g id="flags"></g><g id="figure"></g>
 </svg>
-<section><nav id="zoom"></nav><i></i><nav id="layers"></nav></section>
+<section><nav id="zoom"></nav><i></i><nav id="layers"></nav><button id="compare">查看原稿</button></section>
 <section id="walk"><small>东岸</small><input type="range" min="0" max="1000" value="210" step="1" id="pos" aria-label="沿选中路线查看站位"><small id="dest"></small><button id="turn">回望村庄</button></section>
 <section><nav id="sites"></nav><i></i><small id="scale"></small></section>
 <p id="tips"></p>
-<footer><a href="P03-溪上桥与西岸岔路-v01.png" target="_blank">无字底图 ↗</a><a href="P03-比例与通行说明.md">比例复核</a><a href="初始山村-v03.html">村庄编号</a><i></i><small>拖动滑条换站位　·　回望时保持地图朝向　·　Esc 总览</small></footer></main>
+<footer><a href="P03-溪上桥与西岸岔路-v02.png" target="_blank">修订底图 ↗</a><a href="P03-比例与通行说明.md">比例复核</a><a href="初始山村-v03.html">村庄编号</a><i></i><small>拖动滑条换站位　·　回望时保持地图朝向　·　Esc 总览</small></footer></main>
 <script>
 const q=s=>document.querySelector(s),scale0=1672/2400,adult=120*scale0
 const start='M1608 531 Q1425 501 1261 505 Q1035 504 835 534'
 const woods=' Q751 515 616 430 T392 277 Q350 243 401 182 L493 94 Q532 59 485 15'
 const hunt=' Q672 553 488 586 T56 658'
-let route=0,z=0,show=true,back=false,layer=1,duo=false
+let route=0,z=0,show=true,back=false,layer=1,duo=false,old=false
 const lengthOf=d=>{let path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d',d);return path}
 const ways=[lengthOf(start+woods.split(" L493")[0]+" L479 107"),lengthOf(start+hunt)],tofork=lengthOf(start).getTotalLength()
 const projected=[[405,582],[319,598],[253,584],[190,596],[113,529],[136,489],[55,435],[53,625]].map(([x,y])=>[(x-56)*15360/1672*scale0,(y-480)*6480/941/1.25*941/1080])
@@ -38,7 +38,7 @@ function info(){
  let t=track(start+' L835 534',gold,'none')+track('M835 534'+woods,jade,'15 9')+track('M835 534'+hunt,orange,'15 9')
  t+=tag(1530,520,'东岸 · 回村 →',gold,-15,165,199)+tag(1170,503,'P03　溪上桥',gold,-36,208,190)+tag(835,534,'西岸岔路',gold,26,136,155)
  t+=tag(779,355,'白纹岩',jade,-92,-101,124)+tag(471,111,'↖ 往 P08 荒林',jade,-243,-50,222)+tag(86,653,'↙ 往 P12 猎径',orange,99,110,221)
- t+=tag(502,583,'足迹与矮枝',orange,33,106,168)+tag(1462,241,'桃树 · 村侧',gold,-175,-123,177)
+ t+=tag(480,732,'疏草与树桩',orange,-19,-67,168)+tag(1462,241,'桃树 · 村侧',gold,-175,-123,177)
  t+='<g stroke="'+blue+'" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M883 239Q959 303 1053 314l-23-22m23 22l-29 13M1260 672Q1269 755 1366 801l-13-29m13 29l-32 5"/></g>'
  t+='<g transform="translate(31 831)"><rect width="748" height="85" fill="#0d2424" opacity=".94" rx="6"/><text x="23" y="33" font-size="23" fill="'+gold+'">↑ 北　　溪上桥　／　西岸分路</text><text x="23" y="66" font-size="21" fill="#e5efe5">西北林道继续通往 H08 猎户家岔口　·　浅蓝箭头为水流方向</text></g>'
  return t
@@ -46,12 +46,12 @@ function info(){
 function plan(){
  return '<g fill="none" stroke-linejoin="round"><path d="'+roadA+' '+roadB+'" stroke="#b6baff" stroke-opacity=".47" stroke-width="'+144*scale0+'"/><path d="'+roadA+' '+roadB+'" stroke="#34256a" stroke-width="4" stroke-dasharray="9 6"/></g>'+tag(...projected[2],'P03　原桥心',blue,40,-181,196)+tag(...projected[3],'原岔口',blue,-96,129,136)
 }
-function profile(x,y,dir,height){
+function profile(x,y,dir,height,walker=false){
  const col=dir?1:3
- return '<g transform="translate('+x+' '+y+') scale('+(height/326)+')"><ellipse rx="61" ry="14" fill="#462915" opacity=".38"/><svg x="-181" y="-345" width="362" height="362" viewBox="'+(col*362)+' 0 362 362" overflow="hidden"><image href="../03｜特效与界面/村口-背篓少年-v01.png" width="1448" height="1086"/></svg></g>'
+ return '<g transform="translate('+x+' '+y+') scale('+(height/(walker?316:326))+')"><ellipse cx="-62" cy="-6" rx="103" ry="21" transform="rotate(-12)" fill="#322112" opacity=".18"/><ellipse rx="65" ry="12" fill="#39291c" opacity=".45"/><svg x="-181" y="-'+(walker?337:347)+'" width="362" height="362" viewBox="'+(col*362)+' '+(walker?362:0)+' 362 362" overflow="hidden"><image href="../03｜特效与界面/'+(walker?'卧房-少年行走':'村口-背篓少年')+'-v01.png" width="1448" height="1086"/></svg></g>'
 }
 function actors(p){
- if(duo)return profile(1210,480,true,adult*172/180)+profile(1298,540,false,adult)
+ if(duo)return profile(1232,483,true,adult*172/180)+profile(1280,528,false,adult,true)
  return show?profile(p.x,p.y,back,adult*172/180):''
 }
 function buttons(sel,items,on,action){
@@ -62,6 +62,9 @@ function draw(){
  const w=[1672,1672/1.25,1672/1.25*6/7][z],h=w*941/1672
  const x=Math.max(0,Math.min(1672-w,p.x-w/2)),y=Math.max(0,Math.min(941-h,p.y-h*.56))
  q('#map').setAttribute('viewBox',[x,y,w,h].join(' '))
+ q('#scene').setAttribute('href','P03-溪上桥与西岸岔路-v0'+(old?1:2)+'.png')
+ q('#compare').textContent=old?'返回修订稿':'查看原稿'
+ q('#compare').setAttribute('aria-pressed',String(old))
  q('#figure').innerHTML=actors(p)
  q('#flags').innerHTML=layer===1?info():''
  q('#survey').innerHTML=layer===2?plan():''
@@ -73,7 +76,7 @@ function draw(){
  q('#turn').textContent=back?'转向林地':'回望村庄'
  q('#walk').hidden=duo
  q('#scale').textContent=z?'1080P　／　成年 '+[0,120,140][z]+' px　·　十六岁 '+[0,115,134][z]+' px':'全域　／　约 1.25 × 1.25 标准屏'
- q('#tips').textContent=layer===2?'紫带宽度对应试走稿 144 px。桥面中央能容下标带，西岸岔口和猎径南沿仍需调整。':duo?'错身试排　·　近侧为成年身高参照，远侧为十六岁少年。两人脚点沿桥宽错开，沿桥长也有间隔。':back?'回村　·　循白纹岩找到桥头，木桥另一头的桃树标出村庄方向。':dist<tofork-40?'从东岸向西过桥。白纹岩在岔口北边，沿岩石下方选择去向。':route?'走向猎径　·　温暖的干土、脚印和剪低的枝条一直通向西南。':'走向荒林　·　顺白纹岩下的小路向西北折。猎户家岔口还在本图以外。'
+ q('#tips').textContent=old?'原稿 · 固定人物和镜距，比较栏柱粗细、木板宽度和西岸脚印。':layer===2?'紫带宽度对应试走稿 144 px。桥面中央能容下标带，西岸岔口和猎径南沿仍需调整。':duo?'错身试排　·　近侧为成年身高参照，远侧为十六岁少年。两人脚点沿桥宽错开，沿桥长也有间隔。':back?'回村　·　循白纹岩找到桥头，木桥另一头的桃树标出村庄方向。':dist<tofork-40?'从东岸向西过桥。白纹岩在岔口北边，沿岩石下方选择去向。':route?'走向猎径　·　沿着疏草和低矮树桩，向西南走。':'走向荒林　·　顺白纹岩下的小路向西北折。猎户家岔口还在本图以外。'
 }
 function selectRoute(i){
  if(i===2){duo=true;z=2;layer=0;return}
@@ -87,12 +90,14 @@ function spot(i){
  const len=ways[route].getTotalLength()
  q('#pos').value=Math.round(1000*[0,347,tofork,len*.89][i]/len)
 }
+q('#compare').onclick=()=>{old=!old;draw()}
 q('#pos').oninput=()=>{layer=0;draw()}
 q('#turn').onclick=()=>{back=!back;layer=0;draw()}
-document.onkeydown=e=>{if(e.key==='Escape'){z=0;layer=1;duo=false;draw()}}
+document.onkeydown=e=>{if(e.key==='Escape'){z=0;layer=1;duo=false;old=false;draw()}}
 const opt=new URLSearchParams(location.search)
 if(opt.has('print')||opt.has('sample')||opt.has('net')||opt.has('fork')){document.body.className='only';show=false}
-if(opt.has('sample'))selectRoute(2)
+if(opt.has('sample')||!opt.size)selectRoute(2)
+if(opt.has('old'))old=true
 if(opt.has('net'))layer=2
 if(opt.has('fork')){spot(2);show=true;back=true}
 draw()
