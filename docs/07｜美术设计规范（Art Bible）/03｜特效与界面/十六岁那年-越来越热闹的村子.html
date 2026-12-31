@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>十六岁那年 · 越来越热闹的村子</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#030f21;color:#fff0d4;font-family:KaiTi,STKaiti,serif;display:grid;place-items:center;min-height:100dvh}
+main{width:min(100vw,177.77dvh);aspect-ratio:16/9;position:relative;container-type:inline-size;overflow:hidden;user-select:none;font-size:1.22cqw;background:url('十六岁那年-村口市集-v01.png') center/cover}
+main:before{content:'';position:absolute;inset:0;background:linear-gradient(#04142999,transparent 17%,transparent 80%,#041429a8);pointer-events:none}
+#hero,#shadow{position:absolute;pointer-events:none}
+#hero{aspect-ratio:1;transform:translate(-50%,-95%);background:url('村口-背篓少年-v01.png') 0 0/400% 300%;filter:drop-shadow(1px 2px 1px #391a0855)}
+#shadow{width:9%;height:2.3%;transform:translate(-50%,-50%);background:radial-gradient(ellipse,#391701b5,transparent 68%)}
+header,nav,footer{position:absolute;display:flex;align-items:center}
+header{top:3.8%;left:2.5%;gap:1em;background:linear-gradient(90deg,#03162af7,#071a32d9 67%,transparent);padding-right:4em;border-radius:4em}
+header svg{width:4.65cqw}
+h1{font-weight:400;font-size:1.48cqw;margin:0 0 .24em;letter-spacing:.12em}
+small{font-size:1.02cqw;color:#ffda8e;letter-spacing:.08em}
+nav{right:2.5%;top:5%;gap:.6em}
+button{font:inherit;font-size:1.16cqw;cursor:pointer;color:inherit;background:#061931ec;border:1px solid #c5a16a;border-radius:3em;padding:.57em 1.05em}
+button:hover,button:focus-visible{outline:1px solid #ffe8ac;outline-offset:2px;color:#ffde94}
+.gold,.gold:hover{background:linear-gradient(#fff2c0,#ebb75d);color:#442208;outline:1px solid #cb9a54;outline-offset:2px}
+.pin{position:absolute;transform:translate(-50%,-50%);padding:.4em .75em;font-size:1.08cqw;box-shadow:0 2px 8px #26150075}
+.pin:before{content:'✦';color:#ffcf75;margin-right:.5em}
+.pin:after{position:absolute;content:'';width:.48em;height:.48em;background:#ffda91;bottom:-.3em;left:48%;transform:rotate(45deg)}
+.pin.done:before{content:'✓';color:#bbd8ce}
+.pin.active{border-color:#fff3ae;box-shadow:0 0 1em #ffbe4c}
+#help,#prompt{position:absolute;bottom:4%;left:50%;transform:translateX(-50%);white-space:nowrap}
+#help{background:linear-gradient(90deg,transparent,#02152be8 13% 87%,transparent);padding:.7em 3em;pointer-events:none}
+#prompt{font-size:1.32cqw}
+#home{position:absolute;right:3%;bottom:4%;min-width:10cqw;font-size:1.28cqw}
+#meter{position:absolute;top:14%;left:3%;padding:.4em 1em;background:#03182adb;border-radius:2em}
+meter{width:8cqw;margin-left:.8em}
+dialog{background:#071a31fa;color:#ffefd2;border:1px solid #d6ae6a;border-radius:.5em;width:42cqw;padding:2cqw;text-align:center;font-size:1.34cqw}
+dialog::backdrop{background:#000d1d91}
+h2{font-weight:400;color:#ffdb8c;letter-spacing:.13em;font-size:1.8cqw;margin:0;display:flex;align-items:center;gap:1em}
+h2:after,h2:before{content:'';height:1px;flex:1;background:linear-gradient(90deg,transparent,#dbb467)}
+h2:after{transform:rotate(180deg)}
+dialog p{line-height:1.8;white-space:pre-line;text-align:left;overflow:auto;max-height:41vh}
+dialog button{margin:.4em}
+[hidden],.off .hud{display:none!important}
+#evening{position:absolute;inset:0;background:url('十六岁那年-傍晚归家-v01.png') 1% 1%/204% 204%}
+#evening:before{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#021129 0%,#05172fd9 13%,transparent 35%,transparent 84%,#03142a88)}
+footer{bottom:5.6%;left:5%;right:4%;justify-content:space-between;align-items:end}
+#who{font-size:1.52cqw;color:#ffdc91;letter-spacing:.15em}
+#who:before{content:'◇　'}
+#who:after{content:'';display:inline-block;width:15cqw;margin-left:1em;vertical-align:middle;height:1px;background:linear-gradient(90deg,#ffdd94,transparent)}
+#line{font-size:1.92cqw;margin-top:.6em;max-width:67cqw;line-height:1.6;text-wrap:balance}
+#next{font-size:1.32cqw;color:#ffdc94}
+</style>
+<main id="scene">
+<div id="shadow"></div><div id="hero"></div>
+<div class="hud" id="hud">
+<header><svg viewBox="0 0 80 80" stroke="#edc679" fill="none"><circle cx="40" cy="40" r="36" fill="#091e37"/><circle cx="40" cy="40" r="31" stroke-dasharray="1 4"/><path d="M15 46h50M22 52h36M30 58h20M24 46a16 16 0 0 1 32 0M40 17v7M20 25l5 5M60 25l-5 5M14 36l6 1M66 36l-6 1" stroke-width="2"/><path fill="#ffd981" d="M40 0l5 5-5 5-5-5Z"/><path stroke="#ef5839" stroke-width="2" d="M40 71q-13-12-7 0t14 0q6-12-7 0v9"/></svg><div><h1>村口　·　日暮</h1><small>星落后第二十七天</small></div></header>
+<nav><button id="toggle">收起标记</button><button id="journal">见闻</button><button id="bag">行囊</button></nav>
+<div id="meter" hidden>体力<meter max="100" value="100"></meter></div>
+<div id="marks"></div><div id="help">WASD　移动　·　点击人物走近交谈</div><button id="prompt" hidden></button>
+<button id="home" class="gold">背篓归家　›</button></div>
+<section id="evening" hidden><nav><button id="log">对话记录</button><button id="back">返回村口</button></nav>
+<footer><div aria-live="polite"><div id="who"></div><div id="line"></div></div><button id="next">继续　◇</button></footer></section>
+<dialog id="dlg"><h2 id="title"></h2><p id="body"></p><div id="actions"></div></dialog>
+</main>
+<script>
+const $=id=>document.getElementById(id)
+let d={}
+try{if(location.hash.startsWith('#kc='))d=JSON.parse(decodeURIComponent(location.hash.slice(4)))}catch{}
+const hero=d.name||'沈长安'
+const stops=[
+['茶水摊',102,173,285,297,'卖茶的大婶','以前在树底下摆条板凳，坐一下午也碰不着几个过路人。你瞧，今天这壶水已经续了五回啦。'],
+['牛车',207,75,301,228,'赶车人','从前这条路上，除了我和老李那两辆牛车，哪见过这么多人？'],
+['带路人',310,90,352,210,'带路的村民','村东头猎户家的空屋也租出去了。我这会儿还得带人去找住处。'],
+['临时营地',462,63,438,194,'村口见闻','土路边挤着七八顶新帐篷。行李还堆在外面，远处又有人牵着马过来了。'],
+['外来修士',628,79,581,250,'村里的孩子','他背上的剑比我还高呢！你说，站在上面真能飞起来吗？'],
+['灵草摊',801,162,637,299,'采药人','那株草是我下山时顺手采的。卖了多少？抵得上我过去好几年的进项！']]
+const story=[
+[0,'','傍晚，你背着药篓回到家。奶奶正在院子里整理晒干的药草。'],
+[0,'奶奶','今天又有人来问咱家的屋子租不租了。'],
+[0,hero,'给多少钱？'],[0,'','奶奶比出了三根手指。'],[0,hero,'三十枚灵石？'],
+[0,'','奶奶摇头。'],[0,'奶奶','够咱们家用上好几年了。'],
+[1,'','屋檐下的爷爷冷哼了一声。'],[1,'爷爷','不租。'],[1,hero,'这么多钱也不租？'],
+[1,'爷爷','租给他们，你哥回来睡哪儿？'],[1,'','你愣住了。村外忽然传来一阵喧闹。'],
+[2,'','两名修士似乎因为某株灵草发生了争执。'],[2,'','不远处，一道剑光划过天空，惊得村里的鸡鸭四处逃窜。'],
+[3,'','奶奶望着院门外，轻轻叹了口气。'],[3,'奶奶','以前总嫌这村子太冷清。'],
+[3,'奶奶','如今热闹了……'],[3,'奶奶','倒又有些想念以前的日子了。'],
+[3,'','你没有说话，只是低头望向自己的掌心。'],[3,'','没有人知道，所有这些变化，或许都与你有关。']]
+let x=438,y=354,dir=0,dist=0,target=null,near=null,last=performance.now(),index=0,energy=100
+const seen=new Set(),keys=new Set(),pos=(el,a,b)=>{el.style.left=a/8.8+'%';el.style.top=b/4.95+'%'}
+function modal(title,text,actions=[]){
+ keys.clear();target=null;$('title').textContent=title;$('body').textContent=text;$('actions').replaceChildren()
+ for(const [label,fn] of [...actions,['返回']]){
+ const b=document.createElement('button');b.textContent=label;b.onclick=()=>{$('dlg').close();fn?.()};$('actions').append(b)
+ }
+ $('dlg').showModal()
+}
+function inspect(i){
+ if(i===null)return
+ seen.add(i);$('marks').children[i].classList.add('done')
+ const s=stops[i];modal(s[5],s[6],i===4?[['看看长剑',()=>modal('外来修士','白衣修士把剑鞘往身后挪了挪，给围在脚边的孩子们腾出地方。')]]:[])
+}
+function visit(i){target=[stops[i][3],stops[i][4],i]}
+stops.forEach(([name,a,b],i)=>{
+ const pin=document.createElement('button');pin.className='pin';pin.textContent=name;pos(pin,a,b);pin.onclick=()=>visit(i);$('marks').append(pin)
+})
+function journal(){modal('村口见闻',Array.from(seen,i=>stops[i][0]+'　·　'+stops[i][6]).join('\n\n')||'走近村口的摊位和人群，听听这些天的消息。')}
+$('journal').onclick=journal
+$('bag').onclick=()=>modal(hero+' · 行囊','药篓　·　今日采下的药草\n\n'+(d.bag?.length?'随身物品　'+d.bag.filter(n=>n!=='木制背篓').join('、'):'')+'\n\n按 Shift 奔跑，H 隐藏界面，Tab 切换标记。')
+$('toggle').onclick=()=>{$('marks').hidden=!$('marks').hidden;$('toggle').textContent=$('marks').hidden?'显示标记':'收起标记'}
+$('prompt').onclick=()=>inspect(near)
+function show(){
+ const [pic,n,t]=story[index]
+ $('evening').style.backgroundPosition=(pic%2?99:1)+'% '+(pic>=2?99:1)+'%'
+ $('who').textContent=n||'十六岁那年';$('line').textContent=t
+ $('next').textContent=index===story.length-1?'本幕结束　◇':'继续　◇'
+}
+function home(){
+ keys.clear();target=null;index=0;$('scene').classList.remove('off');$('hud').hidden=true;$('evening').hidden=false;show()
+}
+function back(){$('evening').hidden=true;$('hud').hidden=false}
+$('home').onclick=home;$('back').onclick=back
+$('log').onclick=()=>modal('对话记录',story.slice(0,index+1).map(([,n,t])=>(n?n+'　':'')+t).join('\n\n'))
+$('next').onclick=()=>{
+ if(index===story.length-1)return modal('日暮归家','十六岁开场剧情预览至此结束。',[['重看归家',home],['返回村口',back]])
+ index++;show()
+}
+function limit(a,b){
+ a=Math.max(278,Math.min(643,a))
+ return [a,Math.min(414,Math.max(b,191+(a>490?(a-490)*.42:0),191+(a<360?(360-a)*.44:0)))]
+}
+$('scene').onclick=e=>{
+ if(!$('evening').hidden||$('dlg').open||e.target.closest('button,dialog,header,nav'))return
+ const r=$('scene').getBoundingClientRect(),a=(e.clientX-r.left)*880/r.width,b=(e.clientY-r.top)*495/r.height
+ const i=stops.findIndex((s,j)=>Math.abs(a-s[1])<[110,58,48,87,94,80][j]&&b>s[2]-20&&b<s[2]+[150,115,100,90,138,190][j])
+ if(i>=0)visit(i);else target=[...limit(a,b),null]
+}
+document.onkeydown=e=>{
+ if($('dlg').open)return
+ const k=e.key.toLowerCase()
+ if(k==='tab'||k.startsWith('arrow')||k===' ')e.preventDefault()
+ if(e.repeat)return
+ if(!$('evening').hidden){if(k===' '||k==='arrowright')$('next').click();return}
+ if(k==='h')$('scene').classList.toggle('off')
+ if(k==='tab')$('toggle').click()
+ if(k==='e')inspect(near)
+ if(k==='b')$('bag').click()
+ if(k==='j')journal()
+ if(['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright','shift'].includes(k)){keys.add(k);target=null}
+}
+document.onkeyup=e=>keys.delete(e.key.toLowerCase())
+window.onblur=()=>keys.clear()
+function tick(dt){
+ const key=(a,b)=>Number(keys.has(a)||keys.has(b))
+ let dx=key('d','arrowright')-key('a','arrowleft'),dy=key('s','arrowdown')-key('w','arrowup')
+ if(target){dx=target[0]-x;dy=target[1]-y}
+ const r=Math.hypot(dx,dy),run=keys.has('shift')&&energy>1,step=dt*(run?193:108),oldX=x,oldY=y
+ if(r){
+ dir=Math.abs(dx)>Math.abs(dy)?dx>0?1:3:dy>0?0:2
+ const f=target?Math.min(1,step/r):step/r
+ ;[x,y]=limit(x+dx*f,y+dy*f)
+ }
+ if(target&&Math.hypot(x-target[0],y-target[1])<.1){
+ const i=target[2];target=null
+ if(i!==null){dir=i<2?3:i===5?1:2;inspect(i)}
+ }
+ const moved=Math.hypot(x-oldX,y-oldY)
+ dist+=moved;energy=Math.min(100,Math.max(0,energy+(run&&moved?-13:6)*dt))
+ $('meter').hidden=energy>=100;$('meter').firstElementChild.value=energy
+ pos($('hero'),x,y);pos($('shadow'),x,y)
+ $('hero').style.width=(9.4+y*.018)+'%'
+ $('hero').style.backgroundPosition=dir*100/3+'% '+(moved?[1,0,2,0][Math.floor(dist/14)%4]*50:0)+'%'
+ near=null;let best=45
+ stops.forEach((s,i)=>{const n=Math.hypot(s[3]-x,s[4]-y);if(n<best){near=i;best=n}})
+ Array.from($('marks').children).forEach((pin,i)=>pin.classList.toggle('active',near===i))
+ $('prompt').hidden=near===null||!!target
+ if(near!==null)$('prompt').textContent='E　'+stops[near][0]
+ $('help').hidden=dist>25||near!==null
+}
+function loop(t){if(!$('dlg').open&&$('evening').hidden)tick(Math.min(.05,(t-last)/1000));last=t;requestAnimationFrame(loop)}
+tick(0);requestAnimationFrame(loop)
+</script></html>

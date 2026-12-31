@@ -1,0 +1,83 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>星落山村 · 初行手记</title>
+<style>
+*{box-sizing:border-box}body{margin:0;display:grid;place-content:center;min-height:100dvh;background:#060e19;color:#fff2d8;--gold:#ffda91;--edge:#e7c58688;--ink:#08192cef}
+main{position:relative;container-type:inline-size;width:min(100vw,calc((100dvh - 62px)*16/9));aspect-ratio:16/9;overflow:hidden;background:center/cover}
+section{position:absolute;inset:0;font:1.62cqw/1.55 KaiTi,serif;background:linear-gradient(#051122cc,transparent 19%,transparent 66%,#041222dc)}
+button,a{font:inherit;color:inherit;border:0;cursor:pointer;background:none;padding:0;text-decoration:none}button:hover,a:hover,:focus-visible{color:var(--gold);outline:1px solid var(--gold);outline-offset:3px}h1,h2,p{margin:0;font-weight:400}h1{font-size:2.72cqw;letter-spacing:.25cqw}h2{font-size:2.04cqw;letter-spacing:.12cqw;color:var(--gold)}small{font:1.1cqw/1.65 "Microsoft YaHei",sans-serif;color:#c8dbe4}
+header,footer,.actions,.line,.person,.strip,.entry{display:flex;align-items:center;gap:1.5cqw}header,.line,.strip{justify-content:space-between}header{position:absolute;top:4%;left:4%;right:4%;text-shadow:0 2px 4px black}header span{font-size:1.36cqw;color:var(--gold)}header button,.tag{background:#07182dcf;padding:.28cqw 1.25cqw;border:1px solid var(--edge);border-radius:2cqw;font-size:1.38cqw}
+.box,.strip,.journal{position:absolute;background:linear-gradient(125deg,#132e44f7,#061326f7);border:.28cqw double var(--edge);box-shadow:0 .8cqw 3cqw #02091266}
+.box{width:39cqw;right:4%;top:17%;padding:2cqw 2.45cqw}.person{padding-bottom:1.1cqw;margin-bottom:.85cqw;border-bottom:1px solid var(--edge)}.portrait{width:5.8cqw;height:5.8cqw;border-radius:50%;background:url("人物簿-故人与旧识-v01.png") 50% 0/300% 200%;border:.2cqw double var(--gold)}.answer{display:block;text-align:left;width:100%;padding:.52cqw .25cqw;border-bottom:1px solid #adbfcd30;font-size:1.53cqw}.answer:hover,.answer:focus-visible,.entry.on{background:linear-gradient(90deg,#bb813c47,transparent)}kbd{display:inline-block;padding:.05cqw .48cqw;margin-right:.68cqw;font:1.22cqw/1.5 Georgia,serif;color:var(--gold);border:1px solid var(--edge);border-radius:.3cqw}
+.red,.ghost{background:linear-gradient(#9c361a,#59160e);border:.28cqw double #f1c580;padding:.32cqw 1.5cqw;white-space:nowrap}.ghost{background:#0c2038bd;border:1px solid var(--edge)}
+.strip{left:4%;right:4%;bottom:5%;padding:1.35cqw 2.15cqw}.strip p{font-size:1.52cqw;max-width:54cqw}.strip h2{font-size:1.84cqw}.strip .actions{gap:1.12cqw;font-size:1.47cqw}.box p,.journal p{margin:1.35cqw 0;line-height:1.75}.box .actions{margin-top:2cqw}.point,.token,.signal{position:absolute;transform:translate(-50%,-50%)}.point{border:1px solid #ebc476;background:#0b1728e6;padding:.15cqw 1.05cqw;border-radius:1.5cqw;font-size:1.42cqw}.point:before{content:"◇ ";color:var(--gold)}.point.on{background:#7c2818;box-shadow:0 0 1.5cqw #ffcf73}.token{font-size:1.2cqw;background:#842f19;color:white;border:.24cqw double #ffdc90;border-radius:50%;width:3.2cqw;aspect-ratio:1;display:grid;place-items:center;box-shadow:0 0 1cqw black;pointer-events:none;transition:all .3s}
+.signal{top:33%;left:50%;background:linear-gradient(90deg,transparent,#091421ec 18%,#091421ec 82%,transparent);padding:1.3cqw 7cqw;text-align:center;text-shadow:0 2px 2px black}.signal h2{font-size:2.55cqw}
+.journal{inset:16% 6% 7%;display:grid;grid-template-columns:38% 62%;padding:2cqw 2.6cqw}.journal article{padding-right:2.4cqw;border-right:1px solid var(--edge)}.entry{width:100%;height:5.35cqw;border-bottom:1px solid #bb945344;justify-content:space-between;padding:0 .9cqw}.entry.on{color:var(--gold);border-left:2px solid}.journal aside{padding-left:3cqw}.pic{height:15cqw;background:center/cover;mask-image:linear-gradient(black 72%,transparent)}.journal p{min-height:5.8cqw}.journal h2{margin-top:.6cqw}
+footer{padding:12px;justify-content:center;flex-wrap:wrap;color:#c2d2dc;font:14px/1.6 "Microsoft YaHei"}[hidden],.print footer{display:none!important}.print main{width:100vw}.print{overflow:hidden}@media(max-width:1000px){body:not(.print){display:block;overflow:auto}body:not(.print) main{min-width:1000px}}@media(prefers-reduced-motion:reduce){.token{transition:none}}
+</style><main><section></section></main><footer><a href="开启人生-大梦初醒.html">‹ 大梦初醒</a><button onclick="journal()">教学回顾　J</button><button id="hint" onclick="hints=!hints;render()">关闭提示</button><button onclick="restart()">重新试阅</button><a href="游戏设置-交互样稿.html">游戏设置 ↗</a>离线示例 · 刷新重置<a href="行旅手记-任务与见闻.html">行旅手记 ↗</a></footer>
+<script>
+const $=s=>document.querySelector(s),q=new URLSearchParams(location.search)
+const room='H01-主角卧房概念图',yard='H01-主角家完整院落',mill='初始山村-水磨坊与村道石涵'
+const rows=[
+['该起床了',room,'首次对话','选择一句话、做个动作，或继续沉默。跳过梦境也会保留这次选择。'],
+['卧房晨光',room,'移动与交互','点击地点，或按方向键切换落脚点。靠近后按 E 查看。不必翻遍屋子，也可以直接出门。'],
+['十六生辰','H01-堂屋概念图','日常观察','留心桌上多出的一副碗筷。家里人的习惯，有时就藏在这些小事里。'],
+['奶奶的药篓',mill,'探索与辨认','观察溪畔的草叶，拿不准就向熟悉药草的人请教。没有合适的行装时，可以记下地方再回来。'],
+['山路忽静','初始山村-周边溪谷全景','避险与战斗','鸟鸣停下只能说明周围有变化。你可以撤退，也可以回院里找同伴练习格挡。避险不要求击杀。'],
+['晨起锻体',yard,'基础锻体','依次站稳、调息、收势。收集材料和修习功法另有条件，完成动作练习不会直接突破境界。']]
+const url=i=>'url("../02｜场景美术/'+rows[i][1]+'-v01.png")'
+const answers=['再让我睡一会儿。','你怎么又跑进来了？','我刚才做了个很奇怪的梦。','你今天怎么起这么早？','伸手轻敲胸口三下','保持沉默，继续躺着']
+const reactions=['她伸手来扯你的被子。','她说，奶奶让她来叫你。','她凑近了些，好奇地追问你梦见了什么。','她得意地告诉你，她早就起来了。','她一愣，笑着轻敲自己的胸口三下。<br>“都这么大了，还记得这个呀？”','她歪头打量着你，像是在琢磨还能怎么叫你起床。']
+let page=0,phase=0,index=0,hints=true,book=false,selected=0,done=new Set(),seen=new Set(),msg='',choice=-1
+function go(i){page=i;phase=index=0;msg='';book=false;seen.add(i);render()}
+function restart(){done.clear();seen.clear();choice=-1;hints=true;go(0)}
+function journal(){if(!book)selected=page;book=!book;render()}
+function mark(){done.add(page)}
+function jump(i){mark();go(i)}
+function stage(i){phase=i;msg="";render()}
+function reply(i){choice=i;mark();stage(1)}
+const button=(t,fn,c='red')=>'<button class="'+c+'" onclick="'+fn+'">'+t+'</button>'
+const strip=(title,text,buttons)=>'<div class="strip"><div><h2>'+title+'</h2><p>'+text+'</p></div><div class="actions">'+buttons+'</div></div>'
+const help=(t,short='')=>hints?t:short
+const more=(i)=>button('暂跳过','go('+i+')','')
+const box=(t,body,links)=>'<div class="box"><h2>'+t+'</h2><p>'+body+'</p><div class="actions">'+links+'</div></div>'
+function logPage(){
+let [t,img,topic,info]=rows[selected]
+return '<div class="journal"><article><div class="line"><h2>初行手记</h2><small>已练习 '+done.size+' / 6</small></div>'+rows.map(([n],j)=>button(n+'<small>'+(done.has(j)?'已练习':seen.has(j)?'已翻阅':'未翻阅')+'</small>','selected='+j+';render()','entry '+(j===selected?'on':''))).join('')+'</article><aside><div class="pic" style=\'background-image:'+url(selected)+'\'></div><h2>'+topic+'</h2><p>'+info+'</p><div class="actions">'+button('进入练习','go('+selected+')')+button('返回现场','journal()','ghost')+'</div></aside></div>'}
+const points=[['床边',32,43],['书案',60,32],['竹篓',86,58],['房门',50,69]]
+function move(k){index=k;msg='';render()}
+function inspect(){if(index===3){jump(2);return}msg=['晨光照上床沿，鞋子整齐地摆在床下。','窗下摊着一张图，纸角被晨风吹得微微卷起。','竹篓靠墙放着。若要出门采药，记得到这里取。'][index];mark();render()}
+function practice(k){if(k===phase){phase++;msg='';if(phase===3)mark()}else msg='先'+['站稳','调息','收势'][phase]+'，再做下一步。';render()}
+function scene(){
+switch(page){
+case 0:return '<div class="box"><div class="person"><i class="portrait"></i><div><small>青梅竹马</small><h2>“不会真睡傻了吧？”</h2></div></div>'+(phase?'<p>'+reactions[choice]+'</p><p>“不过今天可不能赖床。”<br>“奶奶给你做了好吃的。”</p><p>她跑到门口，又回过头。<br>“还有……”　“生辰快乐！”</p>'+button('起身　›','go(1)'):answers.map((t,i)=>button('<kbd>'+(i+1)+'</kbd>'+t,'reply('+i+')','answer')).join(''))+'</div>'
+case 1:return points.map(([n,x,y],i)=>'<button class="point '+(index===i?'on':'')+'" style="left:'+x+'%;top:'+y+'%" onclick="move('+i+')">'+n+'</button>').join('')+'<div class="token" style="left:'+points[index][1]+'%;top:'+(points[index][2]+6)+'%">我</div>'+strip(points[index][0],msg||help('点选地点或按方向键移动，按 E 与附近物件互动。','屋里安静下来。'),button(index===3?'推门　E':'查看　E','inspect()')+(index===3?'':button('去吃早饭','go(2)','ghost')))
+case 2:return strip('多放的一副碗筷',phase?'桌边多摆了一副碗筷。你望向那个空位。':'堂屋里，早饭已经摆上桌了。',(phase?'':button('看看饭桌','mark();stage(1)'))+button('饭后出门','go(3)','ghost'))
+case 3:return phase===0?strip('溪边的草叶',help('叶子看起来相似。先辨一辨，再决定要不要采。','水磨旁长着几丛草。'),button('俯身观察','stage(1)')+button('回村请教','mark();stage(2)','ghost')+more(4)):phase===1?strip('尚未认准','记住叶缘和生长的地方，回村找爷爷核对。',button('记下位置','mark();stage(3)')+button('请教爷爷','mark();stage(2)','ghost')):strip(phase===2?'爷爷的提醒':'记下溪岸的位置',phase===2?'爷爷答应下次带你认药。家里的竹篓也能派上用场。':'等带好工具再来。也可以问问村里的郎中。',button('下一课　·　山路','go(4)')+button('再看一次','stage(0)','ghost'))
+case 4:
+if(phase===0)return '<div class="signal"><small>林间　·　听觉</small><h2>鸟鸣忽然停了</h2></div>'+strip('山路转弯处',help('还没看清动静。先退到熟悉的路上，也能完成避险练习。','四周一片寂静。'),button('沿原路退回','mark();stage(1)')+button('回院练格挡','stage(2)','ghost')+more(5))
+if(phase===1)return strip('平安返回','你退回了村道。山里的药草可以改日再找，也可以向爷爷请教。',button('打听药草','go(3);mark();stage(2)')+button('晨起锻体','go(5)','ghost')+button('练格挡','stage(2)',''))
+if(phase===4)return strip('接住了这一招','木棍碰在一起。同伴收了手，示意你放松肩膀。',button('再练一次','stage(2)')+button('晨起锻体','go(5)','ghost'))
+return '<div class="signal"><small>院中对练 · 同伴已现身</small><h2>'+(phase===2?'←　左侧来招':'右侧来招　→')+'</h2></div>'+strip('格挡练习',msg||help('按来招方向格挡。按 ← 或 →，也可点击右侧按钮。'),button('← 左挡','block(0)')+button('右挡 →','block(1)','ghost')+more(5))
+case 5:return phase===3?strip('收势已毕','今天的动作练完了。修习锻体法还需循序渐进。',button('翻开手记','journal()')+button('重新练习','go(5)','ghost')):strip('基础锻体　'+(phase+1)+' / 3',msg||['双脚站稳，先把重心放低。','慢慢调息，放松肩背。','呼吸平稳后，缓缓收势。'][phase],['调息','站稳','收势'].map((t,i)=>button(t,'practice('+[1,0,2][i]+')','ghost')).join(''))
+}}
+function block(side){if(side===phase-2){phase++;msg='';if(phase===4)mark()}else msg='方向反了。看清来招，往同一侧挡。';render()}
+function render(){
+let img=book?5:page===4&&phase>=2?5:page
+$('main').style.backgroundImage=url(img)
+$('section').innerHTML='<header><div><span>星落山村　·　十六岁</span><h1>'+(book?'教学回顾':page===4&&phase>=2?'院中对练':rows[page][0])+'</h1></div>'+button(book?'返回现场　Esc':'初行手记　J','journal()','tag')+'</header>'+(book?logPage():scene())
+$('#hint').textContent=hints?'关闭提示':'开启提示'
+}
+document.onkeydown=e=>{
+if(e.altKey||e.metaKey||e.ctrlKey||e.repeat)return
+let k=e.key.toLowerCase()
+if(k==='j'||(book&&k==='escape')){journal();return}
+if(book)return
+if(!page&&!phase&&/^[1-6]$/.test(k))reply(+k-1)
+if(page===1){if(k==='e')inspect();else if(k.startsWith('arrow')){e.preventDefault();move((index+(['arrowleft','arrowup'].includes(k)?3:1))%4)}}
+if(page===4&&[2,3].includes(phase)&&['arrowleft','arrowright'].includes(k)){e.preventDefault();block(k==='arrowleft'?0:1)}
+}
+if(q.has('print'))document.body.className='print'
+let v=q.get('v')
+go(({room:1,meal:2,herb:3,alert:4,block:4,train:5})[v]||0)
+if(v==='block')stage(2)
+if(v==='journal'){if(q.has('print')){done=new Set([0,1,3,4]);seen=new Set([0,1,2,3,4])}journal();selected=4;render()}
+</script></html>

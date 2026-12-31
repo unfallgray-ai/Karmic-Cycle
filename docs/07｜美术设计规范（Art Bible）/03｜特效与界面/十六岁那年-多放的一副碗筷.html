@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>十六岁那年 · 多放的一副碗筷</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#020e20;color:#fff1d8;font-family:KaiTi,STKaiti,serif;display:grid;min-height:100dvh;place-items:center}
+main{width:min(100vw,177.78dvh);aspect-ratio:16/9;position:relative;overflow:hidden;container-type:inline-size;font-size:1.28cqw}
+#art,#shade{position:absolute;inset:0;pointer-events:none}
+#art{background:url('十六岁那年-生辰早饭-分镜-v01.png') 1% 1%/204% 204%}
+#art.yard{background:url('../02｜场景美术/H01-主角家完整院落-v01.png') center 42%/cover}
+#art.past{background-image:url('开启人生-过往岁月-山村-v01.png')}
+#shade{background:linear-gradient(0deg,#021027 0%,#04152dea 11%,#05152b73 24%,transparent 39%,transparent 80%,#020b20a6)}
+header,nav,footer{display:flex;align-items:center;position:absolute}
+header{top:4%;left:3.6%;gap:1em;text-shadow:0 1px 4px #201000}
+header svg{width:3.7cqw}
+small{color:#ffe2a5;font-size:1.03cqw;letter-spacing:.2em}
+h1{font-size:1.52cqw;font-weight:400;letter-spacing:.12em;margin:.2em 0}
+nav{right:3.6%;top:4.7%;gap:.6em}
+button{font:inherit;color:inherit;background:#05182dd9;border:1px solid #d5af72a8;padding:.5em 1em;border-radius:2em;cursor:pointer}
+button:hover,button:focus-visible{outline:1px solid #ffde90;outline-offset:2px}
+nav button{font-size:1.09cqw}
+footer{left:5%;right:4%;bottom:6%;justify-content:space-between;text-shadow:0 2px 4px #041327;align-items:flex-end}
+#who{display:flex;align-items:center;gap:.8em;color:#ffdb90;font-size:1.5cqw;letter-spacing:.15em}
+#who:before{content:'◇';color:#ffd58b}
+#who:after{content:'';width:16cqw;height:1px;background:linear-gradient(90deg,#ebbf79,transparent)}
+#words{font-size:1.88cqw;letter-spacing:.04em;line-height:1.65;max-width:65cqw;margin-top:.65em;text-wrap:balance}
+#next{color:#ffdf9d;min-width:10cqw}
+#next.special{background:linear-gradient(#ffe9ad,#edba64);color:#44230a;outline:1px solid #d3a657;outline-offset:3px}
+#gift{position:absolute;right:4%;top:16%;font-size:1.35cqw;color:#ffe39c;background:#04162cef;border-block:1px solid #cb9e59;padding:1em 1.5em}
+dialog{padding:2cqw 2.6cqw;border-radius:.6em;border:1px solid #d4af70;color:#feedce;background:#05172efc;width:46cqw;text-align:center;font-size:1.28cqw}
+dialog::backdrop{background:#02132791}
+dialog h2{color:#ffda8a;font-size:1.9cqw;letter-spacing:.16em;font-weight:400;margin:0}
+dialog p{white-space:pre-line;text-align:left;line-height:1.9;max-height:43vh;overflow:auto}
+dialog button{margin:.4em}
+[hidden]{display:none!important}
+</style>
+<main>
+<div id="art"></div><div id="shade"></div>
+<header><svg viewBox="0 0 80 80" stroke="#edc679" fill="none"><circle cx="40" cy="40" r="36" fill="#091e37"/><circle cx="40" cy="40" r="31" stroke-dasharray="1 4"/><path d="M15 45h50M22 51h36M30 57h20M24 45a16 16 0 0 1 32 0M40 17v7M20 25l5 5M60 25l-5 5M14 36l6 1M66 36l-6 1" stroke-width="2"/><path fill="#ffd981" d="M40 0l5 5-5 5-5-5Z"/><path stroke="#ef5839" stroke-width="2" d="M40 71q-13-12-7 0t14 0q6-12-7 0v9"/></svg><div><small>清晨　·　家中院落</small><h1>多放的一副碗筷</h1></div></header>
+<nav><button id="log">对话记录</button><button id="bag">行囊</button><button id="room">回卧房</button></nav>
+<div id="gift" hidden>✦　爷爷的生辰礼　·　灵石 × 4</div>
+<footer><div aria-live="polite"><div id="who"></div><div id="words"></div></div><button id="next"></button></footer>
+<dialog id="dlg"><h2 id="title"></h2><p id="body"></p><div id="actions"></div></dialog>
+</main>
+<script>
+const $=id=>document.getElementById(id)
+let d={}
+try{if(location.hash.startsWith('#kc='))d=JSON.parse(decodeURIComponent(location.hash.slice(4)))}catch{}
+const hero=d.name||'沈长安',items=new Set(d.bag||[]),girl='山村女孩'
+const story=[
+[0,'爷爷','起来了？'],[0,hero,'嗯。'],[0,'爷爷','十六岁的人了，还得让人进屋叫。'],
+[0,'','爷爷低下头，继续修理手中的锄头。厨房里传来奶奶的声音。'],
+[0,'奶奶','老头子，说什么呢？'],[0,'奶奶','今天可是孩子的生辰。'],[0,'奶奶','多睡一会儿怎么了？','走到桌边'],
+[1,'','她坐在桌边，偷偷冲你做了个鬼脸。'],[1,'','桌上摆着几碟小菜、一碗热气腾腾的长寿面，还有两个煮熟的鸡蛋。','坐下'],
+[2,'','桌边多放了一副碗筷。','看看空位'],[2,'','那是哥哥以前经常坐的位置。'],
+[1,'','奶奶端着汤从厨房里走出来。看见那副碗筷，她愣了一下。'],
+[1,'奶奶','瞧我这记性。'],[1,'奶奶','你哥都走了两年了。'],
+[2,'','她笑着伸手准备将碗筷收走。'],[2,'爷爷','放着吧。'],
+[0,'','奶奶看向爷爷。他依旧低着头。'],[0,'爷爷','说不定那臭小子今天就回来了。'],
+[2,'','院子里安静了片刻。'],[1,girl,'等他回来，我一定要让他带我御剑飞一圈！'],
+[1,'奶奶','你这丫头，就知道玩。'],[1,girl,'他可是答应过我们的！'],
+[2,'','你望着那副无人使用的碗筷。','想起哥哥'],[4,'两年前','村口老树下的那个清晨，仿佛还在昨日。'],
+[3,'','爷爷放下手里的农具，从怀里取出一个小小的布包，递给你。'],
+[3,'爷爷','拿着。','接过布包'],[3,'','你打开布包，里面是几枚灵石。'],
+[3,'爷爷','十六了。'],[3,'爷爷','想买点什么，自己去买。'],
+[3,'奶奶','你爷爷为了攒这几个钱，最近可少喝了不少酒。'],
+[3,'','爷爷顿时瞪了奶奶一眼。'],[3,'爷爷','吃饭！'],[1,'','少女忍不住笑出了声。'],
+[5,'','阳光洒进小院。远处炊烟袅袅。'],
+[5,'','那一天的早晨，与过去八年中的许多个早晨一样平凡。'],
+[5,'很多年以后','少年才渐渐明白，那样平凡的早晨，原来也值得用一生去怀念。','早饭过后']]
+let index=Number.isInteger(d.meal)&&story[d.meal]?d.meal:0
+const encode=()=>'#kc='+encodeURIComponent(JSON.stringify(d))
+function save(){
+ d.meal=index
+ history.replaceState(null,'',encode())
+}
+function show(){
+ const [pic,n,t,button]=story[index]
+ $('art').className=pic===5?'yard':pic===4?'past':''
+ $('art').style.backgroundPosition=pic===5?'center 42%':pic===4?'1% 99%':(pic%2?99:1)+'% '+(pic>=2?99:1)+'%'
+ $('who').textContent=n||'十六岁那年'
+ $('words').textContent=t
+ $('next').textContent=button||'继续　◇'
+ $('next').className=button?'special':''
+ $('gift').hidden=index!==26||!d.gift||d.rewatch
+}
+function modal(title,body,actions=[]){
+ $('title').textContent=title;$('body').textContent=body;$('actions').replaceChildren()
+ for(const [label,fn] of [...actions,['返回']]){
+ const b=document.createElement('button');b.textContent=label;b.onclick=()=>{$('dlg').close();fn?.()};$('actions').append(b)
+ }
+ $('dlg').showModal();$('body').scrollTop=$('body').scrollHeight
+}
+function room(){save();location.href='十六岁那年-卧房探索.html'+encode()}
+function replay(){index=0;d.rewatch=true;save();show()}
+function advance(){
+ if(index===story.length-1)return modal('早饭过后','生辰礼已经收好。\n下一幕　·　星落人间',[['入夜',()=>{save();location.href='十六岁那年-星落人间.html'+encode()}],['重看早饭',replay],['回卧房',room]])
+ if(story[index][3]==='接过布包')d.gift=true
+ index++;save();show()
+}
+$('next').onclick=advance
+$('room').onclick=room
+$('log').onclick=()=>modal('对话记录',story.slice(0,index+1).map(([,n,t])=>(n?n+'　':'')+t).join('\n\n'))
+function funds(){return (items.has('小钱袋')?12:0)+(d.gift?4:0)}
+$('bag').onclick=()=>modal(hero+' · 行囊',([...items].join('　·　')||'未从卧房带出物品')+'\n\n随身可用　'+funds()+' 枚灵石\n小钱袋　12 枚　·　'+(items.has('小钱袋')?'随身携带':'留在卧房')+'\n生辰礼　'+(d.gift?'4 枚　·　已收下':'尚未收到')+'\n纪念灵石　1 枚　·　另存木箱')
+document.onkeydown=e=>{
+ if(e.repeat||$('dlg').open)return
+ if(e.code==='Space'||e.code==='ArrowRight'){e.preventDefault();advance()}
+ if(e.code==='KeyB')$('bag').click()
+}
+show()
+</script></html>

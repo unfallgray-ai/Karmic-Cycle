@@ -1,0 +1,26 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>东陆图鉴 · 天地异象</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#153556,#040f20 85%);color:#f8e5bd;font:clamp(14px,1vw,23px)/1.65 "Microsoft YaHei",sans-serif;min-height:100dvh;display:grid;align-content:center}main{width:min(94vw,174vh);margin:auto}header,footer,section,nav{display:flex;align-items:center;gap:1em;flex-wrap:wrap}header,footer{padding:1em 0}b,h2{font:2.2em KaiTi;letter-spacing:.13em}em{font-style:normal;color:#f37551}i{flex:1}small,footer{color:#b0c5d4}button,a{border:1px solid #a48c5d99;background:#071a30;color:#f8e5bd;cursor:pointer;text-decoration:none;padding:.42em .95em;font:inherit;border-radius:3px}button:hover,a:hover,button:focus-visible,[aria-pressed=true]{border-color:#ffd894;background:#763424}#grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2em}#grid button{padding:0;overflow:hidden;text-align:left}img{width:100%;display:block;aspect-ratio:16/9}section{padding:.75em 1em;border-top:1px solid #ad905977}strong{font:1.45em KaiTi}section small{margin-left:auto}u{color:var(--c);text-decoration:none;font-family:Georgia}article{display:grid;grid-template-columns:73% 27%;align-items:center;background:#08192f;border:1px solid #be9b60}aside{padding:1.4em}h2{margin:.25em 0;color:var(--c)}p{margin:.2em 0 1em;color:#dee4e7}nav{margin-top:1em}nav button{flex:1}label{color:#e5bc75}footer{font-size:.9em}
+@media(max-width:1050px){#grid{grid-template-columns:repeat(2,1fr)}article{display:block}main{width:94vw}nav button{min-width:25%}}
+@media(max-width:650px){#grid{grid-template-columns:1fr}header small{display:none}b{font-size:1.5em}section{padding:.5em}header,nav{gap:.5em}}
+</style><main><header><b><em>※</em> 天地异象</b><small>东大陆　／　山川异变与天象观测</small><i></i><div id="tools"></div></header><div id="content"></div><footer><a href="万物志-东陆生态.html">‹ 万物志</a><a href="../02｜场景美术/仙凡营造-建筑七景.html">仙凡营造 ↗</a><i></i>六种独立情境　·　左右键翻页　·　Esc 返回总览</footer></main>
+<script>
+const names=["灵气复苏","灵脉断裂","妖兽潮","星辰陨落","秘境降世","大能渡劫"],data=[
+['青金流岚','河谷与林海','#c5f8a6','林间先有细小光点，接着白鹤离开水面。','几缕青金色雾气沿水脉向上舒展。远处仍能看清山脊，近处花枝被晨光照透。','雾带散去，树梢留有零星微光。几处荒坡比往年更早开花。'],
+['赤金裂谷','西峡索桥','#ffa578','溪水忽然浑浊，索桥上的碎石微微离地。','亮光从峡底沿地表分叉。两岸错开，桥索绷断，瀑布落入新裂开的深谷。','光熄后保留错位的岩层、断索与改道的溪水，旧路在崖边中断。'],
+['黄尘奔涌','西岭至南麓','#efbe78','林鸟成片惊起，山口升起一线黄尘。','兽群绕过村舍，沿坡道向南奔行。近处用角与脊背勾出轮廓，远处靠尘带标出走向。','尘土落定，倒伏的作物与密集蹄印仍指向兽群离去的方向。'],
+['蓝金斜星','山村上空','#99d9ff','夜空先亮起一颗异星，田间渐有第二重影子。','长尾从右上斜贯夜空，金白色星核照亮梯田。沿用《星落人间》的蓝金配色。','尾迹逐渐碎成光点，湖面重归夜色。仅凭远眺无法确定落点。'],
+['紫霭悬境','西岭云海','#d9baff','西岭云雾逆风回旋，紫光沿山脊连成弧线。','云上显出一圈银紫光晕，悬山与楼阁浮在环内，瀑布垂进雾里。','幻景隐去，西岭仍有薄雾。目睹异象只记作线索，入口位置和进入资格仍待查验。'],
+['银雷垂峰','北方山门','#d0edff','云层向北峰收拢，山脚的树叶被风卷起。','云眼、雷柱与渡劫者上下对齐。群山压入冷色暗部，只留山门灯火和湖面反光。','雨幕由近及远退去，峰顶仍有残云。从山下看不出渡劫成败。']]
+let at=-1,plain=false
+const q=s=>document.querySelector(s),file=j=>'异象-'+names[j]+'-v01.png',base='东大陆-山河底图-v01.png'
+function show(j,normal=false){
+at=j;plain=normal
+q('#tools').innerHTML=j<0?'<small>卷二　·　六景总览</small>':'<button onclick="show(-1)">六景总览</button> <button onclick="show(at,!plain)">'+(plain?'切回异象':'查看常景')+'</button>'
+if(j<0){q('#content').innerHTML='<div id="grid">'+names.map((n,k)=>'<button style="--c:'+data[k][2]+'" onclick="show('+k+')"><img alt="'+n+'" src="'+file(k)+'"><section><u>0'+(k+1)+'</u><strong>'+n+'</strong><small>'+data[k][0]+'　›</small></section></button>').join('')+'</div>';return}
+const d=data[j],src=plain?base:file(j)
+q('#content').innerHTML='<article style="--c:'+d[2]+'"><img src="'+src+'" alt="'+(plain?'东陆常景':names[j])+'"><aside><small>0'+(j+1)+'　／　'+d[1]+(plain?'　·　常景对照':'')+'</small><h2>'+names[j]+'</h2>'+['前兆','盛景','余波'].map((v,k)=>'<label>'+v+'</label><p>'+d[k+3]+'</p>').join('')+'<a target="_blank" href="'+src+'">打开'+(plain?'常景':'异象')+'原画 ↗</a></aside></article><nav>'+names.map((n,k)=>'<button aria-pressed="'+(k===j)+'" onclick="show('+k+')">'+n+'</button>').join('')+'</nav>'
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')show(-1);if(e.key==='ArrowRight')show((at+1)%6);if(e.key==='ArrowLeft')show(at<0?5:(at+5)%6)})
+show(-1)
+</script></html>

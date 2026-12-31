@@ -1,0 +1,89 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>岁月录 · 溪桥百年</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100dvh;display:grid;place-content:center;background:#040e19;color:#fff3db;--gold:#ffdc97;--edge:#d5ad7166;--mist:#bdd1df;--bridge:url("../02｜场景美术/03-山门溪桥三种状态.png");--tea:url("岁月-茶铺故人三龄-v01.png")}
+main{width:min(100vw,calc((100dvh - 64px)*16/9));aspect-ratio:16/9;container-type:inline-size;position:relative;overflow:hidden;background:radial-gradient(ellipse at 65% 10%,#1a3853,#061529 72%)}
+section,dialog{font:1.59cqw/1.6 KaiTi,serif}header,.line,.group,.actions,footer,.tabs{display:flex;align-items:center;gap:1.05cqw}header,.line,.actions{justify-content:space-between}
+button,a,select{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0;text-decoration:none}button:hover,a:hover,:focus-visible{outline:1px solid var(--gold);color:var(--gold);outline-offset:2px}h1,h2,h3,p{margin:0;font-weight:400}h1{font-size:3.04cqw;letter-spacing:.22cqw;margin:1.08cqw 0 .4cqw}h2{font-size:2.04cqw;color:var(--gold);letter-spacing:.16cqw}h3{color:var(--gold);font-size:1.54cqw}small,output{font:1.06cqw/1.65 "Microsoft YaHei";color:var(--mist)}
+nav{position:absolute;inset:0 0 auto;height:5.32cqw;display:flex;align-items:center;gap:3.1cqw;padding:0 3.2cqw;border-bottom:1px solid var(--edge);background:#08172b}nav button{height:100%}nav .active{color:var(--gold);border-bottom:2px solid;background:linear-gradient(transparent 40%,#a67a3d40)}nav small{margin-left:auto}
+figure{margin:0;position:absolute;inset:5.32cqw auto 0 0;width:51.2%;display:flex}.panel{flex:1;position:relative;background:linear-gradient(transparent 65%,#02111fee),var(--pic) var(--pos) center/305% auto;border-right:1px solid #d8ad70}
+.panel span{position:absolute;top:5%;left:8%;background:#091829d9;border-radius:2cqw;border:1px solid var(--edge);font-size:1.32cqw;padding:.22cqw 1.1cqw}.panel div{position:absolute;left:9%;bottom:5%;text-shadow:0 2px 3px black}.panel h2{color:#fff0cb}.scene{width:100%;background:linear-gradient(transparent 52%,#031328ed),var(--pic) var(--pos) center/cover}.scene div{left:6%}
+article{position:absolute;inset:7.6cqw 3.4cqw 2.6cqw 54.55cqw}header{padding-bottom:.88cqw;border-bottom:1px solid var(--edge)}p{margin:.91cqw 0;font-size:1.57cqw;line-height:1.73}.line{border-bottom:1px solid #adbbcd38;padding:.47cqw 0;font-size:1.4cqw}.line b{color:var(--gold);font-weight:400}.red,.ghost,select{background:#07182c;border:1px solid var(--edge);padding:.31cqw 1.14cqw;font-size:1.41cqw;white-space:nowrap}.red,.tabs .active{background:linear-gradient(#9e381b,#5e150c);border:.28cqw double #f4c47b;color:#ffedc6}.red{padding:.36cqw 1.72cqw}
+.tabs{margin:1.28cqw 0;gap:0;border-block:1px solid var(--edge)}.tabs button{flex:1;font-size:1.42cqw;padding:.38cqw}.tabs .active{padding:.12cqw}
+.actions{position:absolute;bottom:0;width:100%;border-top:1px solid var(--edge);padding-top:1.3cqw}.note{border-left:.16cqw solid #d6aa60;margin:1.35cqw 0 0;padding-left:1.12cqw}.note p{font:1.18cqw/1.72 "Microsoft YaHei";color:var(--mist);margin:.35cqw 0}
+.tile{display:flex;width:100%;justify-content:space-between;padding:.7cqw 0;border-bottom:1px solid var(--edge);align-items:center}
+label{display:block;font-size:1.36cqw;margin:.73cqw 0}input{accent-color:#9a4528;width:1.18cqw;height:1.18cqw;margin:0 .75cqw 0 0;vertical-align:middle}dialog{background:linear-gradient(120deg,#173550,#061628);color:inherit;width:42cqw;border:.3cqw double #e1bf80;padding:2.25cqw;max-height:49cqw;overflow:auto}dialog::backdrop{background:#020915ba}dialog .group{margin-top:1.4cqw}footer{justify-content:center;color:var(--mist);font:14px/1.6 "Microsoft YaHei";padding:12px;flex-wrap:wrap;gap:1.55em}.print main{width:100vw}.print footer{display:none}.print{overflow:hidden}@media(max-width:1000px){body:not(.print){display:block;overflow:auto}body:not(.print) main{min-width:1000px}}
+</style><main><section></section><dialog></dialog></main><footer><a href="洞府-听泉别院.html">‹ 听泉别院</a>独立试阅 · 年限与事件为示例　<button onclick="resetTrial()">重开推演</button><a href="岁月-茶铺故人三龄-v01.png" target="_blank">故人三龄原画 ↗</a><a id="historyMap" target="_blank" rel="noopener">世界大事记 ↗</a></footer>
+<script>
+const $=s=>document.querySelector(s),q=new URLSearchParams(location.search)
+const years=[20,50,100],titles=['溪桥','故人','宗门','行囊'],tools=['重游溪桥','拜访茶铺','查阅宗门志','检查旧物']
+let mode=0,topic=0,at=1,route=0,plan=1,protect=true,defaults=true,interrupt=false,trial=null
+const btn=(t,f,c='ghost')=>'<button class="'+c+'" onclick="'+f+'">'+t+'</button>'
+const line=(l,r)=>'<div class="line"><span>'+l+'</span><b>'+r+'</b></div>'
+const note=(t,p)=>'<div class="note"><h3>'+t+'</h3><p>'+p+'</p></div>'
+const actions=(l,r)=>'<div class="actions">'+l+r+'</div>'
+const tabs=(a,k,fn)=>'<div class="tabs">'+a.map((t,i)=>btn(t,fn+'('+i+')',k===i?'active':'')).join('')+'</div>'
+const head=(a,b)=>'<header><h3>'+a+'</h3><small>'+b+'</small></header>'
+const panel=(pic,pos,time,name,desc,wide=false)=>'<div class="panel '+(wide?'scene':'')+'" style="--pic:'+pic+';--pos:'+pos+'%"><span>'+time+'</span><div><h2>'+name+'</h2><small>'+desc+'</small></div></div>'
+const still=()=>panel("url('05-静修台底图-v01.png')",20,'闭关 · 独立情境','银杏山门','山中一日，世间亦是一日。',true)
+function choose(k){topic=k;draw()}
+function switchMode(m){mode=m;draw()}
+function setYear(i){at=i;draw()}
+function setPlan(i){plan=i;draw()}
+function closeBox(){$('dialog').close()}
+function modal(t,b){let d=$('dialog');d.innerHTML=head(t,btn('返回','closeBox()'))+b;if(!d.open)d.showModal()}
+function resetTrial(){trial=null;protect=defaults;mode=0;draw()}
+function start(){
+if(trial)return
+let y=years[plan]
+modal('核对闭关安排',line('预定年限',y+' 年')+line('现有余寿','180 年')+line('备下灵石','240 枚')+line('旧草绳',protect?'放入密匣':'随身存放')+line('急讯',interrupt?'接讯即出关':'不接外界传讯')+'<p>每年消耗两枚灵石。本例无延寿和突破，按实际经过年数结算。</p><div class="group">'+btn('确认入定','runTrial()','red')+'</div>')}
+function runTrial(){
+if(trial)return
+let stop=interrupt&&plan>0,k=stop?0:plan
+trial={stop,k,year:years[k],protected:protect,visited:new Set(),view:-1}
+closeBox();mode=0;draw()}
+function prep(){return head('静修安排','沈行舟 · 山中洞府')+'<h1>这一回，闭关多久？</h1>'+tabs(['二十年','五十年','一百年'],plan,'setPlan')+line('预计余寿','180 → '+(180-years[plan])+' 年')+line('灵石储备','240 → '+(240-years[plan]*2)+' 枚')+line('田间照料','三弟子已应允代管')+'<label><input type="checkbox" onchange="interrupt=this.checked" '+(interrupt?'checked':'')+'>若有师门急讯，允许中断闭关</label><label><input type="checkbox" onchange="protect=this.checked" '+(protect?'checked':'')+'>将关注的旧草绳收入密匣</label>'+note('旧物提醒','剑柄上那根草绳是故人所赠。草纤维经年易干裂，密匣能减缓老化。仍可照原样存放。')+actions(btn('记为默认保存方案','defaults=protect;this.textContent="已记下"'),btn('核对安排','start()','red'))}
+function visit(i){trial.visited.add(i);trial.view=i;draw()}
+function report(t){return head(t.stop?'急讯中断 · 出关':'静修结束 · 出关','原定 '+years[plan]+' 年')+'<h1>山中已过'+['二十','五十','一百'][t.k]+'年</h1>'+line('余寿 / 灵石',(180-t.year)+' 年　/　'+(240-t.year*2)+' 枚')+'<p>'+(t.stop?'第二十年，山门传来急讯，请你回宗议事。只结算到这封信抵达的日子。':'你推开石门。来时的路还在，山下的消息要自己去打听。')+'</p>'+tools.map((v,i)=>btn(v+'<small>'+(t.visited.has(i)?'已记录':'待查访')+'　›</small>','visit('+i+')','tile')).join('')+actions('<small>回看记录不会重复结算。</small>',btn('另起推演','resetTrial()'))}
+function story(i,k,r,pack){
+let y=years[k],after=y+' 年后',a,b,title,text,source,proof
+if(i===0){
+let broken=r&&k>0,built=!r&&k>0
+a=panel('var(--bridge)',0,'当年','木桥与茶摊','桥板刚补好，行人又能过河。')
+b=panel('var(--bridge)',broken?100:built?50:0,after,broken?'桥断人稀':built?'石桥与茶楼':'旧桥仍在',broken?'上游踏石仍可通行。':built?'马车也能过桥了。':'村民轮流修补桥面。')
+title=broken?'旧桥断在秋汛里':built?'桥板换成了青石':'有人又补了两块板'
+text=broken?'水边只剩两截桥桩。茶棚的帘子破了，棚下却还摆着一张长凳。你沿河向上走，找到一排可以落脚的石头。':built?'挑担的人让开半步，身后驶来一辆满载药材的马车。旧茶摊的地方，二楼有人推开了窗。':'木板的颜色深浅不一。你和陆青山当年钉下的那根横梁，还在桥下。'
+source='亲历与村志';proof=broken?'商队改道后，修桥的人渐渐少了。第三十七年洪水冲断木桥。后来住户陆续迁出，茶摊才歇了业。':built?'商路兴旺后，村民与商行共同筹资。第三十二年石桥落成，茶楼次年开张。':'当年修桥只恢复了通行。眼下仍靠村里人合力维护。'}
+if(i===1){
+a=panel('var(--tea)',0,'离山前','周砚青 · 二十二岁','他刚从父亲手里接过茶壶。')
+b=k===2?panel('var(--tea)',100,'旧画 · 第五十年','七十二岁的他','这张画留在后人的茶柜里。'):panel('var(--tea)',k===0?50:100,after,k?'周砚青 · 七十二岁':'周砚青 · 四十二岁',r&&k?'迁到上游的茶铺。':'还是那把旧陶壶。')
+title=['他先认出了你','茶还没凉','这茶是祖父教的'][k]
+text=['你还没开口，他就把一只浅青色的杯子推了过来。“你从前喝茶，总嫌我泡得浓。”','他扶着桌沿站起来，白胡子沾了点茶沫。你伸手接壶，他却笑了。“这一杯，还得我来。”','年轻掌柜从柜底取出一张旧画，说画上人是他的祖父。你看了许久，才问起那把壶。'][k]
+source=k===2?'后人转述 · 家书旁证':'当面重逢'
+proof=k===2?'旧信记载，周砚青在闭关第六十一年辞世。第九十二年，孙辈接手茶铺。直到这次拜访，你才知道这些事。':'你认得围裙上的银杏绣纹。'+(r&&k?'他告诉你，桥断后不久，他便在上游重新开了铺子。':'他还记得你第一次来时坐的那张凳子。')}
+if(i===2){
+a=panel("url('宗门-栖霞剑宗-v01.png')",50,'宗门志 · 卷首','栖霞剑宗','旧日山门图　·　下列变迁据宗门志整理',true)
+title=(r?['丹堂减开两炉','外院并入主峰','留下最后一堂课']:['师弟也收徒了','药园换了管事','你的名字写进了旧志'])[k]
+text=(r?['商队改道，送来的药材少了一半。丹堂把余下的材料留给了常用丹方。','生意清淡，宗门撤去外院。原来守桥的弟子调到主峰，闲下来的屋子用来存书。','旧门人凑钱修了藏经阁。门下只剩几位弟子，开春还是照旧讲剑。']:['师弟开始独自带早课。新入门的弟子把他的口头禅也学了去。','三弟子还照料着托付给他的灵田。药园多了两道竹渠，门下也多了几个帮手。','宗门添了讲堂，早年的剑课被后人编进门志。讲剑的弟子说，他从小就听过你的故事。'])[k]
+source='宗门志 · 当值簿';proof='本次查阅的是门中记载。山门图只作旧址参照。'}
+if(i===3){
+a=panel("url('../02｜场景美术/H01-主角家完整院落-v01.png')",50,'私人物品','一根草绳','山中旧院　·　旧物来源',true)
+title=pack?'打开那只密匣':'剑柄上的旧草绳'
+text=(pack?['草绳还盘成原来的样子，颜色比记忆里浅了一些。','外圈已经发脆。你把它连同衬布一起托了起来。','匣里只剩几小段干枯的绳结。最里头那一结，仍然看得出编法。']:['露在外面的绳头起了毛，握剑时有细屑粘在手上。','缠在剑柄上的草绳已经断开。余下的一小截，夹在护手下面。','剑柄上只剩一圈浅印。翻开旧布套，里面还有几片干枯的草屑。'])[k]
+source='旧物查验 · 本人所见';proof=pack?'这次用密匣减缓了老化。收存经过和残存形态都留在手记中。':'沿用随身存放。即使实物散失，故人赠绳的往事仍会保留。'}
+return [a+(b||''),title,text,source,proof]}
+function display(i,k,r,pack,free){
+let [img,title,text,source,proof]=story(i,k,r,pack)
+let top=free?tabs(titles,i,'choose')+tabs(['二十年后','五十年后','百年后'],k,'setYear'):head(tools[i],years[k]+' 年后')
+let bottom=free?actions(i===3?btn(pack?'改看随身存放':'改看密匣保存','comparePack=!comparePack;draw()'):btn(r?'改看商路兴旺':'改看商队改道','route=1-route;draw()'),btn('下一篇　›','choose('+(i+1)%4+')','red')):actions(btn('出关手记','trial.view=-1;draw()'),btn('下一处　›','visit('+(i+1)%4+')','red'))
+return [img,top+'<h1>'+title+'</h1><p>'+text+'</p>'+note(source,proof)+bottom]}
+let comparePack=true
+function draw(){
+document.getElementById('historyMap').href='世界大事记-东陆百年.html?'+(mode?'index='+(at+1)+'&route='+route:'year='+(trial?.year||0)+'&seen='+(trial?[...trial.visited].join(''):''))
+let [img,body]=mode?display(topic,at,route,comparePack,true):!trial?[still(),prep()]:trial.view<0?[still(),report(trial)]:display(trial.view,trial.k,0,trial.protected,false)
+$('section').innerHTML='<nav><h2>岁月录</h2>'+['闭关推演','岁月对照'].map((t,i)=>btn(t,'switchMode('+i+')',mode===i?'active':'')).join('')+'<small>'+(mode?'独立对照　·　'+(topic===3?comparePack?'密匣保存':'随身存放':route?'商队改道':'商路兴旺'):'当世记录　·　'+(trial?'已过 '+trial.year+' 年':'入定前'))+'</small></nav><figure>'+img+'</figure><article>'+body+'</article>'}
+let v=q.get('v')
+if(q.has('print'))document.body.className='print'
+if(v==='report'){plan=2;runTrial()}
+else if(['bridge','flood','friend','legacy','sect','cord'].includes(v)){mode=1;topic=({friend:1,legacy:1,sect:2,cord:3})[v]||0;route=+(v==='flood'||v==='sect');at=['legacy','sect','cord'].includes(v)?2:1}
+draw()
+</script></html>

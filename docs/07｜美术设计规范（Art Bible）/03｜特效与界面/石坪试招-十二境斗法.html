@@ -1,0 +1,31 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>石坪试招 · 十二境斗法</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#1f3c4b,#060f1e 90%);color:#f7e3b9;font:clamp(14px,1vw,21px)/1.6 "Microsoft YaHei",sans-serif;min-height:100dvh;display:grid;align-content:center}main{width:min(95vw,166vh);margin:auto}header,footer,nav,section{display:flex;align-items:center;gap:.65em;flex-wrap:wrap}header,footer{padding:.85em 0}b{font:2em KaiTi;letter-spacing:.1em}em{font-style:normal;color:#f67553}i{flex:1}small,footer{color:#b0c6ce;font-size:.87em}button,a,select{cursor:pointer;color:inherit;border:1px solid #af935e88;background:#081b2e;padding:.34em .75em;font:inherit;text-decoration:none;border-radius:3px}button:hover,a:hover,[aria-pressed=true]{background:#763122;border-color:#e4b367}#board{display:grid;grid-template-columns:repeat(4,1fr);gap:.7em}#board button{padding:0;overflow:hidden}section{justify-content:space-between;padding:.35em .7em}figure{position:relative;aspect-ratio:16/9;overflow:hidden;margin:0}img{width:202%;position:absolute;left:var(--x);top:var(--y)}.gray img{filter:grayscale(1)}u{display:none;position:absolute;left:var(--a);top:var(--b);transform:translate(-50%,-50%);width:8%;aspect-ratio:1;border:2px dashed #ffdb74;border-radius:50%;box-shadow:0 0 0 1px #3e1f10,inset 0 0 0 1px #3e1f10}.mark u{display:block}article{display:grid;grid-template-columns:1fr 1fr;gap:1em}article>div{background:#091a2d;border:1px solid #ae965c}article section{padding:.7em}p{margin:.9em;color:#cddbdd}strong{color:#fac675;font-weight:500}nav{justify-content:center;margin-top:1em}footer{margin-top:1em;border-top:1px solid #826a43}#tools{display:flex;gap:.4em;flex-wrap:wrap}
+@media(max-width:1100px){#board{grid-template-columns:repeat(3,1fr)}header small{display:none}}@media(max-width:800px){#board{grid-template-columns:repeat(2,1fr)}article{grid-template-columns:1fr}main{width:95vw}footer{gap:.25em}section{gap:.2em}}@media(max-width:480px){section{padding:.3em}#board{gap:.35em}section small{font-size:.78em}#tools button{padding:.3em .5em}}
+</style><main><header><b><em>◇</em> 石坪试招</b><small>十二境斗法　／　演武场</small><a href="百工器谱-兵器与法宝.html">百工器谱 ↗</a><i></i><div id="tools"></div></header><div id="view"></div><footer><a href="../01｜角色美术/故我-修行十二境.html">‹ 故我</a><a href="01-灵气与术法四组对照.html">五行术法</a><i></i>静帧示意　·　金圈标出观察点　·　不代表实际攻击范围</footer></main>
+<script>
+const files=["斗法-凡人至凝元-v01.png","斗法-结丹至飞升-v01.png","斗法-玄仙至混沌-v01.png"],rows=[
+['凡人','直拳','后脚蹬地，肩肘向拳面送力。','拳面接触石柱，只扬起少许石粉。',73.5,46],
+['淬体','沉身推掌','屈膝压低重心，双掌同时前推。','掌下裂纹向外展开，脚边的小石块弹起。',69.5,48],
+['聚气','符引水流','以符纸为媒，水线从符端引出。','水线碰柱散开，余水顺着石面流到柱脚。',74,52],
+['凝元','掌气离身','空掌送出弧形气劲，留出掌心到气锋之间的空隙。','气锋在柱边收成一点，卷叶顺势飞出。',82,51],
+['结丹','御剑出锋','脚下飞剑与地面投影分开，指尖引导另一柄剑。','剑尖与柱面相接，银线止于裂口。',75,47],
+['元婴','悬钟传震','双手控钟，金色波纹自钟身向外展开。','最外一道环贴上石面，石屑向外剥落。',72,49],
+['灵虚','引风聚势','双掌定向，远处山雾与落叶一起向石坪汇聚。','气流绕柱上升，柱脚一圈旋风标出中心。',77,76],
+['飞升','金光垂落','双足离地，衣角微扬。沿用《故我》中的过渡姿态。','光从上方落向柱顶，最亮处只留在上沿。',79,38],
+['玄仙','引星成线','举指牵出倾斜星轨，稀疏光点保留地纹。','星轨只作衬托，细线末端才是接触点。',73,52],
+['神君','层界悬石','双掌分开，透明界面依次展开。','碎石和落叶悬在界面之间，显出受影响的空间。',62,54],
+['圣尊','折叠空间','双手一上一下，栏杆与地面纹路在斜线附近弯折。','沿切口比较上下两截石柱，错位处显出空间变化。',77,51],
+['混沌','无声分石','主角负手站定，发带自然垂落。','只保留石柱三段错位和一片落叶。对战时仍须另给预警。',77,56]]
+const q=s=>document.querySelector(s),btn=(n,f,on=false)=>'<button aria-pressed="'+on+'" onclick="'+f+';draw()">'+n+'</button>',v=new URLSearchParams(location.search).get('v')
+let pair=[0,11],side=v==='pair',gray=v==='gray',mark=gray
+function fig(j){let r=rows[j];return '<figure style="--x:'+(j%2?-101.5:-.5)+'%;--y:'+(j%4>=2?-101.5:-.5)+'%;--a:'+r[4]+'%;--b:'+r[5]+'%"><img src="'+files[j>>2]+'" alt="'+r[0]+r[1]+'"><u></u></figure>'}
+function panel(j,k){let r=rows[j];return '<div><section><select aria-label="'+(k?'右':'左')+'侧境界" onchange="pair['+k+']=+this.value;draw()">'+rows.map((x,a)=>'<option value="'+a+'" '+(a===j?'selected':'')+'>'+x[0]+' · '+x[1]+'</option>').join('')+'</select><a href="'+files[j>>2]+'" target="_blank">四境原画 ↗</a></section>'+fig(j)+'<p><strong>起势　</strong>'+r[2]+'</p><p><strong>落点　</strong>'+r[3]+'</p></div>'}
+function draw(){
+document.body.className=(gray?'gray ':'')+(mark?'mark':'')
+q('#tools').innerHTML=btn('十二境总览','side=false',!side)+btn('并排看招','side=true',side)+btn('灰度','gray=!gray',gray)+btn('落点标记','mark=!mark',mark)
+q('#view').innerHTML=side?'<article>'+pair.map(panel).join('')+'</article><nav>'+[['凡人与混沌',0,11],['借符与外放',2,3],['飞剑与法宝',4,5],['空间与留白',10,11]].map(([n,a,b])=>btn(n,'pair=['+a+','+b+']',pair[0]===a&&pair[1]===b)).join('')+'</nav>':'<div id="board">'+rows.map(([n,s],j)=>'<button onclick="side=true;pair=['+j+','+(j^1)+'];draw()">'+fig(j)+'<section>'+n+'<small>'+s+'　›</small></section></button>').join('')+'</div>'
+}
+document.onkeydown=e=>{if(e.key==='Escape'){side=false;draw()}}
+draw()
+</script></html>

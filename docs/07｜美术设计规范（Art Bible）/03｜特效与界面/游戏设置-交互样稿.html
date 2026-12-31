@@ -1,0 +1,103 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>游戏设置 · 银杏山门</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100dvh;display:grid;place-content:center;color:#fbefd9;background:#040e1a;--gold:#ffdc94;--edge:#dcb77560;--mist:#bad0df;--art:url("05-静修台底图-v01.png")}
+main{container-type:inline-size;position:relative;aspect-ratio:16/9;width:min(100vw,calc((100dvh - 62px)*16/9));background:linear-gradient(105deg,#051326fa 15%,#071b31f7 53%,#061527d9),var(--art) center/cover;overflow:hidden}
+section{font:1.64cqw/1.5 KaiTi,serif}nav,header,.item,footer,.actions,.buttons,.meter{display:flex;align-items:center;gap:1.2cqw}nav{height:6.8cqw;padding:0 4.6cqw;border-bottom:1px solid var(--edge);gap:3.5cqw;background:linear-gradient(#07152b,#07152b24)}h1,h2,p{margin:0;font-weight:400}h1{color:var(--gold);font-size:2.52cqw;letter-spacing:.32cqw;margin-right:2.6cqw}h1:before{content:'◇';color:#e75432;margin-right:.65cqw}nav button{height:100%;letter-spacing:.16cqw;position:relative}nav .on{color:var(--gold);text-shadow:0 0 .8cqw #ffad39;background:linear-gradient(transparent 50%,#d7973624);border-bottom:2px solid}nav .on:after{content:'◆';position:absolute;bottom:-.9cqw;font-size:1.05cqw;left:42%}
+button,select,a{font:inherit;text-decoration:none;cursor:pointer;color:inherit;background:none;border:0;padding:0}button:hover,a:hover,:focus-visible{outline:1px solid var(--gold);outline-offset:2px;color:var(--gold)}button:disabled{opacity:.48;cursor:default}article,aside,.actions{position:absolute}article{top:9.4cqw;left:4.6cqw;width:43.8cqw}aside{top:9.4cqw;right:4.6cqw;width:41.9cqw}header{justify-content:space-between;height:3.2cqw;margin-bottom:.75cqw}h2{color:var(--gold);font-size:1.95cqw;letter-spacing:.18cqw}small,output,#note{font:1.07cqw/1.6 "Microsoft YaHei",sans-serif;color:var(--mist)}.item{height:4.77cqw;justify-content:space-between;border-bottom:1px solid #a8bcd12e;padding:0 1cqw}.item:focus-within,.item:hover{background:linear-gradient(90deg,#d39c4926,transparent);color:var(--gold)}select,button.key{width:17.6cqw;background:#06182f;padding:.27cqw .8cqw;border:1px solid var(--edge);font-size:1.38cqw}
+.meter{width:23cqw;justify-content:end}input[type=range]{width:17cqw;height:.36cqw;appearance:none;background:linear-gradient(90deg,#efc37c var(--pct),#385066 var(--pct));cursor:pointer;margin:0}input[type=range]::-webkit-slider-thumb{appearance:none;width:1cqw;height:1cqw;background:#ffd893;border:.18cqw solid #82532b;transform:rotate(45deg);box-shadow:0 0 .6cqw #ffc97588}output{color:var(--gold);min-width:4cqw;text-align:right}
+input[type=checkbox]{appearance:none;width:4cqw;height:1.9cqw;border:1px solid #728297;background:#0e223a;border-radius:2cqw;cursor:pointer;padding:.22cqw;margin:0}input[type=checkbox]:before{content:'';display:block;background:#9aacbc;border-radius:50%;height:100%;aspect-ratio:1}input:checked{background:#8b311e;border-color:#ebb668}input:checked:before{background:var(--gold);margin-left:auto}
+#scene{height:23.6cqw;position:relative;overflow:hidden;border:.28cqw double #e3bf78aa;background:#081729}.art,.hud{position:absolute;inset:0}.art{background:var(--art) center/cover;transform-origin:27% 51%}.hud{pointer-events:none;color:white;text-shadow:0 1px 3px black}.bar,.map,.sub,.sound{position:absolute;background:#061420d9;padding:.27em .75em;border-left:.15em solid var(--gold)}.bar{top:7%;left:4%}.bar:after{content:'';display:block;background:linear-gradient(90deg,#de5e43 78%,#88786e 78%);height:.27em;width:7em}.map{top:7%;right:4%}.sub{bottom:7%;left:50%;transform:translateX(-50%);white-space:nowrap}.sound{right:4%;top:44%}.desc{margin-top:1.6cqw;padding-left:1.4cqw;border-left:.18cqw solid #c6934b}.desc h2{font-size:1.62cqw}.desc p{font:1.2cqw/1.75 "Microsoft YaHei",sans-serif;color:#c9d7df;margin-top:.48cqw}
+.actions{left:4.6cqw;right:4.6cqw;bottom:1.6cqw;height:5.2cqw;border-top:1px solid var(--edge);padding-top:1.2cqw;gap:2.1cqw}.red{padding:.28cqw 2cqw;background:linear-gradient(#96301c,#5b180f);border:.32cqw double #e2b776;letter-spacing:.14cqw}.actions #note{margin-right:auto}.actions button{font-size:1.46cqw}.hint{color:var(--gold);font-size:1.25cqw}dialog{width:34cqw;background:#0b2136;color:inherit;padding:2.4cqw;border:.28cqw double #e8c688}dialog::backdrop{background:#05101dc4}dialog p{margin:1.4cqw 0}footer{justify-content:center;flex-wrap:wrap;color:#c1d2db;font:14px/1.55 "Microsoft YaHei";padding:12px}.print main{width:100vw}.print footer,[hidden]{display:none!important}.print{overflow:hidden}@media(max-width:1000px){body:not(.print){display:block;overflow:auto}body:not(.print) main{min-width:1000px}}
+</style>
+<main><section><nav></nav><article><header><h2></h2><small></small></header><div id="items"></div></article>
+<aside><header><h2>银杏山门</h2><button class="hint" id="hide">暂隐界面　H</button></header><div id="scene"><div class="art"></div><div class="hud"><div class="bar">沈行舟</div><div class="map">◇ 山门</div><div class="sub"></div><div class="sound"></div></div></div><div class="desc"><h2></h2><p></p></div></aside>
+<div class="actions"><span id="note" role="status"></span><button id="reset">本页默认</button><button id="undo">撤销更改</button><button class="red" id="apply">应用设置</button></div><dialog><h2></h2><p></p><div class="buttons"><button class="red" id="yes">确认</button><button onclick="$('dialog').close()">取消</button></div></dialog></section></main>
+<footer><a href="人生存档-模式与读写.html">‹ 人生存档</a>离线样稿 · 仅本页有效 · 刷新重置 <button id="all">全部恢复默认</button><a href="主菜单-故乡清晨-v01.png">主菜单原稿 ↗</a><a href="星落山村-初行手记.html?v=journal">教学回顾 ↗</a></footer>
+<script>
+const $=s=>document.querySelector(s),q=new URLSearchParams(location.search)
+const names=['画面','声音','操作','游戏体验','辅助功能','界面'],titles=['场景与光影','音量与提示','输入与快捷键','探索与交互','阅读与动效','界面与时间']
+const groups=[
+[['世界镜距',100,80,120,'镜距越近，人物越大。界面大小和字号保持不变。'],['画面明度',100,65,135],['粒子数量',80],['其他人物特效',70],['环境特效密度',80],['闪光强度',50],['镜头震动',35]],
+[['总音量',85],['音乐',60],['环境声',80],['战斗音效',75],['界面音效',65],['对白字幕',true],['重要声音提示',true,'只描述已经察觉的声音变化。鸟鸣停下时，画面不会标出草丛中的野兽。']],
+[['操作提示','键鼠',['键鼠','手柄']],['交互','E','key'],['人物簿','C','key'],['山河图','M','key'],['锁定目标','Q','key'],['持续操作','长按',['长按','切换']],['重复按键替代',false]],
+[['已知地点标记',true],['已知路线指引',true],['可交互物品轮廓',true],['已感知目标锁定',true],['攻击方向提示',true],['教学提示',true],['状态来源说明',true]],
+[['文字速度',100,40,160],['自动阅读',false],['色觉辅助','原色',['原色','蓝黄对比','高亮轮廓']],['形状与文字标识',true],['减少闪烁',false],['简化特效',false],['界面动画','完整',['完整','简化','关闭']]],
+[['显示模式','智能',['完整','智能','沉浸','自定义'],'智能模式按情境显示必要信息。沉浸模式收起常驻信息，保留重要提示。'],['界面大小',100,80,120],['文字大小',100,85,130],['界面不透明度',95,40,100],['时间显示','综合显示',['精确数字','中文数字','修仙单位','综合显示']],['常驻气血栏',true],['常驻地点名',true]]]
+const flat=groups.flat(),defaults=Object.fromEntries(flat.map(([k,v])=>[k,v])),pad=['','A','Y','View','X'],time=['388,873年','三十八万八千八百七十三年','三元零七十三年','三元零七十三年（388,873年）']
+let applied={...defaults},s={...defaults},tab=0,hidden=false,listening='',current='',ok
+const dirty=()=>JSON.stringify(applied)!==JSON.stringify(s)
+function note(msg){$('#note').textContent=msg||(dirty()?'有未应用的更改':'当前方案　·　'+s['操作提示']+'　/　'+s['显示模式']);$('#undo').disabled=$('#apply').disabled=!dirty()}
+function preview(){
+$('.art').style.transform='scale('+(120/s['世界镜距'])+')';$('.art').style.filter='brightness('+s['画面明度']+'%)'
+let hud=$('.hud'),kind=s['显示模式'],custom=kind==='自定义'
+hud.hidden=hidden;hud.style.opacity=s['界面不透明度']/100;hud.style.fontSize=1.15*s['文字大小']/100+'cqw';hud.style.transform='scale('+s['界面大小']/100+')';hud.style.inset='7%'
+$('.bar').hidden=custom?!s['常驻气血栏']:kind==='沉浸';$('.map').hidden=!s['已知地点标记']||(custom?!s['常驻地点名']:kind!=='完整')
+$('.sub').hidden=!s['对白字幕'];$('.sub').textContent='师父　「先站稳，再出剑。」'
+$('.sound').hidden=!s['重要声音提示'];$('.sound').textContent=(s['形状与文字标识']?'◇　':'')+'鸟鸣忽然停了'
+hud.style.setProperty('--gold',s['色觉辅助']==='原色'?'#ffdc94':'#ffed44')
+$('.bar').style.filter=s['色觉辅助']==='蓝黄对比'?'hue-rotate(195deg)':'none'
+hud.querySelectorAll('div').forEach(d=>d.style.outline=s['色觉辅助']==='高亮轮廓'?'2px solid white':'')
+$('#hide').textContent=(hidden?'恢复界面':'暂隐界面')+(s['操作提示']==='手柄'?'　A':'　H')
+}
+const tips=['调整世界镜距与画面明度可直接对照右上场景。特效与震动强度仅展示设定值，关键战斗提示始终保留。','此页不播放声音。字幕和重要声音提示可在上方分别开关，提示不会透露隐藏目标的位置。','点击键位后按下新的字母或数字键，Esc 取消。当前按键均为场景快捷键，同一按键不能重复分配。','只提示已经感知的目标和发现过的路线。辅助设置不改变战斗数值、存档模式或成就资格。','色觉方案可在场景内预览。减少闪烁与简化特效保留关键受击反馈，阅读与动效选项仅展示设定值。','界面大小控制整组信息的比例。字号和不透明度可单独调整，世界镜距不受影响。']
+function describe(r){let k=r[0];current=k;$('.desc h2').textContent=k;$('.desc p').textContent=k==='时间显示'?'同一时长　·　'+time[r[2].indexOf(s[k])]:k==='操作提示'&&s[k]==='手柄'?'方向键上下移动焦点，左右调整数值。A 确认，B 返回，LB / RB 切换分页。手柄键位仅作提示。':r[4]||(typeof r[2]==='string'&&r[2]!=='key'?r[2]:tips[tab])}
+function draw(i=tab){
+tab=i;listening='';$('article h2').textContent=titles[i];$('article small').textContent=s['操作提示']==='手柄'?'方向键选择　A 确认':'Tab 移动　·　方向键调整'
+$('nav').innerHTML='<h1>游戏设置</h1>'+names.map((t,j)=>'<button aria-pressed="'+(i===j)+'" class="'+(i===j?'on':'')+'" onclick="draw('+j+')">'+t+'</button>').join('')
+$('#items').innerHTML=groups[i].map(([k,v,a,b],j)=>{
+let x=s[k],id='c'+j,field=typeof v==='number'?'<div class="meter"><input id="'+id+'" type="range" min="'+(a??0)+'" max="'+(b??100)+'" step="5" value="'+x+'"><output>'+x+'%</output></div>':typeof v==='boolean'?'<input id="'+id+'" type="checkbox" '+(x?'checked':'')+'>':a==='key'?'<button id="'+id+'" class="key" '+(s['操作提示']==='手柄'?'disabled':'')+'>'+(s['操作提示']==='手柄'?pad[j]:x)+'</button>':'<select id="'+id+'">'+a.map(t=>'<option '+(t===x?'selected':'')+'>'+t+'</option>').join('')+'</select>'
+return '<div class="item"><label for="'+id+'">'+k+'</label>'+field+'</div>'}).join('')
+groups[i].forEach((r,j)=>{
+let [k,v,a]=r,c=$('#c'+j)
+function paint(){if(c.type==='range'){c.style.setProperty('--pct',(c.value-c.min)/(c.max-c.min)*100+'%');c.nextElementSibling.textContent=c.value+'%'}}
+paint();c.onfocus=()=>describe(r)
+if(a==='key'){c.onclick=()=>{listening=k;c.textContent='请按键…';note('Esc 取消改绑')};c.onblur=()=>{if(listening===k){listening='';c.textContent=s[k];note()}};return}
+c.oninput=()=>{s[k]=c.type==='checkbox'?c.checked:c.type==='range'?+c.value:c.value
+if(i===5&&j>=5){s['显示模式']='自定义';$('#c0').value='自定义'}
+if(k==='操作提示'){draw();$('#c0').focus()}
+paint();describe(r);preview();note()}
+})
+describe(groups[i][0]);preview();note()
+}
+function ask(title,body,f){$('dialog h2').textContent=title;$('dialog p').textContent=body;ok=f;$('dialog').showModal()}
+$('#yes').onclick=()=>{$('dialog').close();ok()}
+$('#apply').onclick=()=>{applied={...s};note('设置已应用　·　仅本次预览有效')}
+$('#undo').onclick=()=>{s={...applied};draw();note('已撤销未应用的更改')}
+$('#reset').onclick=()=>{for(let [k,v] of groups[tab])s[k]=v;draw();note('本页已恢复默认　·　应用后生效')}
+$('#all').onclick=()=>ask('全部恢复默认','六页设置都会恢复为示例默认值，应用前仍可撤销。',()=>{s={...defaults};draw()})
+$('#hide').onclick=()=>{hidden=!hidden;preview()}
+document.onkeydown=e=>{
+if($('dialog').open||e.ctrlKey||e.altKey||e.metaKey)return
+if(listening){
+e.preventDefault();let k=e.key.toUpperCase()
+if(k==='ESCAPE'){draw();return}
+if(!/^[A-Z0-9]$/.test(k)||k==='H'){note('请使用字母或数字，H 已用于隐藏界面');return}
+let hit=groups[2].find(r=>r[2]==='key'&&r[0]!==listening&&s[r[0]]===k)
+if(hit){note(k+' 已用于「'+hit[0]+'」，请换一个按键');return}
+s[listening]=k;draw();return}
+if(e.target.matches('select,textarea,input[type=text]'))return
+if(e.key.toLowerCase()==='h'&&!e.repeat)$('#hide').click()
+if(e.key==='Escape'&&hidden)$('#hide').click()
+}
+function gameKey(i){
+if($('dialog').open){if(i===0)$('#yes').click();if(i===1)$('dialog').close();return}
+if(s['操作提示']!=='手柄'&&!(tab===2&&document.activeElement.id==='c0')){s['操作提示']='手柄';draw()}
+if(i===4||i===5){draw((tab+(i===4?5:1))%6);$('#c0').focus();return}
+if(i===1){$('nav .on').focus();return}
+let nodes=[...document.querySelectorAll('#items :is(input,select,button):enabled,#hide,.actions button:enabled')],idx=nodes.indexOf(document.activeElement)
+if(idx<0){nodes[0].focus();return}
+let el=nodes[idx]
+if(i===12||i===13)nodes[(idx+(i===12?-1:1)+nodes.length)%nodes.length].focus()
+else if(i===0&&el.tagName!=='SELECT')el.click()
+else if(i===14||i===15||i===0){
+let d=i===14?-1:1
+if(el.tagName==='SELECT')el.selectedIndex=(el.selectedIndex+d+el.length)%el.length
+else if(el.type==='range'){if(d<0)el.stepDown();else el.stepUp()}
+else return
+el.dispatchEvent(new Event('input'))}}
+let last=[]
+function poll(){const g=navigator.getGamepads?.()?.[0];if(g){g.buttons.forEach((b,i)=>{if(b.pressed&&!last[i]&&[0,1,4,5,12,13,14,15].includes(i))gameKey(i);last[i]=b.pressed})}requestAnimationFrame(poll)}
+if(q.has('print'))document.body.className='print'
+draw(Math.max(0,['video','audio','keys','play','access','hud'].indexOf(q.get('v'))))
+if(!q.has('print'))poll()
+</script></html>

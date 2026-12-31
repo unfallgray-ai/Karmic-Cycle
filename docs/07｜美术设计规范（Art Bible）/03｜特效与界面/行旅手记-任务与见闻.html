@@ -1,0 +1,85 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>行旅手记 · 任务与见闻</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100dvh;display:grid;place-content:center;background:#040e1a;color:#fff2d8;--gold:#ffda91;--edge:#e7c58677;--mist:#bfd2df;--base:url("行旅手记-任务-v01.png")}
+main{position:relative;container-type:inline-size;width:min(100vw,calc((100dvh - 62px)*16/9));aspect-ratio:16/9;overflow:hidden;background:linear-gradient(#03112700 4%,#06162c 9%,#061833 72%,#04162799),var(--base) center/cover}
+section{position:absolute;inset:0;font:1.55cqw/1.5 KaiTi,serif;background:linear-gradient(90deg,#06182a77,transparent 45%)}
+nav,footer,.line,.buttons,.row,.title{display:flex;align-items:center;gap:1.4cqw}
+nav{height:4.85cqw;background:linear-gradient(90deg,transparent 19%,#05162d 23%,#081d37);padding:0 3.4cqw 0 25cqw;justify-content:space-between;border-bottom:1px solid var(--edge)}
+button,a,select,input,textarea{font:inherit;color:inherit;border:0;padding:0;text-decoration:none;background:transparent;cursor:pointer}button:hover,a:hover,:focus-visible{outline:1px solid var(--gold);outline-offset:2px;color:var(--gold)}nav button{font-size:1.78cqw;letter-spacing:.12cqw;height:100%}nav .on{color:var(--gold);border-bottom:2px solid;text-shadow:0 0 .7cqw orange;background:linear-gradient(transparent 50%,#c7934233)}h1,h2,p{margin:0;font-weight:400}h1{font-size:2.7cqw;letter-spacing:.16cqw}h2{font-size:2cqw;color:var(--gold)}small,output,select{font:1.05cqw/1.6 "Microsoft YaHei";color:var(--mist)}aside,article,.view,.hud{position:absolute}
+aside{left:0;top:4.85cqw;height:51.4cqw;width:31%;border-right:1px solid var(--edge);padding:1.6cqw 2.2cqw;background:linear-gradient(#04152b,#051934 72%,#08193155)}.line{justify-content:space-between}.line select{background:#0a1f39;border:1px solid var(--edge);padding:.3cqw .6cqw}
+#rows{margin-top:1.1cqw;max-height:36cqw;overflow:auto;scrollbar-width:thin;scrollbar-color:#988260 #051b33}
+.row{width:100%;height:7.05cqw;text-align:left;padding:.6cqw .8cqw;border-bottom:1px solid #e7c58640}.row.on{background:linear-gradient(90deg,#ae672f60,transparent);color:var(--gold);border-left:.18cqw solid #fbca70}.row span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.row small{display:block;margin-top:.18cqw}.row i{flex:none;width:5.25cqw;height:5.25cqw;border-radius:50%;background:center/cover;border:.15cqw solid #cfad69}.row.on i{box-shadow:0 0 1cqw #f6b046}aside .bottom{position:absolute;bottom:2.2cqw;left:2.8cqw;right:2.8cqw}
+article{left:31%;right:0;top:4.85cqw;bottom:0;background:linear-gradient(#071831 82%,#071831c2)}
+.banner{height:24.2cqw;background:center/cover;mask-image:linear-gradient(black 80%,transparent)}.crop{background-size:100cqw 56.25cqw;background-position:-31cqw -4.5cqw}
+.copy{position:absolute;top:22.9cqw;left:4.2cqw;right:4.6cqw}.title{border-bottom:1px solid var(--edge);padding-bottom:.25cqw}.title h1{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:46cqw}.tag{font:1.07cqw "Microsoft YaHei";color:var(--gold);border:1px solid var(--edge);border-radius:2cqw;padding:.22cqw .85cqw;white-space:nowrap}
+p{margin:.8cqw 0;overflow-wrap:anywhere}.detail{border-bottom:1px solid #cca66242;padding:.56cqw 0;font-size:1.46cqw;display:flex;gap:1.6cqw}.detail b{font-weight:400;color:var(--gold);min-width:7cqw}.buttons{margin-top:1.5cqw;flex-wrap:wrap}.red,.ghost{background:linear-gradient(#96321a,#5b180f);border:.28cqw double #e5b975;padding:.32cqw 1.56cqw;white-space:nowrap}.ghost{background:#081b34cb;border:1px solid var(--edge)}button:disabled{opacity:.5;cursor:default}.view{inset:0;background:linear-gradient(90deg,transparent 45%,#03172c66),url("../02｜场景美术/初始山村-v02.png") center/cover;padding:3cqw}.hud{max-height:78%;overflow:auto;bottom:5%;right:4%;width:30cqw;padding:1.5cqw 2cqw;background:#071627ed;border:.23cqw double var(--edge)}.hud button:not(.ghost){display:block;text-align:left;width:100%;border-top:1px solid var(--edge);margin-top:1cqw;padding-top:.7cqw;overflow-wrap:anywhere}.hud small{display:block}
+dialog{background:#091d32;color:inherit;width:44cqw;border:.32cqw double #d2af73;padding:2.3cqw}dialog::backdrop{background:#010915b8}textarea{display:block;resize:none;background:#041329;border:1px solid var(--edge);width:100%;padding:1cqw;cursor:text;margin:1.2cqw 0;font-size:1.45cqw}
+footer{padding:12px;justify-content:center;flex-wrap:wrap;color:#c2d2dc;font:14px/1.6 "Microsoft YaHei"}[hidden],.print footer{display:none!important}.print main{width:100vw}.print{overflow:hidden}@media(max-width:1000px){body:not(.print){display:block;overflow:auto}body:not(.print) main{min-width:1000px}}
+</style><main><section></section><dialog><form><h2></h2><textarea required rows="3" aria-label="手记内容"></textarea><small></small><div class="buttons"><button class="red">记下</button><button type="button" onclick="$('dialog').close()">取消</button></div></form></dialog></main>
+<footer><a href="星落山村-初行手记.html">‹ 初行手记</a>1–6 翻页　·　T 查看追踪　·　Esc 返回　·　离线样例，刷新重置 <a href="行旅手记-预览.html">五页原稿 ↗</a></footer>
+<script>
+const $=s=>document.querySelector(s),q=new URLSearchParams(location.search),tabs=['任务','承诺','见闻录','世间所闻','往事','个人目标']
+const pictures=tabs.slice(0,5).map(n=>'行旅手记-'+n+'-v01.png').concat(['H01-主角家完整院落-v01','初始山村-水磨坊与村道石涵-v01','初始山村-v02'].map(n=>'../02｜场景美术/'+n+'.png'))
+const data=[
+[0,'进山寻药','主线','进行中',0,'陈叔叮嘱过，别往林子深处走。弓已经借到了，药还没寻齐。','✓ 已完成','向陈猎户借到普通猎弓','◇ 下一步','沿山林猎径辨认药草，也可回村请教爷爷。','P12',4],
+[0,'爷爷的农具','委托','待答复',5,'爷爷正在院子里修锄头，想托我去一趟铁匠铺。','委托人','爷爷　·　主角家','所托之事','问问铁匠，松动的锄头该怎么修。','H06'],
+[0,'水磨边的草叶','奇遇','待辨认',6,'水磨旁的两丛草长得相似。我记下了叶缘的形状，没急着采。','亲眼所见','叶缘细齿，生在溪岸湿地。','可以打听','拿着画样回家，问问爷爷是否认得。','H01',5],
+[0,'晨起锻体','主线','已完成',5,'在院里练完站稳、调息与收势，记下了第一套动作。','练习地点','主角家　·　前院','后续','动作练习已经完成，淬体材料还要另行准备。','H01',0],
+[1,'借我三天','借物','待归还',1,'陈猎户把常用的猎弓交到我手里。三天以后，无论寻没寻到药，都要还他。','出借人','陈猎户　·　猎户家','约定','普通猎弓一把　·　进山时防身　·　借期三日','H08',0],
+[2,'一只旧药瓶','疑物','未辨明',2,'八岁那年，我和奶奶收拾木箱时发现了它。如今仍记得那股淡淡的药香。','已经知道','瓶里装过药物，开瓶时仍有余香。','尚未确认','药物的名称与药瓶的来历。','H01',8],
+[2,'山林猎径','地理','已知地点',7,'村边进山的小路。陈叔提醒我，熟悉的路也要留心周围的动静。','所在','星落山村　·　村西','已知线索','可以沿路寻找淬体所需的药草。','P12',0],
+[3,'一剑斩妖','传闻','待查证',3,'“听说那位前辈，只用了一剑，便斩了那头大妖。”','消息来源','王城商人　·　王城酒楼　·　三日前','尚无旁证','商人也只是听说，没能说清事情发生在哪里。'],
+[4,'木箱里的药香','儿时','亲历',4,'奶奶把旧木箱搬到窗下。我拧开那只青白小瓶，闻见一股药香。','当时','八岁　·　故乡山村','留下的物件','一只旧药瓶。','H01',5],
+[4,'借弓那天','少年','亲历',1,'十六岁进山前，我在村口找陈叔借弓。那天他特意问了归期。','当时','十六岁　·　猎户家','立下的约定','三日后还弓。','H08',4],
+[5,'回家问爷爷认药','自定','未完成',5,'把溪边画下的叶形给爷爷看看。','记录方式','自己写下的打算','关联','水磨边的草叶','H01',2]]
+let id=0,filter='全部',hud=false,fold=false,stack=[],notes=new Map(),tracked=new Set(),formAction
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const btn=(t,f,c='ghost')=>'<button class="'+c+'" onclick="'+f+'">'+t+'</button>'
+const ended=r=>['已完成','已归还','已婉拒'].includes(r[3])
+const eligible=r=>!ended(r)&&((r[0]===0&&r[3]!=='待答复')||[1,5].includes(r[0]))
+function openItem(k,cat='全部'){if(id!==k||hud||filter!==cat)stack.push([id,filter,hud]);hud=false;id=k;filter=cat;draw()}
+function page(i){openItem(data.findIndex(r=>r[0]===i))}
+function back(){if(hud)hud=false;else if(stack.length)[id,filter,hud]=stack.pop();else{location.href='星落山村-初行手记.html';return}draw()}
+function toggle(){if(!eligible(data[id]))return;if(tracked.has(id))tracked.delete(id);else tracked.add(id);draw()}
+function setState(v){data[id][3]=v;if(ended(data[id]))tracked.delete(id);draw()}
+function edit(newGoal=false){
+let area=$('textarea');area.value=newGoal?'':notes.get(id)||'';area.maxLength=newGoal?22:100;area.required=newGoal
+$('dialog h2').textContent=newGoal?'写下个人目标':'补充手记 · '+data[id][1]
+$('dialog small').textContent=newGoal?'最多 22 字。仅作个人提醒，不改变任务结果。':'最多 100 字。清空后保存可移除批注，记录原文保持不变。'
+formAction=()=>{let val=area.value.trim();if(newGoal&&!val)return;$('dialog').close()
+if(newGoal){data.push([5,val,'自定','未完成',7,'自己写下的打算。','来源','个人手记','进度','由自己标记，不影响其他任务。']);openItem(data.length-1);$('#rows').scrollTop=$('#rows').scrollHeight}
+else{notes.set(id,val);draw()}}
+$('dialog').showModal();area.focus()}
+$('form').onsubmit=e=>{e.preventDefault();formAction()}
+function toggleHud(){hud=!hud;fold=false;draw()}
+function draw(){
+let r=data[id], [tab,name,kind,status,img,story,l1,d1,l2,d2,site,link]=r
+let list=[...tracked]
+if(hud){$('section').innerHTML='<div class="view">'+btn('‹　返回手记','toggleHud()')+'<div class="hud"><div class="line"><h2>追踪中　'+list.length+'</h2>'+btn(fold?'展开':'收起','fold=!fold;draw()')+'</div>'+(fold?'':list.map(i=>btn('◇ '+esc(data[i][1])+'<small>'+esc(data[i][0]===5?'个人目标':data[i][10]==='H06'?'铁匠铺':data[i][10]==='P12'?'山林猎径':data[i][10]==='H08'?'猎户家':'主角家')+'　·　'+data[i][3]+'</small>','openItem('+i+')','')).join('')||'<p>尚未追踪事项。</p>')+'</div></div>';return}
+let nav=tabs.map((n,i)=>btn(n,'page('+i+')',i===tab?'on':'')).join('')
+let options=['全部','主线','委托','奇遇'].map(s=>'<option '+(s===filter?'selected':'')+'>'+s+'</option>').join('')
+let rows=data.map((item,i)=>item[0]!==tab||filter!=='全部'&&item[2]!==filter?'':btn('<i style="'+(item[4]<5?'background-size:24cqw 13.5cqw;background-position:-12.4cqw -1.5cqw;':'')+'background-image:url(&quot;'+pictures[item[4]]+'&quot;)"></i><span>'+esc(item[1])+'<small>'+(tracked.has(i)?'◆ ':'')+item[2]+'　·　'+item[3]+'</small></span>','openItem('+i+',filter)','row '+(i===id?'on':''))).join('')
+let acts=''
+if(id===1&&status==='待答复')acts=btn('答应帮忙',"setState('进行中')",'red')+btn('婉拒',"setState('已婉拒')")
+else{
+if(eligible(r))acts+=btn(tracked.has(id)?'取消追踪':'追踪'+(tab===5?'目标':tabs[tab]),'toggle()','red')
+if(id===5)acts+='<a class="red" target="_blank" rel="noopener" href="见闻录-物品与鉴定.html">辨识原物 ↗</a>'
+if(site)acts+='<a class="ghost" target="_blank" rel="noopener" href="山河图-故乡山村.html#'+site+'">查看地图 ↗</a>'
+if(link!==undefined)acts+=btn('转至'+tabs[data[link][0]],'openItem('+link+')')
+if(tab===1&&!ended(r))acts+=btn('模拟归还',"setState('已归还')",'')
+if(tab===5)acts+=btn(ended(r)?'重新打开':'标记完成',ended(r)?"setState('未完成')":"setState('已完成')",'')
+}
+if(tab===1&&ended(r)){story='借来的猎弓已归还陈叔。进山寻药的事，仍要另作打算。';l2='履约记录';d2='普通猎弓一把　·　已交还原主'}
+if(status==='已婉拒'){l2='当时的答复';d2='这趟没能帮上忙，爷爷另想办法。'}
+$('section').innerHTML='<nav>'+nav+btn('返回','back()','')+'</nav><aside><div class="line"><h2>'+['山村诸事','借还之约','所见之物','听闻录','岁月留痕','我的打算'][tab]+'</h2>'+(tab===0?'<select aria-label="任务类别">'+options+'</select>':tab===5?btn('＋ 新目标','edit(true)','ghost'):'')+'</div><div id="rows">'+rows+'</div><div class="line bottom">'+btn('追踪中　'+list.length+'　›','toggleHud()')+'<small>按 T 查看</small></div></aside><article><div class="banner '+(img<5?'crop':'')+'" style="background-image:url(&quot;'+pictures[img]+'&quot;)"></div><div class="copy"><div class="title"><h1 title="">'+esc(name)+'</h1><span class="tag">'+status+'</span></div><p>'+story+'</p><div class="detail"><b>'+l1+'</b>'+d1+'</div><div class="detail"><b>'+l2+'</b>'+d2+'</div><div class="buttons">'+acts+btn(notes.get(id)?'查看批注':'补充手记','edit()','')+'</div></div></article>'
+$('h1').title=name
+if($('select'))$('select').onchange=e=>{let v=e.target.value;openItem(data.findIndex(r=>!r[0]&&(v==='全部'||r[2]===v)),v)}
+$('.row.on').scrollIntoView({block:'nearest'})
+}
+document.onkeydown=e=>{if($('dialog').open||e.target.matches('select,textarea')||e.ctrlKey||e.altKey||e.metaKey)return
+if(e.key==='Escape')back();if(e.key.toLowerCase()==='t')toggleHud();if(/^[1-6]$/.test(e.key))page(+e.key-1)}
+if(q.has('print'))document.body.className='print'
+id=({promise:4,item:5,rumor:7,past:8,goal:10})[q.get('v')]??0
+if(q.get('v')==='hud'){tracked=new Set([0,4,10]);hud=true}
+draw()
+</script></html>

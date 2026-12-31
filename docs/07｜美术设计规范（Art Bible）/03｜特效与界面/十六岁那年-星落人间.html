@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>十六岁那年 · 星落人间</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#020e20;color:#fff1d8;font-family:KaiTi,STKaiti,serif;display:grid;min-height:100dvh;place-items:center}
+main{width:min(100vw,177.78dvh);aspect-ratio:16/9;position:relative;overflow:hidden;container-type:inline-size;font-size:1.28cqw}
+#art,#shade{position:absolute;inset:0;pointer-events:none}
+#art{background:url('十六岁那年-星落人间-院墙-v01.png') 1% 1%/204% 204%}
+#shade{background:linear-gradient(0deg,#021027 0%,#04152dea 11%,#05152b73 24%,transparent 39%,transparent 80%,#020b20a6)}
+header,nav,footer{display:flex;align-items:center;position:absolute}
+header{top:4%;left:3.6%;gap:1em;text-shadow:0 1px 4px #201000}
+header svg{width:3.7cqw}
+small{color:#ffe2a5;font-size:1.03cqw;letter-spacing:.2em}
+h1{font-size:1.52cqw;font-weight:400;letter-spacing:.12em;margin:.2em 0}
+nav{right:3.6%;top:4.7%;gap:.6em}
+button{font:inherit;color:inherit;background:#05182dd9;border:1px solid #d5af72a8;padding:.5em 1em;border-radius:2em;cursor:pointer}
+button:hover,button:focus-visible{outline:1px solid #ffde90;outline-offset:2px}
+nav button{font-size:1.09cqw}
+footer{left:5%;right:4%;bottom:6%;justify-content:space-between;text-shadow:0 2px 4px #041327;align-items:flex-end}
+#who{display:flex;align-items:center;gap:.8em;color:#ffdb90;font-size:1.5cqw;letter-spacing:.15em}
+#who:before{content:'◇';color:#ffd58b}
+#who:after{content:'';width:16cqw;height:1px;background:linear-gradient(90deg,#ebbf79,transparent)}
+#words{font-size:1.88cqw;letter-spacing:.04em;line-height:1.65;max-width:65cqw;margin-top:.65em;text-wrap:balance}
+#next{color:#ffdf9d;min-width:10cqw}
+#next.special{background:linear-gradient(#ffe9ad,#edba64);color:#44230a;outline:1px solid #d3a657;outline-offset:3px}
+dialog{padding:2cqw 2.6cqw;border-radius:.6em;border:1px solid #d4af70;color:#feedce;background:#05172efc;width:46cqw;text-align:center;font-size:1.28cqw}
+dialog::backdrop{background:#02132791}
+dialog h2{color:#ffda8a;font-size:1.9cqw;letter-spacing:.16em;font-weight:400;margin:0}
+dialog p{white-space:pre-line;text-align:left;line-height:1.9;max-height:43vh;overflow:auto}
+dialog button{margin:.4em}
+[hidden]{display:none!important}
+#art.far{background-image:url('十六岁那年-星落人间-异象-v01.png')}
+canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#focus{position:absolute;transform:translate(-50%,-50%);width:5.5cqw;height:5.5cqw;background:none;border:1px solid #ffdf92;box-shadow:0 0 1.5em #ffcc6366,inset 0 0 1em #ffcc6366;border-radius:50%;animation:ring 2s ease-in-out infinite}
+#focus:before{content:'';position:absolute;inset:-.5cqw;border:1px dashed #ffe7a699;border-radius:50%}
+#focus:after{content:'◆';position:absolute;left:50%;top:0;transform:translate(-50%,-50%);color:#ffdd84;font-size:1cqw}
+@keyframes ring{50%{box-shadow:0 0 2.4em #ffcc6366;scale:1.05}}
+#next.special{min-width:11cqw}
+#bar{position:absolute;left:5%;bottom:2.6%;display:flex;gap:.7em;align-items:center}
+#bar i{width:2.4cqw;height:2px;background:#7c879c88}
+#bar i.done{background:#e6bc75}
+#bar i.now{background:#fff1af;box-shadow:0 0 5px #f7a64b}
+#words{min-height:3cqw;white-space:pre-line}
+@media(prefers-reduced-motion:reduce){#focus{animation:none}}
+</style>
+<main>
+<div id="art"></div><canvas id="sky" width="1440" height="810"></canvas><div id="shade"></div>
+<header><svg viewBox="0 0 80 80" stroke="#f2ce8b" fill="none"><circle cx="40" cy="40" r="36" fill="#091e37"/><circle cx="40" cy="40" r="31" stroke-dasharray="1 4"/><path d="M43 17A22 22 0 1 0 61 49A23 23 0 0 1 43 17" fill="#ffdc94"/><path d="M54 21l2 8 7 2-7 2-2 8-2-8-7-2 7-2Z" fill="#fff0ba"/><path stroke="#ef5839" stroke-width="2" d="M40 71q-13-12-7 0t14 0q6-12-7 0v9"/></svg><div><small id="place"></small><h1>星落人间</h1></div></header>
+<nav><button id="sound">开启虫鸣</button><button id="log">对话记录</button><button id="restart">重看</button></nav>
+<button id="focus" hidden></button>
+<footer><div aria-live="polite"><div id="who"></div><div id="words"></div></div><button id="next"></button></footer>
+<div id="bar"></div>
+<dialog id="dlg"><h2 id="title"></h2><p id="body"></p><div id="actions"></div></dialog>
+</main>
+<script>
+const $=id=>document.getElementById(id)
+let d={}
+try{if(location.hash.startsWith('#kc='))d=JSON.parse(decodeURIComponent(location.hash.slice(4)))}catch{}
+const boy=d.name||'沈长安',girl='山村女孩'
+const places=['夜　·　家中院墙','夜　·　家中院墙','夜　·　故乡山村','夜　·　家中院墙','北方　·　雪山','东海岸　·　王城','南方　·　学院','数千里外']
+const story=[
+[0,'','月光洒在屋顶，远处的山林笼罩在淡淡的雾气之中。'],
+[0,'','你坐在院墙上，望着夜空。身旁的少女轻轻晃着双腿。'],
+[0,girl,'你说，你哥现在在哪儿？'],[0,boy,'不知道。'],[0,boy,'说不定已经学会御剑了。'],
+[0,girl,'学会了还不回来？'],[0,girl,'等他回来，我可得好好说说他。'],
+[0,'','你笑了起来。她忽然抬起手。'],[1,girl,'你看那颗星星。'],[1,girl,'是不是比昨天更亮了？','凝望星辰'],
+[1,'','你顺着她指的方向望去，笑容渐渐消失了。'],
+[1,'','那颗星辰，你曾经见过。就在十六岁生辰的那个梦里。'],
+[1,'','忽然，整片夜空微微一颤。山林中的虫鸣戛然而止。'],
+[1,girl,'怎么了？'],[1,'','一道璀璨的光柱自星辰之中冲出，横贯苍穹。'],
+[4,'','遥远的北方雪山之上，一名闭关多年的修士猛然睁开双眼。'],
+[5,'','东海岸的王城之中，有人匆忙登上观星台。'],
+[6,'','南方学院深处，一位正在翻阅古籍的老人缓缓抬头。'],[6,'老人','这是……'],
+[1,'','天地之间，无数人同时望向天空。而在你身边，一切都静止了。'],
+[1,'','树叶停在半空。她被风吹起的发丝不再摆动，连远处的河水声也消失了。'],
+[1,'','你低头看向自己的双手。无数细密的丝线浮现在眼前，与梦境中的一模一样。'],
+[1,'','丝线穿过山川、房屋与树木，连接着爷爷、奶奶、她，还有村里的猎户和熟睡的孩子。'],
+[1,'','所有人都有。唯独你没有。'],
+[2,'','一道光芒缓缓落下。光芒之中，似乎藏着某件看不清形态的东西。'],
+[2,'','它静静地悬停在你面前。\n仿佛跨越了无尽岁月，终于找到了你。','伸手触光'],
+[2,'意识深处','终于……'],[2,'意识深处','找到你了。'],
+[3,'','光芒消失。虫鸣重新响起，树叶飘落在地。她一把抓住你的手臂。'],
+[3,girl,'你看见了吗？'],[3,girl,'刚才有颗星星掉下来了！'],
+[3,'','你怔怔地望着掌心。什么也没有。'],[3,'','可你知道，从这一刻起，有些事情已经发生了改变。'],
+[7,'','与此同时，距离山村数千里之外，一名老者望着面前布满裂纹的推演器物，久久没有说话。'],
+[7,'弟子','师父，推演出那件宝物的下落了吗？'],[7,'','老人缓缓摇头。'],
+[7,'老者','奇怪……'],[7,'老者','明明已经降世。'],[7,'老者','为何……'],[7,'老者','竟寻不到它的命数？','夜色渐深']]
+let index=0,entered=0,ac,on=false,chirp=0,phase=0,last=performance.now()
+const ctx=$('sky').getContext('2d'),still=matchMedia('(prefers-reduced-motion: reduce)').matches
+const motes=Array.from({length:42},(_,j)=>[j*379%1440,j*173%810,j%5+2])
+function glow(x,y,r,a){
+ const g=ctx.createRadialGradient(x,y,0,x,y,r)
+ g.addColorStop(0,'rgba(255,250,209,'+a+')');g.addColorStop(1,'rgba(255,177,64,0)')
+ ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2)
+}
+function draw(t){
+ const dt=Math.max(0,Math.min(50,t-last));last=t
+ if(!still&&(index<19||index>=28))phase+=dt*.001
+ const v=(t-entered)/1000,p=story[index][0]
+ ctx.clearRect(0,0,1440,810)
+ if(p<4)for(const [x,y,r] of motes){
+ const a=(x+phase*17+40*Math.sin(y+phase))%1440,b=(y+phase*29)%810
+ ctx.fillStyle='rgba(255,218,172,.65)';ctx.beginPath();ctx.ellipse(a,b,r,r*.38,x+phase,0,7);ctx.fill()
+ }
+ if(p===1)glow(1122,151,index===14?225:67,.65+.22*Math.sin(phase*2))
+ if(index===14){
+ ctx.save();ctx.translate(1110,147);ctx.rotate(-.28)
+ const length=still?1600:Math.min(1600,2000*v)
+ for(const [w,c] of [[38,'#ffca6433'],[13,'#ffdf84aa'],[4,'#fffbe3']]){
+ ctx.fillStyle=c;ctx.fillRect(-length,-w/2,length,w)
+ }ctx.restore()
+ }
+ if(index>=21&&index<=23){
+ ctx.save();ctx.shadowBlur=9;ctx.shadowColor='#ff5129'
+ for(let j=0;j<14;j++){
+ ctx.strokeStyle=j%3?'#f86342bf':'#ffc46bbb';ctx.beginPath()
+ const left=j%2===0
+ ctx.moveTo(left?0:1440,380+j*25)
+ ctx.quadraticCurveTo(left?255:1240,745-j*25,left?385+j*6:785+j*5,520+j*9);ctx.stroke()
+ }ctx.restore()
+ }
+ if(p===2)glow(1040,202,90,.8)
+ if(index===26&&!still)glow(1040,202,1700,Math.max(0,1-v))
+ if(on&&!document.hidden&&(index<12||p===3)&&t>chirp){
+ chirp=t+1050+Math.random()*1100
+ const o=ac.createOscillator(),g=ac.createGain(),now=ac.currentTime
+ o.frequency.value=3480+Math.random()*380;g.gain.value=0
+ for(let j=0;j<3;j++){const at=now+j*.08;g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(.012,at+.012);g.gain.linearRampToValueAtTime(0,at+.047)}
+ o.connect(g).connect(ac.destination);o.start();o.stop(now+.26)
+ }
+ requestAnimationFrame(draw)
+}
+function show(){
+ const [pic,n,t,button]=story[index],spot=button&&pic!==7
+ entered=performance.now()
+ $('art').className=pic>=4?'far':''
+ $('art').style.backgroundPosition=(pic%2?99:1)+'% '+(pic%4>=2?99:1)+'%'
+ $('who').textContent=n||'十六岁那年';$('words').textContent=t;$('place').textContent=places[pic]
+ $('next').textContent=button||'继续　◇';$('next').className=button?'special':''
+ $('focus').hidden=!spot
+ if(spot){$('focus').style.left=pic===1?'77.9%':'72.2%';$('focus').style.top=pic===1?'18.6%':'25%';$('focus').setAttribute('aria-label',button)}
+ const chapter=[0,8,14,19,24,28,33].filter(k=>index>=k).length-1
+ $('bar').innerHTML=Array.from({length:7},(_,i)=>'<i class="'+(i===chapter?'now':i<chapter?'done':'')+'"></i>').join('')
+}
+function modal(title,body,actions=[]){
+ $('title').textContent=title;$('body').textContent=body;$('actions').replaceChildren()
+ for(const [label,fn] of [...actions,['返回']]){
+ const b=document.createElement('button');b.textContent=label;b.onclick=()=>{$('dlg').close();fn?.()};$('actions').append(b)
+ }
+ $('dlg').showModal();$('body').scrollTop=$('body').scrollHeight
+}
+
+function replay(){index=0;show()}
+function meal(){location.href='十六岁那年-多放的一副碗筷.html'+location.hash}
+function advance(){
+ if(index===story.length-1)return modal('夜色渐深','星辰坠落后的第二十七天。\n村口已经多了七八顶帐篷。\n\n下一幕　·　越来越热闹的村子',[['前往村口',()=>location.href='十六岁那年-越来越热闹的村子.html'+location.hash],['重看本幕',replay],['返回早饭',meal]])
+ index++;show()
+}
+$('next').onclick=$('focus').onclick=advance
+$('sound').onclick=()=>{ac??=new AudioContext();ac.resume();on=!on;$('sound').textContent=on?'关闭虫鸣':'开启虫鸣'}
+$('log').onclick=()=>modal('对话记录',story.slice(0,index+1).map(([,n,t])=>(n?n+'　':'')+t).join('\n\n'))
+$('restart').onclick=()=>modal('重看本幕','从院墙上的夜谈重新开始？',[['重看',replay]])
+document.onkeydown=e=>{
+ if(e.repeat||$('dlg').open)return
+ if(e.code==='Space'||e.code==='ArrowRight'){e.preventDefault();advance()}
+}
+show();requestAnimationFrame(draw)
+</script></html>
+
+

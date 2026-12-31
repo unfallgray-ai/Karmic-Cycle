@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>十六岁那年 · 卧房</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#041020;color:#fff0ce;min-height:100dvh;display:grid;place-items:center;font-family:KaiTi,STKaiti,serif}
+main{width:min(100vw,150dvh);aspect-ratio:3/2;position:relative;container-type:inline-size;background:url('../02｜场景美术/H01-主角卧房概念图-v01.png') center/cover;overflow:hidden;user-select:none;touch-action:manipulation}
+main:before{content:'';position:absolute;inset:0;background:linear-gradient(#030c21aa,transparent 15%,transparent 85%,#030c21a6);pointer-events:none}
+button{font:inherit;color:inherit;cursor:pointer;background:#06192deb;border:1px solid #c49d60;padding:.55em 1em;border-radius:2em;font-size:1.27cqw}
+button:hover,button:focus-visible{outline:1px solid #ffdd91;outline-offset:2px;color:#ffde8f}
+[hidden],.off .hud{display:none!important}
+#boy{position:absolute;width:21%;aspect-ratio:1;transform:translate(-50%,-96%);background:url('卧房-少年行走-v01.png') 0 0/400% 300%;filter:drop-shadow(2px 3px 2px #33120055);pointer-events:none}
+#shadow{position:absolute;width:11%;height:3%;transform:translate(-50%,-50%);background:radial-gradient(ellipse,#36180acd,transparent 70%);pointer-events:none}
+header{position:absolute;left:2.3%;top:3%;display:flex;align-items:center;background:linear-gradient(90deg,#071733f5 40%,transparent);padding-right:4cqw;border-radius:4em;font-size:1.55cqw;gap:1cqw;letter-spacing:.12em}
+header svg{width:5.2cqw;height:5.2cqw}
+small{display:block;font-size:1.05cqw;letter-spacing:.16em;color:#e0bf84;margin-top:.3em}
+nav{position:absolute;right:2.4%;top:3.7%;display:flex;gap:.75cqw}
+nav button{background:#071b32dc}
+#prompt,#help,#toast{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:1.33cqw}
+#prompt{bottom:11%}
+#help,#toast{bottom:3.5%;padding:.75em 2.4em;background:linear-gradient(90deg,transparent,#04142bf2 11% 89%,transparent);text-shadow:0 1px 3px #000;pointer-events:none}
+#toast{top:10%;bottom:auto}
+kbd{font:1.02cqw Georgia;color:#ffdf93;border:1px solid #e6c98a;border-radius:.26em;padding:.22em .43em}
+.mark{position:absolute;transform:translate(-50%,-50%);width:2.6cqw;height:2.6cqw;display:grid;place-items:center;padding:0;font-size:1.5cqw;background:#06192dcd;color:#ffdb86;box-shadow:0 0 .9em #ffc55166}
+.mark:after{display:none;content:attr(aria-label);position:absolute;white-space:nowrap;bottom:115%;background:#04172def;padding:.35em .7em;font-size:1.12cqw;border-radius:.4em}
+.mark:hover:after,.mark:focus-visible:after{display:block}
+dialog{background:#06172df7;color:#ffedcf;border:1px solid #d7b472;border-radius:.65cqw;width:40cqw;padding:2.2cqw;text-align:center;font-size:1.36cqw;max-height:85%;overflow:auto}
+dialog::backdrop{background:#03132778}
+h2{font-size:2.1cqw;letter-spacing:.18em;font-weight:400;margin:0;color:#ffdc94;display:flex;align-items:center;gap:1em}
+h2:before,h2:after{content:'';height:1px;flex:1;background:linear-gradient(90deg,transparent,#d4b06d)}
+h2:after{transform:rotate(180deg)}
+p{white-space:pre-line;line-height:1.9}
+dialog button{margin:.35em}
+#stamina{position:absolute;top:12%;left:3.4%;font-size:1.15cqw;background:#051830e0;padding:.5em 1em;border-radius:2em}
+meter{width:10cqw;margin-left:1em}
+#portrait{width:11cqw;height:11cqw;margin:1em auto;border-radius:50%;border:1px solid #eac282;background:url('开启人生-镜中容貌-底图-v01.png') 49.3% 0/520% auto}
+</style>
+<main id="game"><div id="shadow"></div><div id="boy"></div>
+<div class="hud">
+<header><svg viewBox="0 0 80 80" stroke="#edc679" fill="none"><circle cx="40" cy="40" r="36" fill="#091e37"/><circle cx="40" cy="40" r="31" stroke-dasharray="1 4"/><path d="M15 45h50M22 51h36M30 57h20M24 45a16 16 0 0 1 32 0M40 17v7M20 25l5 5M60 25l-5 5M14 36l6 1M66 36l-6 1" stroke-width="2"/><path fill="#ffd981" d="M40 0l5 5-5 5-5-5Z"/><path stroke="#ef5839" stroke-width="2" d="M40 71q-13-12-7 0t14 0q6-12-7 0v9"/></svg><div>清晨<small id="loc">故乡山村 · 卧房</small></div></header>
+<nav><button id="scan">寻物　Tab</button><button id="bag">行囊　B</button><button id="menu">☰　菜单</button></nav>
+<div id="stamina" hidden>体力<meter max="100" value="100"></meter></div>
+<div id="marks" hidden></div><button id="prompt" hidden></button>
+<div id="help">使用　<kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd>　移动　·　点击物品走近查看</div>
+<div id="toast" hidden></div></div>
+<dialog id="dlg"><h2 id="title"></h2><div id="portrait" hidden></div><p id="body"></p><div id="actions"></div></dialog>
+</main>
+<script>
+const $=id=>document.getElementById(id)
+let draft={}
+try{if(location.hash.startsWith('#kc='))draft=JSON.parse(decodeURIComponent(location.hash.slice(4)))}catch{}
+const person=draft.name||'沈长安',items=new Set(draft.bag||[]),keys=new Set()
+let x=767,y=688,dir=0,dist=0,energy=100,near=null,path=[],pending=null,last=performance.now(),timer,full=false
+// 画面锚点、可站立点及点击范围均沿用 1536 × 1024 陈设图坐标。
+const spots=[
+['木床',440,366,530,638,150,190,'床是爷爷做的。被角的补丁，还是奶奶一针针缝上去的。'],
+['布鞋',578,538,611,606,65,54,'一双布鞋整齐地摆在床边。','布鞋','穿上'],
+['哥哥的木剑',671,236,705,450,44,160,'哥哥离村那天，没带走这把木剑。剑柄已经磨得很光滑了。','木剑','携带'],
+['衣柜',167,376,402,724,125,230,'粗布外衣叠在柜里，领口洗得有些发白。','粗布外衣','穿上'],
+['纪念物木箱',211,813,432,819,150,125,'草绳、旧药瓶、小钱袋和一块兽皮，仍旧放在一起。'],
+['锻体法手抄本',846,280,851,555,44,48,'书页摸得起了毛边。翻到折角处，还是那套练了许多遍的架势。'],
+['未完成的山村地图',1018,278,990,654,118,61,'小溪边的路只画到半山腰。往后的那一段，还得自己去看。'],
+['纸笔',1216,278,1196,561,70,58,'砚里的墨已经干了，旁边还压着几张干净的纸。'],
+['铜镜',1396,334,1220,563,62,89,'镜里的人还有些睡眼惺忪。'],
+['束发布条',1394,471,1211,595,66,42,'铜镜边搁着一条洗净的布带。','束发布条','束发'],
+['木制背篓',1353,746,1165,759,115,146,'背篓里还留着几片干草叶。','木制背篓','背上'],
+['房门',752,973,752,907,220,52,'院里传来修理农具的声音，厨房里飘出一阵面香。'],
+['木窗',1000,98,932,562,179,93,'晨光透过木格落在桌上。山间薄雾还没散尽，今天是个晴天。'],
+['木桌',1025,362,1050,655,260,28,'窗下的木桌放着手抄本、地图和笔墨。']]
+const pos=(el,a,b)=>{el.style.left=a/15.36+'%';el.style.top=b/10.24+'%'}
+function toast(t){$('toast').textContent=t;$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,2300)}
+function modal(n,t,actions=[]){
+ keys.clear();path=[];pending=null
+ $('title').textContent=n;$('body').textContent=t;$('portrait').hidden=n!=='铜镜'
+ $('actions').replaceChildren()
+ for(const [label,fn] of [...actions,['返回']]){
+ const b=document.createElement('button');b.textContent=label;b.onclick=()=>{$('dlg').close();fn?.()};$('actions').append(b)
+ }
+ $('dlg').showModal()
+}
+function equip(n,v){
+ return [items.has(n)?'放回'+n:v+n,()=>{if(items.has(n)){items.delete(n);toast('已放回'+n)}else{items.add(n);toast('已'+v+n)}}]
+}
+function inspect(s){
+ if(!s)return
+ const [n,,,,,,,text,item,verb]=s,actions=[]
+ if(item)actions.push(equip(item,verb))
+ if(n==='木床')actions.push(['歇一会儿',()=>{energy=100;toast('稍事休息，体力已恢复。')}])
+ if(n==='纪念物木箱')actions.push(['看草绳',()=>modal('童年草绳','一看见这个绳结，就想起她小时候蹲在溪边，低着头认真编草绳的样子。',[equip('童年草绳','佩戴')])],equip('小钱袋','带上'))
+ if(n==='木桌')for(const i of [5,6,7])actions.push([spots[i][0],()=>inspect(spots[i])])
+ if(n==='房门')actions.push(['推门出院',()=>{
+ draft.bag=[...items]
+ const state='#kc='+encodeURIComponent(JSON.stringify(draft))
+ history.replaceState(null,'',state)
+ location.href='十六岁那年-多放的一副碗筷.html'+state
+ }])
+ if(n==='铜镜')actions.push(['整理头发',()=>inspect(spots[9])])
+ modal(n,n==='铜镜'?person+'　·　十六岁\n'+(draft.appearance||['清秀少年','匀称']).slice(0,2).join('　·　')+'\n'+text:text,actions)
+}
+const floor=a=>a<510?700:a<640?575:a<765?425:a<955?540:a<1165?640:545
+function legal(a,b){return a>=400&&a<=1220&&b>=floor(a)&&b<=938&&(a<=1180||b<613)}
+function go(a,b,s=null){
+ a=Math.max(400,Math.min(1220,a));b=Math.max(floor(a),Math.min(938,b))
+ if(a>1180&&b>=613)a=1180
+ pending=s;path=[]
+ if(!Array.from({length:61},(_,i)=>legal(x+(a-x)*i/60,y+(b-y)*i/60)).every(Boolean)){
+ const sx=Math.min(1174,x),ex=Math.min(1174,a)
+ path.push([sx,y],[sx,716],[ex,716],[ex,b])
+ }
+ path.push([a,b]);$('marks').hidden=true
+}
+for(const s of spots){
+ const b=document.createElement('button');b.className='mark';b.textContent='✦';b.setAttribute('aria-label',s[0]);pos(b,s[1],s[2])
+ b.onclick=()=>go(s[3],s[4],s);$('marks').append(b)
+}
+$('game').onclick=e=>{
+ if(e.target.closest('button,dialog,nav,header')||$('dlg').open)return
+ const r=$('game').getBoundingClientRect(),a=(e.clientX-r.left)*1536/r.width,b=(e.clientY-r.top)*1024/r.height
+ const s=spots.find(([,u,v,,,w,h])=>Math.abs(a-u)<=w&&Math.abs(b-v)<=h)
+ if(s)go(s[3],s[4],s);else go(a,b)
+}
+$('scan').onclick=()=>$('marks').hidden=!$('marks').hidden
+$('bag').onclick=()=>modal(person+' · 行囊','粗布里衣　·　粗布长裤\n'+([...items].join('　·　')||'还没拿上别的东西。')+'\n\n随身灵石　'+((items.has('小钱袋')?12:0)+(draft.gift?4:0))+' 枚\n回到原处可放回物品。')
+$('prompt').onclick=()=>inspect(near)
+$('menu').onclick=()=>modal('卧房 · 清晨','WASD 或方向键移动，按住 Shift 奔跑。\n按 E 互动，Tab 标出物品，H 隐藏或恢复界面。\n随时可以走到下方房门出院。',[[full?'智能显示':'常显体力',()=>full=!full],['回看床前对话',()=>location.href='开启人生-该起床了.html'+location.hash]])
+document.onkeydown=e=>{
+ if($('dlg').open)return
+ const k=e.key.toLowerCase()
+ if(k==='tab'||k.startsWith('arrow'))e.preventDefault()
+ if(e.repeat)return
+ if(k==='h')$('game').classList.toggle('off')
+ if(k==='e')inspect(near)
+ if(k==='tab')$('scan').click()
+ if(k==='b')$('bag').click()
+ if(k==='escape')$('menu').click()
+ if(['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright','shift'].includes(k)){
+ keys.add(k);path=[];pending=null
+ }
+}
+document.onkeyup=e=>keys.delete(e.key.toLowerCase())
+window.onblur=()=>keys.clear()
+function draw(walking){
+ for(const id of ['boy','shadow'])pos($(id),x,y)
+ const frame=walking?[1,0,2,0][Math.floor(dist/38)%4]:0
+ $('boy').style.backgroundPosition=dir*100/3+'% '+frame*50+'%'
+ $('boy').style.width=(17+y/130)+'%'
+ $('stamina').hidden=!full&&energy>=100;$('stamina').firstElementChild.value=energy
+ near=null;let best=88
+ for(const s of spots){const r=Math.hypot(x-s[3],y-s[4]);if(r<best){best=r;near=s}}
+ $('prompt').hidden=!near||!!path.length||!$('marks').hidden
+ if(near)$('prompt').textContent='E　'+near[0]
+ if(dist>30){$('help').hidden=true;$('loc').hidden=!full}
+}
+function tick(dt){
+ const key=(a,b)=>Number(keys.has(a)||keys.has(b))
+ let dx=key('d','arrowright')-key('a','arrowleft'),dy=key('s','arrowdown')-key('w','arrowup')
+ if(path.length){dx=path[0][0]-x;dy=path[0][1]-y}
+ const r=Math.hypot(dx,dy),run=keys.has('shift')&&energy>1,step=dt*(run?420:245)
+ const prevX=x,prevY=y
+ if(r){
+ dir=Math.abs(dx)>Math.abs(dy)?dx>0?1:3:dy>0?0:2
+ const f=path.length?Math.min(1,step/r):step/r
+ if(legal(x+dx*f,y))x+=dx*f
+ if(legal(x,y+dy*f))y+=dy*f
+ }
+ if(path.length&&Math.hypot(x-path[0][0],y-path[0][1])<.1){
+ path.shift()
+ if(!path.length&&pending)inspect(pending)
+ }
+ const moved=Math.hypot(x-prevX,y-prevY)
+ dist+=moved;energy=Math.min(100,Math.max(0,energy+(run&&moved?-10:6)*dt))
+ draw(moved>0)
+}
+function loop(t){if(!$('dlg').open)tick(Math.min(.05,(t-last)/1000));last=t;requestAnimationFrame(loop)}
+draw(false);requestAnimationFrame(loop)
+</script></html>
