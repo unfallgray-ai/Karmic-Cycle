@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>星落山村 · 人物与地图物件比例尺</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e4dfce;color:#233f38;font:16px/1.65 "Microsoft YaHei",sans-serif}main{max-width:1600px;margin:auto;background:#faf5e6}#plate{overflow:auto}svg{display:block;width:100%;background:#faf5e6}svg text{fill:#213f38;font-family:"Microsoft YaHei",sans-serif}svg .ink{font-family:KaiTi,STKaiti,serif;font-weight:bold}svg .red{fill:#aa462e}
+section{padding:24px 4% 44px}h2{font: bold 28px KaiTi,serif;margin:0 0 18px}nav,label{display:flex;flex-wrap:wrap;gap:9px;align-items:center}input,select,button{font:inherit;color:inherit;background:#fffdf4;border:1px solid #b2aa90;padding:5px 10px;border-radius:3px}input{width:8em}button{cursor:pointer}button[aria-pressed=true]{background:#264d42;color:white}output{display:block;font-size:1.13em;margin:14px 0;color:#9e4027}a{color:#235f54}table{border-collapse:collapse;width:100%;min-width:770px}th,td{text-align:left;padding:.55em .65em;border-bottom:1px solid #d5cbb6}th{background:#e8e4ce}tr:hover{background:#f4ead6}.scroll{overflow:auto}#filters{margin:20px 0 12px}small{color:#635e4e}footer{margin-top:1em}#find{width:12em}#summary{margin-left:auto}button:focus-visible{outline:3px solid #bd7652}
+@media(max-width:850px){svg{min-width:1060px}section{padding:18px}#summary{margin-left:0}}
+@media print{section{break-before:page}nav{display:none}tr{break-inside:avoid}}
+</style></head><body><main>
+<div id="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+<title id="title">星落山村 人物与地图物件统一比例</title><desc id="desc">上下两排按不同刻度绘制，行内共用同一地面线。上排比较少年、成人、家具、桥栏、车轮、马和门洞。下排比较房屋、乔木和人物。</desc>
+<defs>
+<pattern id="slat" width="11" height="15" patternUnits="userSpaceOnUse"><rect width="11" height="15" fill="#aa7349"/><path d="M1 0V15M5 1V10" stroke="#724229" stroke-width="1" opacity=".65"/></pattern>
+<pattern id="tiles" width="19" height="14" patternUnits="userSpaceOnUse"><rect width="19" height="14" fill="#46615b"/><path d="M0 0Q9 7 19 0M9 3V14" stroke="#87998a" fill="none" stroke-width="2"/></pattern>
+<linearGradient id="bark" x2="1" y2="0"><stop stop-color="#594532"/><stop offset="1" stop-color="#ac7953"/></linearGradient>
+<linearGradient id="coat" x2="0" y2="1"><stop stop-color="#ae653e"/><stop offset="1" stop-color="#64331f"/></linearGradient>
+<linearGradient id="leaf" x2=".3" y2="1"><stop stop-color="#a1ab63"/><stop offset="1" stop-color="#446e50"/></linearGradient>
+<g id="man" stroke="#2d3933" stroke-width="1.6" stroke-linejoin="round">
+<path fill="#43443c" d="M-19 -90L-15 -6L-5 -6L0 -72L6 -6H16L18 -88Z"/>
+<path fill="#2a3630" d="M-16 -9L-24 -3Q-26 0 -21 0H-5V-9ZM6 -9V0H24Q25 -3 16 -9Z"/>
+<path fill="#c39a72" d="M-8 -158V-148L0 -135L8 -148V-160M-30 -102L-29 -87L-24 -83L-23 -98M30 -102L29 -87L24 -83L23 -98"/>
+<path fill="#dfb183" d="M-10 -169Q-11 -182 0 -179Q12 -180 10 -168L8 -159L1 -154L-7 -158Z"/>
+<path fill="#2a3630" d="M-10 -163Q-17 -181 -3 -180Q-8 -191 4 -188L6 -181Q16 -179 10 -163L6 -173L-5 -175Z"/>
+<path d="M-5 -165H-2M3 -165H6M-1 -159H2" stroke="#664932"/>
+<path fill="currentColor" d="M-8 -151L-24 -144L-36 -97L-22 -94L-17 -124L-16 -109L-25 -48L-3 -44L0 -64L3 -45L25 -48L16 -109L17 -124L22 -94L36 -97L24 -144L8 -151L0 -139Z"/>
+<path d="M9 -151L-14 -111M-8 -151L0 -138" stroke="#e0d0a7" stroke-width="5" fill="none"/>
+<path d="M-16 -108L-18 -65M-3 -106L-12 -55M14 -108L17 -62M22 -142L22 -116" stroke="#243832" opacity=".55" fill="none"/>
+<path fill="#77452d" d="M-17 -114H17V-105H-17ZM8 -106L15 -82L10 -83L5 -106Z"/>
+<path d="M-30 -107L-20 -104M20 -104L31 -107" stroke="#e8d7ad" stroke-width="3"/>
+</g>
+<g id="horse" stroke="#4b3326" stroke-width="2.4" stroke-linejoin="round">
+<path fill="#583622" d="M43 -111L58 -67L54 -48L69 -8L79 -3V0H62L46 -46L42 -56L17 -91ZM-54 -112L-29 -80L-36 -43L-29 -6L-26 0H-42L-47 -50L-46 -98Z"/>
+<path fill="#382e26" d="M73 -136Q110 -139 103 -93Q99 -55 118 -30Q86 -45 87 -80Q90 -118 71 -120"/>
+<path fill="url(#coat)" d="M-107 -189L-111 -205L-99 -193L-92 -202L-91 -189Q-65 -186 -47 -158L-36 -150Q6 -138 40 -145Q87 -158 90 -125Q92 -98 71 -74L77 -53L64 -13L65 -6L55 -3L54 -15L65 -52L44 -93Q17 -77 -25 -86L-49 -81L-57 -53L-57 -13L-66 -5L-70 -13L-68 -58L-76 -102Q-81 -117 -69 -134L-88 -162L-104 -157L-127 -136Q-142 -137 -139 -150L-120 -176Z"/>
+<path fill="#282e29" d="M-71 -13L-79 -3L-78 0H-60L-58 -10ZM54 -13L46 -2L47 0H65L64 -11ZM-98 -190Q-70 -200 -41 -158L-25 -147L-52 -148Q-66 -176 -98 -190"/>
+<path fill="#ae4731" d="M-30 -148L32 -145L35 -106L-19 -103Z"/>
+<path fill="#c5a16a" d="M-20 -156Q-6 -142 22 -153L27 -135L-25 -134Z"/>
+<path d="M-119 -179L-102 -155L-77 -135Q-53 -117 -17 -144M-136 -155L-121 -142M-2 -135L-1 -85M-27 -115H31" stroke="#dfbb77" fill="none" stroke-width="3"/>
+<circle cx="-115" cy="-171" r="2.6" fill="#251e16"/>
+</g>
+</defs>
+<g id="drawing"></g></svg></div><section><h2>按物件查尺寸</h2>
+<nav><label>镜距<select id="lens"><option value="120">标准探索</option><option value="140" selected>日常默认</option><option value="180">生活近景</option><option value="96">战斗远景</option><option value="60">战略俯瞰</option><option value="83.6">溪桥底图</option><option value="43.541666666666664">村口底图</option></select></label>
+<label>画面高度 <input id="screen" type="number" min="1" max="16384" value="1080"> px</label>
+<label>自定竖高 <input id="cm" type="number" min="0" max="100000" step="any" value="225"> cm</label></nav>
+<output id="calc" aria-live="polite"></output>
+<small>上图仅比较立面比例。下表显示选定镜距的投影高度，尺寸单位为厘米。场景底图档直接按原图换算，地面尺寸单独查规范。</small>
+<nav id="filters"><input type="search" id="find" aria-label="搜索物件" placeholder="搜索名称或量法"><select id="group" aria-label="按类筛选"><option value="">全部类别</option></select><button id="clear">清空筛选</button><span id="summary"></span></nav>
+<div class="scroll"><table><thead><tr><th>参照物</th><th>默认 cm</th><th>变化范围</th><th>成年倍数</th><th>投影 px</th><th>量取位置与占地</th></tr></thead><tbody id="rows"></tbody></table></div>
+<footer><a href="山村人物与地图物件统一比例.md">规范与地面量法</a>　·　<a href="山村-人物与道具比例复核-v01.html">实景修订对照</a></footer>
+</section></main>
+<script>
+const data=[["人物与随身物","十六岁主角",172,"158–183","裸足至头顶，默认约 6.7 头身"],
+["人物与随身物","自然成年主角",180,"165–190","裸足至头顶，默认约 7.2 头身"],
+["人物与随身物","背篓",52,"45–60","篓底至篓口，宽 36，肩带另计"],
+["人物与随身物","水桶",36,"32–40","桶底至桶口，口径 32，提梁另计"],
+["人物与随身物","竹篮",24,"18–30","篮身高，口径 40"],
+["人物与随身物","锄头",140,"125–155","直立全长，斜靠时另算倾角"],
+["室内与院落","石凳与木凳",45,"42–48","量至坐面，石凳长 135、深 38"],
+["室内与院落","床铺",50,"45–55","量至铺面，单人床长 205、宽 105"],
+["室内与院落","方桌",80,"75–85","量至桌面，桌面 100 × 100"],
+["室内与院落","灶台",85,"80–90","灶面，锅沿另计"],
+["室内与院落","陶缸",90,"65–110","缸口，最大腹径 70"],
+["室内与院落","木柜",165,"145–185","柜顶，深 55"],
+["室内与院落","井栏",85,"75–95","井口围沿，内径 100、外径 140，井架另画"],
+["室内与院落","晾晒杆",190,"175–210","横杆上沿，衣物下摆另计"],
+["住宅与公共建筑","单级石阶",15,"12–18","相邻踏面高差，踏面深 32"],
+["住宅与公共建筑","门槛",12,"8–15","完成地面至门槛顶，净高从槛顶起算"],
+["住宅与公共建筑","卧房门洞",210,"205–220","净高，净宽 95"],
+["住宅与公共建筑","堂屋门洞",225,"215–235","H01 固定 225，双扇全开净宽 150"],
+["住宅与公共建筑","院门",240,"230–260","净高，净宽 210，车行门另核外宽"],
+["住宅与公共建筑","公共建筑门洞",270,"250–300","祠堂等主门，净宽 220"],
+["住宅与公共建筑","窗台",95,"85–110","室内地面至窗洞下沿，窗洞高 110"],
+["住宅与公共建筑","院墙",180,"150–210","墙脚至压顶，低矮残墙另列"],
+["住宅与公共建筑","单层民宅檐下",300,"280–330","堂屋地坪至檐下，柱径 22"],
+["住宅与公共建筑","单层民宅屋脊",510,"460–580","堂屋地坪至主脊，面宽 960、进深 650"],
+["路桥与水岸","桥栏",100,"95–110","同柱脚桥面至扶手顶，柱径 12"],
+["路桥与水岸","路边篱笆",105,"85–120","量至横栏，立桩可再高 10"],
+["路桥与水岸","木路牌",185,"165–205","牌顶，牌宽 75"],
+["路桥与水岸","路灯杆",260,"230–300","灯架顶，灯笼本体高 45"],
+["路桥与水岸","溪边踏石",12,"5–20","以常水面为零，落脚面约 55 × 45"],
+["路桥与水岸","田埂与沟沿",25,"15–40","田面至埂顶，通行宽另查道路表"],
+["商队与牲畜","单只货箱",50,"35–65","箱体 75 × 50，叠放时逐层相加"],
+["商队与牲畜","常用货堆",125,"95–145","最高一摞，绕行时检查视线"],
+["商队与牲畜","前帐入口",155,"140–175","量至垂帘下沿，弯腰入帐"],
+["商队与牲畜","前帐顶",225,"210–250","帐脊，底面 300 × 300，旗杆与拉绳另计"],
+["商队与牲畜","拴马横木",100,"90–115","上沿，马桩突出部分另计"],
+["商队与牲畜","驮马肩隆",150,"140–160","前蹄落地点至肩隆，躯干长约 165"],
+["商队与牲畜","驮马耳尖",205,"190–220","自然抬头站姿，低头不缩骨架"],
+["商队与牲畜","货车车轮",110,"100–120","外径，轮轴离地 55"],
+["商队与牲畜","货车车厢底板",90,"80–105","地面至载货面"],
+["商队与牲畜","篷车顶",245,"225–270","外宽含轮毂 185，车身长 320，车辕另长 200"],
+["商队与牲畜","耕牛肩高",135,"120–150","量至肩部，牛角另算"],
+["商队与牲畜","村犬肩高",50,"35–65","四足站立，头耳另计"],
+["商队与牲畜","家鸡",38,"30–48","地面到鸡冠"],
+["山林与农田","短草",15,"5–25","叶尖主体，零星花穗另计"],
+["山林与农田","路旁野花",40,"25–55","花序顶"],
+["山林与农田","树桩",35,"20–55","近侧根部至切面，常见直径 40"],
+["山林与农田","低灌木",75,"45–100","主要枝叶上沿"],
+["山林与农田","密灌木",150,"120–190","单独检查人物遮挡"],
+["山林与农田","成熟稻禾",100,"80–125","田面至穗顶，分蘖成簇"],
+["山林与农田","菜畦叶菜",30,"15–45","畦面至叶顶"],
+["山林与农田","果树",420,"300–550","树冠顶，冠幅 430，干径 25"],
+["山林与农田","成林乔木",900,"650–1250","树冠顶，冠幅 650，干径 55"],
+["山林与农田","村口老树",1500,"1250–1900","地标，冠幅 1650，主干直径 180，树根另排"],
+["山林与农田","竹林成竹",650,"450–950","竹梢，秆径 8，按丛布置"],
+["山林与农田","路边碎石",12,"4–20","露出地面的高度"],
+["山林与农田","可坐山石",45,"35–55","量至平坦顶面"],
+["山林与农田","白纹岩",210,"180–250","岔口地标，量至最高点，露出宽约 260"]]
+const q=s=>document.querySelector(s)
+let out=''
+function textAt(x,y,t,size=19,anchor='middle',cls=''){
+ out+='<text class="'+cls+'" x="'+x+'" y="'+y+'" font-size="'+size+'" text-anchor="'+anchor+'">'+t+'</text>'
+}
+function line(x,y,w,color,dashed=false){
+ out+='<path d="M'+x+' '+y+'h'+w+'" stroke="'+color+'" '+(dashed?'stroke-dasharray="5 6"':'')+'/>'
+}
+function axis(y,unit,marks){
+ for(const m of marks){
+  const v=y-m*unit
+  line(94,v,1458,m===180?'#ba6a48':m?'#c6c4ad':'#465952',!!m)
+  textAt(81,v+5,m,16,'end',m===180?'red':'')
+ }
+}
+function item(x,y,unit,body,label,value,w){
+ out+='<g transform="translate('+x+' '+y+') scale('+unit+')"><ellipse rx="'+w+'" ry="3.4" fill="#614328" opacity=".15"/>'+body+'</g>'
+ textAt(x,y+34,label,21);textAt(x,y+60,value,18,'middle','red')
+}
+function rect(x,y,w,h,c){
+ return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'" stroke="#584331" stroke-width="1.7"/>'
+}
+const wood='url(#slat)',stone='#989789',timber='#795437'
+const person='<use href="#man" color="#406665"/>'
+const young='<g transform="scale(.93 .955555556)"><use href="#man" color="#9d7857"/><path d="M-6 -182L19 -179L28 -172L14 -176L-6 -179Z" fill="#a33f28"/></g>'
+const bench=rect(-59,-36,17,36,stone)+rect(42,-36,17,36,stone)+rect(-67.5,-45,135,11,'#b7b09a')
+const bucket='<path d="M-16 -36Q0 -76 16 -36" fill="none" stroke="#745636" stroke-width="3"/><path d="M-16 -36H16L13 0H-13Z" fill="url(#slat)" stroke="#594833"/><path d="M-15 -28H15M-14 -6H14" stroke="#354a42" stroke-width="4"/>'
+const table=rect(-46,-73,9,73,timber)+rect(37,-73,9,73,timber)+rect(-37,-73,74,12,wood)+rect(-37,-23,74,5,timber)+rect(-50,-80,100,7,'#b68049')
+const rail=rect(-56,-100,12,100,wood)+rect(44,-100,12,100,wood)+rect(-62,-100,124,9,'#ac8052')+rect(-50,-49,100,7,timber)
+let wheel='<circle cy="-55" r="50" fill="none" stroke="#473b2d" stroke-width="10"/><circle cy="-55" r="50" fill="none" stroke="#b1844f" stroke-width="6"/>'
+for(let a=0;a<180;a+=15)wheel+='<path d="M-46 -55H46" transform="rotate('+a+' 0 -55)" stroke="#81512e" stroke-width="3.7"/>'
+wheel+='<circle cy="-55" r="10" fill="#b7955c" stroke="#4b3b2f" stroke-width="4"/>'
+const door=rect(-89,-225,14,225,wood)+rect(75,-225,14,225,wood)+rect(-100,-238,200,13,timber)+rect(-92,-15,17,15,stone)+rect(75,-15,17,15,stone)+'<path d="M-57 0V-225M-64 0H-50M-64 -225H-50" stroke="#a54b32" stroke-width="2"/><use href="#man" color="#406665"/>'
+textAt(52,55,'星落山村　人物与物件比例尺',36,'start','ink')
+textAt(1548,51,'地图绘制规范　／　01　　　长度单位　厘米',19,'end')
+line(52,76,1496,'#365a4d')
+textAt(53,112,'一　近身物件',25,'start','ink')
+textAt(1548,111,'同排共用地面线　·　红虚线为成年净高　·　净高不含发髻',18,'end')
+axis(410,1.1,[0,45,100,150,180,225])
+function near(...args){item(args[0],410,1.1,...args.slice(1))}
+near(150,young,'十六岁','172',30)
+near(250,person,'成年','180',32)
+near(405,bench,'石凳','坐面 45',69)
+near(529,bucket,'水桶','桶口 36',17)
+near(646,table,'方桌','桌面 80',52)
+near(805,rail,'桥栏','扶手 100',63)
+near(969,wheel,'车轮','外径 110',40)
+near(1209,'<use href="#horse"/>','驮马','肩隆 150  ·  耳尖 205',107)
+near(1453,door,'堂屋门洞','净高 225',92)
+line(52,496,1496,'#a6a591')
+textAt(53,533,'二　房屋与山林',25,'start','ink')
+textAt(1548,532,'本排缩小绘制　·　按左侧刻度读数　·　民宅从堂屋地坪起量',18,'end')
+const wall=rect(-130,-162,260,162,'#d5bc90')+rect(-130,-40,260,40,stone)+rect(-139,-180,278,18,'url(#tiles)')
+const rock='<path d="M-130 0L-116 -91L-87 -127L-75 -173L-34 -210L45 -197L108 -101L130 0Z" fill="#78837b" stroke="#44574f" stroke-width="4"/><path d="M-130 0L-87 -127L-34 -210L22 -175L-50 -78L-86 -5M18 -103L55 -172L108 -101L130 0L74 -6Z" fill="#a5a78e"/><path d="M-68 -13L-21 -98L42 -193" fill="none" stroke="#e2dcc7" stroke-width="12"/>'
+function tree(fruit=false){
+ let t='<path d="M-95 0L-28 -28L-18 -280L-184 -526L-8 -351L-32 -709L19 -518L195 -671L36 -446L23 -230L31 -39L94 0Z" fill="url(#bark)" stroke="#534b35" stroke-width="6"/>'
+ for(const [x,y,r] of [[-145,-497,121],[103,-553,169],[180,-665,102],[-179,-636,146],[-45,-766,134],[68,-746,127],[-44,-593,135]]){
+ t+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="url(#leaf)" stroke="#536c47" stroke-width="4"/>'
+ for(let j=0;j<11;j++){
+ const a=j*.57,X=x+Math.cos(a)*r*.78,Y=y+Math.sin(a)*r*.78
+ t+='<circle cx="'+X+'" cy="'+Y+'" r="'+r*.205+'" fill="'+(j%3?'#bdc36e':'#2d5b43')+'" opacity=".29"/>'
+ if(fruit&&j%2)t+='<circle cx="'+X+'" cy="'+Y+'" r="11" fill="#c7652b"/>'
+ }}
+ return t
+}
+let house=rect(-480,-300,960,300,'#d3be96')+rect(-480,-31,960,31,stone)
+for(const x of [-463,-161,161,463])house+=rect(x-11,-300,22,300,timber)
+for(const x of [-310,310]){
+ house+=rect(x-94,-205,188,110,'#374e44')
+ for(let i=-80;i<=80;i+=20)house+=rect(x+i-3,-205,6,110,'#bd8b5c')
+ house+=rect(x-96,-159,192,6,timber)
+}
+house+=rect(-75,-225,150,225,'#32463a')+rect(-88,-225,13,225,timber)+rect(75,-225,13,225,timber)+rect(-109,-247,218,22,wood)
+house+='<path d="M-550 -342Q-414 -345 -357 -494H357Q414 -345 550 -342L527 -300H-527Z" fill="url(#tiles)" stroke="#2e4841" stroke-width="5"/>'+rect(-375,-510,750,17,'#344942')+rect(-524,-318,1048,18,timber)+'<use href="#man" color="#ae8252"/>'
+axis(868,.34,[0,180,300,510,700,900])
+function far(...args){item(args[0],868,.34,...args.slice(1))}
+far(160,person,'成年','180',40)
+far(317,wall,'院墙','压顶 180',140)
+far(497,rock,'白纹岩','露高 210',130)
+far(693,'<g transform="scale(.64 .466666667)">'+tree(true)+'</g>','果树','树冠顶 420',174)
+far(1006,house,'单层民宅','檐下 300  ·  屋脊 510',520)
+far(1393,tree(),'成林乔木','树冠顶 900',235)
+line(52,950,1496,'#365a4d')
+textAt(53,981,'标准探索　成年 120 px　／　日常默认　成年 140 px　　·　　以 1920 × 1080 画面为准',18,'start')
+textAt(1548,981,'立面示意　·　地面占地与通行宽度另计',18,'end')
+q('#drawing').innerHTML=out
+for(const name of new Set(data.map(d=>d[0])))q('#group').add(new Option(name,name))
+function refresh(){
+ const lens=q('#lens'),fixed=lens.selectedIndex>=5,H=q('#screen')
+ H.disabled=fixed
+ if(fixed){if(!H.dataset.previous)H.dataset.previous=H.value;H.value=941}
+ else if(H.dataset.previous){H.value=H.dataset.previous;delete H.dataset.previous}
+ const valid=H.value!==''&&H.checkValidity(),adult=Number(lens.value)*(fixed?1:H.value/1080)
+ const px=h=>valid?Math.round(h*adult/180):'—'
+ const cm=q('#cm'),name=q('#group').value,find=q('#find').value.trim()
+ q('#calc').textContent=!valid||!cm.checkValidity()||cm.value===''?'请输入有效的画面高度与物件高度。':'成年 '+px(180)+' px　·　十六岁 '+px(172)+' px　·　'+cm.value+' cm 物件约 '+px(cm.value)+' px'
+ const items=data.filter(([g,n,h,r,note])=>(!name||g===name)&&(n+note).includes(find))
+ q('#summary').textContent=items.length+' / '+data.length+' 项'
+ q('#rows').innerHTML=items.map(([g,n,h,r,note])=>'<tr><td>'+n+'</td><td>'+h+'</td><td>'+r+'</td><td>'+(h/180).toFixed(2)+'</td><td>'+px(h)+'</td><td>'+note+'</td></tr>').join('')||'<tr><td colspan="6">没有匹配项，请试试其他名称或清空筛选。</td></tr>'
+}
+q('section').oninput=refresh
+q('#clear').onclick=()=>{q('#group').value=q('#find').value='';refresh()}
+refresh()
+</script></body></html>
