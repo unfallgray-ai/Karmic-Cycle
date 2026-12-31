@@ -1,0 +1,121 @@
+﻿{
+  "version": 1,
+  "scope": "普通成人 NPC 试配建议，非实装",
+  "styles": [
+    {
+      "key": "S1",
+      "name": "披发",
+      "weight": 10,
+      "minLength": 1,
+      "minQuantity": 1,
+      "mount": "无"
+    },
+    {
+      "key": "S2",
+      "name": "半束",
+      "weight": 18,
+      "minLength": 3,
+      "minQuantity": 2,
+      "mount": "上半束根"
+    },
+    {
+      "key": "S3",
+      "name": "高束",
+      "weight": 14,
+      "minLength": 4,
+      "minQuantity": 2,
+      "mount": "后上束根"
+    },
+    {
+      "key": "S4",
+      "name": "低束",
+      "weight": 12,
+      "minLength": 3,
+      "minQuantity": 1,
+      "mount": "颈后束根"
+    },
+    {
+      "key": "S5",
+      "name": "单辫",
+      "weight": 8,
+      "minLength": 4,
+      "minQuantity": 2,
+      "mount": "辫端"
+    },
+    {
+      "key": "S6",
+      "name": "素盘髻",
+      "weight": 16,
+      "minLength": 4,
+      "minQuantity": 2,
+      "mount": "髻芯"
+    },
+    {
+      "key": "J1",
+      "name": "木簪低髻",
+      "weight": 6,
+      "minLength": 3,
+      "minQuantity": 2,
+      "mount": "颈后髻芯"
+    },
+    {
+      "key": "J2",
+      "name": "朱带高髻",
+      "weight": 6,
+      "minLength": 4,
+      "minQuantity": 2,
+      "mount": "高髻根"
+    },
+    {
+      "key": "J3",
+      "name": "白玉筒半束",
+      "weight": 4,
+      "minLength": 4,
+      "minQuantity": 3,
+      "mount": "折束外圈"
+    },
+    {
+      "key": "J4",
+      "name": "山纹冠髻",
+      "weight": 2,
+      "minLength": 4,
+      "minQuantity": 3,
+      "mount": "冠座与髻芯"
+    },
+    {
+      "key": "J5",
+      "name": "双云钗环髻",
+      "weight": 2,
+      "minLength": 4,
+      "minQuantity": 3,
+      "mount": "耳后双锚"
+    },
+    {
+      "key": "J6",
+      "name": "竹叶簪编髻",
+      "weight": 2,
+      "minLength": 5,
+      "minQuantity": 3,
+      "mount": "编髻交叉处"
+    }
+  ],
+  "whorl": {
+    "position": [
+      "中央",
+      "前移",
+      "后移",
+      "左偏",
+      "右偏"
+    ],
+    "turn": [
+      "顺时针",
+      "逆时针"
+    ],
+    "layout": [
+      "单旋",
+      "并列双旋",
+      "斜列双旋"
+    ]
+  },
+  "testSeed": 7412
+}
