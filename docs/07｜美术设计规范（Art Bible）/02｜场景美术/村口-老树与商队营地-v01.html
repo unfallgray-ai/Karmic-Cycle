@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>村口老树与商队营地 · 星落山村</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#112323;color:#f8e8c4;font:clamp(14px,1.03vw,24px)/1.55 "Microsoft YaHei",sans-serif}main{margin:auto;width:min(95vw,139vh);padding:.8em 0}header,nav,footer,section{display:flex;flex-wrap:wrap;gap:.5em;align-items:center}header{margin-bottom:.68em}h1{font:1.84em KaiTi,serif;letter-spacing:.08em;margin:0}small,footer{font-size:.86em;color:#bbd0c5}i{flex:1}b{font-weight:400;color:#edc286}button,a{font:inherit;cursor:pointer;background:#1c3431;color:inherit;padding:.34em .72em;text-decoration:none;border:1px solid #998666;border-radius:3px}button:hover,a:hover,button[aria-pressed=true]{background:#814931;border-color:#f9d496}#map{display:block;width:100%;background:#203833;outline:1px solid #a58960}#map text{font-family:"Microsoft YaHei",sans-serif;paint-order:stroke fill}section{margin-top:.8em}#tips{margin:.68em 0;color:#d3ddd2}footer{padding-top:.78em;border-top:1px solid #a7875959}#flags,#survey,#figure{pointer-events:none}.only :is(header,section,#tips,footer){display:none}.only main{width:100vw;padding:0}.only #map{outline:none}
+@media(max-width:1100px){main{width:96vw}header small{display:none}}@media(max-width:700px){nav{width:100%}button,a{padding:.25em .45em}i{display:none}header{gap:.5em}footer small{width:100%}#map{margin:1em auto}}
+</style></head><body><main>
+<header><h1>村口老树与商队营地</h1><small>P05 — P07　／　初始山村</small><i></i><nav id="states"></nav></header>
+<svg id="map" viewBox="0 0 1672 941" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="初始山村东南村口，老树下支路经过草地，汇回出村大路">
+<image width="1672" height="941" href="村口-平日清晨-v01.png"/>
+<image id="camp" width="1672" height="941" href="村口-商队驻扎-v02.png"/>
+<g id="flags"></g><g id="survey"></g><g id="figure"></g>
+</svg>
+<section><nav id="zoom"></nav><i></i><nav id="layers"></nav></section>
+<section><b>查看位置</b><nav id="sites"></nav><i></i><small id="scale"></small></section>
+<p id="tips"></p>
+<footer><a href="地图比例说明.md">比例说明</a><a href="初始山村-v03.html">村庄编号</a><a id="art" href="村口-商队驻扎-v01.png" target="_blank">无标注原画 ↗</a><i></i><small>空格换景　·　左右键换位置　·　Esc 总览</small></footer>
+</main><script>
+const q=s=>document.querySelector(s),art=['村口-平日清晨-v01.png','村口-商队驻扎-v02.png','村口-商队驻扎-v01.png']
+const stops=[['西岔口',203,617,'主路从村内来，在这里分出一条通往老树的步道。'],['P05 老树',425,499,'石台前留出驻足位置。树根和树荫都在支路北侧。'],['P06 营地',1092,467,'支路沿草地南缘绕行，再折向西南接回大路。'],['汇回处',933,672,'两条路在这里会合。驻扎时车辙另从东边接入。'],['装卸区',1282,354,'车马和捆货靠草地东侧放置。临时车辙的转弯余量仍需试走。'],['P07 出村',1502,805,'继续沿车辙往东南出村，接后续山路图。']]
+let state=1,z=0,at=1,marks=true,guide=false,human=true
+const paths=['M-18 579 Q148 606 205 617 T622 643 Q820 650 933 670 T1256 700 Q1395 708 1485 781 Q1580 858 1680 931','M205 617 Q290 513 352 504 T720 482 L1088 463 Q1152 456 1104 505 L933 670','M1302 706 C1308 636 1254 549 1313 483 S1469 390 1406 326']
+const gold='#ffdf8a',jade='#83ffe0',orange='#ffac82'
+function track(d,c,dash){return '<g fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="'+d+'" stroke="#10201e" opacity=".75" stroke-width="9"/><path d="'+d+'" stroke="'+c+'" stroke-width="5" stroke-dasharray="'+dash+'"/></g>'}
+function tag(x,y,txt,c,dx,dy,w){
+ return '<g transform="translate('+x+' '+y+')"><path stroke="#172623" stroke-width="6" d="M0 0l'+dx+' '+dy+'"/><path stroke="'+c+'" stroke-width="2.5" d="M0 0l'+dx+' '+dy+'"/><circle r="7" fill="'+c+'" stroke="#18241e" stroke-width="3"/><g transform="translate('+dx+' '+dy+')"><rect x="'+(-w/2)+'" y="-22" width="'+w+'" height="44" rx="5" fill="#102321" fill-opacity=".94" stroke="'+c+'" stroke-width="1.5"/><text font-size="23" text-anchor="middle" y="8" fill="'+c+'">'+txt+'</text></g></g>'
+}
+function markings(){
+ let t=track(paths[0],gold,'none')+track(paths[1],jade,'15 9')
+ if(state)t+=track(paths[2],orange,'5 10')
+ t+=tag(205,617,'回村 · 分岔',gold,-75,106,177)+tag(322,402,'P05　村口老树',jade,-110,-140,210)+tag(943,427,state?'P06　商队营地':'P06　短草空场',jade,-70,-185,208)+tag(933,670,'支路汇回',jade,-82,108,148)+tag(1510,802,'P07　往城镇 ↘',gold,-93,69,213)
+ if(state)t+=tag(658,307,'货物堆放',orange,14,91,140)+tag(1386,269,'车马停靠',orange,19,-141,149)+tag(1291,525,'临时车辙',orange,172,12,149)
+ t+='<g stroke="#fceac3" stroke-width="2" stroke-dasharray="9 7" fill="#ffce820d"><path d="M85 425Q154 310 303 322L428 443 320 486 121 514Z"/><path d="M6 247Q24 83 110 5H475Q643 56 617 241Q545 336 390 289L166 328Z"/></g>'
+ t+=tag(118,455,'树根避让',jade,-14,-83,145)+tag(478,136,'树冠遮挡',jade,-29,-73,144)
+ t+='<g transform="translate(36 861)"><rect rx="6" width="'+(state?688:524)+'" height="53" fill="#102321" opacity=".94"/>'+[[gold,'车马主路','none',21],[jade,'步行支路','15 9',194],[orange,'拟增车辙','5 10',367]].slice(0,state?3:2).map(([c,n,d,x])=>'<path d="M'+x+' 27h45" stroke="'+c+'" stroke-width="5" stroke-dasharray="'+d+'"/><text x="'+(x+55)+'" y="35" font-size="22" fill="'+c+'">'+n+'</text>').join('')+'<text x="'+(state?552:380)+'" y="35" fill="#fff1d6" font-size="22">↑ 北　春晨</text></g>'
+ return t
+}
+const planned=['M-217 555L233 635 967 675 1387 725 1567 832','M233 635L374 517 1140 480 967 675']
+q('#survey').innerHTML=planned.map((d,k)=>'<path d="'+d+'" stroke="#eaebff" stroke-width="'+(k?52.25:92.9)+'" opacity=".36" stroke-linejoin="round" fill="none"/><path d="'+d+'" stroke="#343583" stroke-width="3" stroke-dasharray="7 4" fill="none"/>').join('')
+function buttons(id,list,active,doit){q(id).innerHTML=list.map((s,j)=>'<button aria-pressed="'+(j===active)+'" onclick="'+doit(j)+';draw()">'+s+'</button>').join('')}
+function draw(){
+ const [name,x,y,place]=stops[at],factor=[1,120/43.54,140/43.54][z],w=1672/factor,h=941/factor
+ q('#map').setAttribute('viewBox',[Math.min(1672-w,Math.max(0,x-w/2)),Math.min(941-h,Math.max(0,y-h*.61)),w,h].join(' '))
+ q('#camp').setAttribute('href',art[state]);q('#camp').style.display=state?'':'none'
+ q('#flags').innerHTML=marks?markings():''
+ q('#survey').style.display=guide?'':'none'
+ const scale=(43.54*172/180)/326
+ q('#figure').innerHTML=human?'<g transform="translate('+x+' '+y+') scale('+scale+')"><ellipse rx="61" ry="15" fill="#40250e" opacity=".4"/><svg x="-184" y="-345" width="362" height="362" viewBox="0 0 362 362" overflow="hidden"><image href="../03｜特效与界面/村口-背篓少年-v01.png" width="1448" height="1086"/></svg></g>':''
+ q('#art').href=art[state]
+ buttons('#states',['平日清晨','商队驻扎','车马初稿'],state,j=>'state='+j)
+ buttons('#zoom',['全域','标准 120','日常 140'],z,j=>'z='+j+';marks=!z')
+ buttons('#sites',stops.map(a=>a[0]),at,j=>'at='+j+';if(!z)z=2;marks=false')
+ q('#layers').innerHTML=[['通行标注','marks',marks],['试走路网','guide',guide],['背篓少年','human',human]].map(([n,v,on])=>'<button aria-pressed="'+on+'" onclick="'+v+'=!'+v+';draw()">'+n+'</button>').join('')
+ q('#scale').textContent=z?'1080P　／　成年 '+[0,120,140][z]+' px　·　十六岁 '+[0,115,134][z]+' px':'全域示意　／　约 2.4 × 2.4 标准屏'
+ q('#tips').textContent=state===2?'车马尺寸初稿　／　与驻扎图对比，马匹和货车偏大。切换到装卸区可查看比例。':guide?'淡紫色带为原试走通行范围，紫色虚线为中心。底画支路在两端偏西，路肩与标线的差异留给下一轮校准。':(!state&&at===4?'平日只留短草，装卸场随商队一起撤走。':place)
+}
+document.onkeydown=e=>{if(e.ctrlKey||e.altKey||e.metaKey)return
+ if(e.key==='Escape'){z=0;marks=true}
+ else if(e.key==='ArrowRight'||e.key==='ArrowLeft'){at=(at+(e.key==='ArrowRight'?1:5))%6;if(!z)z=2;marks=false}
+ else if(e.code==='Space'){e.preventDefault();if(e.repeat)return;state=state?0:1}
+ else return
+ draw()
+}
+const opt=new URLSearchParams(location.search)
+if(opt.has('print')){document.body.className='only';human=false}
+if(opt.has('sample')){document.body.className='only';at=4;z=2;marks=false}
+if(opt.has('net')){document.body.className='only';human=false;guide=true;marks=false}
+draw()
+</script></body></html>

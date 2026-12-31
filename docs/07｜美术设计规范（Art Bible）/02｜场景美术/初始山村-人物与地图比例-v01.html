@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>初始山村 · 人物与地图比例</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#f6e7ce;background:radial-gradient(ellipse at 35% 0,#25373a,#101c21 60%,#0c141a);min-height:100vh;font:clamp(14px,1vw,23px)/1.5 "Microsoft YaHei",sans-serif}main{width:min(94vw,170vh);margin:auto;padding:1em 0}
+h1,h2,p{margin:0}h1{font:2.05em KaiTi,serif;letter-spacing:.1em}h2{font:1.25em KaiTi,serif}small,footer{font-size:.86em;color:#b9cacb}
+header,nav,footer,.row,.title{display:flex;align-items:center;gap:.7em;flex-wrap:wrap}i{flex:1}header{margin-bottom:1em}b{color:#efbb77;font-weight:normal}a,button{cursor:pointer;font:inherit;border:1px solid #b4996999;color:inherit;background:#122229;padding:.36em .79em;text-decoration:none;border-radius:3px}
+button:hover,a:hover,[aria-pressed=true],.pick:hover{background:#78412c;border-color:#e7bc75}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:.9em}
+.pick{padding:0;background:#102329;text-align:left;overflow:hidden}.pick .row{margin:.54em .78em}.pick strong{font-size:1.04em;font-weight:normal}.pick em{font:1.2em Georgia;color:#edc082}
+.title{margin:.9em 0 .58em}.title span{font:.98em Georgia;color:#eca966;letter-spacing:.1em}.selected{border:1px solid #fad292}
+.frame{position:relative;overflow:hidden;background:#172630;isolation:isolate}.frame svg{display:block;width:100%;height:auto}
+footer{border-top:1px solid #cbad6a66;margin-top:1em;padding-top:.72em}
+#settings>div{display:flex;gap:.4em;align-items:center;flex-wrap:wrap}#settings{display:flex;flex-wrap:wrap;gap:.6em 1em;margin:.6em 0;font-size:.92em}
+#stage{max-width:min(100%,129vh);margin:auto;border:1px solid #998162}
+#read{margin-top:.6em;justify-content:center}#read span{padding:0 .8em;border-right:1px solid #6c6655}
+#stage:fullscreen{display:grid;place-content:center;background:#10181a;border:0;max-width:none}#stage:fullscreen svg{width:min(100vw,177.777vh)}
+[hidden]{display:none!important}body.full main{width:100%;padding:0}body.full #stage{max-width:none;border:none}body.full :is(header,footer,#settings,#read){display:none}
+@media(max-width:1000px){main{width:94vw}.trio{gap:.5em}.pick .row{gap:.35em}.pick small{width:100%}.title small{max-width:65%}}
+@media(max-width:760px){.trio{grid-template-columns:1fr}header small{display:none}h1{font-size:1.7em}.title small{max-width:100%;width:100%}button,a{padding:.33em .55em}#read span{padding:0;border:none}#read{justify-content:start}.pick small{width:auto}}
+</style></head><body><main>
+<header><h1>山村尺度</h1><small>H01　主角家　／　1920 × 1080 参考画面</small><i></i><nav><button id="home">六图对照</button><button id="roads">村道宽度</button><button id="try">单屏试看</button><button id="reset">推荐比例</button></nav></header>
+<div id="board">
+<div class="title"><span>01</span><h2>人和门有多高</h2><i></i><small>固定成年净高 140 px，比较三种建筑尺度。左为十六岁，右为成年。点图放大。</small></div>
+<div class="trio" id="doors"></div>
+<div class="title"><span>02</span><h2>一屏能看多远</h2><i></i><small>固定 B 档门洞，人物和庭院同步缩放。三幅均为完整的 16∶9 视野。</small></div>
+<div class="trio" id="views"></div>
+</div>
+<div id="paths" hidden>
+<div class="title"><span>03</span><h2>村道与人物占地</h2><i></i><small>按试走稿 03 的通行带作图　／　试走投影宽度，非米制断面</small></div>
+<div class="trio" id="rview"></div>
+<div class="title"><b>参考净高</b><button id="std">标准 120 px</button><button id="day">日常 140 px</button><i></i><small>虚线框宽为身高的 40%，沿用试走稿的角色标记。人数只演示画面留白。</small></div>
+<p>试走采用脚点判定。车辆、背篓、摊位和转弯还需在村口图上单独量取。</p>
+</div>
+<div id="demo" hidden>
+<div id="settings">
+<div id="building"></div><div id="lens"></div><div id="who"></div><div id="where"></div>
+<div><button id="ruler">标尺</button><button id="big">全屏</button></div>
+</div>
+<div id="stage" class="frame"></div><div id="read" class="row"></div>
+</div>
+<footer><a href="地图比例说明.md">量法与建议 ↗</a><small>人物取头顶至足底，不含发髻。门洞以堂屋门槛到横梁下沿估算，院落原画局部有透视。</small><i></i><small>H01　／　比例试稿 01</small></footer>
+</main>
+<script>
+const q=s=>document.querySelector(s),bg='H01-主角家完整院落-v01.png',person='../03｜特效与界面/卧房-少年行走-v01.png'
+const D=[2.10,2.25,2.50],L=[120,140,180],modes=['标准探索','日常默认','生活近景'],places=[[856,299],[796,562],[791,844]],letters=['A','B','C']
+let d=1,l=1,who=0,where=1,ruler=true,mode=false
+// 以堂屋门梁 y=185、门槛 y=295 为标尺。角色首行正面净高约 321（y=25…346）。
+function figure(x,y,h){
+ const z=h/321
+ return '<g transform="translate('+x+' '+y+') scale('+z+')"><ellipse cx="0" cy="-1" rx="61" ry="13" fill="#392611" opacity=".28"/><ellipse cy="-2" rx="43" ry="7" fill="#311d12" opacity=".35"/><svg x="-184" y="-346" width="362" height="362" viewBox="0 0 362 362" overflow="hidden"><image href="'+person+'" width="1448" height="1086"/></svg></g>'
+}
+function measure(x,y,h,t,side,sz,col){
+ const a=side*9,tx=x+side*(sz*1.98+10),ty=y-h/2
+ return '<g stroke="'+col+'" stroke-width="2"><path d="M'+x+' '+y+'v-'+h+'m0 0h'+a+'m-'+a+' '+h+'h'+a+'"/><rect x="'+(tx-sz*1.98)+'" y="'+(ty-sz*.9)+'" width="'+sz*3.96+'" height="'+sz*1.8+'" fill="#102229" fill-opacity=".93" rx="4" stroke-width="1"/><text x="'+tx+'" y="'+(ty+sz*.34)+'" text-anchor="middle" fill="'+col+'" stroke="none" font-size="'+sz+'">'+t+'</text></g>'
+}
+function scene(k,j,people,loc,marks,detail=false){
+ const hh=L[j],sh=hh*172/180,dh=D[k]/1.8*hh,z=dh/110,[fx,fy]=places[loc],w=detail?560:1920,h=detail?322:1080
+ const x=Math.min(0,Math.max(w-z*1536,w/2-z*fx)),y=Math.min(0,Math.max(h-z*1024,h*(detail?.80:.57)-z*fy))
+ const px=x+z*fx,py=y+z*fy,dual=people===0,off=dual?hh*.25:0
+ let s='<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="主角家庭院比例试稿" viewBox="0 0 '+w+' '+h+'"><image href="'+bg+'" x="'+x+'" y="'+y+'" width="'+1536*z+'" height="'+1024*z+'"/>'
+ if(people!==2)s+=figure(px-off,py,sh)
+ if(people!==1)s+=figure(px+off,py,hh)
+ if(marks){
+ const sz=detail?16:24
+ if(y+z*185>0)s+=measure(x+z*936,y+z*295,dh,D[k].toFixed(2)+' m',1,sz,'#ffdb8c')
+ if(people!==2)s+=measure(px-off-sh*.238,py,sh,'1.72 m',-1,sz,'#c6f1f1')
+ if(people!==1)s+=loc===0?'<g transform="translate('+(px+off)+' '+(py+sz*1.24)+')"><rect rx="4" x="'+(-sz*2)+'" y="'+(-sz*.87)+'" width="'+(4*sz)+'" height="'+(sz*1.74)+'" fill="#122729" stroke="#ffe7bb"/><text fill="#ffe7bb" font-size="'+sz+'" text-anchor="middle" y="'+(sz*.34)+'">1.80 m</text></g>':measure(px+off+hh*.238,py,hh,'1.80 m',1,sz,'#fff1d2')
+ }
+ return s+'</svg>'
+}
+function card(k,isDoor){
+ let name=isDoor?['紧凑','推荐','高挑'][k]+' · '+D[k].toFixed(2)+' m':modes[k]+' · '+L[k]+' px'
+ return '<button class="pick '+(k===1?'selected':'')+'" onclick="choose('+k+','+isDoor+')"><div class="frame">'+(isDoor?scene(k,1,0,0,true,true):scene(1,k,1,1,false))+'</div><div class="row"><em>'+(isDoor?letters[k]:Math.round(L[k]/120*100)+'%')+'</em><strong>'+name+'</strong><i></i><small>'+(isDoor?'头顶余量 '+Math.round(D[k]*100-180)+' cm':'少年 '+Math.round(L[k]*172/180)+' px')+'</small></div></button>'
+}
+function selectset(sel,name,values,current,f){
+ q(sel).innerHTML='<b>'+name+'</b>'+values.map((n,i)=>'<button aria-pressed="'+(current===i)+'" onclick="'+f+'='+i+';draw()">'+n+'</button>').join('')
+}
+let road=false
+function roadset(height){
+ q('#std').setAttribute('aria-pressed',height===120);q('#day').setAttribute('aria-pressed',height===140)
+ q('#rview').innerHTML=[144,208,256].map((w,i)=>{
+ const scale=height/120,r=w*scale,xx=220-r/2,by=298,n=[1,2,3][i]
+ let svg='<svg viewBox="0 0 440 386"><rect width="440" height="386" fill="#34473c"/><rect x="'+xx+'" width="'+r+'" height="386" fill="#a48661" stroke="#e4c69c" stroke-width="2"/><path stroke="#f0d2a3" stroke-dasharray="6 8" d="M220 0v386"/><path stroke="#fff6d6" stroke-width="2" d="M'+xx+' 73v20m0-10h'+r+'m0-10v20"/><text fill="#fff4d5" x="220" y="62" text-anchor="middle" font-size="23">'+Math.round(r)+' px</text>'
+ for(let j=0;j<n;j++){
+ let x=xx+(j+.5)*r/n
+ svg+='<rect x="'+(x-height*.2)+'" y="'+(by-height)+'" width="'+(height*.4)+'" height="'+height+'" fill="#1d2b302d" stroke="#ffe6ae" stroke-dasharray="4 4"/>'+figure(x,by,height)
+ }
+ svg+='</svg>'
+ return '<div class="pick"><div class="frame">'+svg+'</div><div class="row"><strong>'+['田埂与支路','村中巷道','出村主路'][i]+'</strong><i></i><b>净高 × '+(w/120).toFixed(2)+'</b></div></div>'
+ }).join('')
+}
+q('#std').onclick=()=>roadset(120);q('#day').onclick=()=>roadset(140)
+q('#roads').onclick=()=>{road=true;mode=false;roadset(120);draw();window.scrollTo(0,0)}
+function draw(){
+ q('#paths').hidden=!road;q('#roads').setAttribute('aria-pressed',road);q('#board').hidden=mode||road;q('#demo').hidden=!mode;q('#home').setAttribute('aria-pressed',!mode&&!road);q('#try').setAttribute('aria-pressed',mode)
+ if(!mode)return
+ selectset('#building','门高',D.map((h,k)=>letters[k]+' '+h.toFixed(2)+' m'),d,'d')
+ selectset('#lens','镜距',L.map(x=>x+' px'),l,'l')
+ selectset('#who','参照',['并肩','少年','成年'],who,'who')
+ selectset('#where','位置',['门口','院中','院门'],where,'where')
+ q('#ruler').setAttribute('aria-pressed',ruler)
+ q('#stage').innerHTML=scene(d,l,who,where,ruler)
+ q('#read').innerHTML='<span>成年 <b>'+L[l]+' px</b></span><span>十六岁 <b>'+Math.round(L[l]*172/180)+' px</b></span><span>门洞 <b>'+Math.round(L[l]*D[d]/1.8)+' px</b></span><span>门高 ÷ 成年净高 <b>'+(D[d]/1.8).toFixed(2)+'</b></span><small>同一站姿作身高尺，缩略显示时按比例缩小。</small>'
+}
+function choose(k,isDoor){d=isDoor?k:1;l=isDoor?1:k;where=isDoor?0:1;who=isDoor?0:1;ruler=isDoor;show(true)}
+function show(v){road=false;mode=v;draw();window.scrollTo(0,0)}
+q('#home').onclick=()=>show(false);q('#try').onclick=()=>show(true)
+q('#ruler').onclick=()=>{ruler=!ruler;draw()}
+q('#reset').onclick=()=>{d=l=where=1;who=0;ruler=true;show(true)}
+q('#big').onclick=()=>q('#stage').requestFullscreen()
+q('#doors').innerHTML=D.map((_,k)=>card(k,true)).join('')
+q('#views').innerHTML=L.map((_,k)=>card(k,false)).join('')
+document.onkeydown=e=>{if(e.key==='Escape'&&!document.fullscreenElement&&!document.body.classList.contains("full"))show(false)}
+if(location.search==='?full'){document.body.className='full';show(true)}else if(location.search==='?roads')q('#roads').click();else show(false)
+</script></body></html>
