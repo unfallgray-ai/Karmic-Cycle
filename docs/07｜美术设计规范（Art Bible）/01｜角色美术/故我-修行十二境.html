@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>故我 · 修行十二境</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4ebdb;color:#293f3b;font:clamp(14px,1vw,21px)/1.65 "Microsoft YaHei",sans-serif;min-height:100dvh;display:grid;align-content:center}main{width:min(95vw,161vh);margin:auto}header,footer,nav,section{display:flex;align-items:center;gap:.65em;flex-wrap:wrap}header,footer{padding:.85em 0}b,h2{font:2.05em KaiTi;letter-spacing:.1em;margin:0}em,label{font-style:normal;color:#9e3f24}i{flex:1}small,footer{color:#745c43;font-size:.87em}button,a,select{cursor:pointer;color:inherit;border:1px solid #b69e80;background:#fff9ef;padding:.36em .8em;font:inherit;text-decoration:none;border-radius:3px}button:hover,a:hover,[aria-pressed=true]{background:#274541;color:#ffeac1}#board{display:grid;grid-template-columns:repeat(3,1fr);gap:1em}figure{margin:0;border:1px solid #b69e80;background:#fff9ef}img{width:100%;display:block}section{justify-content:space-between;border-bottom:1px solid #c6b498;padding:.5em .8em}section strong{font:1.32em KaiTi}figcaption{display:grid;grid-template-columns:repeat(4,1fr)}figcaption button{border-radius:0;border:0;border-top:1px solid #dfcdb7;padding:.5em 0}figcaption span{display:block;font-size:.8em;color:#99724d}figcaption button:hover span{color:inherit}article{display:grid;grid-template-columns:1fr 1fr;gap:1em}article>div{display:grid;grid-template-columns:46% 54%;align-items:center;background:#fff9ef;border:1px solid #b69e80}aside{padding:1.2em}aside p{min-height:5em}aside select{width:100%;font:1.45em KaiTi;margin:.4em 0}nav{justify-content:center;margin-top:1em}footer{margin-top:1em;border-top:1px solid #c9b798}.face{max-width:min(100%,124vh);margin:auto}.slice{position:relative;overflow:hidden;aspect-ratio:0.52}.slice img{position:absolute;height:100%;width:auto;left:50%;transform:translateX(-50%);clip-path:inset(0 var(--r) 0 var(--l));margin-left:var(--shift)}.note{margin:1em 0;padding:.85em 1em;background:#e9ddc8;border-left:3px solid #a6492d}#tools{display:flex;gap:.4em;flex-wrap:wrap}
+@media(max-width:1050px){#board,article{grid-template-columns:1fr}main{width:94vw}article>div{grid-template-columns:min(37%,285px) auto}header small{display:none}}@media(max-width:600px){aside{padding:.55em}aside p{min-height:0}aside select{font-size:1.1em}b{font-size:1.7em}header button{padding:.3em .45em}}
+</style><main><header><b><em>◇</em> 故我</b><small>主角气质蜕变　／　红发带与旧草绳</small><a href="../03｜特效与界面/石坪试招-十二境斗法.html">石坪试招 ↗</a><i></i><div id="tools"></div></header><div id="view"></div><footer><a href="仙凡衣冠-二十四人.html">‹ 仙凡衣冠</a><i></i>男主角示例　·　姿态与外貌不作为境界判定依据</footer></main>
+<script>
+const files=["蜕变-凡人至凝元-v01.png","蜕变-结丹至飞升-v01.png","蜕变-玄仙至混沌-v01.png","蜕变-驻颜与衰老-v01.png"],groups=['少年初行','由静入化','返璞归真','容颜与岁月']
+const data=[
+['凡人','仰望','视线上扬，嘴唇微张。双手捏着腰间的草绳，肩膀还没松开。'],
+['淬体','沉身','双脚分开，重心下沉。袖口卷到肘上，紧握的双拳贴在腰侧。'],
+['聚气','引息','低头注视掌间的一缕青气。手指放松，前臂稍稍向外打开。'],
+['凝元','守中','视线从掌心抬到前方，一手立掌，一手平托，衣褶顺着躯干垂下。'],
+['结丹','敛息','双手叠在腹前，闭目站稳。此时收去掌间的微光，让呼吸成为画面的重点。'],
+['元婴','观微','一只手自然垂下，另一只手托着一粒微光。眼睛追随光点，嘴角稍稍抬起。'],
+['灵虚','听风','侧身负手，目光越过近处。衣角和发带随风而动，肩背保持平稳。'],
+['飞升','受洗','双足离地，掌心向外打开。只在发梢与肩侧留一线暖光，表现洗礼中的短暂状态。'],
+['玄仙','落步','重新踏上地面。目光落向前脚，垂下的手指随步子轻轻张开。'],
+['神君','伸手','一手背在身后，一手伸向来人。掌心没有光，靠身体前倾与微笑传达亲近。'],
+['圣尊','还礼','收步俯身，双手抱拳。衣袖挽起，露出当年练拳时的手腕。'],
+['混沌','归来','又是少年衣裳，手中还是那段草绳。肩膀松了，眼睛平视来人，像认出了故人。'],
+['十六岁','少年','眉梢轻抬，脸颊饱满。发带下的碎发和微张的嘴唇呼应最初的仰望。'],
+['驻颜','青年貌','保留乌发与光洁的皮肤。眼睑略收、嘴角放松，表现经历留下的从容。'],
+['自然衰老','中年貌','鬓边先白，眉心和眼角出现细纹。短须沿下颌生长，眉骨与鼻梁仍能辨认。'],
+['自然衰老','老年貌','白眉与长须改变轮廓，眼角笑纹加深。保留眼中的亮点与旧红发带。']]
+const q=s=>document.querySelector(s),btn=(n,f,on=false)=>'<button aria-pressed="'+on+'" onclick="'+f+';draw()">'+n+'</button>',v=new URLSearchParams(location.search).get('v')
+let mode=v==='pair'?1:v==='face'?2:0,pair=[0,11]
+function plate(k){return '<figure><section><strong><em>0'+(k+1)+'</em>　'+groups[k]+'</strong><a href="'+files[k]+'" target="_blank">原画 ↗</a></section><img src="'+files[k]+'" alt="'+groups[k]+'"><figcaption>'+data.slice(k*4,k*4+4).map(([n,s],i)=>btn(n+'<span>'+s+'</span>','mode=1;pair=['+(4*k+i)+','+(k===3?(i===1?15:13):(k===2&&i===3?0:11))+']')).join('')+'</figcaption></figure>'}
+function panel(j,side){
+let k=Math.floor(j/4),a=j%4,stops=[[0,21.5,50,75,100],[0,25,50,71,100],[0,25,50,75,100],[0,25,50,75,100]][k],l=stops[a],r=stops[a+1],m=(l+r)/2
+return '<div><div class="slice" style="--l:'+l+'%;--r:'+(100-r)+'%;--shift:'+((50-m)*3.417)+'%"><img src="'+files[k]+'" alt="'+data[j][0]+'"></div><aside><small>'+groups[k]+'</small><select aria-label="'+(side?'右':'左')+'侧人物" onchange="pair['+side+']=+this.value;draw()">'+data.map(([n,s],x)=>'<option value="'+x+'" '+(j===x?'selected':'')+'>'+n+' · '+s+'</option>').join('')+'</select><p>'+data[j][2]+'</p><a href="'+files[k]+'" target="_blank">查看整卷 ↗</a></aside></div>'}
+function draw(){q('#tools').innerHTML=['修行十二境','并排细看','驻颜与衰老'].map((n,i)=>btn(n,'mode='+i,mode===i)).join('')
+q('#view').innerHTML=mode===0?'<div id="board">'+[0,1,2].map(plate).join('')+'</div><div class="note">从仰望到平视，两次都让主角摸着腰间的草绳。点击境界名称，可以把任意两幅放在一起看。</div>':mode===2?'<div class="face">'+plate(3)+'</div><div class="note">驻颜与自然衰老是不同的外貌选择。这里的四张脸不对应固定年龄进度或境界。</div>':'<article>'+pair.map(panel).join('')+'</article><nav>'+[['少年与归来',0,11],['引气与敛息',2,4],['飞升与落步',7,8],['驻颜与白首',13,15]].map(([n,a,b])=>btn(n,'pair=['+a+','+b+']',pair[0]===a&&pair[1]===b)).join('')+'</nav>'}
+draw()
+</script></html>

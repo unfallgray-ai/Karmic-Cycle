@@ -1,0 +1,30 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>仙凡衣冠 · 二十四人</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5edde;color:#293b37;font:clamp(14px,1vw,21px)/1.6 "Microsoft YaHei",sans-serif;min-height:100dvh;display:grid;align-content:center}main{width:min(94vw,165vh);margin:auto}header,footer,nav,section{display:flex;align-items:center;gap:.65em;flex-wrap:wrap}header,footer{padding:.9em 0}b,h2{font:2.05em KaiTi;letter-spacing:.12em;margin:0}em{font-style:normal;color:#a84427}i{flex:1}small,footer{color:#756048;font-size:.87em}button,a{cursor:pointer;color:inherit;border:1px solid #b69e80;background:#fff9ef;padding:.36em .78em;font:inherit;text-decoration:none;border-radius:3px}button:hover,a:hover,[aria-pressed=true]{background:#274541;color:#ffeac1}#gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:1em}#gallery button{padding:0;border-radius:0;overflow:hidden}img{width:100%;display:block;margin:auto;max-width:var(--size,100%)}section{padding:.53em .75em;border-top:1px solid #c3ab8a;justify-content:center;font:1.05em KaiTi}section span{color:#a7452e}button:hover span{color:#ffb286}article{display:grid;grid-template-columns:68% 32%;align-items:center;background:#fff9ef;border:1px solid #b69e80}aside{padding:1.5em}p{font-size:.93em;border-top:1px solid #d7c4ad;margin:.7em 0 0;padding-top:.6em}strong{color:#963f24}nav{margin-top:1em}nav button{flex:1}body.gray img{filter:grayscale(1)}body.blind :is(section,aside,small,.name){display:none}body.blind article{display:block}body.blind article img{max-height:68vh;object-fit:contain}body.blind #gallery button{background:#f9efdf}#gallery button{background:#fdf6eb}#gallery button:hover{background:#274541}footer{border-top:1px solid #bea686;margin-top:1em}
+@media(max-width:1150px){main{width:94vw}#gallery{grid-template-columns:repeat(2,1fr)}article{display:block}nav button{min-width:26%}}
+@media(max-width:680px){#gallery{grid-template-columns:1fr}header small{display:none}b{font-size:1.7em}header{gap:.4em}section{font-size:.94em}nav button{min-width:40%}}
+</style><main><header><b><em>◇</em> 仙凡衣冠</b><small>六卷　·　二十四人</small><a href="故我-修行十二境.html">修行十二境 ↗</a><i></i></header><div id="gallery"></div><div id="focus"></div><footer><a href="../02｜场景美术/仙凡营造-建筑七景.html">‹ 仙凡营造</a><a href="06-服饰与身份对照.html">八人原稿</a><i></i>身高为近似值　·　左右键换卷　·　Esc 返回总览</footer></main>
+<script>
+const files=["06-市井人家-v01.png","06-凡人身份服饰-v01.png","06-朝堂仪服-v01.png","06-修行身份服饰-v01.png","06-银杏同门-v01.png","06-山野异途-v01.png"],groups=['市井人家','凡人百业','朝堂仪服','行旅与师门','银杏同门','山野异途']
+const rows=[
+['村民|包头与围裙收束衣摆，提篮贴在身前。','猎户|毛皮披肩加宽肩背，弓与箭囊分居两侧。','富户|团帽、厚裘滚边和宽直长衣形成整块轮廓。','世家子弟|细长披帛垂至膝下，团扇举在胸前。'],
+['山村农人|挽袖露出前臂，短褐下接绑腿。','商人|长背心下露出褶裙，账册与荷包提示营生。','文官|横向帽翅与整片圆领长袍相衬。','武者|短摆开衩，护臂与高靴露在衣外。'],
+['文吏|软帽垂带，窄袖便于抱卷。','将领|盔缨向后扬起，兽首肩甲下接成排甲片。','皇族公主|凤冠向两侧展开，长袖在身前交叠。','帝王|平顶冕板与垂珠框住面部，玉带横束礼袍。'],
+['行旅散修|背卷与葫芦打破对称，外披长短错落。','宗门弟子|分片下摆露出高靴，束腕方便用剑。','宗门长老|硬肩领外翻，银杏纹沿阔袖伸展。','顶级修士|素白外袍通身垂落，山纹收在下摆。'],
+['外门弟子|短衣露出裤腿，袖口挽起，腰悬布袋。','内门弟子|护腕与腰封收紧，长摆从中间分开。','亲传弟子|单肩披风斜压衣襟，腰下垂玉与长绶。','掌门|双肩外挑，金叶冠与捧印的宽袖形成中轴。'],
+['隐世大能|素袍竹杖，玉结藏在手边。身份需由剧情揭晓。','魔修|单侧叠甲与斜裁长摆呼应，腕甲收窄。','邪修|罩帽下垂多层布片，铜铃与符纸挂在腰间。','异族修士|分枝鹿角与长耳勾出头部，袖面绣有林鹿。']]
+const q=s=>document.querySelector(s),btn=(n,f,on=false)=>'<button aria-pressed="'+on+'" onclick="'+f+';draw()">'+n+'</button>',v=new URLSearchParams(location.search).get('v')
+let at=v==='sect'?4:-1,size=v==='far'?2:0,gray=size===2,blind=false
+function draw(){
+document.body.className=(gray?'gray ':'')+(blind?'blind':'')
+document.body.style.setProperty('--size','100%')
+document.body.style.setProperty('--height',['auto','150px','75px'][size])
+document.body.classList.toggle('scaled',size>0)
+q('header').innerHTML='<b><em>◇</em> 仙凡衣冠</b><small>六卷　·　二十四人</small><i></i>'+btn('总览','at=-1',at<0)+['原幅','约 140 px','约 70 px'].map((n,j)=>btn(n,'size='+j,size===j)).join('')+btn('灰度','gray=!gray',gray)+btn(blind?'揭示身份':'隐藏身份','blind=!blind',blind)
+const pic=k=>'<img src="'+files[k]+'" alt="'+(blind?'服饰第'+(k+1)+'组':groups[k])+'">'
+q('#gallery').innerHTML=at<0?groups.map((n,k)=>'<button onclick="at='+k+';draw()">'+pic(k)+'<section><span>0'+(k+1)+'</span>'+rows[k].map(s=>s.split('|')[0]).join(' · ')+'</section></button>').join(''):''
+q('#focus').innerHTML=at<0?'':'<article>'+pic(at)+'<aside><h2>'+groups[at]+'</h2>'+rows[at].map(s=>'<p><strong>'+s.replace('|','</strong>　')+'</p>').join('')+'</aside></article><nav>'+groups.map((n,k)=>btn('0'+(k+1)+'<span class="name">　'+n+'</span>','at='+k,k===at)).join('')+(blind?'':'<a href="'+files[at]+'" target="_blank">原画 ↗</a>')+'</nav>'
+}
+document.onkeydown=e=>{if(e.key==='Escape')at=-1;else if(e.key==='ArrowRight')at=(at+1)%6;else if(e.key==='ArrowLeft')at=at<0?5:(at+5)%6;else return;draw()}
+draw()
+</script><style>body.scaled img{height:var(--height);object-fit:contain}#gallery button{container-type:inline-size}body:not(.scaled) #gallery img{height:57cqw;object-fit:contain}#gallery section{font-size:clamp(14px,3.45cqw,21px)}body.scaled #gallery button{padding-top:.55em}body.scaled #gallery section{margin-top:.55em}</style></html>
