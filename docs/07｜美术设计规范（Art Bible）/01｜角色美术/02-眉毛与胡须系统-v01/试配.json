@@ -1,0 +1,316 @@
+﻿{
+  "brows": [
+    {
+      "id": "B01",
+      "name": "平直",
+      "group": "平直",
+      "length": 100,
+      "density": 3,
+      "tip": 0,
+      "note": "眉头平缓，尾端略收",
+      "darkPercent": [
+        20.1,
+        26.6
+      ]
+    },
+    {
+      "id": "B02",
+      "name": "浓方",
+      "group": "平直",
+      "length": 104,
+      "density": 5,
+      "tip": 0,
+      "note": "方头宽尾，留出眉间负形",
+      "darkPercent": [
+        31.4,
+        34.1
+      ]
+    },
+    {
+      "id": "B03",
+      "name": "细直",
+      "group": "平直",
+      "length": 112,
+      "density": 2,
+      "tip": 0,
+      "note": "细长等宽，避免画成实线",
+      "darkPercent": [
+        8.5,
+        15.3
+      ]
+    },
+    {
+      "id": "B04",
+      "name": "短平",
+      "group": "平直",
+      "length": 77,
+      "density": 3,
+      "tip": 0,
+      "note": "平收短尾，保留外眼角留白",
+      "darkPercent": [
+        12.1,
+        19.8
+      ]
+    },
+    {
+      "id": "B05",
+      "name": "剑挑",
+      "group": "上挑",
+      "length": 112,
+      "density": 4,
+      "tip": 12,
+      "note": "内低外高，尾端成尖",
+      "darkPercent": [
+        19.4,
+        26.7
+      ]
+    },
+    {
+      "id": "B06",
+      "name": "折峰",
+      "group": "上挑",
+      "length": 105,
+      "density": 5,
+      "tip": 6,
+      "note": "峰位偏外，折角清楚",
+      "darkPercent": [
+        28.9,
+        33.6
+      ]
+    },
+    {
+      "id": "B07",
+      "name": "短锋",
+      "group": "上挑",
+      "length": 82,
+      "density": 4,
+      "tip": 9,
+      "note": "短而上扬，尾部收窄",
+      "darkPercent": [
+        14.9,
+        22
+      ]
+    },
+    {
+      "id": "B08",
+      "name": "飞尾",
+      "group": "上挑",
+      "length": 115,
+      "density": 2,
+      "tip": 16,
+      "note": "拉长外梢，留出额角",
+      "darkPercent": [
+        5.3,
+        14.7
+      ]
+    },
+    {
+      "id": "B09",
+      "name": "圆弧",
+      "group": "弧形",
+      "length": 100,
+      "density": 3,
+      "tip": -2,
+      "note": "圆峰无硬折，弧顶居中",
+      "darkPercent": [
+        16.6,
+        25.3
+      ]
+    },
+    {
+      "id": "B10",
+      "name": "柳叶",
+      "group": "弧形",
+      "length": 113,
+      "density": 2,
+      "tip": -6,
+      "note": "细尾下弯，长度超过外眼角",
+      "darkPercent": [
+        9.3,
+        16.5
+      ]
+    },
+    {
+      "id": "B11",
+      "name": "高峰",
+      "group": "弧形",
+      "length": 105,
+      "density": 3,
+      "tip": 0,
+      "note": "外三分之一抬峰再收尾",
+      "darkPercent": [
+        22.6,
+        24.7
+      ]
+    },
+    {
+      "id": "B12",
+      "name": "短弧",
+      "group": "弧形",
+      "length": 80,
+      "density": 3,
+      "tip": -3,
+      "note": "弧顶靠中，缩短尾段",
+      "darkPercent": [
+        13.5,
+        22.7
+      ]
+    },
+    {
+      "id": "B13",
+      "name": "垂尾",
+      "group": "尾部与纹理",
+      "length": 100,
+      "density": 3,
+      "tip": -14,
+      "note": "眉头不挤压，外端自然下落",
+      "darkPercent": [
+        20.9,
+        26.5
+      ]
+    },
+    {
+      "id": "B14",
+      "name": "长毫",
+      "group": "尾部与纹理",
+      "length": 116,
+      "density": 5,
+      "tip": -8,
+      "note": "长眉毫顺外缘散开",
+      "darkPercent": [
+        35,
+        34.3
+      ]
+    },
+    {
+      "id": "B15",
+      "name": "疏尾",
+      "group": "尾部与纹理",
+      "length": 97,
+      "density": 1,
+      "tip": -4,
+      "note": "保留根部，尾段逐渐透肤",
+      "darkPercent": [
+        7.2,
+        14.2
+      ]
+    },
+    {
+      "id": "B16",
+      "name": "断眉",
+      "group": "尾部与纹理",
+      "length": 103,
+      "density": 4,
+      "tip": 2,
+      "note": "缺口随角色自身左右侧保存",
+      "darkPercent": [
+        17.2,
+        21.3
+      ]
+    }
+  ],
+  "zones": [
+    "唇上",
+    "唇下",
+    "颏",
+    "颌缘",
+    "颊",
+    "鬓接"
+  ],
+  "beards": [
+    {
+      "id": "H00",
+      "name": "净面",
+      "mask": "000000",
+      "length": 0,
+      "note": "保留唇周皮肤明暗"
+    },
+    {
+      "id": "H01",
+      "name": "短茬",
+      "mask": "111111",
+      "length": 0,
+      "note": "点状覆盖，不扩下颌轮廓"
+    },
+    {
+      "id": "H02",
+      "name": "唇髭",
+      "mask": "100000",
+      "length": 0,
+      "note": "保持嘴角可见"
+    },
+    {
+      "id": "H03",
+      "name": "颏尖",
+      "mask": "001000",
+      "length": 0.16,
+      "note": "颏尖独立，留空上唇"
+    },
+    {
+      "id": "H04",
+      "name": "髭颏",
+      "mask": "101000",
+      "length": 0.26,
+      "note": "髭与颏须之间留白"
+    },
+    {
+      "id": "H05",
+      "name": "环口",
+      "mask": "111000",
+      "length": 0.12,
+      "note": "嘴角两侧连成环"
+    },
+    {
+      "id": "H06",
+      "name": "颌带",
+      "mask": "001101",
+      "length": 0.07,
+      "note": "保持上唇干净，鬓接颌缘"
+    },
+    {
+      "id": "H07",
+      "name": "短络",
+      "mask": "111111",
+      "length": 0.16,
+      "note": "贴合颌骨，颊面低收"
+    },
+    {
+      "id": "H08",
+      "name": "方络",
+      "mask": "111111",
+      "length": 0.44,
+      "note": "下缘略平，保持两角"
+    },
+    {
+      "id": "H09",
+      "name": "文须",
+      "mask": "111000",
+      "length": 0.8,
+      "note": "中线成束，下端渐尖"
+    },
+    {
+      "id": "H10",
+      "name": "分绺",
+      "mask": "111101",
+      "length": 1,
+      "note": "两束之间保留清楚空隙"
+    },
+    {
+      "id": "H11",
+      "name": "长髯",
+      "mask": "111111",
+      "length": 1.35,
+      "note": "根部贴颌，末端落胸前"
+    }
+  ],
+  "white": {
+    "browDelay": 0.18,
+    "beardAdvance": 0.08
+  },
+  "scales": [
+    100,
+    120,
+    140,
+    160
+  ]
+}
