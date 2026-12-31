@@ -1,0 +1,43 @@
+/* 《门的另一边》沿用院落的 16:9 画幅。坐标与后山石门原画对齐。 */
+#hillGate{position:fixed;width:97cqw;height:54.56cqw;padding:0;overflow:hidden;border-radius:.45cqw;border:1px solid #cfb27e99;background:#061425 var(--scene) center/cover;text-align:left;color:#f5e7c8;box-shadow:0 1cqw 5cqw #000b;text-shadow:0 1px 5px #021122}
+#hillGate::backdrop{background:#020d1bf2}
+#hillGate::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent 31%,#08192b29 42%,#07192cdb 56%,#07192cf7 65%,#041528 100%),linear-gradient(#031529b3,transparent 23%,transparent 66%,#031427f5)}
+#hillGate button{margin:0;color:#ffdf9e;border-color:#cda8639e;font:1.16cqw KaiTi;padding:.58em 1.24em;background:#071b2ecc}
+#hillGate button:hover,#hillGate button:focus-visible{outline:1px solid #eac779;outline-offset:.15cqw;background:#154054;color:#fbf5df}
+#hillGate header,#hillGate aside{position:absolute;left:3.2cqw}
+#hillGate header{top:2.7cqw;display:flex;align-items:center;gap:1.18cqw;color:#ffdf99;letter-spacing:.16em;font-size:1.95cqw}
+#hillGate header span{font-size:1cqw;letter-spacing:.08em;padding-left:1.18cqw;border-left:1px solid #ebc17d;color:#e1fbf3}
+#hillGate aside{bottom:3.4cqw;font-size:2.38cqw;letter-spacing:.13em;color:#ffe4aa}
+#hillGate small{display:block;font-size:1.07cqw;letter-spacing:.11em;color:#9ce4d8;margin:0 0 .88cqw}
+#hillGate .leave{position:absolute;right:1.65cqw;top:1.55cqw;padding:0;width:2.62cqw;height:2.62cqw;font-size:1.52cqw;z-index:1}
+#hillGate section{position:absolute;inset:4.7cqw 4.4cqw 3.6cqw auto;width:35.5cqw;display:flex;flex-direction:column}
+#hillGate .steps{display:flex;gap:.46cqw;margin:0 0 2.05cqw}
+#hillGate .steps span{flex:1;font-size:1.02cqw;color:#98adbd;letter-spacing:.1em;text-align:center;padding:.7em 0;border-bottom:1px solid #b1cfda55}
+#hillGate .steps .now{color:#ffe6ad;border-bottom:2px solid #eeb964;background:linear-gradient(transparent,#be914627)}
+#hillGate .steps .done{color:#93dbcc;border-color:#93dbcc}
+#hillGate h2{font:2.45cqw KaiTi;letter-spacing:.13em;color:#ffda8e;margin:.1cqw 0 1.14cqw}
+#hillGate p{font-size:1.31cqw;line-height:1.8;margin:.49cqw 0;color:#e2e9ed}
+#hillGate p.note{font-size:1.12cqw;color:#95d7d0}
+#hillGate blockquote{border-left:2px solid #d8ae64;margin:1.05cqw 0;padding:1.03cqw 1.28cqw;font:1.46cqw/1.75 KaiTi;color:#ffdf9d;background:linear-gradient(90deg,#d7aa5426,transparent)}
+#hillGate .pair{display:flex;align-items:center;justify-content:space-between;min-height:3.35cqw;border-bottom:1px solid #acd2db33;font-size:1.17cqw;color:#b5ced8}
+#hillGate .pair b{font-weight:400;color:#ffdaa0}
+#hillGate footer{display:flex;gap:.74cqw;margin-top:auto}
+#hillGate footer .gold{background:linear-gradient(#ffe9b4,#d5a156);color:#0b1929;text-shadow:none;font-weight:bold}
+#hillGate .trace{position:absolute;transform:translate(-50%,-50%);background:#04172def;border:1px solid #eac67f;box-shadow:0 0 0 .29cqw #041733a8,0 0 0 .36cqw #eaca8099,0 .3cqw 1.2cqw #0007;padding:0;width:3.2cqw;height:3.2cqw;font-size:1.5cqw}
+#hillGate .trace[aria-pressed=true]{background:#164549;border-color:#a1eade;color:#b2ffe2}
+#hillGate .trace.active{background:#ebcd89;text-shadow:none;color:#061728}
+#hillGate .shine{position:absolute;left:28.95%;top:40.45%;width:14.4%;aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;filter:drop-shadow(0 0 .4cqw #66ffc9);background:radial-gradient(circle,#edffff 1%,#86fce5aa 4%,#4ad4ba26 30%,transparent 71%);mix-blend-mode:screen}
+#hillGate button.touch{position:absolute;left:28.95%;top:40.45%;transform:translate(-50%,-50%);border-radius:50%;width:11.2cqw;height:11.2cqw;border:1px dashed #ffe5a2;background:radial-gradient(circle,#ffe9bd 1%,#f8b15166 7%,transparent 64%);box-shadow:0 0 1.1cqw #fad17a66}
+#hillGate .touch span{position:absolute;top:110%;left:50%;transform:translateX(-50%);background:#05172ce8;white-space:nowrap;padding:.46em 1.02em;border:1px solid #f0c77c88;border-radius:2em}
+#hillGate .answers8{display:grid;grid-template-columns:1fr 1fr;gap:.64cqw;margin:1.1cqw 0}
+#hillGate .answers8 button{text-align:left;display:flex;align-items:center;gap:.84cqw;border-radius:.3cqw;border-color:#8fa99b55;padding:.98cqw .75cqw;background:linear-gradient(105deg,#163249c4,#061b31bb)}
+#hillGate .answers8 i{font:1.03cqw KaiTi;color:#92d9ca;border-right:1px solid #a7cfcb55;padding-right:.65cqw}
+#hillGate .answers8 button[aria-pressed=true]{background:linear-gradient(110deg,#225651,#0c2938);border-color:#99dfcd}
+#hillGate .answers8 button:hover{background:#1d4351}
+#hillGate .paths{display:flex;gap:.5cqw;margin:.5cqw 0}
+#hillGate .paths button{font-size:1.06cqw;border-radius:.2cqw;flex:1;padding:.65em .15em}
+#hillGate .paths [aria-pressed=true]{color:#a9f8db;background:#123f43;border-color:#82d1c1}
+@media(prefers-reduced-motion:no-preference){
+ #hillGate .shine svg{animation:sealRise .7s ease-out}
+ @keyframes sealRise{from{opacity:.1;transform:scale(.6) rotate(-24deg)}to{opacity:1;transform:none}}
+}

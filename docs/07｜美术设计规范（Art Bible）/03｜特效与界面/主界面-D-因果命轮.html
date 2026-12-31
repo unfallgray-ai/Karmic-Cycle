@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>因果轮回 · 主界面 D · 自家庭院</title>
+<link rel="stylesheet" href="门的另一边.css">
 <style>
 *{box-sizing:border-box}body{margin:0;display:grid;min-height:100dvh;place-items:center;background:#020d1b;color:#fff0d3;font-family:KaiTi,STKaiti,serif}
 main{--gold:#ffdb90;--yard:url('../02｜场景美术/H01-主角家完整院落-v01.png');width:min(100vw,177.77778dvh);aspect-ratio:16/9;container-type:inline-size;position:relative;overflow:hidden;isolation:isolate;background:var(--yard) center/cover}
@@ -3764,7 +3765,8 @@ document.onkeydown=e=>{
  if(i>=0)act(i)
 }
 if(self!==top)$('cycle').style.display='none'
-const entry=decodeURIComponent(location.hash.slice(1))
+const gateEntry=["门的另一边","三代刻痕","道纹重明","离村旧忆","石门八答","授法于人","石门纪事","封门之后"].indexOf(decodeURIComponent(location.hash.slice(1)))
+const entry=gateEntry>=0?'文明变迁':decodeURIComponent(location.hash.slice(1))
 mode(Math.max(0,modes.indexOf(entry)))
 const initial=samples.findIndex(s=>s[0]===entry)
 if(initial!==-1)sample(initial)
@@ -4004,4 +4006,4 @@ if(['约期将至','桥头抉择','合力修桥','陆青山留信','约定追踪
 }
 if(entry==='溪桥旧事')meet('chat')
 if(entry==='以物抵价')meet('barter')
-</script></html>
+</script><script src="门的另一边.js"></script></html>
