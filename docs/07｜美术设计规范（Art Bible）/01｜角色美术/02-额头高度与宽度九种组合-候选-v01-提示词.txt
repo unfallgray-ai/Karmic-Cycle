@@ -1,0 +1,15 @@
+男性
+Make a SQUARE 3 by 3 matrix of exactly NINE portraits of the same adult Chinese MAN ONLY from the upper row of both reference sheets. Follow the naturalistic hand-painted style, warm ivory paper, same small black topknot with dark jade tie, grey crossover collar. Each cell a full frontal head from complete bun to base of neck. No labels or lines. Nine identical copies from eyebrows down, same neutral expression. 
+Cross two independent variables. Each horizontal ROW has its own different forehead HEIGHT like male examples 1,3,5 in reference one. Each vertical COLUMN has its own forehead WIDTH like male examples 1,3,5 in reference two. Very clear extremes.
+TOP ROW: LOW hairline barely above eyebrows, very short exposed forehead on ALL THREE men. Left low narrow with temples covered by hair; middle low normal width; right low wide with temples exposed.
+MIDDLE ROW: normal hairline height on all three. Left narrow temples; center perfectly average; right broad.
+BOTTOM ROW: HIGH hairline, tall forehead on all three, twice the exposed forehead height of row one. Left high narrow, hair closely frames sides; center high normal; right high broad with temples exposed.
+Ensure LEFT column has narrow inward taper, RIGHT broad nearly vertical sides throughout. Equal spacing three equal rows and columns, consistent scale, no clipped topknots, no jewelry, no text.
+
+女性
+Make a SQUARE 3 by 3 matrix of exactly NINE portraits of the same adult Chinese WOMAN ONLY from the lower row of both reference sheets. Follow the naturalistic hand-painted style, warm ivory paper, same small black topknot with dark jade tie, grey crossover collar. Each cell a full frontal head from complete bun to base of neck. No labels or lines. Nine identical copies from eyebrows down, same neutral expression. 
+Cross two independent variables. Each horizontal ROW has its own different forehead HEIGHT like female examples 1,3,5 in reference one. Each vertical COLUMN has its own forehead WIDTH like female examples 1,3,5 in reference two. Very clear extremes.
+TOP ROW: LOW hairline barely above eyebrows, very short exposed forehead on ALL THREE men. Left low narrow with temples covered by hair; middle low normal width; right low wide with temples exposed.
+MIDDLE ROW: normal hairline height on all three. Left narrow temples; center perfectly average; right broad.
+BOTTOM ROW: HIGH hairline, tall forehead on all three, twice the exposed forehead height of row one. Left high narrow, hair closely frames sides; center high normal; right high broad with temples exposed.
+Ensure LEFT column has narrow inward taper, RIGHT broad nearly vertical sides throughout. Equal spacing three equal rows and columns, consistent scale, no clipped topknots, no jewelry, no text. Reference three is only for layout and amount of variation; convert all nine to the female identity of the first two references. Keep center hairline level constant within each row.
