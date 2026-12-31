@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>星落山村 · 春日全图</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10241f;color:#f2e6c5;font:clamp(14px,1.02vw,20px)/1.56 "Microsoft YaHei",sans-serif}main{max-width:2300px;width:96%;margin:1.1em auto}header,nav,footer,section{display:flex;align-items:center;flex-wrap:wrap;gap:.5em}h1{font:700 2.12em KaiTi,serif;letter-spacing:.08em;margin:0 .4em 0 0}i{flex:1}small,footer{font-size:.89em;color:#bed0bc}button,select,a{font:inherit;color:inherit;cursor:pointer}button,select{background:#203c34;padding:.36em .68em;border:1px solid #809582;border-radius:4px}button:hover,button[aria-pressed=true]{background:#805030;color:#fff3c4;border-color:#dfbe82}a{color:#f1cb8f;text-decoration:none}a:hover{text-decoration:underline}figure{margin:.9em 0;position:relative;width:100%;aspect-ratio:64 / 27;background:#273f35;outline:1px solid #9d8253}figure.detail{aspect-ratio:16/9;width:min(100%,125vh);margin-inline:auto}canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}#tip{position:absolute;left:1%;bottom:2%;padding:.28em .7em;background:#10251fdd;color:#ffe7b3;border-radius:3px;pointer-events:none;font-size:.92em}p{margin:.7em 0}footer{padding:.8em 0;border-top:1px solid #627869;gap:1em}
+body.out :is(header,section,p,footer,#tip){display:none}body.out main,body.out figure{width:100vw;height:100vh;max-width:none;margin:0;outline:none}
+@media(max-width:850px){main{width:94%}header,section{align-items:start;flex-direction:column}i{display:none}button,select{padding:.28em .55em}h1{font-size:1.75em}#tip{font-size:11px}small{font-size:.86em}figure.detail{aspect-ratio:4/3}}
+</style></head>
+<body><main>
+<header><h1>星落山村</h1><small>春晨　／　18 户　·　3 处公共建筑　·　14 个地标</small><i></i><nav id="zooms"></nav></header>
+<figure><canvas aria-label="星落山村春日全图，西有双桥和荒林，北上后山，东有水磨梯田，村南经老树和商队营地通往城镇。"></canvas><span hidden id="tip"></span></figure>
+<section><nav><select id="loc" aria-label="定位全部地点"></select><button id="jump">到此处</button></nav><nav id="hot"></nav><i></i><nav id="layers"></nav></section>
+<p id="info" aria-live="polite">正在绘制山村…</p>
+<footer><a href="初始山村-全图说明.md">全图说明</a><a href="初始山村-全图-v01.png">高清全图</a><a href="初始山村-全图-编号-v01.png">编号图</a><a href="山村综合比例验证-v01.html">比例验证</a><i></i><small>点选地点　·　拖动平移　·　滚轮缩放　·　Esc 返回全图</small></footer>
+</main><script>
+const q=s=>document.querySelector(s),cn=q('canvas'),g=cn.getContext('2d',{alpha:false})
+const {sites,paths}={"sites":[{"id":"H01","x":330,"y":520,"name":"主角家","owner":"爷爷、奶奶与主角","use":"梦醒、晒药与练剑","inside":true},
+{"id":"H02","x":730,"y":504,"name":"青梅家","owner":"同龄女孩一家","use":"隔田相望，沿田埂来往","inside":true},
+{"id":"H03","x":665,"y":447,"name":"村长家","owner":"村长一家","use":"村务与来客","inside":true},
+{"id":"H04","x":750,"y":387,"name":"郎中家","owner":"郎中一家","use":"问诊与采药","inside":true},
+{"id":"H05","x":875,"y":399,"name":"杂货铺","owner":"货郎一家","use":"日常补给","inside":true},
+{"id":"H06","x":935,"y":429,"name":"铁匠铺","owner":"铁匠一家","use":"修理农具","inside":true},
+{"id":"H07","x":915,"y":496,"name":"木匠家","owner":"木匠一家","use":"木具与桥梁维修","inside":true},
+{"id":"H08","x":142,"y":407,"name":"猎户家","owner":"猎户一家","use":"山林狩猎","inside":true},
+{"id":"H09","x":312,"y":261,"name":"茶农家","owner":"茶农一家","use":"山坡茶园","inside":false},
+{"id":"H10","x":356,"y":367,"name":"菜农家","owner":"菜农一家","use":"溪畔菜地","inside":false},
+{"id":"H11","x":690,"y":127,"name":"采药人家","owner":"采药人一家","use":"后山药草","inside":true},
+{"id":"H12","x":870,"y":224,"name":"樵夫家","owner":"樵夫一家","use":"林间小径","inside":false},
+{"id":"H13","x":965,"y":76,"name":"守山人家","owner":"守山人一家","use":"山道尽头","inside":false},
+{"id":"H14","x":1116,"y":152,"name":"果农家","owner":"果农一家","use":"山地果园","inside":false},
+{"id":"H15","x":1442,"y":254,"name":"竹匠家","owner":"竹匠一家","use":"竹林与编织","inside":false},
+{"id":"H16","x":1540,"y":395,"name":"稻农东院","owner":"稻农甲家","use":"东侧高田","inside":false},
+{"id":"H17","x":1455,"y":504,"name":"稻农南院","owner":"稻农乙家","use":"下层水田","inside":false},
+{"id":"H18","x":1255,"y":441,"name":"磨坊人家","owner":"磨坊主一家","use":"照看水车","inside":true},
+{"id":"B01","x":735,"y":166,"name":"祠堂","owner":"全村共用","use":"祭祖与议事","inside":true},
+{"id":"B02","x":1398,"y":272,"name":"粮仓","owner":"村民共管","use":"储粮","inside":false},
+{"id":"B03","x":1160,"y":483,"name":"水磨坊","owner":"磨坊主照管","use":"磨粮与水车","inside":true},
+{"id":"P01","x":780,"y":451,"name":"水井","owner":"公共区域","use":"探索","inside":false},
+{"id":"P02","x":852,"y":449,"name":"晒谷场","owner":"公共区域","use":"探索","inside":false},
+{"id":"P03","x":253,"y":584,"name":"溪上桥","owner":"公共区域","use":"探索","inside":false},
+{"id":"P04","x":545,"y":748,"name":"下游桥","owner":"公共区域","use":"探索","inside":false},
+{"id":"P05","x":1282,"y":792,"name":"村口老树","owner":"公共区域","use":"探索","inside":false},
+{"id":"P06","x":1512,"y":777,"name":"商队营地","owner":"公共区域","use":"探索","inside":false},
+{"id":"P07","x":1640,"y":918,"name":"往城镇","owner":"公共区域","use":"探索","inside":false},
+{"id":"P08","x":43,"y":441,"name":"荒林入口","owner":"公共区域","use":"探索","inside":false},
+{"id":"P09","x":932,"y":256,"name":"后山石阶","owner":"公共区域","use":"探索","inside":false},
+{"id":"P10","x":1340,"y":351,"name":"梯田","owner":"公共区域","use":"探索","inside":false},
+{"id":"P11","x":820,"y":636,"name":"牧场","owner":"公共区域","use":"探索","inside":false},
+{"id":"P12","x":53,"y":625,"name":"山林猎径","owner":"公共区域","use":"探索","inside":false},
+{"id":"P13","x":1014,"y":86,"name":"采药坡","owner":"公共区域","use":"探索","inside":false},
+{"id":"P14","x":500,"y":771,"name":"溪边浅滩","owner":"公共区域","use":"探索","inside":false}],"paths":[{"width":32,"points":[{"x":330,"y":520},{"x":405,"y":582},{"x":520,"y":525},{"x":623,"y":508},{"x":738,"y":544},{"x":830,"y":513},{"x":876,"y":532},{"x":944,"y":614},{"x":904,"y":684},{"x":936,"y":718},{"x":1034,"y":743},{"x":1105,"y":807},{"x":1240,"y":839},{"x":1460,"y":855},{"x":1586,"y":875},{"x":1640,"y":918}]},
+{"width":18,"points":[{"x":730,"y":504},{"x":738,"y":544}]},
+{"width":26,"points":[{"x":623,"y":508},{"x":596,"y":464},{"x":622,"y":418},{"x":723,"y":406},{"x":800,"y":407},{"x":900,"y":431},{"x":981,"y":468},{"x":964,"y":499},{"x":876,"y":532}]},
+{"width":18,"points":[{"x":665,"y":447},{"x":622,"y":418}]},
+{"width":18,"points":[{"x":750,"y":387},{"x":723,"y":406}]},
+{"width":18,"points":[{"x":875,"y":399},{"x":900,"y":431}]},
+{"width":18,"points":[{"x":935,"y":429},{"x":900,"y":431}]},
+{"width":18,"points":[{"x":915,"y":496},{"x":964,"y":499}]},
+{"width":26,"points":[{"x":723,"y":406},{"x":780,"y":451},{"x":852,"y":449},{"x":900,"y":431}]},
+{"width":18,"points":[{"x":780,"y":451},{"x":744,"y":466},{"x":803,"y":484},{"x":830,"y":513}]},
+{"width":18,"points":[{"x":405,"y":582},{"x":319,"y":598},{"x":253,"y":584},{"x":190,"y":596},{"x":113,"y":529},{"x":136,"y":489},{"x":55,"y":435},{"x":43,"y":441}]},
+{"width":18,"points":[{"x":55,"y":435},{"x":142,"y":407}]},
+{"width":18,"points":[{"x":190,"y":596},{"x":53,"y":625}]},
+{"width":18,"points":[{"x":738,"y":544},{"x":648,"y":588},{"x":637,"y":657},{"x":665,"y":716},{"x":545,"y":748},{"x":500,"y":771}]},
+{"width":18,"points":[{"x":665,"y":716},{"x":820,"y":636},{"x":944,"y":614}]},
+{"width":18,"points":[{"x":520,"y":525},{"x":477,"y":458},{"x":417,"y":433},{"x":356,"y":367},{"x":397,"y":370},{"x":383,"y":285},{"x":312,"y":261}]},
+{"width":18,"points":[{"x":477,"y":458},{"x":622,"y":418}]},
+{"width":18,"points":[{"x":800,"y":407},{"x":824,"y":371},{"x":823,"y":337},{"x":855,"y":310},{"x":837,"y":289},{"x":932,"y":256},{"x":918,"y":239},{"x":970,"y":169},{"x":929,"y":134},{"x":1014,"y":86},{"x":965,"y":76}]},
+{"width":18,"points":[{"x":918,"y":239},{"x":870,"y":224},{"x":782,"y":202},{"x":813,"y":170},{"x":735,"y":166},{"x":692,"y":169},{"x":690,"y":127}]},
+{"width":18,"points":[{"x":970,"y":169},{"x":1060,"y":184},{"x":1116,"y":152}]},
+{"width":18,"points":[{"x":981,"y":468},{"x":1030,"y":448},{"x":1008,"y":406},{"x":1080,"y":340},{"x":1200,"y":308},{"x":1340,"y":351},{"x":1398,"y":272},{"x":1442,"y":254},{"x":1486,"y":263},{"x":1510,"y":300},{"x":1503,"y":405},{"x":1540,"y":395},{"x":1455,"y":504},{"x":1336,"y":466},{"x":1255,"y":441},{"x":1160,"y":483}]},
+{"width":18,"points":[{"x":1255,"y":441},{"x":1335,"y":409},{"x":1340,"y":351}]},
+{"width":18,"points":[{"x":1160,"y":483},{"x":1090,"y":491},{"x":964,"y":499}]},
+{"width":18,"points":[{"x":1240,"y":839},{"x":1282,"y":792},{"x":1512,"y":777},{"x":1460,"y":855}]},
+{"width":18,"points":[{"x":1510,"y":300},{"x":1487,"y":361},{"x":1503,"y":405},{"x":1455,"y":504}]}]}
+const W=15360,H=6480,X=W/1672,Y=H/941,point=id=>sites.find(p=>p.id===id)
+const files=['初始山村-全图-山水田园-v01','初始山村-全图-村宅-v01','初始山村-全图-地标-v01','初始山村-全图-田园物件-v01','山村综合比例验证-人物与物件-v01','山村综合比例验证-驮马-v01','初始山村-全图-土路-v01','初始山村-全图-墙阶草木-v01','初始山村-全图-木桥-v01']
+const art=files.map(name=>{const im=new Image();im.src=name+'.png';return im})
+const args=new URLSearchParams(location.search),out=args.has('out')
+if(out)document.body.className='out'
+// 每个图块记录图集、裁切范围、落地中心和相对宽度。人物按净高，建筑按门洞，独立物件按对应部位量取。
+const parts={
+ steps:[7,33,49,435,430,253,455,.49],wall:[7,504,190,501,186,758,347,.76],bamboo:[7,1025,18,507,468,1275,470,.92],
+ bush:[7,27,565,447,392,244,921,.20],grass:[7,522,632,488,303,754,884,.25],stones:[7,1100,526,374,429,1265,930,.31],
+ home:[1,0,105,510,355,260,445,150/116], tile:[1,514,101,500,363,813,443,150/112],
+ straw:[1,1025,109,510,352,1236,445,150/114], herb:[1,0,592,507,375,234,945,150/134],
+ forge:[1,513,580,505,385,782,947,150/143], shop:[1,1027,591,509,379,1302,950,150/125],
+ hall:[2,7,67,497,394,258,439,180/114],barn:[2,554,66,425,391,766,437,150/99],
+ mill:[2,1046,85,477,371,1354,437,150/94],old:[2,1,553,508,422,246,956,1000/385],
+ peach:[2,520,548,495,438,734,959,280/394],tent:[2,1032,583,492,379,1273,921,150/218],
+ ox:[3,53,142,404,277,260,394,90/211],grain:[3,515,126,474,312,757,416,.39],
+ shed:[3,1010,66,520,410,1273,446,.65],fence:[3,14,667,494,196,264,839,.46],
+ rock:[3,523,568,444,351,747,893,.26],tree:[3,978,513,558,458,1240,950,600/423],
+ well:[4,85,20,365,435,272,439,85*2/339,.38],bucket:[4,1142,72,228,355,1253,403,24/145,.13],
+ bench:[4,555,163,416,205,766,340,30/94,.26],boy:[4,141,465,215,544,258,982,172*2/(3*478)],
+ man:[4,616,467,228,536,732,981,120/477],cart:[4,910,545,615,380,1334,903,110*2/594],
+ horse:[5,190,50,1090,930,641,914,205*2/(3*794)]
+}
+// 坐标为编号图上地点的相对偏移。美术落脚点不写回试走数据。
+const roofs=[
+ ['home',8,-17],['tile',7,0],['tile',-5,-4],['herb',-2,-2],['shop',-12,-5],['forge',12,-4],
+ ['straw',-5,-1],['straw',-3,-9],['tile',-3,-2],['home',-8,-5],['herb',-22,-3],
+ ['straw',0,-5],['tile',0,-5],['home',7,-4],['straw',28,-5],['tile',11,-6],
+ ['home',9,-1],['tile',8,-1],['hall',21,-1],['barn',-14,-3],['mill',30,-7]]
+const layers=[],links=[],houses=[]
+function add(type,x,y,k=1,flip=false,depth=y,scope=''){
+ layers.push({type,x:x*X,y:y*Y,k,flip,depth,scope})
+}
+function trail(points,w=12){links.push([points,w])}
+for(const [i,[key,dx,dy]] of roofs.entries()){
+ const a=sites[i],x=a.x+dx,y=a.y+dy
+ houses.push([x,y]);add(key,x,y,1,[6,7,9,12,14,16].includes(i))
+ if(i!==20)trail([[x,y],[a.x,a.y]],13)
+ if(i!==20&&![0,1,3,4,5,6,10,18,19].includes(i)){
+  add('rock',x-31,y+3,1.1,i%2===0)
+  add('fence',x+25,y+10,.86)
+ }
+}
+function series(key,list){for(const a of list)add(key,...a)}
+// 宅院、村心、牧场和营地单独布置，保留门前和岔口。
+series('shed',[[390,534,.95],[105,407,.72],[277,265,.76],[1079,161,.8],[1594,404,.88],[1503,520,.87],[1220,443,.72],[947,508,.72]])
+series('fence',[[696,517,.88],[717,520,.88],[760,519,.87],[874,508],[892,514],[643,460,.77],[784,650],[806,653],[828,656],[850,657],[889,649],[911,640],[866,602],[845,601],[1483,811],[1506,809],[1529,806],[1552,803],[1575,800]])
+series('peach',[[265,548,1.88],[693,502,1.04,true],[639,451,.84],[1195,166,1.18],[1089,185,.92],[1521,498],[1371,503,1.13],[1200,406,.97],[542,567,.94],[506,577,1.2],[419,580],[320,582,.82],[784,354,.93],[1154,630,1.21],[761,758,1.1],[582,721,.96],[584,438],[248,275,.91],[1010,255,1.1],[744,235,1.26]])
+series('tree',[[84,394,.93],[227,382,.8],[421,370,.88],[602,391,.78],[590,489,.73],[977,391,.91],[1074,300,.96],[1375,229,.92],[1603,387,1.09],[1605,529,.83],[1210,698,.94],[765,685,.87],[643,784,.83],[360,678,1.08],[494,401,.7],[1154,246,.99],[1267,225,.8],[639,164,.8],[1055,841,.84],[1383,943,.8],[357,845,.8]])
+series('grain',[[319,530,.81],[337,535,.75],[355,528,.69],[828,440,.9],[849,435,.84],[863,453,.64],[838,458,.86],[1420,295,.85],[1400,300,.88],[1538,411,.86],[1290,461,.7]])
+series('ox',[[785,625,1.04],[830,633,.93,true],[859,628,1.02],[551,478,.95,true]])
+series('bench',[[300,535],[803,429],[1265,800],[102,417]])
+series('well',[[776,447]])
+series('bucket',[[789,452],[767,457],[354,542],[719,511]])
+add('old',1280,785)
+for(let j=0;j<7;j++)add('tent',j<4?1414+j*46:1438+(j-4)*46,j<4?738:771,1,j===2||j===4,undefined,'camp')
+add('man',1541,772,1,true,undefined,'camp')
+add('cart',1589,760,1,false,undefined,'camp');add('horse',1572,760,1,false,undefined,'camp')
+add('horse',1556,774,.96,false,undefined,'camp')
+series('man',[[796,451],[876,457],[884,402],[931,441],[237,581],[828,626],[977,172],[1181,489],[1444,273],[1276,796],[747,168],[307,532]])
+series('boy',[[337,515],[756,451],[731,508],[900,675],[1302,850],[269,585],[1373,373],[1494,789]])
+trail([[604,749],[608,745],[629,732],[665,716]],12)
+trail([[330,520],[352,547],[387,568],[405,582]],21)
+trail([[750,391],[722,408],[736,427],[778,450],[823,445],[866,437],[899,430],[950,424]],16)
+trail([[668,447],[712,452],[759,446]],18)
+trail([[733,504],[747,512],[778,483],[787,456]],15)
+trail([[912,496],[892,486],[855,478],[818,471],[793,454]],14)
+trail([[1260,442],[1220,450],[1182,476]],12)
+trail([[1244,839],[1280,796],[1400,782],[1511,777],[1460,853]],15)
+trail([[1586,875],[1621,900],[1640,918],[1667,937]],20)
+trail([[960,78],[1003,85],[991,114],[936,143]],11)
+trail([[665,717],[697,687],[818,639],[910,624],[944,614]],13)
+let seed=443
+function rand(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+for(const [x,y] of [[320,553],[404,545],[653,456],[1240,784],[1542,806],[690,534],[737,600],[1070,719],[731,681],[719,350],[951,348],[1309,399],[212,420],[601,704],[328,255],[576,396],[471,646],[900,558],[1616,438],[1021,868],[148,562],[1130,512],[598,289],[1012,473],[1102,382],[1296,301],[600,812],[258,698],[1410,534],[1521,582],[789,763]]){
+ for(let j=0;j<5;j++)add('rock',x+rand()*35-17,y+rand()*12-6,.47+rand()*1.09,j%2)
+}
+// 石墙、院前踏石和西岸草木
+series('wall',[[307,550,1.03],[374,555,1.06],[391,551,.84],[712,518,.81],[761,522,.72],[899,519,.76],[953,521,.71],[639,466,.65],[137,419,.74],[1460,523,.86],[661,143,.68],[782,177,.76],[1060,168,.8],[312,276,.84],[1515,411,.55]])
+series('stones',[[341,523,.9],[344,542,.97],[349,560,1],[362,575,1.13,true],[738,522],[785,476,1.2],[789,490],[801,507,1.08,true],[750,404,.9,true],[668,462,.86],[910,510,.82],[1166,493,.87],[961,95,.9],[772,181,.9],[104,408,.8],[353,386,1.2]])
+series('steps',[[128,422,.62],[923,264,.92],[948,225,.8],[977,175,.74,true],[710,187,.72],[1397,290,.8],[1188,492,.59],[1512,416,.66]])
+for(const [x,y] of [[31,787],[143,858],[111,930],[1555,645],[1602,284],[1609,228],[1326,186],[1002,393],[1515,215],[1229,257],[581,346],[615,156],[994,154],[387,469],[139,345],[940,346],[1054,453],[264,451],[1091,609],[1217,686],[332,343],[730,752],[677,341],[1326,289],[1135,920]]){
+ for(let j=0;j<5;j++)add('bamboo',x+rand()*55-26,y+rand()*24-13,.67+rand()*.5,j%2)
+}
+for(const [x,y] of houses){
+ for(const side of [-1,1]){
+  const d=x+side*(29+rand()*6)
+  add('bush',d,y+2,.94+rand()*.3)
+  add('grass',d-side*5,y+6,.83)
+  add('grass',d+side*4,y+4,.72,true)
+  add('grass',x+side*17,y+1,.66)
+ }
+}
+const banks=[[312,558,37],[404,559,24],[295,538,17],[340,467,13],[423,486,25],[479,484,43],[358,612,69],[542,546,53],[692,524,33],[763,534,16],[867,513,27],[947,531,39],[636,463,39],[693,419,24],[766,406,31],[851,405,40],[955,462,25],[1207,797,40],[1333,773,62],[1450,802,44],[1570,803,46],[1450,710,67],[1601,732,38],[135,556,20],[169,572,7],[332,567,18],[337,627,13],[565,697,8],[450,780,11],[483,812,13],[729,610,58],[835,662,64],[864,593,41],[781,695,48],[1268,410,83],[1334,481,75],[1409,503,41],[1166,458,33],[1113,516,37],[1092,467,37],[1017,513,29],[144,441,56],[905,237,17],[979,258,34],[674,164,35],[1016,86,23],[1327,873,117],[1341,815,22],[1160,794,43],[886,723,38],[997,675,36],[1059,785,60],[922,804,53]]
+for(const [x,y,r] of banks){
+ for(let j=0;j<r*.44;j++){
+  const u=x+(rand()-.5)*r*1.7,v=y+(rand()-.5)*21
+  add(j%7?'grass':'bush',u,v,.52+rand()*.98,rand()<.5)
+ }
+}
+layers.sort((a,b)=>a.depth-b.depth)
+
+const offsets=[[6,22],[12,44],[0,15],[-45,-71],[-12,-60],[75,-37],[12,33],[12,21],[-20,23],[-5,24],[-72,-5],[-17,24],[-73,-43],[17,27],[75,-59],[26,26],[24,30],[41,-41],[3,24],[-66,0],[15,39],[0,-31],[0,29],[9,31],[23,-36],[-27,27],[25,25],[-39,-38],[28,55],[48,3],[41,-33],[15,-36],[-3,30],[47,14],[56,11],[-39,27]]
+const target=args.get('place')
+let current=point(target)||sites[0],cx=W/2,cy=H/2,zoom=0,markers=args.get('out')==='key',grid=false,routes=false,camp=true,humans=true,ready=false,bounds,buttons=[]
+function rgba(c){g.fillStyle=c}
+function oval(x,y,w,h,c){
+ g.beginPath();g.ellipse(x,y,w,h,0,0,Math.PI*2);rgba(c);g.fill()
+}
+function stroke(points,c,w){
+ g.beginPath()
+ for(const [x,y] of points)g.lineTo(x*X,y*Y)
+ g.lineJoin=g.lineCap='round';g.lineWidth=w;g.strokeStyle=c;g.stroke()
+}
+function shadow(x,y,w,h){
+ g.save();g.translate(x,y);g.scale(w,h)
+ const f=g.createRadialGradient(0,0,0,0,0,1)
+ f.addColorStop(0,'#331c10aa');f.addColorStop(.63,'#30221568');f.addColorStop(1,'#2a1d1000')
+ g.fillStyle=f;g.fillRect(-1,-1,2,2);g.restore()
+}
+function inView(x,y,p){return x+p>=bounds.x&&x-p<=bounds.x+bounds.w&&y+p>=bounds.y&&y-p<=bounds.y+bounds.h}
+function bridges(){
+ for(const [x,y,slope] of [[251,585,-.028],[546,752,-.208]]){
+  if(!inView(x*X,y*Y,710))continue
+  g.save();g.translate(x*X,y*Y);g.transform(1,slope,0,1,0,0)
+  g.drawImage(art[8],-543,-166,1086,362)
+  g.restore()
+ }
+}
+function objects(){
+ for(const {type,x,y,k,flip,scope} of layers){
+  if((scope&&!camp)||(!humans&&['boy','man'].includes(type)))continue
+  const [i,s,t,w,h,u,v,sy,sx=sy]=parts[type],ww=w*sx*k,hh=h*sy*k
+  if(!inView(x,y,Math.max(ww,hh)))continue
+  const thin=['boy','man','horse','ox','bucket','bench','grain','fence','wall','bamboo'].includes(type)
+  const tree=['peach','old','tree'].includes(type),r=thin?.10:tree?.21:.135
+  if(!['grass','steps','stones','grain'].includes(type))shadow(x+ww*.045,y-hh*.055,ww*.57,hh*r+3)
+  if(tree)shadow(x+ww*.09,y,ww*.32,hh*.06)
+  g.save();g.translate(x,y);g.scale((flip?-1:1)*k*sx,k*sy)
+  g.drawImage(art[i],s,t,w,h,s-u,t-v,w,h);g.restore()
+ }
+}
+// 保留原路径数据。仅在缺少连接的宅前、晒场与营地补画局部土路。
+let floorTexture
+function ground(){
+ g.drawImage(art[0],0,0,W,H)
+ if(!floorTexture){floorTexture=g.createPattern(art[6],'repeat');floorTexture.setTransform(new DOMMatrix().scale(.78))}
+ g.save();g.fillStyle=floorTexture
+ for(const [x,y,rx,ry] of [...houses.map(([x,y],i)=>[x,y-4,i===0?60:37,17]),[349,530,65,30],[807,448,102,43],[812,477,42,28]]){
+  if(!inView(x*X,y*Y,1100))continue
+  for(let j=0;j<8;j++){
+   g.globalAlpha=.16;g.beginPath();g.ellipse(x*X,y*Y,rx*X*(.79+j*.06),ry*Y*(.7+j*.10),0,0,Math.PI*2);g.fill()
+  }
+ }
+ g.restore();seed=37863
+ for(const [line,width] of links){
+  if(!camp&&line[0][0]===1244)continue
+  const edge=width*7
+  g.globalAlpha=.18;for(let j=8;j>0;j--)stroke(line,floorTexture,edge*(.48+j*.13));g.globalAlpha=1
+  for(let j=1;j<line.length;j++){
+   const [x,y]=line[j-1],[a,b]=line[j],dx=(a-x)*X,dy=(b-y)*Y,len=Math.hypot(dx,dy)
+   for(let k=0;k<len*.24;k++){
+    const d=rand(),s=(rand()-.5)*edge*1.25
+    const tx=x*X+dx*d+dy/len*s,ty=y*Y+dy*d-dx/len*s
+    const size=rand()*5+1,c=rand()<.6?'#fff0b842':'#77452226'
+    if(inView(tx,ty,20))oval(tx,ty,size,size*.4,c)
+   }
+  }
+ }
+ g.save();g.globalAlpha=.42;g.globalCompositeOperation='soft-light';g.fillStyle=floorTexture
+ g.fillRect(bounds.x,bounds.y,bounds.w,bounds.h);g.restore()
+}
+function box(x,y,w,h,fill,edge,r=4){
+ g.beginPath();g.roundRect(x,y,w,h,r);rgba(fill);g.fill()
+ if(edge){g.lineWidth=1.3;g.strokeStyle=edge;g.stroke()}
+}
+function draw(){
+ if(!ready)return
+ const rect=cn.getBoundingClientRect(),pixel=out?1:Math.min(window.devicePixelRatio||1,2)
+ const pw=Math.round(rect.width*pixel),ph=Math.round(rect.height*pixel)
+ if(cn.width!==pw||cn.height!==ph){cn.width=pw;cn.height=ph}
+ const z=zoom?Math.max(zoom*ph/1080,pw/W,ph/H):Math.max(pw/W,ph/H)
+ const w=pw/z,h=ph/z
+ cx=Math.min(W-w/2,Math.max(w/2,cx));cy=Math.min(H-h/2,Math.max(h/2,cy))
+ const x=cx-w/2,y=cy-h/2
+ bounds={x,y,w,h,z,pixel}
+ g.setTransform(z,0,0,z,-x*z,-y*z)
+ g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high'
+ ground();bridges();objects()
+ if(grid){
+  g.lineWidth=1.6*pixel/z;g.strokeStyle='#faf0d3ad';g.beginPath()
+  for(let c=1;c<8;c++){g.moveTo(1920*c,0);g.lineTo(1920*c,H)}
+  for(let r=1;r<6;r++){g.moveTo(0,1080*r);g.lineTo(W,1080*r)}
+  g.stroke()
+ }
+ if(routes){
+  for(const path of paths){
+   const l=path.points.map(o=>[o.x,o.y])
+   stroke(l,'#1a23379c',Math.max(5*pixel/z,path.width*8))
+   stroke(l,path.width===32?'#ffce66':path.width===26?'#fef1c7':'#92ffe4',Math.max(2*pixel/z,13))
+  }
+ }
+ g.resetTransform()
+ const sc=zoom?pixel*.97:pw/1850
+ g.font='600 '+(15*sc)+'px "Microsoft YaHei",sans-serif';g.textAlign='center';g.textBaseline='middle'
+ buttons=[]
+ for(const [i,p] of sites.entries()){
+  const px=(p.x*X-x)*z,py=(p.y*Y-y)*z
+  if(px<0||py<0||px>pw||py>ph)continue
+  const sel=current===p&&zoom&&!out&&markers
+  const color=sel?'#fff':p.id[0]==='B'?'#ffb194':p.id[0]==='H'?'#ffe095':'#a8ffe2'
+  const tag=p.id+' '+p.name,tw=g.measureText(tag).width+17*sc,th=26*sc
+  const [a,b]=offsets[i],tx=Math.max(tw/2+1,Math.min(pw-tw/2-1,px+a*X*(zoom?.14*pixel:z))),ty=Math.max(th/2+1,Math.min(ph-th/2-1,py+b*Y*(zoom?.21*pixel:z)))
+  buttons.push({p,px,py,tx,ty,tw,th})
+  if(!markers)continue
+  g.lineWidth=3*sc;g.strokeStyle='#162723';g.beginPath();g.moveTo(px,py);g.lineTo(tx,ty);g.stroke();g.lineWidth=1.5*sc;g.strokeStyle=color;g.stroke()
+  oval(px,py,5*sc,5*sc,'#22332c');oval(px,py,3.6*sc,3.6*sc,color)
+  box(tx-tw/2,ty-th/2,tw,th,sel?'#893f25':'#102920f2',color,4*sc)
+  rgba(color);g.fillText(tag,tx,ty+sc)
+ }
+ if(!out)refresh()
+}
+const zooms=[0,.3,.6,1,7/6]
+function menu(id,names,on,click){
+ const nav=q(id)
+ if(!nav.children.length)names.forEach((n,i)=>{
+ const b=document.createElement('button');b.textContent=n;b.onclick=()=>{click(i);draw()};nav.append(b)
+ })
+ Array.from(nav.children).forEach((b,i)=>b.setAttribute('aria-pressed',!!on[i]))
+}
+const hot=['H01','P01','P03','P09','B03','P06']
+function refresh(){
+ menu('#zooms',['全村','片区','街巷','标准 120','日常 140'],zooms.map(v=>v===zoom),i=>setZoom(zooms[i]))
+ menu('#hot',hot.map(id=>point(id).name),hot.map(id=>zoom&&id===current.id),i=>focusAt(point(hot[i]),zoom||.6))
+ menu('#layers',['编号','路线','分屏','人物','商队'],[markers,routes,grid,humans,camp],i=>{
+  if(i===0)markers=!markers;if(i===1)routes=!routes;if(i===2)grid=!grid
+  if(i===3)humans=!humans;if(i===4)camp=!camp
+ })
+ const p=current
+ q('#loc').value=p.id
+ q('#info').textContent=zoom?[p.id+' '+p.name,p.owner,p.use,'标准坐标 ('+Math.round(p.x*X)+', '+Math.round(p.y*Y)+')'].join('　·　'):'星落山村　／　8 × 6 标准屏　·　从左侧溪桥沿村道向东，经井台和晒谷场，向南绕过牧场，沿老树下的大路往城镇。'
+ q('#tip').hidden=!zoom
+ q('#tip').textContent='1080P　成年 '+Math.round(120*zoom)+' px　·　少年 '+Math.round(120*172/180*zoom)+' px'
+}
+function setZoom(level){
+ if(!zoom&&level){cx=current.x*X;cy=current.y*Y}
+ zoom=level;q('figure').classList.toggle('detail',!!zoom)
+}
+function focusAt(p,level){setZoom(level);current=p;cx=p.x*X;cy=p.y*Y-110}
+for(const s of sites)q('#loc').add(new Option(s.id+'　'+s.name,s.id))
+q('#loc').onchange=q('#jump').onclick=()=>{focusAt(point(q('#loc').value),zoom||.6);draw()}
+let drag=null,frame
+function repaint(){cancelAnimationFrame(frame);frame=requestAnimationFrame(draw)}
+cn.onpointerdown=e=>{if(!ready)return;cn.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,cx,cy]}
+cn.onpointermove=e=>{
+ if(!drag||!zoom)return
+ const step=bounds.pixel/bounds.z
+ cx=drag[2]+(drag[0]-e.clientX)*step;cy=drag[3]+(drag[1]-e.clientY)*step;repaint()
+}
+cn.onpointercancel=()=>drag=null
+cn.onpointerup=e=>{
+ if(!drag)return
+ const travel=Math.hypot(drag[0]-e.clientX,drag[1]-e.clientY);drag=null
+ if(travel>6)return
+ const a=e.offsetX*bounds.pixel,b=e.offsetY*bounds.pixel
+ const near=buttons.map(t=>[t.p,markers&&Math.abs(t.tx-a)<t.tw/2&&Math.abs(t.ty-b)<t.th/2?0:Math.hypot(a-t.px,b-t.py)]).sort((a,b)=>a[1]-b[1])[0]
+ if(near&&near[1]<32*bounds.pixel)focusAt(near[0],zoom||.6)
+ else{const {x,y,z}=bounds;setZoom(zoom||.3);cx=x+a/z;cy=y+b/z}
+ draw()
+}
+cn.onwheel=e=>{
+ if(!ready||e.ctrlKey)return
+ e.preventDefault()
+ const {x,y,pixel,z}=bounds,ax=e.offsetX*pixel,ay=e.offsetY*pixel
+ const next=zooms[Math.min(4,Math.max(0,zooms.indexOf(zoom)+(e.deltaY>0?-1:1)))]
+ if(zoom===next)return
+ const old=zoom;setZoom(next)
+ if(next){const nz=next*cn.height/1080;cx=x+ax/z-(old?(ax-cn.width/2)/nz:0);cy=y+ay/z-(old?(ay-cn.height/2)/nz:0)}
+ draw()
+}
+document.onkeydown=e=>{if(e.key==='Escape'){setZoom(0);draw()}}
+window.addEventListener('resize',repaint)
+window.loaded=Promise.all(art.map(i=>new Promise((resolve,reject)=>{if(i.complete){i.naturalWidth?resolve():reject(Error(i.src))}else{i.onload=resolve;i.onerror=reject}}))).then(()=>{
+ ready=true;if(point(target))focusAt(point(target),args.has('daily')?7/6:1)
+ draw();document.title='星落山村 · 春日全图'
+}).catch(e=>{q('#info').textContent='图层未载入，请将本页与地图素材保存在同一目录。';throw e})
+</script></body></html>
