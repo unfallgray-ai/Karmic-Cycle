@@ -1,0 +1,33 @@
+#rainStory{width:98cqw;height:54.9cqw;border:1px solid #cdb37c;border-radius:.32cqw;background:#07182a;color:#fff0d3;overflow:hidden;text-align:left;padding:0}
+#rainStory .valley,#rainStory .veil,#rainStory .drops{position:absolute;inset:0;pointer-events:none}
+#rainStory .valley{background:linear-gradient(#0b243ee6,#21476659 47%,#04162888),url('剧情-河谷初貌-v01.png') center/cover;transform:scale(1.6);transform-origin:13% 86%;filter:saturate(.68)}
+#rainStory .veil{background:linear-gradient(90deg,transparent 24%,#03132833 44%,#05172af7 63%,#041226),linear-gradient(0deg,#011326ed,transparent 38%)}
+#rainStory .drops{right:36%;mask-image:linear-gradient(90deg,black 60%,transparent)}
+#rainStory .drops:before,#rainStory .drops:after{content:"";position:absolute;inset:-12cqw 0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'%3E%3Cpath stroke='%23cdf0fc' opacity='.44' stroke-width='.8' d='M14 22l-2 10m61 26l-2 10m53 18l-1 5M51 137l-3 15m54-128l-2 10M36 91l-2 10M151 41l-3 15M92 131l-2 10'/%3E%3C/svg%3E");background-size:10cqw 10cqw;transform:skewX(-3deg)}
+#rainStory .drops:after{background-size:15cqw 15cqw;opacity:.55;background-position-x:4cqw}
+#rainStory .words{position:absolute;bottom:6cqw;left:6cqw;font:2.22cqw/1.75 KaiTi;letter-spacing:.18em;text-shadow:0 .15em .3em #031221;border-left:1px solid #ecd49f;padding-left:2.1cqw}
+#rainStory small{display:block;font:1.1cqw KaiTi;color:#a9e6dc;margin-bottom:1.15cqw}
+#rainStory .words small{color:#ffe6b2;letter-spacing:.04em}
+#rainStory section{position:absolute;top:5.3cqw;right:5cqw;width:33.5cqw}
+#rainStory h2{font:2.6cqw KaiTi;letter-spacing:.21em;color:#ffe0a3;margin:0 0 1.9cqw}
+#rainStory button{background:none;border:1px solid #bfaa76;border-radius:2em;font:1.2cqw KaiTi;letter-spacing:.06em;padding:.6em 1.1em;margin:0}
+#rainStory button.leave{position:absolute;right:1.6cqw;top:1.6cqw;padding:0;font-size:1.55cqw;width:2.7cqw;height:2.7cqw}
+#rainStory .answers{border-top:1px solid #d1b37f66}
+#rainStory .answers button{display:flex;width:100%;align-items:center;border:0;border-bottom:1px solid #d1b37f55;border-radius:0;height:4.36cqw;gap:1.3cqw;padding:0 .6cqw;font-size:1.3cqw;text-align:left}
+#rainStory .answers button:last-child{color:#a5e8dc;background:linear-gradient(90deg,#1b606746,transparent)}
+#rainStory i{border:1px solid #cbaa6b99;color:#ffdf9e;display:grid;place-items:center;font:1.12cqw KaiTi;width:2.16cqw;height:2.16cqw;border-radius:50%}
+#rainStory button:is(:hover,:focus-visible){color:#ffe3a6;background:#28536c88}
+#rainStory p{font:1.5cqw/2 KaiTi}
+#rainStory footer{display:flex;gap:1cqw;margin-top:3cqw}
+#rainStory.listen .veil,#rainStory.listen .leave,#rainStory.listen .words{display:none}
+#rainStory.listen .valley{transform:none}
+#rainStory.listen .valley:after{content:"";position:absolute;inset:0;background:linear-gradient(168deg,#5b80974d,transparent 60%);box-shadow:inset 0 0 8cqw #03132666}
+#rainStory.listen .drops{right:0;mask-image:none}
+#rainStory.listen section{inset:auto 2.5cqw 2.4cqw auto;width:auto;display:flex;gap:1cqw}
+#rainStory.listen button{background:#041528c9}
+@media(prefers-reduced-motion:no-preference){
+ #rainStory .valley{transition:transform 7s ease-out}
+ #rainStory .drops:before{animation:valleyDrops .5s linear infinite}
+ #rainStory .drops:after{animation:valleyDrops .59s linear infinite;--fall:15cqw}
+ @keyframes valleyDrops{to{background-position-y:var(--fall,10cqw)}}
+}

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>因果轮回 · 星辰创造篇</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#031126;color:#e3eef3;font:16px/1.7 KaiTi,STKaiti,serif}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(90deg,#041124c9,transparent 74%),linear-gradient(#04112730,#031123da 58%,#031123 92%),url('剧情-山巅初夜-v01.png') center 30%/cover}
+main{width:min(91vw,1450px);margin:auto;padding:3.4vh 0}
+header,.heading,nav,footer,.actions{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+header{border-bottom:1px solid #d8b37570;padding-bottom:1rem;color:#f5da9f;letter-spacing:.24em}
+header span{letter-spacing:.13em;color:#bfdded;font-size:.91rem}
+svg{height:2.4em;vertical-align:middle;margin-right:.7em}
+a,button{color:inherit;font:inherit;text-decoration:none;cursor:pointer;outline-offset:5px}
+button{padding:0;border:0;background:none}
+:is(button,a):is(:focus-visible,:hover){color:#ffe4a0;text-shadow:0 0 1em #c78d34}
+.heading{margin:2.4vh 0 2.7vh}
+h1,h2,p{margin:0;font-weight:400}
+h1{font-size:clamp(2.2rem,3.9vw,4.8rem);letter-spacing:.14em;color:#ffe3a5;text-shadow:0 4px 15px #020e22}
+.heading a,#play{border:1px solid #eac783;padding:.45em 1.6em;border-radius:3em;color:#ffe4af;background:#05192daa}
+nav{gap:0;flex-wrap:wrap;border-block:1px solid #dcb77554;background:linear-gradient(90deg,#0a2035b0,#08182ac2)}
+nav button{flex:auto;padding:.85em .7em;white-space:nowrap;letter-spacing:.07em}
+nav [aria-pressed=true]{color:#ffdf9a;box-shadow:inset 0 -2px #ffd78d;background:linear-gradient(transparent,#c8a06136)}
+article{display:grid;grid-template-columns:39% 56%;gap:5%;align-items:center;padding:4.5vh 0}
+small{font-size:.93rem;letter-spacing:.22em;color:#90d9d2}
+h2{color:#ffe2a3;font-size:clamp(1.8rem,2.5vw,3rem);letter-spacing:.1em;margin:.24em 0}
+p{color:#d6e4ed;max-width:27em;font-size:clamp(1rem,1.3vw,1.25rem)}
+#scenes{display:flex;flex-wrap:wrap;gap:.7em;margin-top:1.45rem}
+#scenes button{background:#0b2038bf;border:1px solid #9dbbcc55;padding:.36em .82em;color:#d6ebfa;border-radius:3px}
+#scenes button:is(:hover,[aria-pressed=true]){background:#184149;border-color:#97d9c7;color:#bdffe9}
+#preview{display:block;position:relative;outline:1px solid #d7b77999;outline-offset:5px;margin:6px;box-shadow:0 1em 4em #010918}
+#preview:focus-visible{outline-color:#ffe4aa}
+img{width:100%;aspect-ratio:16/9;display:block}
+.actions{margin-top:1.35em;color:#ffdfa7}
+#shot{font-size:1.25em;letter-spacing:.1em}
+#play{background:linear-gradient(#ffe6ae,#d3a35a);color:#0d1a30;font-weight:bold}
+footer{border-top:1px solid #d8b37555;padding-top:1rem;color:#98b8cc;font-size:.95rem}
+@media(max-width:900px){article{grid-template-columns:1fr;gap:2rem}h1{font-size:1.85rem}.heading a{padding:.36em .7em}header span{display:none}nav button{padding:.6em}footer{flex-wrap:wrap}}
+@media(min-width:901px) and (max-height:900px){
+ main{padding:2vh 0}header{padding-bottom:1.2vh}.heading{margin:1.35vh 0}
+ h1{font-size:min(3.9vw,5.5vh)}article{padding:3.1vh 0}nav button{padding:.65em}
+ .actions{margin-top:1em}footer{padding-top:1.2vh}
+}
+</style>
+<main>
+<header><div><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="32" cy="32" r="25"/><circle cx="32" cy="32" r="20" stroke-dasharray="1 4"/><ellipse cx="32" cy="32" rx="33" ry="10" transform="rotate(-33 32 32)"/><path d="M32 13L36 28L48 32L36 36L32 51L28 36L16 32L28 28Z"/><circle cx="53" cy="16" r="3" fill="#ffe4ad"/></svg>因果轮回</div><span>界面试阅　／　因果命轮 · D</span></header>
+<div class="heading"><h1>星辰创造篇</h1><a target="_blank" rel="noopener" href="主界面-D-因果命轮.html#天地创星">从创星开始　→</a></div>
+<nav aria-label="篇章"></nav>
+<article>
+<section><small id="chapter"></small><h2></h2><p></p><div id="scenes" role="group" aria-label="场景"></div></section>
+<div>
+<a id="preview" target="_blank" rel="noopener" title="打开原图"><img alt=""></a>
+<div class="actions"><a id="shot" target="_blank" rel="noopener"></a><a id="play" target="_blank" rel="noopener">进入试阅　→</a></div>
+</div>
+</article>
+<footer><span>点击画面查看原图。每次打开试阅，都会从所选情境开始。</span><span>七章　◇　六十三景</span></footer>
+</main>
+<script>
+const chapters=[
+ ["天地造化","从一颗星核开始","观察虚空，补入水行材料。稳住空间之后，再决定何时引水、种下第一片树林。",["天地创星","星核初凝","星辰管理","山川塑造","内外相照","五行流转","万物初生","内外岁月","文明变迁","星辰纪事"]],
+ ["第二场雨","山谷自己下了雨","调整山峰、风口与灵脉，收回灵力。等到第七天，选第八项听雨，再打开星辰纪事。",["施法降雨","第二场雨","雨中抉择","山谷听雨","首雨纪事"]],
+ ["秘境传承","留一扇门给后人","设定入口和资格，留下试炼与传承。换到后来人的视角，辨认门上的三道纹路。",["秘境建立","入口布置","入境资格","试炼设计","传承宝物","秘境预演","后世寻门","抵达查验","三纹归流阵","传承抉择","秘境历史"]],
+ ["门的另一边","道纹亮起之后","小界初成，后山有一扇石门。读完三代人留下的刻痕，再决定怎样回答面前的青年。",["门的另一边","三代刻痕","道纹重明","离村旧忆","石门八答","授法于人","石门纪事","封门之后"]],
+ ["这里以前没有桥","故地重游","回到河湾，看看渡口与石桥。去茶摊问一问，哪些事是老人亲见，哪些是从上一辈听来的。",["这里以前没有桥","河湾今昔","茶摊问桥","陈氏木桥","洪水过后","桥上人家","桥边八事","茶钱过桥","桥史回访"]],
+ ["里面有星星了","与龙渊共看夜空","五行流转后登上山巅。沿着剑光辨认星列，或把这一晚画下来。",["里面有星星了","持剑问星","剑上初光","剑光满天","共枕星河","山巅八选","辨认星列","仙种星光","十六岁星落","封存星辰","摹写星图","星夜纪事"]],
+ ["你没有想过","仙种内观","跟着一条支流走到湖边。可对照普通内观与前世记忆两种情境，按空格暂停，按 H 隐藏界面。",["你没有想过","水势有变","仙种分流","谷中成湖","湖畔问答","未曾安排","若有轻笑","内景静观"]]
+]
+const find=s=>document.querySelector(s)
+function choices(box,list,current,onPick){
+ box.replaceChildren()
+ list.forEach((name,i)=>{
+  const btn=document.createElement('button')
+  btn.textContent=name
+  btn.setAttribute('aria-pressed',i===current)
+  btn.onclick=()=>{
+   for(const b of box.children)b.setAttribute('aria-pressed',b===btn)
+   onPick(i)
+  }
+  box.append(btn)
+ })
+}
+function show(i){
+ const [name,title,description,views]=chapters[i]
+ find('#chapter').textContent='第'+'一二三四五六七'[i]+'章　◇　'+name
+ find('h2').textContent=title
+ find('p').textContent=description
+ function select(j){
+  const scene=views[j],src='主界面-D-'+scene+'-v01.png'
+  find('img').src=src
+  find('img').alt=scene+'界面预览'
+  find('#preview').href=find('#shot').href=src
+  find('#shot').textContent=scene+'　↗'
+  find('#play').href='主界面-D-因果命轮.html#'+scene
+ }
+ const first=i===1?2:0
+ choices(find('#scenes'),views,first,select)
+ select(first)
+}
+choices(find('nav'),chapters.map(c=>c[0]),0,show)
+show(0)
+</script>
+</html>

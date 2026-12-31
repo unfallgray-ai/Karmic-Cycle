@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>因果轮回 · 主界面 D · 自家庭院</title>
+<link rel="stylesheet" href="第二场雨.css">
+<script src="第二场雨.js"></script>
 <link rel="stylesheet" href="门的另一边.css">
 <link rel="stylesheet" href="这里以前没有桥.css">
 <link rel="stylesheet" href="里面有星星了.css">
@@ -939,6 +941,220 @@ main:has(#talk[open]) .ui{visibility:hidden}
 #breath aside small{margin-top:auto;text-align:center;font-size:1.04cqw}
 #breath aside .lifeRow{min-height:3.66cqw}
 #breath .lifeRow em{font-style:normal;color:var(--soulColor)}
+#storm{width:98cqw;height:54.9cqw;border-radius:.32cqw;padding:0;text-align:left;overflow:hidden;background:#051326 var(--peak) center/cover;box-shadow:0 1cqw 3cqw #000b;color:#fbe8c6}
+#storm::backdrop{background:#010d1eee}
+#storm .shade{position:absolute;inset:0;background:linear-gradient(90deg,#031227f5 0,#041931df 27%,transparent 62%),linear-gradient(transparent 62%,#031326e0)}
+#storm .sideR{transform:scaleX(-1)}
+#storm .shade.sunlit{background:linear-gradient(90deg,#031227fa,#041931df 38%,transparent 66%),linear-gradient(transparent 70%,#031326d9)}
+#storm button{font-size:1.14cqw;padding:.57em 1.15em;margin:0;background:#061b30de;border-color:#cbae74}
+#storm button:hover:not(:disabled),#storm button.picked{background:#275366;border-color:#84e9d6;color:#cefff5}
+#storm button:disabled{opacity:.57;cursor:default}
+#storm button.prime{background:linear-gradient(#ffebb4,#d6a359);color:#101f30;font-weight:bold;text-shadow:none}
+#storm .closeTrial{position:absolute;top:1.6cqw;right:1.8cqw;padding:0;width:2.7cqw;height:2.7cqw;font-size:1.55cqw;z-index:3}
+#storm section{position:absolute;inset:4.1cqw auto 4cqw 4.4cqw;width:34cqw;display:flex;flex-direction:column}
+#storm section.right{left:auto;right:4.4cqw}
+#storm small{font:1.09cqw KaiTi;color:#98dfd4;letter-spacing:.1em}
+#storm h2{margin:1.3cqw 0 .85cqw;font:3.05cqw KaiTi;letter-spacing:.16em;color:#ffdf99;text-shadow:0 2px 7px #031427}
+#storm .line{height:1px;background:linear-gradient(90deg,#e8c484,transparent);margin:.85cqw 0 1.35cqw}
+#storm .line:before{content:'◆';color:#ffcd7e;position:relative;top:-.75em;font-size:.97cqw}
+#storm p{font-size:1.32cqw;line-height:1.85;margin:.8cqw 0 1.25cqw;color:#e3eff3;text-shadow:0 1px 3px #000;white-space:pre-line}
+#storm blockquote{font:1.65cqw/1.65 KaiTi;color:#ffe5ad;border-left:2px solid #dfb15e;padding:.87cqw 1.2cqw;margin:1cqw 0 1.35cqw;background:linear-gradient(90deg,#a7783838,transparent)}
+#storm .tr{display:flex;justify-content:space-between;align-items:center;color:#bfddea;font-size:1.16cqw;min-height:3.4cqw;border-bottom:1px solid #cbab7244}
+#storm .tr b{font-weight:400;color:#ffe0a6}
+#storm .hint{color:#98dfd4;font-size:1.08cqw;line-height:1.75}
+#storm footer{margin-top:auto;display:flex;gap:.7cqw;align-items:center}
+#storm .replies{display:grid;gap:.55cqw}
+#storm .replies button{text-align:left;border-radius:.23cqw;border-color:#cda6666e;letter-spacing:.025em}
+#storm .replies button span{display:inline-block;color:#eac482;width:3.2cqw}
+#storm .battle{position:absolute;inset:0;background:linear-gradient(#021025c9,transparent 26%,transparent 63%,#021126e6 87%,#021126),linear-gradient(90deg,#02112693,transparent 46%)}
+#storm .count{position:absolute;top:2.1cqw;left:30%;width:40%;text-align:center;text-shadow:0 2px 5px #001124}
+#storm .count strong{font:2.2cqw KaiTi;letter-spacing:.12em;display:block;margin:.54cqw 0;color:#ffe3ac}
+#storm .ticks{display:flex;gap:.24cqw;justify-content:center;margin:.95cqw auto}
+#storm .ticks i{width:.84cqw;height:.28cqw;transform:skewX(-25deg);background:#adc5d06e}
+#storm .ticks i:nth-child(9n){margin-right:.58cqw}
+#storm .ticks .lit{background:#79e0d1}
+#storm .ticks .now{background:#ffce72;box-shadow:0 0 .55cqw #ffe29e}
+#storm .readings{position:absolute;top:3cqw;left:2.9cqw;width:20cqw;padding:1.25cqw 1.55cqw;background:linear-gradient(115deg,#02152cec,#0b233ba3);border:1px solid #d4af776e;border-radius:.3cqw}
+#storm .readings .tr{min-height:2.78cqw;font-size:1.08cqw}
+#storm .readings progress{width:100%;height:.5cqw;accent-color:#90d4ff;display:block}
+#storm .readings .red{accent-color:#e68c79}
+#storm .moves{display:flex;justify-content:space-between;margin-top:1cqw}
+#storm .moves button{padding:.4em .77em;border-radius:.25em;font-size:1.02cqw}
+#storm .moves .hit{border-color:#ff9677;color:#ffb59d}
+#storm .warning{position:absolute;bottom:9cqw;left:4%;width:92%;text-align:center;text-shadow:0 2px 4px #000}
+#storm .warning b{font:1.48cqw KaiTi;color:#ffe2a8;display:block;margin:.6cqw}
+#storm .warning progress{height:.48cqw;width:33cqw;accent-color:#ffbd69}
+#storm .hot{display:flex;position:absolute;bottom:2cqw;left:2.9cqw;right:2.9cqw;gap:.6cqw}
+#storm .hot button{flex:1;padding:.8cqw .1cqw;border-radius:.3cqw}
+#storm .hot small{display:block;margin-top:.5cqw;font-size:.9cqw;letter-spacing:0;color:inherit}
+#storm .pause{position:absolute;right:5.6cqw;top:1.6cqw}
+#storm .sigil{position:absolute;right:3cqw;bottom:2.3cqw;font:1cqw KaiTi;color:#b1cad9;letter-spacing:.15em}
+#storm .sky{position:absolute;inset:0;background:linear-gradient(90deg,#031326fa,#082238e8 37%,transparent 62%),linear-gradient(transparent 71%,#031225aa);text-shadow:0 1px 4px #001227}
+#storm .sky.east{background:linear-gradient(270deg,#021327fc,#082239ea 37%,transparent 62%),linear-gradient(transparent 71%,#031225aa)}
+#storm .sky section{top:3.6cqw;bottom:3.8cqw;width:34.7cqw}
+#storm .sky h2{font-size:2.72cqw}
+#storm .sky .tr{min-height:3.25cqw}
+#storm .sky .tr button{font-size:1.02cqw;padding:.32em .95em}
+#storm .sky footer{flex-wrap:wrap;gap:.55cqw}
+#storm .sky footer button{padding:.56em .88em}
+#storm .sky .track{display:flex;align-items:center;gap:.4cqw;margin:0 0 1.45cqw}
+#storm .track i{flex:1;height:.21cqw;background:#acd6ed44}
+#storm .track .done{background:#8fd9c4}
+#storm .track .current{background:#ffd38a;box-shadow:0 0 .75cqw #ffbc6a}
+#storm .track span{font-size:1cqw;color:#ffdfab;margin-left:.4cqw}
+#storm .sky .sigil{left:4.4cqw;right:auto}
+#storm .sky:not(.east) .sigil{left:auto;right:4.4cqw}
+#storm .gateArt{position:absolute;width:41cqw;left:7.2cqw;top:6.7cqw;filter:drop-shadow(0 0 .56cqw #60dafa)}
+#storm .gateArt.seed{width:24cqw;top:14cqw;left:14cqw}
+#storm .sky .waypoint{position:absolute;border-radius:2em;transform:translate(-50%,-50%);background:#061c32ed;box-shadow:0 2px 8px #01091688;color:#ffe4a4}
+#storm .waypoint:after{content:'';position:absolute;width:1px;height:2.2cqw;top:100%;left:50%;background:#ffda90}
+#storm .waypoint.seen{border-color:#7ee7d2;color:#9df1dc}
+#storm .waypoint.selected{background:#843b21;color:#fff2d3;box-shadow:0 0 1.3cqw #ffb548}
+#storm .sky .badge{color:#ffdf9e;font:1.18cqw KaiTi;letter-spacing:.16em}
+#storm .sky p{margin:.55cqw 0 1cqw}
+#storm .sky .hint{font-size:1.09cqw}
+#storm .upper{position:absolute;inset:0;background:linear-gradient(#021126d9,transparent 22%,transparent 66%,#021326eb);text-shadow:0 2px 5px #011126}
+#storm .upper header{position:absolute;top:2.1cqw;left:3cqw;right:6.5cqw;display:flex;justify-content:space-between;align-items:start}
+#storm .upper header div:last-child{text-align:right}
+#storm .upper strong{display:block;font:2.02cqw KaiTi;letter-spacing:.16em;margin-bottom:.46cqw;color:#ffe4a7}
+#storm .upper small{color:#e4f8f4}
+#storm .upper footer{position:absolute;bottom:2.3cqw;right:3cqw;gap:1cqw}
+#storm .upper footer button{display:grid;justify-items:center;gap:.34cqw;border:0;background:none;padding:.3cqw .64cqw;font:1.12cqw KaiTi;letter-spacing:.12em;text-shadow:0 1px 5px #011120}
+#storm .upper footer svg{width:3.5cqw;height:3.5cqw;border:1px solid #efd18e9e;background:#031a31cf;border-radius:50%;padding:.6cqw}
+#storm .upper footer button:hover svg{background:#176164;box-shadow:0 0 1cqw #86e1cb77}
+#storm .upper .realmName{position:absolute;bottom:2.8cqw;left:3cqw;display:flex;align-items:center;gap:1.4cqw}
+#storm .realmName progress{width:13cqw;height:.5cqw;accent-color:#80e9d7;margin:0 .9cqw}
+#storm .realmName .gateArt.seed{width:7.6cqw;position:static}
+#storm .upper .hotspot{position:absolute;transform:translate(-50%,-50%);background:#041a30dd;box-shadow:0 .15cqw .68cqw #0117298c}
+#storm .hotspot:before{content:'◇ ';color:#ffe3a4}
+#storm .upper .hotspot:after{content:'';position:absolute;top:100%;height:2.5cqw;width:1px;background:#ffdc87;left:50%}
+#storm .upper .hotspot:focus-visible,#storm .upper .hotspot:hover{background:#884021;color:#fff4cf}
+#storm .sky .reach{position:absolute;left:0;top:0;width:55%;height:100%;filter:drop-shadow(0 0 4px #021426);pointer-events:none}
+#storm .sky:has(.riverPane){background:linear-gradient(90deg,#041932 48%,#09263df7 74%,#031426e6)}
+#storm .sky .riverPane{position:absolute;inset:0 auto 0 0;width:46%;background:linear-gradient(90deg,transparent 70%,#041932),url('04-溪谷灵气浓度三景-v01.png') var(--view) center/304% 100%}
+#storm .streamLabel{position:absolute;left:3.5cqw;bottom:4.2cqw;padding:1cqw 1.6cqw;background:#01162edb;border-inline-start:2px solid #e9c475;color:#ffdea0;letter-spacing:.15em}
+#storm .sky .jadeText{width:100%;box-sizing:border-box;background:#02162fa8;color:#ffe7ad;border:1px solid #c29f6677;padding:.9cqw;font:1.36cqw KaiTi;border-radius:.25cqw;margin:.55cqw 0;resize:none}
+#storm .sky .jadeText:focus{outline:1px solid #87dacc}
+#storm .sky .noteBody{white-space:pre-wrap;overflow-wrap:anywhere;max-height:9cqw;overflow:auto}
+#storm .sky .targetList{display:flex;gap:.65cqw;margin:1cqw 0}
+#storm .sky .targetList button{font-size:1.1cqw}
+#storm .sky .water{width:100%;height:.6cqw;accent-color:#70e7cf}
+#storm .sky .mainMark{position:absolute;top:5cqw;left:3cqw;font:2.4cqw KaiTi;color:#ffe9bf;letter-spacing:.14em}
+#storm .voyage{background:linear-gradient(90deg,#03142733 0%,#071c344d 38%,#051a31e8 59%,#051528 79%),linear-gradient(#021428a6,transparent 28%,transparent 64%,#021326de);position:absolute;inset:0;color:#efdfc1}
+#storm .voyage section{right:3.6cqw;left:auto;width:34.6cqw;top:4.15cqw;bottom:3.4cqw}
+#storm .voyage h2{font-size:2.52cqw;margin:.87cqw 0 .3cqw}
+#storm .voyage .tr{min-height:3.08cqw}
+#storm .voyage p{margin:.68cqw 0 1cqw;font-size:1.23cqw;line-height:1.72}
+#storm .voyage .hint{font-size:1.09cqw;color:#a3e1d8}
+#storm .voyage footer{gap:.6cqw;flex-wrap:wrap}
+#storm .voyage button{font-size:1.1cqw;padding:.52em .91em}
+#storm .voyage header{position:absolute;left:3.1cqw;top:2.6cqw;width:50cqw;display:flex;align-items:center;justify-content:space-between}
+#storm .voyage header strong{font:1.93cqw KaiTi;letter-spacing:.17em;color:#ffe2a5}
+#storm .voyage header small{display:block;margin-top:.48cqw;color:#c3e5e1}
+#storm .voyage nav{display:flex;padding-bottom:.65cqw;gap:.44cqw;margin-bottom:.9cqw}
+#storm .voyage nav button{flex:1;white-space:nowrap;padding:.7em 0;border-radius:0;border:0;border-block:1px solid #b3cdbd40;color:#cce7ec;background:#08192d70}
+#storm .voyage nav button.picked{border-bottom:2px solid #f5ca88;color:#ffe1a0;background:linear-gradient(transparent,#bd924654)}
+#storm .voyage .field{position:absolute;left:1.7cqw;top:7cqw;width:53cqw;height:38cqw}
+#storm .field svg{width:100%;height:100%;overflow:visible}
+#storm .voyage .meter{position:absolute;bottom:3.4cqw;left:3.6cqw;width:49cqw;display:flex;justify-content:space-between;gap:2.6cqw}
+#storm .meter div{flex:1;font-size:1.13cqw;color:#e7f4fe}
+#storm .meter b{float:right;font-weight:normal;color:#ffe4ad}
+#storm .meter progress{width:100%;height:.56cqw;display:block;margin-top:.85cqw;accent-color:#7ee7d8}
+#storm .meter div:first-child progress{accent-color:#ffbb74}
+#storm .voyage .alt{display:flex;gap:.62cqw;margin:1cqw 0}
+#storm .voyage .alt button{flex:1;border-radius:.28cqw;white-space:nowrap}
+#storm .voyage .alt button.picked{border-color:#7bdec7;color:#9ae5d7;background:#10424a}
+#storm .voyage .pick{display:grid;gap:.58cqw;grid-template-columns:1fr 1fr;margin:.7cqw 0}
+#storm .voyage .pick button{border-radius:.26cqw}
+#storm .voyage .chip{position:absolute;transform:translate(-50%,-50%);background:#041b32e8;border:1px solid #cca45e91;font-size:1.12cqw;border-radius:.32cqw;color:#ffe5ae;padding:.48cqw .95cqw;white-space:nowrap}
+#storm .voyage .chip.danger{border-color:#f69375;color:#ffcfaa}
+#storm .voyage .chip.aqua{border-color:#91dfd7;color:#a7ece6}
+#storm .voyage .astral{position:absolute;top:0;left:0;height:100%;width:54%;background:linear-gradient(90deg,transparent 56%,#051a31 99%),linear-gradient(#00112899,transparent 30%,transparent 66%,#041429ec),url('04-神魂离体与存续-v01.png') right top/303% auto}
+#storm .voyage .footnote{position:absolute;left:3.3cqw;bottom:3cqw;text-shadow:0 2px 3px #041326}
+#storm .voyage .footnote strong{font:2.1cqw KaiTi;color:#ffe2a3;display:block;margin-top:.55cqw}
+#storm .voyage .routeNote{padding:1cqw 1.2cqw;border-left:2px solid #d6af6c;background:linear-gradient(90deg,#ae7d4233,transparent);color:#ffe5ab;font:1.27cqw/1.65 KaiTi;margin-top:1cqw}
+#storm .cosmos{position:absolute;inset:0;background:radial-gradient(ellipse at 30% 46%,#15648c42,transparent 40%),linear-gradient(90deg,#020e2180,#04152cc4 50%,#061a31 63%,#031327),linear-gradient(#061733a8,transparent 48%,#021227e8)}
+#storm .cosmos .headStar{position:absolute;top:2.4cqw;left:3.2cqw;text-shadow:0 2px 4px #031328;display:flex;align-items:center;gap:1.25cqw;font:2.02cqw KaiTi;letter-spacing:.16em;color:#ffe3ad}
+#storm .headStar small{border-left:1px solid #eace8e80;padding-left:1.25cqw}
+#storm .cosmos section{top:3.5cqw;bottom:3.2cqw;right:3.8cqw;left:auto;width:34cqw}
+#storm .cosmos nav{display:flex;border-block:1px solid #d8af6855;margin-bottom:1.95cqw}
+#storm .cosmos nav button{border:none;border-radius:0;flex:1;background:none;color:#c7dce7;padding:.88em .2em;font-size:1.12cqw;letter-spacing:.06em}
+#storm .cosmos nav button.picked{box-shadow:inset 0 -.15cqw #fed78c;background:linear-gradient(transparent,#c9995045);color:#ffe2a5}
+#storm .cosmos h2{font-size:2.32cqw;letter-spacing:.12em;margin:.85cqw 0 1.15cqw;color:#ffe0a2}
+#storm .cosmos .tr{min-height:3.06cqw;font-size:1.15cqw}
+#storm .cosmos p{font-size:1.22cqw;line-height:1.77;margin:.66cqw 0}
+#storm .cosmos .hint{font-size:1.08cqw;color:#9fe6d6}
+#storm .cosmos .remedy{border-left:2px solid #e2be76;background:linear-gradient(90deg,#b08a4329,transparent);padding:.8cqw 1cqw;font:1.23cqw/1.7 KaiTi;color:#ffe2ac;margin:1cqw 0}
+#storm .cosmos button{font-size:1.12cqw;padding:.5em .95em}
+#storm .cosmos footer{gap:.7cqw;flex-wrap:wrap}
+#storm .cosmos .starLine{position:absolute;left:3.2cqw;bottom:2.8cqw;width:49cqw;display:flex;justify-content:space-between;font-size:1.1cqw;color:#dce9ec;letter-spacing:.05em}
+#storm .starLine span{position:relative;text-align:center;padding-top:1.65cqw;flex:1;border-top:1px solid #a1bfc878;color:#a9b9c7}
+#storm .starLine span:before{content:'';position:absolute;left:calc(50% - .35cqw);top:-.37cqw;width:.65cqw;height:.65cqw;transform:rotate(45deg);background:#062032;border:1px solid #899892}
+#storm .starLine span.on{border-color:#85d9cb;color:#b6f5de}
+#storm .starLine span.on:before{background:#90d4cd;border-color:#c3f0d6}
+#storm .starLine span.current{border-color:#fbd586;color:#ffe19a}
+#storm .starLine span.current:before{background:#fbd586;box-shadow:0 0 1cqw #ffd688;border-color:#fff2c8}
+#storm .cosmos .globe{position:absolute;width:52cqw;height:40cqw;left:1.8cqw;top:6.35cqw}
+#storm .globe svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#storm .globe .terra{position:absolute;width:25cqw;height:25cqw;top:7.5cqw;left:13.5cqw;border-radius:50%;background:radial-gradient(circle at 32% 26%,#ffebb844,transparent 28%,#032e5066 47%,#04182ade 68%,#02132fff 85%),var(--globe) center/cover;box-shadow:inset .4cqw .5cqw 1cqw #fffcd7c4,inset -.25cqw -.16cqw .65cqw #79f4ff,0 0 .35cqw #cdffff,0 0 1.7cqw #44cfd9aa,0 0 5cqw #1e99bb66}
+#storm .globe .terra.young{width:18cqw;height:18cqw;top:11cqw;left:17cqw;background:radial-gradient(circle,#ffffcd 1%,#ffc573 10%,#e88c4d60 30%,#071b38bb 67%,#030c20 85%),url('分镜-01-断峰-v01.png') center/cover;box-shadow:inset 0 0 1.6cqw #f7b56e,0 0 .6cqw #ffd787,0 0 5cqw #d97a4e55}
+#storm .globe .elem{position:absolute;transform:translate(-50%,-50%);border-radius:50%;display:grid;place-content:center;background:#061b30e8;color:#e9d29f;border:1px solid currentColor;box-shadow:0 0 .7cqw #081329;width:3.5cqw;height:3.5cqw;font:1.55cqw KaiTi}
+#storm .globe .elem.lack{border-style:dashed;color:#ffac81;box-shadow:0 0 1.3cqw #d36d4988}
+#storm .cosmos .view.wild{background-size:cover,cover,210% auto;background-position:center,center,left 56%}
+#storm .cosmos .rainfall{position:absolute;inset:0;width:57%;height:100%;background:linear-gradient(#0b243edb,#21476655 47%,#04162888);mask-image:linear-gradient(90deg,black 65%,transparent 100%)}
+#storm .cosmos .globe .terra.wild{background-size:cover,390% auto;background-position:center,left 56%}
+#storm .cosmos .log{scrollbar-color:#9ba899 #06172b}
+#storm .cosmos .spot{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;border-color:#e8c386;box-shadow:0 1px 8px #051022}
+#storm .spot:after{content:'';position:absolute;top:100%;left:50%;height:2.36cqw;width:1px;background:#ffe1a3}
+#storm .cosmos .view{position:absolute;inset:0;background:linear-gradient(90deg,transparent 32%,#05172beb 57%,#031329 69%),linear-gradient(#011120b3,transparent 23%,transparent 64%,#021227ee),var(--land) left center/cover}
+#storm .cosmos .pick{display:flex;gap:.6cqw;margin:1cqw 0}
+#storm .cosmos .pick button{flex:1;border-radius:.23cqw;padding:.62em .3em}
+#storm .cosmos .log{max-height:27cqw;overflow:auto;scrollbar-width:thin}
+#storm .cosmos .log p{white-space:pre-line;border-bottom:1px solid #c8a46555;padding:.75cqw 0;margin:0;font-size:1.13cqw}
+#storm .cosmos .log small{display:block;font-size:.98cqw}
+#storm .cosmos input{width:100%;background:#02142b;border:1px solid #bb9d6e;color:#ffe8b5;padding:.73cqw;font:1.32cqw KaiTi;box-sizing:border-box;margin:1.2cqw 0}
+#storm .cosmos .spot.fixed{border-color:#8ee2c7;background:#0b4045}
+#storm .cosmos .stats{display:flex;justify-content:space-between;padding:1.1cqw 0;font-size:1.2cqw;color:#ffe3ac;border-block:1px solid #d6b16755}
+#storm .cosmos .stats b{font-weight:400;color:#9ce4dc}
+#storm .sanctum{position:absolute;inset:0;background:linear-gradient(90deg,transparent 23%,#06193268 44%,#061a30fa 61%,#031326),linear-gradient(#031120c9,transparent 23%,transparent 60%,#031326ed);text-shadow:0 1px 4px #031427}
+#storm .sanctum section{top:4.1cqw;bottom:3.6cqw;left:auto;right:3.8cqw;width:35cqw}
+#storm .sanctum header{position:absolute;left:3.2cqw;top:2.5cqw;display:flex;align-items:center;gap:1.3cqw}
+#storm .sanctum header strong{font:2.02cqw KaiTi;letter-spacing:.19em;color:#ffde99}
+#storm .sanctum header small{border-left:1px solid #fece8688;padding-left:1.25cqw;color:#d8f6ef;max-width:25cqw;overflow-wrap:anywhere}
+#storm .sanctum .caption{position:absolute;bottom:3.4cqw;left:3.2cqw;letter-spacing:.14em;font:2.44cqw KaiTi;color:#ffe5af}
+#storm .sanctum .caption small{display:block;color:#b8ede1;margin-bottom:.7cqw}
+#storm .sanctum .phases{display:flex;gap:.4cqw;margin-bottom:1.85cqw}
+#storm .sanctum .phases span{text-align:center;flex:1;font-size:1.04cqw;padding:.7cqw 0;letter-spacing:.08em;color:#9eb6cc;border-bottom:2px solid #c7d8e340}
+#storm .sanctum .phases .passed{color:#9de4d1;border-color:#72beaf}
+#storm .sanctum .phases .here{color:#ffe4a8;border-color:#ffd68b;background:linear-gradient(transparent,#b98d4c44)}
+#storm .sanctum h2{font:2.5cqw KaiTi;letter-spacing:.12em;margin:.85cqw 0 1cqw}
+#storm .sanctum .tr{min-height:3.33cqw;font-size:1.16cqw}
+#storm .sanctum button{font-size:1.1cqw;padding:.48em .9em}
+#storm .sanctum .tr button{padding:.32em .78em;font-size:1.02cqw}
+#storm .sanctum p{margin:.65cqw 0 .9cqw;font-size:1.24cqw;line-height:1.8}
+#storm .sanctum p.hint{color:#98ded1;font-size:1.08cqw}
+#storm .sanctum footer{flex-wrap:wrap;gap:.58cqw}
+#storm .sanctum .options{display:flex;gap:.56cqw;margin:.85cqw 0 1.08cqw}
+#storm .sanctum .options button{flex:1;border-radius:.3cqw;padding:.58em .32em}
+#storm .sanctum .options .picked{background:#145053;color:#aaf6dc;border-color:#96e9d9}
+#storm .sanctum .choices{display:grid;gap:.62cqw;margin:.84cqw 0}
+#storm .sanctum .choices button{display:flex;justify-content:space-between;padding:.84em 1em;border-radius:.28cqw;background:#0e2b41c9;border-color:#d6ae6759}
+#storm .sanctum blockquote{font:1.4cqw/1.7 KaiTi;overflow-wrap:anywhere;white-space:pre-wrap;max-height:8cqw;overflow:auto;margin:1.15cqw 0;padding:1cqw 1.2cqw}
+#storm .sanctum textarea{font:1.32cqw/1.6 KaiTi;background:#02162cc9;color:#ffe3ae;border:1px solid #d4b67891;padding:.86em;resize:none;width:100%;box-sizing:border-box;border-radius:.26cqw}
+#storm .sanctum .sealPlate{position:absolute;width:35cqw;left:9.4cqw;top:8.3cqw;filter:drop-shadow(0 0 .68cqw #042339)}
+#storm .sanctum .landSeal{position:absolute;width:21cqw;transform:translate(-50%,-50%) scaleY(.45);filter:drop-shadow(0 0 6px #7dfff2);pointer-events:none}
+#storm .sanctum .rune{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;font:1.7cqw KaiTi;width:5cqw;height:5cqw;border:1px solid #ffd17c;color:#ffe8aa;background:#061d34f0;box-shadow:0 0 0 .28cqw #021a30,0 0 0 .36cqw #efd591,0 0 1.5cqw #65dee68a}
+#storm .sanctum .rune.fired{opacity:1;background:#115153;border-color:#b1fff5;box-shadow:0 0 0 .28cqw #0c3646,0 0 0 .36cqw #9bf4df,0 0 2cqw #78fff0}
+#storm .sanctum .trailMark{position:absolute;left:3.5cqw;top:9.4cqw;width:47cqw;pointer-events:none}
+#storm .sanctum .hiddenGate{position:absolute;transform:translate(-50%,-50%);box-shadow:0 0 2cqw #061627b8}
+#storm .sanctum .history{overflow:auto;scrollbar-width:thin;max-height:20.7cqw;scrollbar-color:#809fa1 #081e34;padding-right:.55cqw}
+#storm .sanctum .history p:first-child{margin-top:0}
+#storm .sanctum blockquote{scrollbar-width:thin;scrollbar-color:#809fa1 #081e34}
+#storm .sanctum blockquote:not(.words){flex-shrink:0;margin:.55cqw 0}
+#storm .sanctum .dayPick{display:flex;gap:.5cqw;margin:.5cqw 0}
+#storm .sanctum .dayPick button{flex:1;padding:.52em .24em;border-radius:.2cqw}
+#storm .sanctum .history p{font-size:1.12cqw;padding-bottom:.74cqw;border-bottom:1px solid #dfbf8144}
+#storm .sanctum .history small{display:block}
 </style>
 <main id="app">
 <div id="earth" hidden></div><div id="twilight"></div><div id="lamps"><i style="left:41.05%"></i><i style="left:67.45%"></i></div>
@@ -1065,7 +1281,7 @@ main:has(#talk[open]) .ui{visibility:hidden}
 <section><header>洞府经营<button id="estateX" aria-label="关闭">×</button></header><nav id="eTabs"></nav>
 <div id="eBody"></div><p id="eNote" role="status"></p><footer id="eActions"></footer></section></dialog><dialog id="sect" aria-label="栖霞剑宗"><figure><figcaption><b>栖霞剑宗</b><span id="sectDate"></span></figcaption><div id="sectMap"></div><div id="sectStock"></div></figure>
 <section><header><span>宗门事务<small id="sectRole"></small></span><button id="sectX" aria-label="关闭">×</button></header><nav id="sectTabs"></nav>
-<div id="sectBody"></div><p id="sectNote" role="status"></p><footer id="sectActions"></footer></section></dialog><dialog tabindex="-1" id="lineage" aria-label="师承录"></dialog><dialog id="breath" tabindex="-1" aria-label="生死之间"></dialog></main>
+<div id="sectBody"></div><p id="sectNote" role="status"></p><footer id="sectActions"></footer></section></dialog><dialog tabindex="-1" id="lineage" aria-label="师承录"></dialog><dialog id="breath" tabindex="-1" aria-label="生死之间"></dialog><dialog id="storm" tabindex="-1" aria-label="灵虚天劫"></dialog></main>
 <script>
 const $=id=>document.getElementById(id)
 const icons=[
@@ -1406,6 +1622,716 @@ const pupilLessons=[
  ['留力','一剑递出，他来不及转身，眼看就要撞上院墙。','剑到七分就收，给自己留一步。','他收剑转身，稳稳接住了第二招。']]
 const pupilAnswers=['正因为重要，才想交给你。','借给你的，记得回来还我。','等你有了自己的剑，再还给我。','那就让它自己选吧。','也好，你应该有一柄自己的剑。','收回旧剑，另赠一件装备。']
 // 独立情境试阅。页签切换假设，不参与切磋或存档判定。
+// 灵虚初劫。数值只供界面试阅，独立于院落战斗。
+let thunder,stormClock
+const trialReplies=['我还没有找到她。','我还有很多事情没有做完。','我想看看，这天地之外究竟有什么。','我还想再回去看看。','我答应过他们，会好好活下去。','我只是……还不想死。','沉默着握紧龙渊。','轻轻敲击自己的胸口三次。']
+const trialArts=['心境-独坐听竹','分镜-08-迎雷','分镜-01-断峰','问心-06-平视','心境-还有人等我','分镜-06-回敲','分镜-07-起身','异象-灵气复苏']
+// 独立飞升试阅。已知通道和人间牵挂采用 UI 文档的东海示例。
+let ascent
+const highStops=[
+ ['接引长桥','../02｜场景美术/文明-顶级仙门圣地-v01',31,54,'石桌旁有位老人。东海古道的余息还未散尽。'],
+ ['古道遗址','../02｜场景美术/文明-上古仙界遗迹-v01',13,32,'残碑、石阶和旧殿都还在，可以继续上次的探查。'],
+ ['云溪石阶','心境-初见仙门-v01',46,26,'石阶尽处有溪水绕山而下，可在此练习引水。'],
+ ['观照台','../02｜场景美术/03-上古仙宫-v01',18,76,'高台避风，适宜内观仙种、调息和整理修炼心得。']]
+function spiritChart(s){
+ const page=s.page,seen=s.focus,domain=page==='domain',close=['approach','avatar','hold','result','domain'].includes(page)
+ if(page==='late')return '<div class="footnote"><small>最后感应 · 东南 1,200 公里</small><strong>飞舟已离开视野</strong></div>'
+ const marks=(x,y,t,c='')=>'<span class="chip '+c+'" style="left:'+x+'%;top:'+y+'%">'+t+'</span>'
+ const polar=(angle,r)=>[300+r*Math.cos(angle),210+r*Math.sin(angle)]
+ const rings=[54,105,155,184,191].map(r=>'<circle cx="300" cy="210" r="'+r+'"/>').join('')
+ const compass=Array.from({length:8},(_,i)=>{const [x,y]=polar(i*Math.PI/4,173);return '<path d="M300 210L'+x+' '+y+'"/>'}).join('')
+ let labels='',graphic=''
+ const hull='<g stroke="#ffda8f" stroke-width="1.5" stroke-linejoin="round" fill="#0b2740"><path d="M70 225Q270 275 474 232L528 188L513 231L470 267Q320 315 155 275Z"/><path d="M84 233Q300 293 498 236L469 251Q275 313 125 253Z" fill="#a46935"/><path d="M472 230Q516 214 509 180L537 193L520 197L509 223"/><path d="M137 232V179H250V248M330 246V193H415V236"/><path d="M117 172Q162 185 196 134Q218 175 271 176Q212 196 117 172ZM310 190Q341 194 372 150Q394 189 437 188Q381 208 310 190Z" fill="#29617a"/><path d="M280 247V54M275 69Q215 111 278 161ZM288 75Q378 97 388 145L288 178Z" fill="#467783"/><path d="M280 53Q231 36 192 63L237 62L217 73Z" fill="#a84b2c"/><path d="M281 57L120 228M282 61L472 232M145 220H244M336 227H409" opacity=".58"/>'+Array.from({length:8},(_,i)=>'<path d="M'+(151+i*12)+' 188v35M'+(338+i*10)+' 196v35"/>').join('')+'<path d="M147 286Q302 337 490 279M211 311Q300 335 415 311" fill="none" stroke="#8cf6ef" stroke-width="3"/></g>'
+ if(page==='route'){
+  const direct=s.route!==0
+  graphic='<g stroke="#74c8d8" stroke-width=".75" opacity=".46" fill="none">'+rings+compass+'</g><path d="M89 326L448 106L511 80" stroke="'+(direct?'#8ea8ad':'#95ffdf')+'" fill="none" stroke-width="3" stroke-dasharray="7 5"/><path d="M89 326Q225 90 511 80" stroke="'+(direct?'#ffad80':'#c3b79788')+'" fill="none" stroke-width="2"/><g fill="#95feda" stroke="#05232c"><circle cx="89" cy="326" r="8"/><circle cx="448" cy="106" r="7"/><circle cx="511" cy="80" r="7" fill="#ffa782"/></g><g stroke="#f89470" fill="none"><circle cx="511" cy="80" r="20"/><circle cx="511" cy="80" r="38" stroke-dasharray="5 3"/></g>'
+  labels=marks(16,84,'所在 · 观照点')+marks(70,34,'稳定落点','aqua')+marks(85,6,'飞舟 · 干扰区','danger')+marks(44,56,direct?'直线 1,200 公里':'挪移 1,100 公里')
+ }else if(domain){
+  const scale=s.wide?0.65:1
+  graphic='<g stroke="#98efdc" fill="#184e5766">'+rings+'</g><circle cx="300" cy="210" r="169" stroke="#e0bc76" stroke-width="5" fill="none" stroke-dasharray="1 8"/>'
+  for(let i=0;i<37;i++){
+   const group=i<3?0:i<21?1:i<25?2:3
+   const [x,y]=polar(i*2.4,Math.sqrt(i+.5)*26*scale)
+   const tone=['#ff906c','#ffdc8e','#d1c7fe','#7fdacb'][group]
+   graphic+='<circle cx="'+x+'" cy="'+y+'" r="5.5" fill="'+tone+'"/>'
+   if(s.selected===group)graphic+='<circle cx="'+x+'" cy="'+y+'" r="10" stroke="'+tone+'" fill="none"/>'
+  }
+  labels=marks(50,4,s.wide?'半径 3 公里':'半径 300 米','aqua')+marks(50,96,'已感知 37 人 · 指定目标')
+ }else if(close||seen){
+  const raised=['avatar','hold'].includes(page)
+  const upright=s.stable||s.assist
+  graphic='<g opacity=".55" fill="none" stroke="#a7ebdf">'+rings+'</g><circle cx="300" cy="210" r="179" stroke="#ffda8b" fill="none" stroke-dasharray="1 7" stroke-width="5"/><g transform="rotate('+(upright?0:12)+' 300 210)">'+hull+'</g>'
+  if(raised)graphic+='<g stroke="#95fff0" stroke-linejoin="round" fill="#3be9d341" stroke-width="2" style="filter:drop-shadow(0 0 7px #62e2db)">'+[0,1].map(i=>'<path transform="'+(i?'translate(600 0) scale(-1 1)':'')+'" d="M157 399L159 363Q98 301 61 248L51 180Q64 174 73 213L81 223L69 166Q83 157 94 210L105 224L90 165Q104 163 116 213L151 253L172 280L153 238Q155 225 171 235L219 293L247 342L251 399Z"/>').join('')+'</g>'
+  labels=marks(50,4,raised?'局部法相 · 双臂':page==='result'?'飞舟 · 阵法恢复':close?'抵近飞舟':'集中探查 · 飞舟','aqua')+marks(50,89,upright?'下坠已止':'舟身倾斜 · 阵纹不稳',upright?'aqua':'danger')
+ }else{
+  graphic='<g stroke="#83eddf" fill="none" opacity=".73">'+rings+compass+'</g><path d="M300 210L481 242A184 184 0 0 1 369 380Z" fill="#55e6db38"/><circle cx="300" cy="210" r="177" stroke-width="5" stroke="#d4c58f" stroke-dasharray="1 6" fill="none"/><path d="M300 197l10 23-10-5-10 5Z" fill="#aeffeb"/><g stroke="#ffb38b" fill="#ff905525"><circle cx="400" cy="299" r="24"/><circle cx="400" cy="299" r="12"/><circle cx="400" cy="299" r="4" fill="#ffee9a"/></g>'
+  labels=marks(50,6,'北')+marks(50,35,'当前所在','aqua')+marks(76,83,'东南 · 灵力失衡','danger')
+ }
+ return '<div class="field"><svg viewBox="0 0 600 420">'+graphic+'</svg>'+labels+'</div>'
+}
+// 飞舟救援采用成熟玄仙下品示例，灵力以万为单位。远游另用长期情境。
+function newRescue(){return {page:'sense',focus:false,voice:false,record:false,route:0,spent:0,power:240,near:1200,stable:false,assist:false,selected:0,wide:false,benefit:0}}
+// 天地造化。创星施术、山谷调理和后世回访共用一份独立纪事。
+function hiddenPlate(kind='ring'){
+ const relics=[
+ '<g transform="rotate(24 210 210)"><path d="M153 116H267V304H153Z" fill="#174b54" stroke="#ffe0a3" stroke-width="3"/>'+Array.from({length:11},(_,i)=>'<path d="M'+(160+10*i)+' 122v176" stroke="#a7f8df" stroke-width="3" opacity=".7"/>').join('')+'<path d="M144 129H276M144 291H276M149 175H271M149 240H271" stroke="#e2ab54" stroke-width="7"/><path d="M186 156H234V263H186Z" stroke="#ffdf9b" fill="#081e35"/><text x="210" y="174" fill="#ffe8ad" font-size="19" text-anchor="middle" font-family="KaiTi">'+[...'无名剑诀'].map(t=>'<tspan x="210" dy="18">'+t+'</tspan>').join('')+'</text></g>',
+ '<g transform="rotate(36 210 210)" stroke="#ffe3a5" stroke-width="2" fill="#a8e6e1"><path d="M210 63L227 114L220 263H200L193 114Z"/><path d="M210 63V257L220 263L227 114Z" fill="#347981"/><path d="M202 259h16v78h-16zM159 250L210 265L261 250L244 274H176Z" fill="#814124"/><circle cx="210" cy="339" r="11" fill="#195755"/></g>',
+ '<g stroke="#ffda8a" stroke-width="3"><ellipse cx="210" cy="274" rx="34" ry="23" fill="#966134"/><path d="M210 266Q243 213 190 165" fill="none"/><path d="M216 215Q125 222 125 128Q204 136 216 215M219 199Q218 112 304 123Q293 195 219 199" fill="#237c6b"/></g>']
+ return '<svg viewBox="0 0 420 420" aria-hidden="true"><defs><radialGradient id="vaultglow"><stop stop-color="#44bbbd" stop-opacity=".48"/><stop offset="1" stop-color="#021a32" stop-opacity=".14"/></radialGradient></defs><g fill="none" stroke="#f4d18c"><circle cx="210" cy="210" r="192" fill="url(#vaultglow)"/><circle cx="210" cy="210" r="183" stroke-dasharray="1.4 6.58" stroke-width="7"/><circle cx="210" cy="210" r="171"/><circle cx="210" cy="210" r="147" stroke="#98e1d8"/>'+Array.from({length:8},(_,i)=>'<path transform="rotate('+i*45+' 210 210)" d="M210 6L217 25L210 47L203 25Z M179 55Q210 41 241 55L210 69Z" fill="#f3d399" fill-opacity=".68"/>').join('')+'</g>'+(kind==='ring'?'<path d="M210 56L343 287H77ZM77 133H343L210 364Z" stroke="#a8f7ee" stroke-width="2" fill="none"/>':relics[kind])+'</svg>'
+}
+// 秘境接入真实星辰。建立前只编辑草案，后世试阅使用独立纪年。
+function openSanctum(){
+ const w=ascent.high.world
+ w.vault??={page:'plan',gate:0,period:300,days:30,cap:30,rank:1,trial:true,gift:0,words:'来时循水，去时随心。愿你走出自己的路。',built:false,turn:0,records:[],outcome:''}
+ secretView(w.vault.page)
+}
+function secretView(page){
+ const w=ascent.high.world,s=w.vault,d=$('storm')
+ s.page=page
+ const sites=['山村古井','上古遗迹'],gifts=['《无名剑诀》','一柄旧剑','一枚灵木种子'],ranks=['聚气','凝元','结丹']
+ const gift=gifts[s.gift],site=sites[s.gate],gateArt=s.gate?'../02｜场景美术/文明-上古仙界遗迹-v01':'../02｜场景美术/P01-P02-水井与晒谷场-v01'
+ const entrance=s.gate?[28,51]:[33,44],limit=ranks[s.rank]+'及以下',year=s.turn*s.period,age=year+' 年后'
+ const row=(k,v)=>'<div class="tr">'+k+'<b>'+v+'</b></div>',p=t=>'<p>'+t+'</p>',tip=t=>'<p class="hint">'+t+'</p>'
+ const acts=[],calls=[],act=(n,f)=>acts.push([n,f]),go=(n,to)=>act(n,()=>secretView(to))
+ const action=(n,f,cls='')=>{calls.push(f);return '<button class="'+cls+'" data-val="'+(calls.length-1)+'">'+n+'</button>'}
+ const opts=(key,list,texts=list)=>'<div class="options">'+list.map((v,i)=>action(texts[i],()=>{s[key]=v;secretView(page)},s[key]===v?'picked':'')).join('')+'</div>'
+ const seal='<div class="landSeal" style="left:'+entrance[0]+'%;top:'+entrance[1]+'%">'+hiddenPlate()+'</div>'
+ const object='<div class="sealPlate">'+hiddenPlate(s.gift)+'</div>'
+ const runes=['山','泉','川'],order=[1,2,0]
+ const board=()=>'<svg class="trailMark" viewBox="0 0 470 355"><path d="M87 242L235 48L383 242Z" fill="#13465333" stroke="#ffe1a1" stroke-width="1.6" stroke-dasharray="6 6"/><circle cx="235" cy="177" r="145" stroke="#c2f1e2" fill="none"/><circle cx="235" cy="177" r="155" stroke="#ffc67e" stroke-width="4" stroke-dasharray="1 8" fill="none"/></svg>'+[[27,14.2],[12.2,33.6],[41.8,33.6]].map(([x,y],i)=>'<button style="left:'+x+'cqw;top:'+y+'cqw" class="rune '+(page==='puzzle'&&order.indexOf(i)<s.count?'fired':'')+'" data-rune="'+i+'" '+(page!=='puzzle'||order.indexOf(i)<s.count?'disabled':'')+'>'+runes[i]+'</button>').join('')
+ const record=t=>s.records.unshift([year,t])
+ function launch(){
+  s.turn++;s.count=0;s.arrival=1;s.testRank=1;s.outcome='';s.owner='';s.fellow=s.cap>1;s.entered=0
+  record(site+'开启，可入境 '+s.cap+' 人。');secretView('sign')
+ }
+ function finish(result,owner=''){
+  s.owner=owner;s.outcome=result;s.closed=!!owner||result==='传承已毁'
+  record(result+'。'+(owner?owner+'继承了'+gift+'。':s.closed?'此后无法继承。':'本轮无人继承，传承仍在。'))
+  secretView('ending')
+ }
+ function arrive(){
+  s.entered=s.fellow?2:1;record('开放第 '+s.arrival+' 日，后来人'+(s.fellow?'与同伴':'')+'抵达秘境。')
+  secretView(s.trial?'puzzle':'relic')
+ }
+ let art=gateArt,overlay=seal,label='创造者　·　星辰第 '+w.year+' 年',title='',body='',caption='东大陆 · '+site,phase=0
+ const tabs=['建立','入口','试炼','传承','后世','纪事']
+ if(page==='plan'){
+  title='建立传承秘境'
+  body=row('依附星辰','<span class="starName"></span>')+row('秘境入口',site)+row('开启规则','每 '+s.period+' 年 · 开放 '+s.days+' 日')+row('进入限制',limit+' · '+s.cap+' 人')+row('守护试炼',s.trial?'三纹归流阵':'不设试炼')+row('传承',gift+' · 一份')+tip('入境名额与传承份数分别计算。先预演规则，再决定是否建立。')
+  act('返回星辰',()=>worldView('main'));go('预演规则','preview');go('布置入口','gate')
+ }else if(page==='gate'){
+  phase=1;title='布置入口'
+  body=opts('gate',[0,1],sites)+row('开启间隔','固定年限')+opts('period',[100,300,500],['一百年','三百年','五百年'])+row('开放时长','每轮一次')+opts('days',[7,30,60],['七日','三十日','六十日'])+tip('入口只连接这颗星辰。更换地点会替换原有布置。')
+  go('回到草案','plan');go('设置资格','rules')
+ }else if(page==='rules'){
+  phase=1;title='入境资格'
+  body=row('境界上限',limit)+opts('rank',[0,1,2],ranks)+row('每轮名额',s.cap+' 人')+opts('cap',[1,10,30],['独行','十人','三十人'])+row('身份 / 血脉','不限 · 允许散修')+row('传承名额','仅一份')+tip(s.cap===1?'本轮只能独行，无法将传承让给同行者。':'允许两人结伴进入，同行者也须符合境界要求。')
+  go('上一步','gate');go('设计试炼','trial')
+ }else if(page==='trial'){
+  phase=2;title='试炼设计';art='../00｜整体画风对照/综合-05-遗迹残忆-v01';overlay=s.trial?board():'';caption='秘境 · 回声石潭'
+  body=opts('trial',[true,false],['三纹归流阵','不设试炼'])+(s.trial?row('触发顺序','泉　→　川　→　山')+row('阵法提示','听水声，循流而上')+row('失败处理','安全离境，本轮止步')+tip('后来人需要依次点亮三枚道纹。未通过时，传承保留至下次开启。'):p('撤去阵法。符合条件的来客可以直接到达传承台，仍可自行决定去留。'))
+  go('上一步','rules');go('留下传承','gift')
+ }else if(page==='gift'){
+  phase=3;title='留给后来人';art='心境-万家灯远-v01';overlay=object;caption=gift
+  body=opts('gift',[0,1,2],['无名剑诀','旧剑','灵木种子'])+row('可继承份数','一份，取得后封存入口')+p('给后来人的留言')+'<textarea aria-label="传承留言" rows="3" maxlength="60" placeholder="可留白"></textarea>'+tip('最多六十字。试阅物品不从院落行囊扣除。')
+  go('修改试炼','trial');go('预演规则','preview')
+ }else if(page==='preview'){
+  phase=3;title='建立前预演'
+  body=row('所在',site)+row('首次开放',s.period+' 年后 · '+s.days+' 日')+row('第 '+s.days+' 日 · '+ranks[s.rank],'可入境')+row('第 '+(s.days+1)+' 日 · '+ranks[s.rank],'入口已关闭')+row('第 1 日 · 元婴','境界超限')+row('入境 / 继承',s.cap+' 人 / 1 人')+tip('预演不消耗名额。建立后锁定本次规则，后世推演独立记录。')
+  go('修改草案','plan');go('最后核对','confirm')
+ }else if(page==='confirm'){
+  phase=3;title='封存传承';overlay=object;art='心境-万家灯远-v01';caption=gift
+  body=row('依附星辰','<span class="starName"></span>')+row('入口',site+' · '+limit)+row('开启','每 '+s.period+' 年 · '+s.days+' 日')+row('守护',s.trial?'三纹归流阵':'不设试炼')+row('入境 / 继承',s.cap+' 人 / 1 人')+'<blockquote class="words"></blockquote>'
+  go('返回修改','gift');act('确认建立',()=>{if(s.built)return;s.built=true;record('设下'+site+'入口，留下'+gift+'。');w.events.unshift([w.year,0,'在'+site+'建立传承秘境，留下'+gift+'。']);launch()})
+ }else{
+  phase=4;label='后世试阅　·　建立 '+age
+  if(page==='sign'){
+   title='山中异象';art='异象-秘境降世-v01';overlay='';caption='东大陆 · 星光垂落'
+   body=p('暮色里，一道星光落入群山。你赶到山脚，光已经散了，只有地面还在轻微地颤动。')+row('已知线索',s.gate?'石柱上传来低鸣':'井水无风起波')+row('实际入口','尚未查明')+row('开放时限',s.days+' 日')+tip('你现在以一名后世散修的身份探索。异象只指向附近区域。')
+   act('错过此次开放',()=>finish('错过开放'));go('循迹寻门','find')
+  }else if(page==='find'){
+   title='循迹寻门';caption='东大陆 · 查探异动'
+   overlay='<button class="hiddenGate" style="left:'+entrance[0]+'%;top:'+entrance[1]+'%">'+(s.gate?'◇ 查探石柱':'◇ 察看井沿')+'</button>'
+   body=p(s.gate?'风穿过残破的廊柱。最靠近石阶的那根柱子，隐隐传来金石之声。':'村民说，井水里映出了一座山。你低头看去，山顶的云还在动。')+tip('点选场景中出现异动的地方，查明入口。')
+   act('离开此地',()=>finish('未发现入口'))
+  }else if(page==='access'){
+   title='查验资格'
+   const inTime=s.arrival<=s.days,ok=inTime&&s.testRank<=s.rank
+   body=row('抵达时间','第 '+s.arrival+' 日 · '+(inTime?'开放中':'已关闭'))+row('境界限制',limit)+opts('testRank',[0,1,2],ranks)+row('当前身份','散修 · '+ranks[s.testRank])+row('同行者',s.fellow?'阿衡 · 聚气':'本轮独行')+row('可入名额 / 传承',s.cap+' 人 / 1 份')+'<div class="dayPick">'+[1,s.days,s.days+1].map((n,i)=>action(['首日','最后一日','次日再来'][i],()=>{s.arrival=n;secretView('access')},s.arrival===n?'picked':'')).join('')+'</div>'+tip(!inTime?'开放期限已过。可以重选抵达时间，或等待下次开放。':ok?'符合条件。入境不代表已经获得传承。':'当前试阅人物境界过高，可切换人物或结束此次探访。')
+   act(inTime?'放弃入境':'结束探访',()=>finish(!inTime?'错过开放':ok?'放弃入境':'境界超限'))
+   if(ok)act('踏入秘境',arrive)
+  }else if(page==='puzzle'){
+   title='三纹归流阵';art='../00｜整体画风对照/综合-05-遗迹残忆-v01';overlay=board();caption='秘境 · 回声石潭'
+   body=p('脚下的水声渐渐清晰。石潭映出三枚道纹，岸边有一行旧刻。')+'<blockquote>一泉汇成川，循川再寻山。</blockquote>'+row('已点亮',s.count+' / 3')+row('入境人数',s.entered+' / '+s.cap)+tip('按铭文提示点选左侧道纹。顺序有误将安全离境，传承留待下一轮。')
+   act('主动离境',()=>finish('中途离境'))
+  }else if(page==='relic'||page==='break'){
+   art='心境-万家灯远-v01';overlay=object;caption=gift;title=page==='break'?'毁去传承？':'传承台前'
+   body=row('眼前之物',gift)+row('可继承','一份')+'<blockquote class="words"></blockquote>'
+   if(page==='break'){
+    body+=tip('只影响本次后世试阅。确认后这份传承永久损毁，再无人能够继承。')
+    go('收手','relic');act('确认毁去',()=>finish('传承已毁'))
+   }else{
+    body+=tip('可以取走传承，也可以原样留下。'+(s.fellow?'阿衡与你一同通过了入口。':''))
+    go('毁去','break');act('留下',()=>finish('原样留下'))
+    if(s.fellow)act('让给阿衡',()=>finish('同伴继承','阿衡'))
+    act('亲自继承',()=>finish('亲自继承','探访者'))
+   }
+  }else if(page==='ending'){
+   title=s.outcome;overlay='';art='心境-初见仙门-v01';caption='后世 · 归途'
+   body=row('入境人数',s.entered+' / '+s.cap)+row('继承者',s.owner||'无人')+row('传承余量',s.closed?'零份':'一份')+row('后续开放',s.closed?'已封存':'再过 '+s.period+' 年')+tip(s.closed?'入口已封存，传承不会重复发放。':'无人继承。下次开放时，新的来客仍有机会。')
+   if(!s.closed)act('下次开放',launch)
+   go('百年后回访','history')
+  }else if(page==='history'){
+   phase=5;label='后世试阅　·　建立 '+(year+100)+' 年后';title='秘境历史';art='../02｜场景美术/08-东大陆-雾谷药渡-v01';overlay='';caption='百年后 · 人间回响'
+   body=noteEnding()+'<div class="history">'+s.records.map(([y,t])=>'<p><small>'+(y?'建立 '+y+' 年后':'建立当年')+'</small>'+t+'</p>').join('')+'</div>'+tip('推演记录仅供试阅。星辰纪事保留实际建立事件。')
+   act('返回星辰',()=>worldView('main'))
+   if(!s.closed)act('下次开放',launch)
+   act('重演首次探访',()=>{s.turn=0;s.records=s.records.slice(-1);launch()})
+  }
+ }
+ function noteEnding(){
+  const ending=s.owner?['据山中剑修回忆，'+s.owner+'曾在此传授无名剑法。','镇上的剑匠说，'+s.owner+'曾携一柄旧剑来此换过剑穗。','渡口那株灵木下立着一块木牌，上面刻着'+s.owner+'的名字。'][s.gift]:s.closed?'石台上再没有传承。后来的寻访者只找到残缺的阵纹。':'百年间没有新的继承记录。守阵人仍在等待。'
+  return '<blockquote>'+ending+'</blockquote>'
+ }
+ d.style.setProperty('--peak','url("'+art+'.png")');d.style.backgroundSize='cover';d.style.backgroundPosition='left center'
+ d.innerHTML='<button class="closeTrial" aria-label="返回星辰">×</button><div class="sanctum"><header><strong>星辰秘境</strong><small class="starName"></small></header>'+overlay+'<div class="caption"><small>◇　'+(s.built?'后来人':'创造者')+'</small>'+caption+'</div><section><div class="phases">'+tabs.map((n,i)=>'<span class="'+(i===phase?'here':i<phase?'passed':'')+'">'+n+'</span>').join('')+'</div><small>'+label+'</small><h2>'+title+'</h2>'+body+'<footer></footer></section></div>'
+ d.querySelector('.closeTrial').onclick=()=>worldView('main')
+ d.querySelectorAll('.starName').forEach(n=>n.textContent=w.name||'无名星辰')
+ d.querySelectorAll('[data-val]').forEach(b=>b.onclick=calls[b.dataset.val])
+ const field=d.querySelector('textarea'),message=d.querySelector('.words')
+ if(field){field.value=s.words;field.oninput=()=>s.words=field.value}
+ if(message)message.textContent=s.words.trim()||'没有留下文字。'
+ if(page==='find')d.querySelector('.hiddenGate').onclick=()=>{record('来客在'+site+'查明入口。');secretView('access')}
+ if(page==='puzzle')d.querySelectorAll('[data-rune]').forEach(b=>b.onclick=()=>{
+  if(+b.dataset.rune!==order[s.count])return finish('阵法未解')
+  if(++s.count===3){record('三纹归流阵已解。');secretView('relic')}else secretView(page)
+ })
+ acts.forEach(([n,f],i)=>{const b=document.createElement('button');b.textContent=n;b.onclick=f;if(i===acts.length-1)b.className='prime';d.querySelector('footer').append(b)})
+ d.focus()
+}
+function newWorld(){
+ return {name:'',power:480,year:0,level:0,step:0,water:false,fix:[false,false,false],day:0,events:[],page:'main',scale:1,range:100,filter:0,met:false}
+}
+function openWorld(){
+ const h=ascent.high
+ h.world??=newWorld()
+ worldView(h.world.page)
+}
+function worldOrrery(s){
+ const ring=[81,87,134,144,174,181].map(r=>'<circle cx="260" cy="200" r="'+r+'"/>').join('')
+ const starfield=Array.from({length:150},(_,i)=>'<circle cx="'+(i*193%521)+'" cy="'+(i*i*67%401)+'" r="'+(.35+i%5*.17)+'" fill="#c1e5f4" opacity="'+(.23+i%7*.11)+'"/>').join('')
+ const elements=['火','土','金','水','木'].map((n,i)=>{const a=i*2*Math.PI/5;return '<span class="elem '+(i===3&&(!s.water||s.level===4)?'lack':'')+'" style="left:'+(50+32.1*Math.sin(a))+'%;top:'+(50-41.7*Math.cos(a))+'%">'+n+'</span>'}).join('')
+ return '<div class="globe"><svg viewBox="0 0 520 400">'+starfield+'<g stroke="#ffe0a0" stroke-width=".65" opacity=".72" fill="none">'+ring+'<circle cx="260" cy="200" r="155" stroke-width="5" stroke-dasharray="1 6.61"/><ellipse cx="260" cy="200" rx="238" ry="67" transform="rotate(-20 260 200)"/><ellipse cx="260" cy="200" rx="208" ry="94" transform="rotate(37 260 200)" stroke="#94f4e0"/><path d="M260 33L419 148L358 335H162L101 148Z M260 33L358 335L101 148H419L162 335Z" opacity=".55"/></g></svg><div class="terra '+(s.level<3?'young':s.level<7?'wild':'')+'"></div><svg viewBox="0 0 520 400" fill="none"><g transform="rotate(-20 260 200)"><path d="M22 200A238 67 0 0 0 498 200" stroke="#ffe4a8"/><circle cx="466" cy="233.55" r="4" fill="#fffbd1" stroke="#ffcb66"/></g><path d="M52 200A208 94 0 0 0 468 200" transform="rotate(37 260 200)" stroke="#b1fffbab"/></svg>'+elements+'</div>'
+}
+function worldView(page){
+ const d=$('storm'),h=ascent.high,s=h.world
+ if(s.level===4&&s.day&&['main','valley'].includes(page))page='rain'
+ s.page=page
+ const stages=['待凝聚','星核初凝','虚空初辟','星辰初成','山河初现','五行流转','万物初生','天地自运','小界初成']
+ const stage=stages[s.level],year=s.year?'第 '+s.year.toLocaleString('en-US')+' 年':'创星之前'
+ const row=(a,b)=>'<div class="tr">'+a+'<b>'+b+'</b></div>',hint=t=>'<p class="hint">'+t+'</p>',p=t=>'<p>'+t+'</p>',note=t=>'<div class="remedy">'+t+'</div>'
+ const log=(text,source=0)=>s.events.unshift([s.year,source,text])
+ const buttons=[],act=(t,fn)=>buttons.push([t,fn]),go=(t,to)=>act(t,()=>worldView(to)),opts=[]
+ const next=(y,level,text,to='main',src=0)=>{s.year=y;s.level=level;log(text,src);worldView(to)}
+ const name=s.name||'无名星辰',fixed=s.fix.every(Boolean)
+ const field='../02｜场景美术/初始山村-周边溪谷全景-v01',town='../02｜场景美术/初始山村-v02',bridge='../02｜场景美术/08-东大陆-雾谷药渡-v01'
+ let title='',label=stage+'　◇　'+year,body='',art='',markers=''
+ const main=()=>worldView('main')
+ if(page==='main'&&s.level<3){
+  const moves=['观察空间','调整五行','凝聚星核','开辟空间','稳定空间'],prices=[4.8,24,144,96,120]
+  const k=s.step
+  title=s.level?stage:'天地造化 · 创星'
+  label='玄仙下品　·　五行相生'
+  body=row('星辰名称','<span class="given"></span>')+row('空间理解 / 元神','符合条件 · 稳定')+row('星核、空间与稳定材料',k>2?'已投入星核材料':'已备齐')+row('五行材料',s.water?'水行已补齐':'缺少水行材料')+row('内部空间',k===4?'已开辟 · 待稳固':'预计方圆三百米')+row('灵力储备',s.power+' / 480 万')+note('下一步　'+moves[k]+'　·　消耗 '+prices[k]+' 万灵力')+hint(['先辨认虚空中的稳定位置，再决定投入材料。','已找到稳定位置。补入水行材料后才可协调五行。','五行已调和，可凝聚星核。','星核初凝，继续开辟内部空间。','空间已展开，最后需要稳住边界。'][k])
+  go('命名','name')
+  if(!s.water)act('补入水行材料',()=>{s.water=true;log('补入水行材料。');main()})
+  if(k!==1||s.water)act(moves[k],()=>{
+   s.power=Math.round((s.power-prices[k])*10)/10;s.step++
+   if(k<2){log(moves[k]+'，支出 '+prices[k]+' 万灵力。');main()}
+   else next([1,17,126][k-2],k-1,moves[k]+'，支出 '+prices[k]+' 万灵力。')
+  })
+ }else if(page==='main'){
+  title='星辰管理'
+  body=row('名称','<span class="given"></span>')+row('星核 / 空间','完整 · 稳定')+row('空间半径',s.level===3?'约 300 米':s.level<6?'8.6 公里':'已扩展 · 待重测')+row('水源',s.level===3?'尚未引入':s.level===4?'补给中断':'山谷已有自然降雨')+row('自主维持',s.level>=7?'已形成稳定循环':s.level===4?'本源预计可支撑约 500 年':'尚未验证')+row('生命状态',['尚无','少量灵木','草木生长','已有灵兽','河边人家','村庄与集市'][s.level-3])+hint(['星辰已经初成。首次连续施术支出 388.8 万灵力，余 91.2 万。','谷口水汽不断外逸。对照仙种中的山川，寻找河水断流的原因。','水源已有补充，接下来可以观察草木能否繁衍。','灵兽已迁入，继续观察水源与草木。','河岸已有人定居。后来的路，由他们自己走。','村人修建了一座桥。可以下去走走，也可查阅纪事。'][s.level-3])
+  go('改名','name');go('内外相照','compare');go(['塑造山川','调理山河','观察演化','观察演化','观察演化','回访石桥'][s.level-3],s.level<5?'valley':s.level===8?'bridge':'life')
+ }else if(page==='name'){
+  title='星辰命名';body=p('这个名字会出现在星辰管理页和纪事中。')+'<input maxlength="12" aria-label="星辰名称" placeholder="无名星辰">'+hint('最多十二字，留空保留无名星辰。')
+  go('取消','main');act('确认名称',()=>{s.name=d.querySelector('input').value.trim();main()})
+ }else if(page==='valley'){
+  art=field
+  if(s.level===3){
+   title='山河初现';body=p('星核已稳。沿着低地引水，再将灵木种在两岸，让第一条河流穿过山谷。')+row('地势','西高东低')+row('后续营造','堆山 · 引水 · 栽种灵木')+note('试阅将经过多年。第 342 年，第一条河流形成。')
+   go('暂缓','main');act('开辟河谷',()=>{s.year=342;log('搬来山石，种下灵木，第一条河流形成。');next(1272,4,'多次从外界补水，河道仍然时常干涸。')})
+  }else{
+   title='留住山谷里的水'
+   body=p('多年间，你反复从外界补水。点选山峰、风口与灵脉，让水汽留在谷中。')+['抬高山峰','调整风向','引脉入谷'].map((t,i)=>row(t,s.fix[i]?'已完成':'待调整')).join('')+hint(fixed?'山势已改。撤去外力，等一场自然的雨。':'调整过程跨越数年。需要三处一同配合。')
+   markers=[['山峰',19,23],['风口',43,36],['灵脉',25,66]].map(([n,x,y],i)=>'<button class="spot '+(s.fix[i]?'fixed':'')+'" style="left:'+x+'%;top:'+y+'%">'+(s.fix[i]?'◆ ':'◇ ')+n+'</button>').join('')
+   go('管理','main');go('内外相照','compare');if(!fixed)go('试演施雨','spell')
+   if(fixed)act('收回灵力',()=>{s.year=1276;s.day=1;log('收回灵力，观察山谷。');worldView('rain')})
+  }
+ }else if(page==='compare'){
+  title='内外相照';label='混元仙种　◇　真实星辰'
+  body='<div class="stats">观照方向<b>仙种天地　 /　 真实星辰</b></div>'+row('水行联系','稳定　 /　 '+(s.level>=5?'稳定':'不足'))+row('光热循环','已形成　 /　 '+(s.level>=4?'已形成':'待建立'))+row('山间水汽','回落　 /　 '+(s.level>=5?'回落':fixed?'待观察':s.level===4?'外逸':'未汇聚'))+note(s.level>=5?'山峰留住水汽，降下的雨又汇入河道。':'仙种中的水汽在山峰处回落。真实星辰还需自行完善。')+hint('内景用于观照，不能把里面的水源和灵木直接搬入星辰。')
+  go('回到管理','main');if(s.level<5)go('查看山河','valley')
+ }else if(page==='spell'){
+  art='剧情-河谷初貌-v01';title='施法降雨';label='术法试演　◇　不推进岁月'
+  body=p('水行灵力引下一阵小雨。术法一停，谷口的风又把水汽带走了。')+row('降雨来源','外力维持')+note('尚未形成自然循环。这场雨不计入自然首雨。')
+  go('继续调理','valley')
+ }else if(page==='rain'){
+  art=s.day===7?'剧情-河谷初貌-v01':field;title='第二场雨';label='第 1,276 年　·　第 '+s.day+' 天'
+  body=p(s.day===1?'第一天，谷底依旧干燥。':s.day===2?'第二天，云从山腰慢慢飘过。仍然没有雨。':'第七天傍晚，一滴水落在手背上。抬起头，细雨已经漫过整座山谷。')+row('外力维持','已撤去')+row('山间水汽',s.day===7?'凝聚成雨':'仍在汇聚')+note(s.day===7?'这是这颗真实星辰上的第一场自然降雨。':'再等等，看看这片山谷能不能留住自己的水。')
+  if(s.day<7)act(s.day===1?'次日':'等到第七天',()=>{s.day=s.day===1?2:7;if(s.day===7&&fixed&&!s.firstRain){s.level=5;log('第七天傍晚，山谷第一次自然降雨。');s.firstRain=s.events[0]}worldView(page)})
+  else {act('雨中抉择',()=>openRainStory(s));go('查看五行循环','cycle')}
+ }else if(page==='cycle'){
+  title='五行流转';body=row('木行','山林涵养水土')+row('火行','日照蒸腾水汽')+row('土行','山势拦住云气')+row('金行','岩层承托河床')+row('水行','降雨回流入溪')+note('山谷已能留住水汽。一次降雨还不足以证明生态可以长久自持。')
+  go('管理','main');if(s.level<8)go('观察演化','life');else go('回访石桥','bridge')
+ }else if(page==='life'){
+  art=s.level>=7?town:field;title=['草木生根','灵兽迁入','河边人家'][s.level-5]
+  body=p(['沿河的灵木落下种子。几场雨后，浅滩边冒出了新芽。','林间出现了兽径。第一批迁入的灵兽在溪边饮水，山谷里渐渐有了回声。','第一户人家在河边住下。有人沿山开路，有人在岸上留下一条小船。'][s.level-5])+row('水源','由山间雨水补充')+row('自主维持',s.level===7?'已长期验证':'持续观察')+row('下次回访','第 '+[3200,7420,10003][s.level-5].toLocaleString('en-US')+' 年')+hint('这一条演化路线包含外界迁入。不同星辰未必会出现智慧生命。')
+  go('回到管理','main');act('前往下次回访',()=>{const i=s.level-5;next([3200,7420,10003][i],s.level+1,['第一批灵兽迁入。','山谷能自主维持。第一户人家在河边定居。','河边已有村庄与石桥，始建年代待考。'][i],i===2?'bridge':'life',i===2?2:0)})
+ }else if(page==='bridge'){
+  art=bridge;title='这里以前没有桥'
+  body=p('山还在，河也还在。你沿着记忆中的小路走下来，水面上多了一座石桥。')+note(s.met?'“听我爷爷说，姓陈的木匠带着徒弟架了第一座木桥。后来大水冲走了桥，两岸的人凑料，又修了一座。”':'桥边的老人正摆摊卖茶。“客人，要喝口茶吗？”')+row('桥梁沿革',s.met?'茶摊老人转述':'待查访')+hint(s.met?'此桥已重建多次，始建年份仍待考。':'走近茶摊，问问这座桥的来历。')
+  go('回到管理','main')
+  if(!s.met)act('坐下问桥',()=>{s.met=true;log('茶摊老人讲述陈木匠架桥与两岸重建的故事。',1);worldView('bridge')})
+  else go('查看纪事','history')
+ }else if(page==='time'){
+  title='内外岁月';label='普通星辰　·　时间测算'
+  body=row('当前内外流速','1 ∶ 1')+row('外界经过',s.range+' 年')+row('星辰实际经过',s.range+' 年')+'<div class="pick"></div>'+note('特殊条件假设　·　'+s.scale+' 倍<br>外界 '+s.range+' 年，内部 '+(s.range*s.scale)+' 年。')+hint('仅作对照，不能直接修改星辰流速。时间阵法需要额外条件和代价，寿元按亲历时间计算。')
+  ;[0.1,0.5,1,2,5,10].forEach(n=>opts.push([n+'×',n===s.scale,()=>{s.scale=n;worldView('time')}]))
+  act(s.range===100?'对照十年':'对照百年',()=>{s.range=s.range===100?10:100;worldView(page)});go('管理','main')
+ }else if(page==='history'){
+  title='星辰纪事';label='创生与变迁　◇　'+year
+  const sources=['亲历','转述','待查']
+  body='<div class="pick"></div><div class="log">'+(s.events.filter(([,src])=>!s.filter||src===s.filter-1).map(([y,src,t])=>'<p><small>'+(y?'第 '+y+' 年':'创星之前')+'　·　'+sources[src]+'</small>'+t+'</p>').join('')||hint('暂无此类记录。'))+'</div>'
+  ;['全部',...sources].forEach((n,i)=>opts.push([n,i===s.filter,()=>{s.filter=i;worldView(page)}]))
+  go('管理','main');if(s.firstRain)act('重温山谷',()=>openRainStory(s));if(s.level===8)go('回访石桥','bridge')
+ }
+ const tabs=[['星辰管理','main'],['内外岁月','time'],['星辰纪事','history']]
+ if(s.level>=3)tabs.push(['秘境传承','secret'])
+ d.style.setProperty('--peak','url("开启人生-大梦初醒-星河-v01.png")');d.style.backgroundSize='202% 202%';d.style.backgroundPosition='right top'
+ const rain=page==='spell'||page==='rain'&&s.day===7?'<svg class="rainfall" viewBox="0 0 650 600" preserveAspectRatio="none">'+Array.from({length:650},(_,i)=>{const x=(i*109.8)%670,y=(i*i*41.92)%621;return '<path d="M'+x+' '+y+'l-3 '+(6+i%16)+'" stroke="#d3f3ff" opacity="'+(.12+i%7*.05)+'"/>'}).join('')+'</svg>':''
+ const diagram=art?'<div class="view '+(art===field?'wild':'')+'"></div>'+rain+markers:worldOrrery(s)
+ d.innerHTML='<button class="closeTrial" aria-label="返回神通">×</button><div class="cosmos">'+diagram+'<div class="headStar">天地造化<small class="given"></small></div><div class="starLine">'+stages.slice(1).map((n,i)=>'<span class="'+(i+1===s.level?'current':i<s.level?'on':'')+'">'+n+'</span>').join('')+'</div><section><nav>'+tabs.map(([n,k],i)=>'<button class="'+(k===page||!i&&!["time","history"].includes(page)?'picked':'')+'">'+n+'</button>').join('')+'</nav><small>'+label+'</small><h2>'+title+'</h2>'+body+'<footer></footer></section></div>'
+ const panel=d.querySelector('.cosmos')
+ panel.style.setProperty('--land','url("'+art+'.png")')
+ panel.style.setProperty('--globe','url("'+(s.level>=7?'异象-灵气复苏-v01':field)+'.png")')
+ panel.querySelectorAll('.given').forEach(b=>b.textContent=name)
+ d.querySelector('.closeTrial').onclick=()=>{d.style.backgroundSize='cover';d.style.backgroundPosition='center';openSkills()}
+ d.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>tabs[i][1]==='secret'?openSanctum():worldView(tabs[i][1]))
+ d.querySelectorAll('.spot').forEach((b,i)=>b.onclick=()=>{if(s.fix[i])return;s.fix[i]=true;s.year=1272+s.fix.filter(Boolean).length;log(['抬高山峰。','改变谷口风向。','将灵脉引入谷底。'][i]);worldView(page)})
+ opts.forEach(([t,on,f])=>{const b=document.createElement('button');b.textContent=t;b.onclick=f;if(on)b.className='picked';panel.querySelector('.pick').append(b)})
+ buttons.forEach(([t,f],i)=>{const b=document.createElement('button');b.textContent=t;b.onclick=f;if(i===(page==='rain'&&s.day===7?0:buttons.length-1))b.className='prime';panel.querySelector('footer').append(b)})
+ if(page==='name')panel.querySelector('input').value=s.name
+ d.focus()
+}
+function openSkills(){
+ const high=ascent.high
+ high.rescue??=newRescue()
+ high.journey??={years:127,distance:180,stamp:127,report:'未察觉异常',ready:false,returned:false}
+ showSkills(high.rescue.page)
+}
+function showSkills(page){
+ const d=$('storm'),h=ascent.high,s=h.rescue,j=h.journey
+ const trip=page==='travel'
+ if(!trip)s.page=page
+ const actions=[],options=[],act=(n,f)=>actions.push([n,f]),go=(n,to)=>act(n,()=>showSkills(to)),opt=(n,f)=>options.push([n,f])
+ const row=(k,v)=>'<div class="tr">'+k+'<b>'+v+'</b></div>',hint=t=>'<p class="hint">'+t+'</p>',info=t=>'<div class="routeNote">'+t+'</div>'
+ function pay(seconds,cost,next){
+  s.spent+=seconds;s.power=Math.round((s.power-cost)*10)/10;showSkills(next)
+ }
+ const restart=()=>{h.rescue=newRescue();showSkills('sense')}
+ const step=['sense','observe','route','approach','avatar','hold','domain','result'].indexOf(page)
+ const times=s.spent>=30?'已超时':30-s.spent+' 秒'
+ let title='',label='',body='',selected=-1
+ if(page==='sense'){
+  label='神界普通区域　·　玄仙下品';title='神识感知'
+  body=row('被动感知','500 公里')+row('主动探查','5,000 公里')+row('集中探查','20,000 公里')+row('元神 / 神识负担','稳定 · 较低')+info('东南方约 1,200 公里，灵力突然失衡。似有大型器物正在失去高度。')+hint('集中探查并定位需 5 秒、4.8 万灵力。')
+  act('尝试传音',()=>{s.noTarget=true;showSkills('sense')})
+  if(s.noTarget)body+=hint('尚未辨明目标气息，无法定向传音。')
+  act('集中探查',()=>{s.focus=true;pay(5,4.8,'observe')})
+ }else if(page==='observe'){
+  label='天地观照　·　东南 1,200 公里';title='坠落的飞舟'
+  body=row('空间观照','舟旁波动强烈')+row('阵法观照','右舷阵纹间断')+row('传音',s.voice?'舟师已回应':'已辨明气息')+row('位置记录',s.record?'已记录':'未记录')+info(s.voice?'“右舷的阵枢裂了！我能接手修补，请先托住船身。”':'飞舟正快速下坠。阵纹显出异常，损坏原因还需核实。')+hint('观照与传音分别处理。试阅只按已列明的行动推进时间。')
+  if(!s.record)act('记录位置',()=>{s.record=true;showSkills(page)})
+  if(!s.voice)act('联系舟师',()=>{s.voice=true;showSkills(page)})
+  go('比较路线','route')
+ }else if(page==='route'){
+  label='空间挪移　·　路线预览';title=['附近稳定落点','直抵飞舟','全程御剑'][s.route]
+  selected=s.route
+  ;['稳定落点','强行挪移','御剑'].forEach((n,i)=>opt(n,()=>{s.route=i;showSkills(page)}))
+  body=row('常规挪移极限','2,000 公里')+row('目标区干扰','较强')+[
+   row('挪移 1,100 公里','3 秒 · 72 万灵力')+row('再御剑 100 公里','6 秒 · 4.8 万灵力')+hint('当前只执行挪移。取消预览不扣灵力。'),
+   row('直接挪移','1,200 公里 · 高风险')+info('本次模拟定位偏差。耗时 3 秒、消耗 72 万灵力，偏离后仍须御剑接近。'),
+   row('御剑速度','60,000 公里 / 小时')+row('飞行耗时','72 秒')+hint('超出剩余时间。可试阅未能及时赶到的结果。')][s.route]
+  go('取消预览','observe')
+  act(['前往落点','确认强行挪移','仍然御剑'][s.route],()=>{
+   if(s.route===2){s.near=0;return pay(72,4.8,'late')}
+   s.near=s.route===0?100:200;pay(3,72,'approach')
+  })
+ }else if(page==='approach'){
+  label='御剑接近　·　空间干扰减弱';title=s.route===0?'落点稳定':'偏离了落点'
+  body=row('与飞舟相距',s.near+' 公里')+row('预计飞行',s.near*.06+' 秒')+row('御剑消耗','4.8 万灵力')+row('法相显现','3 秒 · 48 万灵力')+info('先靠近舟身，再展开局部法相。挪移消耗已经结算。')
+  act('御剑接近',()=>{const sec=s.near*.06;s.near=0;pay(sec,4.8,'manifest')})
+ }else if(page==='manifest'){
+  label='法相御物　·　抵近船身';title='显化双臂'
+  body=row('当前距离','已抵近')+row('显现方式','局部 · 双臂')+row('所需时间','3 秒')+row('灵力消耗','48 万')+hint('先让法相凝实，再核对能否承受舟身重量。')
+  act('显化法相',()=>pay(3,48,'avatar'))
+ }else if(page==='avatar'){
+  label='法相御物　·　局部显现';title='托住飞舟'
+  body=row('舟身重量','低于短时承载上限')+row('右舷阵枢',s.voice?'舟师可修补':'需联络舟师')+row('初步托举','另需 48 万灵力')+row('托举后余量',Math.round((s.power-48)*10)/10+' 万')+info('双臂已托向船底。单靠法相只能暂时减缓下坠，需有人接手修阵。')
+  if(!s.voice)act('联系舟师',()=>{s.voice=true;showSkills(page)})
+  act('托举船身',()=>{s.stable=true;pay(0,48,'hold')})
+ }else if(page==='hold'){
+  label='法相御物　·　暂时稳住';title='稳住右舷'
+  body=row('飞舟','已初步稳住')+row('从发现到显化',s.spent+' 秒')+row('初步救援消耗',(240-s.power).toFixed(1)+' 万')+row('法相','仅能短时承托')+info(s.voice?'舟师已经听见你的传音，正在等你移开右舷的法相。':'阵纹仍在断续闪烁。需要先联络舟师。')
+  if(!s.voice)act('联系舟师',()=>{s.voice=true;showSkills(page)})
+  else act('移交舟师修阵',()=>{s.assist=true;showSkills('domain')})
+ }else if(page==='domain'){
+  const counts=[3,18,4,12],names=['重伤','轻伤','未明','其他']
+  label='混元领域　·　生机滋养';title='护住伤者'
+  selected=s.selected
+  names.forEach((n,i)=>opt(n+' '+counts[i],()=>{s.selected=i;showSkills(page)}))
+  body=row('作用半径',s.wide?'3 公里 · 稳定上限':'300 米')+row('维持负担',s.wide?'较高':'中等')+row('指定目标',names[s.selected]+' · '+counts[s.selected]+' 人')+row('实际受益',s.benefit+' 人')+hint(s.benefit?'三名重伤者生机暂稳，仍需医治。其余人员交由舟师核查。':'阵法已恢复。点选分组核对目标，优先稳定三名重伤者，未明者仍需查验。')
+  act(s.wide?'缩回领域':'扩大领域',()=>{s.wide=!s.wide;showSkills(page)})
+  if(!s.benefit){
+   if(s.selected!==0)act('选中重伤者',()=>{s.selected=0;showSkills(page)})
+   else act('集中救治',()=>{s.benefit=3;showSkills(page)})
+  }else go('收回领域','result')
+ }else if(page==='late'||page==='result'){
+  const late=page==='late'
+  label='飞舟救援　·　行动回顾';title=late?'错过了时机':'飞舟重新起航'
+  body=row('所选路线',['稳定落点转御剑','强行挪移转御剑','全程御剑'][s.route])+row('行动用时',s.spent+' 秒')+row('灵力支出',(240-s.power).toFixed(1)+' 万')+(late?info('赶到时已超过预计坠落时刻，未能在空中截住飞舟。乘员情况未知。'):row('生机暂稳','重伤 3 人')+row('待核查','4 人')+hint('舟师接管了飞舟。支出只统计定位至初步托举，不含后续领域维持。'))
+  act('重选路线',restart);act('返回神界',()=>highView('home'))
+ }else if(trip){
+  label='独立情境　·　青山洞府';title=j.returned?'元神归窍':'元神远游'
+  body=row('离体时长',j.years+' 年')+row('当前距离',j.distance+' 万里')+row('稳定联系范围','300 万里')+row('形神联系',j.returned?'已归窍':j.distance>300?'微弱 · 超出稳定范围':'稳定')+row('原身最后感应',j.returned?'已归返':(j.years===j.stamp?'刚刚':(j.years-j.stamp)+' 年前')+' · '+j.report)+hint(j.ready?'已循形神联系辨明归途。':'守护阵法、养灵法宝与弟子共同看护。上次感应无法保证此刻安全。')
+  if(j.returned)act('重阅远游',()=>{h.journey={years:127,distance:180,stamp:127,report:'未察觉异常',ready:false,returned:false};showSkills('travel')})
+  else{
+   act('感受原身',()=>{if(j.distance<=300){j.stamp=j.years;j.report='未察觉异常'}else j.warn=true;showSkills(page)})
+   if(j.warn)body+=hint('联系不足，无法更新感应。')
+   if(j.message)body+=hint(j.message)
+   if(!j.ready)act('联系弟子',()=>{j.message=j.distance>300?'形神联系微弱，尚未收到回音。':'弟子回讯：“我守在阵外，暂时一切安好。”';showSkills(page)})
+   if(!j.ready&&j.distance<=300)act('再行一年',()=>{j.message='';j.distance+=60;j.years++;showSkills(page)})
+   if(!j.ready)act('寻找归途',()=>{j.message='';j.ready=true;showSkills(page)})
+   else act('循路归返',()=>{j.returned=true;j.distance=0;j.ready=j.warn=false;showSkills(page)})
+  }
+ }
+ const art=trip?'心境-万家灯远-v01':page==='result'?'异象-灵气复苏-v01':step>=3||page==='manifest'?'分镜-01-断峰-v01':'心境-万家灯远-v01'
+ d.style.setProperty('--peak','url("'+art+'.png")')
+ const view=trip?'<div class="astral"></div><div class="footnote"><small>原身所在　·　青山洞府</small><strong>'+(j.returned?'形神相合':'元神凝实')+'</strong></div>':spiritChart(s)
+ const meter=trip?'':'<div class="meter"><div>'+(s.stable?'托举时距预计坠落':'预计坠落倒计时')+'<b>'+times+'</b><progress max="30" value="'+Math.max(0,30-s.spent)+'"></progress></div><div>灵力<b>'+s.power+' / 480 万</b><progress max="480" value="'+s.power+'"></progress></div></div>'
+ d.innerHTML='<button class="closeTrial" aria-label="返回神界">×</button><div class="voyage">'+view+'<header><div><strong>玄仙 · 神通</strong><small>'+(trip?'元神远游　·　独立试阅':'飞舟救援　·　按行动计时')+'</small></div><button class="returnHigh">返回神界</button></header>'+meter+'<section><nav><button class="'+(trip?'':'picked')+'">飞舟救援</button><button class="'+(trip?'picked':'')+'">元神远游</button><button>天地造化</button></nav><small>'+label+'</small><h2>'+title+'</h2><div class="line"></div><div class="'+(page==='domain'?'pick':'alt')+'"></div>'+body+'<footer></footer></section></div>'
+
+ d.querySelector('.closeTrial').onclick=d.querySelector('.returnHigh').onclick=()=>highView('home')
+ d.querySelector('nav').firstChild.onclick=()=>showSkills(s.page)
+ d.querySelector('nav').children[1].onclick=()=>showSkills('travel')
+ d.querySelector('nav').lastChild.onclick=openWorld
+ function fill(dest,list){if(!list.length)dest.remove();else list.forEach(([name,fn],i)=>{const b=document.createElement('button');b.textContent=name;b.onclick=fn;if(list===actions&&i===list.length-1)b.className='prime';if(list===options&&i===selected)b.className='picked';dest.append(b)})}
+ fill(d.querySelector('.alt,.pick'),options);fill(d.querySelector('footer'),actions);d.focus()
+}
+function enterHigh(){
+ if(!ascent?.adapted)return
+ ascent.high??={place:0,pin:0,known:[0,1],power:64,flow:0,seen:false,lesson:false,jade:'offer',target:0,text:'我到了。',note:''}
+ highView('home')
+}
+function startHigh(){
+ beginAscent()
+ Object.assign(ascent,{warm:true,sensed:true,ready:true,adapted:true})
+ enterHigh()
+}
+function highView(page){
+ const d=$('storm'),s=ascent.high
+ s.page=page
+ const row=(a,b)=>'<div class="tr">'+a+'<b>'+b+'</b></div>',p=t=>'<p>'+t+'</p>',hint=t=>'<p class="hint">'+t+'</p>',quote=t=>'<blockquote>“'+t+'”</blockquote>'
+ const actions=[],act=(t,f)=>actions.push([t,f]),go=(t,v)=>act(t,()=>highView(v))
+ const travel=i=>{s.place=s.pin=i;if(!s.known.includes(i))s.known.push(i);highView('home')}
+ const moveTo=(i,v)=>{s.place=s.pin=i;if(!s.known.includes(i))s.known.push(i);highView(v)}
+ const [location,scene]=highStops[s.place]
+ const targets=['家中亲人','门下弟子','栖霞剑宗']
+ const jadeState={offer:'尚未领取',keep:'可用一次',decline:'已婉拒',sent:'已寄出 · 未获回音'}[s.jade]
+ const skill=s.lesson?'已试过引水 · 离手即散':s.seen?'认清水势 · 尚待引流':'尚未观水'
+ const bar=row('灵力',s.power+'%')+'<progress class="water" max="100" value="'+s.power+'"></progress>'
+ let art=scene,east=true,title='',body='',label='',mark='',screen=''
+ if(page==='home'){
+  const icons=['M3 5L9 3L15 6L21 4V19L15 21L9 18L3 20ZM9 3V18M15 6V21','M12 21C3 18 3 9 12 3C21 9 21 18 12 21ZM12 21Q0 21 2 11L6 13M12 21Q24 21 22 11L18 13','M2 9Q7 4 12 9T22 9M2 14Q7 9 12 14T22 14M2 19Q7 14 12 19T22 19','M2 5H22V19H2ZM2 5L12 13L22 5M2 19L9 11M22 19L15 11','M20 17V6L5 6M10 1L5 6L10 11M20 17Q20 22 14 22H6','M1 12Q12 -2 23 12Q12 26 1 12ZM16 12A4 4 0 1 0 8 12A4 4 0 1 0 16 12ZM12 1V4M12 20V23']
+  const task=s.jade==='offer'?'接引老人正在等你':!s.lesson?'去云溪石阶察看水势':'查看引水练习心得'
+  const hotspot=[['石桌 · 接引老人',33,43],['查探旧殿',36,24],['溪畔观水',61,46],['登台调息',43,44]][s.place]
+  screen='<div class="upper"><header><div><strong>◇　'+(s.jade==='offer'?'报个平安':'云溪问道')+'</strong><small>'+task+'</small></div><div><strong>神界 · '+location+'</strong><small>初至　 ·　 东海古道彼端</small></div></header><button class="hotspot" style="left:'+hotspot[1]+'%;top:'+hotspot[2]+'%">'+hotspot[0]+'</button><div class="realmName">'+skySeal(true)+'<div><strong>沈行舟　<small>玄仙下品</small></strong><small>灵力<progress value="'+s.power+'" max="100"></progress>'+s.power+'%</small></div></div><footer>'+['神界舆图','玄仙修炼','水行感悟','跨界联系','回看飞升','玄仙神通'].map((n,i)=>'<button><svg viewBox="0 0 24 24" fill="none" stroke="#f7d69d" stroke-width="1.45" stroke-linejoin="round"><path d="'+icons[i]+'"/></svg>'+n+'</button>').join('')+'</footer></div>'
+ }else if(page==='map'){
+  art='../02｜场景美术/文明-顶级仙门圣地-v01';label='神界舆图　·　已知近域';title=highStops[s.pin][0]
+  mark='<svg class="reach" viewBox="0 0 55 100" preserveAspectRatio="none"><path d="M13 32 Q18 52 31 54 Q44 50 46 26 M31 54 Q26 76 18 76" stroke="#ffe7ad" stroke-width=".24" stroke-dasharray="1 .65" fill="none"/></svg>'+highStops.map(([n,,x,y],i)=>'<button class="waypoint '+(s.pin===i?'selected':s.known.includes(i)?'seen':'')+'" style="left:'+x+'%;top:'+y+'%">'+(s.place===i?'◆ ':'◇ ')+n+'</button>').join('')
+  body=p(highStops[s.pin][4])+row('所在',location)+row('选中地点',s.place===s.pin?'当前所在':s.known.includes(s.pin)?'曾到访':'已知 · 未到访')+row('到访记录',s.known.length+' / 4')+hint('点选左侧地点查看详情。图中只标示古道周边已知的路线。')
+  go('收起舆图','home');act(s.place===s.pin?'回到此地':'前往此地',()=>travel(s.pin))
+ }else if(page==='study'){
+  art='../02｜场景美术/03-上古仙宫-v01';label='玄仙下品　·　修炼诊断';title='玄仙修炼'
+  body=bar+row('元神','稳定')+row('混元仙种','运转正常')+row('水行法则',skill)+p(s.lesson?'撤去灵力后，溪水便回到原来的河道。想让水流长久转向，还要研究山势与水源。':'你能驱使溪水转向，却还没试过水流离开掌控后会发生什么。')+hint('功课记录随本次试阅保留。一次引水不会突破境界。')
+  go('返回','home');go('灵力运转','power');act('前往云溪',()=>moveTo(2,'water'))
+ }else if(page==='power'){
+  art='心境-万家灯远-v01';mark=skySeal(true);label='玄仙修炼　·　周天';title='灵力运转'
+  body=bar+row('灵力循环',s.flow?'已调息 '+s.flow+' 次':'尚未调息')+row('道体与元神','稳定')+row('本次可恢复',Math.min(24,100-s.power)+'%')+p(s.power===100?'灵力已经充盈。可以收功，或前往云溪练习。':'将散在四肢的灵力缓缓收回，沿经脉运转一周。')+hint('调息与引水共用同一份灵力。')
+  go('收功','study');act('前往云溪',()=>moveTo(2,'water'))
+  if(s.power<100)act('调息一周',()=>{s.power=Math.min(100,s.power+24);s.flow++;highView('power')})
+ }else if(page==='water'){
+  label='云溪石阶　·　水行感悟';title=s.lesson?'撤去灵力之后':s.seen?'循势引流':'先看水往哪儿去'
+  mark='<div class="riverPane" style="--view:'+(s.lesson?'100%':s.seen?'50%':'0%')+'"></div><div class="streamLabel">云溪　◇　'+(s.lesson?'收势':s.seen?'观流':'初见')+'</div>'
+  body=p(s.lesson?'溪水绕过了那块青石。你慢慢收回手，刚刚分开的两股水又汇在了一起。':s.seen?'水撞上青石，沿左侧凹处回旋。试着顺着这股力，将它引向另一侧。':'乱石间的溪水看似湍急，石后却有一小片水面静得出奇。')+bar+row('引水练习',skill)+row('此次消耗',s.lesson?'已支出 20%':s.seen?'需灵力 20%':'观水不消耗')+hint(s.lesson?'已记下心得。改变一时的流向，和维持一条新的河道，是两门功课。':'观水后可尝试引流，灵力不足时先调息。')
+  go('回到溪畔','home')
+  if(s.lesson)go('查看修炼诊断','study')
+  else if(!s.seen)act('观察水势',()=>{s.seen=true;highView('water')})
+  else if(s.power<20)go('调息','power')
+  else act('引流并收势',()=>{s.power-=20;s.lesson=true;highView('water')})
+ }else if(page==='elder'){
+  art='心境-闲看归舟-v01';east=false;label='接引长桥　·　跨界联系';title='报个平安'
+  body=p('老人放下茶盏，从桌下取出一枚玉简。')+quote('家里还有人等着吗？有的话，给他们报个平安吧。')+row('传讯玉简',jadeState)+hint('借东海古道残留的联系，可寄出一次消息。送达可能延迟。')
+  act('已经没有了',()=>{s.jade='tea';highView('tea')});act('婉拒',()=>{s.jade='decline';highView('contact')});act('暂时收起',()=>{s.jade='keep';highView('home')});act('写下消息',()=>{s.jade='keep';highView('contact')})
+ }else if(page==='tea'){
+  art='心境-闲看归舟-v01';east=false;label='接引长桥　·　石桌旁';title='一杯热茶'
+  body=quote('那就坐一会儿吧。')+p('老人没有再问。他从旁边取来另一只茶杯，慢慢把茶倒满。')+row('传讯玉简','尚未使用')
+  go('返回长桥','home')
+ }else{
+  art='心境-万家灯远-v01';label='东海古道　·　跨界传讯';title=s.jade==='sent'?'一简寄人间':s.jade==='decline'?'玉简留在石桌上':page==='confirm'?'确认寄出':'写给故乡'
+  const preview='<blockquote class="noteBody"></blockquote>'
+  body=row('传讯玉简',jadeState)
+  if(s.jade==='decline'){
+   body+=p('你谢过老人，没有接下这枚玉简。没有寄出任何消息。');go('返回','home')
+  }else if(s.jade==='sent'){
+   body+=row('收信人',targets[s.target])+preview+hint('原文已经留存。此处仅模拟游戏内寄出，尚无送达凭据，玉简无法再次使用。');go('返回','home')
+  }else if(page==='confirm'){
+   body+=row('收信人',targets[s.target])+preview+hint('确定后消耗唯一一次跨界传讯机会。消息不会发送到游戏之外。')
+   go('返回修改','contact');act('确认寄出',()=>{if(s.jade!=='keep'||!s.text.trim())return;s.jade='sent';highView('contact')})
+  }else{
+   body+='<div class="targetList">'+targets.map((t,i)=>'<button class="'+(s.target===i?'picked':'')+'">'+t+'</button>').join('')+'</div><textarea class="jadeText" aria-label="玉简留言" rows="3" maxlength="60"></textarea>'+hint('最多六十字。可先收起玉简，稍后再写。')
+   go('暂存','home');go('核对消息','confirm')
+  }
+ }
+ d.style.setProperty('--peak','url("'+art+'.png")');d.style.backgroundSize='cover';d.style.backgroundPosition='center'
+ d.innerHTML='<button class="closeTrial" aria-label="关闭神界试阅">×</button>'+(screen||'<div class="sky '+(east?'east':'')+'">'+mark+'<section class="'+(east?'right':'')+'"><small>'+label+'</small><h2>'+title+'</h2><div class="line"></div>'+body+'<footer></footer></section><div class="sigil">神界　·　独立试阅</div></div>')
+ d.querySelector('.closeTrial').onclick=()=>d.close()
+ if(screen){
+  const contact=()=>s.jade==='offer'?moveTo(0,'elder'):highView(s.jade==='tea'?'tea':'contact')
+  d.querySelector('.hotspot').onclick=[contact,()=>viewAscent('explore'),()=>highView('water'),()=>highView('power')][s.place]
+  d.querySelectorAll('footer button').forEach((b,i)=>b.onclick=[()=>highView('map'),()=>highView('study'),()=>moveTo(2,'water'),contact,()=>viewAscent('new'),openSkills][i])
+ }else{
+  d.querySelectorAll('.waypoint').forEach((b,i)=>b.onclick=()=>{s.pin=i;highView('map')})
+  d.querySelectorAll('.targetList button').forEach((b,i)=>b.onclick=()=>{s.target=i;highView('contact')})
+  actions.forEach(([name,fn],i)=>{const b=document.createElement('button');b.textContent=name;b.onclick=fn;if(i===actions.length-1)b.className='prime';d.querySelector('footer').append(b)})
+  const note=d.querySelector('.noteBody'),field=d.querySelector('textarea')
+  if(note)note.textContent=s.text
+  if(field){field.value=s.text;field.oninput=()=>{s.text=field.value;d.querySelector('.prime').disabled=!s.text.trim()};field.oninput()}
+ }
+ if(!d.open)d.showModal()
+ d.focus()
+}
+function beginAscent(){
+ stopTrial()
+ ascent={warm:false,sensed:false,ready:false,days:7,letters:3,pledge:true,pupil:true,farewell:false,visited:[],site:-1,adapted:false,returnTo:'choice'}
+ viewAscent('seed')
+}
+function skySeal(seed){
+ const petals=Array.from({length:12},(_,i)=>'<g transform="rotate('+30*i+' 200 200)"><path d="M200 14l5 11-5 10-5-10z" fill="#ffe2a0"/><path d="M200 46Q206 110 245 135Q199 107 155 135Q194 110 200 46Z" opacity=".62"/></g>').join('')
+ return '<svg aria-hidden="true" class="gateArt '+(seed?'seed':'')+'" viewBox="0 0 400 400" fill="none" stroke="#ffe2aa"><defs><radialGradient id="skyLight"><stop stop-color="#fff6c6"/><stop offset=".13" stop-color="#93fff3" stop-opacity=".9"/><stop offset=".38" stop-color="#66e7ff" stop-opacity=".3"/><stop offset="1" stop-color="#54cdff" stop-opacity="0"/></radialGradient></defs><circle cx="200" cy="200" r="198" fill="url(#skyLight)" stroke="none"/>'+[83,139,146,164,181,187].map(r=>'<circle cx="200" cy="200" r="'+r+'" opacity=".76"/>').join('')+'<circle cx="200" cy="200" r="171" stroke-width="8" stroke-dasharray="1.3 6.16"/>'+petals+(seed?'<path d="M200 125C187 170 130 206 200 262C270 206 213 170 200 125Z" fill="#9effed77" stroke-width="3"/><path d="M200 249Q170 209 200 178Q230 209 200 249" fill="#fff3ae"/>':'<ellipse cx="200" cy="200" rx="55" ry="113" stroke="#98fff3" stroke-width="2"/><path d="M200 89L218 173L268 200L218 227L200 311L182 227L132 200L182 173Z" fill="#abfff755"/>')+'</svg>'
+}
+function viewAscent(page){
+ const s=ascent,d=$('storm')
+ s.page=page
+ const actions=[],act=(name,fn)=>actions.push([name,fn]),go=(name,to)=>act(name,()=>viewAscent(to))
+ const row=(n,v)=>'<div class="tr">'+n+'<b>'+v+'</b></div>',p=t=>'<p>'+t+'</p>',hint=t=>'<p class="hint">'+t+'</p>',quote=t=>'<blockquote>“'+t+'”</blockquote>'
+ const links=[],line=(name,value,label,fn)=>{if(!fn)return row(name,value);links.push(fn);return '<div class="tr">'+name+'<b>'+value+'</b><button>'+label+'</button></div>'}
+ const affairs=()=>{s.returnTo=page;viewAscent('things')}
+ const pending=[s.letters?s.letters+' 封未读信':'',s.pledge?'一项约定':'',s.pupil?'弟子待复':''].filter(Boolean).join(' · ')||'已处理完毕'
+ const village='../02｜场景美术/初始山村-v02',palace='../02｜场景美术/文明-上古仙界遗迹-v01',heaven='../00｜整体画风对照/仙凡-D-上古仙境',sea='异象-灵气复苏-v01',night='心境-万家灯远-v01'
+ let art=night,east=true,label='',title='',body='',overlay='',step=0,quarter=false
+ if(page==='seed'){
+  label='多年后　·　灵虚圆满';title='仙种内观';overlay=skySeal(true)
+  body=p('元神深处，一点温热随着呼吸明灭。每一次吐纳，它都比先前更清晰。')+row('元神状态','稳定')+row('仙种根基',s.warm?'已稳固':'已凝聚 · 尚待完善')+row('天地感应',s.sensed?'已建立':'待感应')+row('天地洗礼','尚未开始')+row('飞升资格','尚未获得')+hint('本篇从灵虚圆满起步。温养仙种、感应天地后，可自行决定何时引动洗礼。')
+  act('暂缓洗礼',()=>d.close())
+  if(!s.warm)act('继续温养',()=>{s.warm=true;viewAscent('seed')})
+  act(s.sensed?'查看感应':'感应天地',()=>{s.sensed=true;viewAscent('sense')})
+ }else if(page==='sense'){
+  title='天地有应';label='灵虚圆满　·　天地感应';art=sea;east=false
+  body=p('东海潮起，远山间的灵气顺着河谷涌来。你收住呼吸，仙种仍在与潮汐一同起伏。')+row('天地感应','已建立')+row('仙种',s.warm?'根基稳固':'尚需温养')+row('洗礼条件',s.warm?'已具备':'尚未具备')+hint('查看感应不会引动洗礼。本例经历综合天地洗礼，未触发额外雷劫。')
+  go('返回内观','seed')
+  if(s.warm)go('引动天地洗礼','wash')
+  else act('温养仙种',()=>{s.warm=true;viewAscent('sense')})
+ }else if(page==='wash'){
+  label='天地洗礼　·　形神相应';title='潮声渐息';art=sea;east=false
+  body=p('潮声一层层退去。你睁开眼，仙种已经稳稳扎根，海天之间浮现出一道清晰的界域联系。')+row('肉身与元神','已承受洗礼')+row('仙种','稳定')+row('飞升资格','已获得')+hint('取得资格后仍可留在人间。跨界前需另行检查自身状态和通道。')
+  s.ready=true;go('查看去留','choice')
+ }else if(page==='choice'){
+  step=1;label='东大陆　·　飞升';title='天地已为你开路';art=sea;east=false
+  body=row('飞升资格','已获得 · 洗礼完成')+row('跨界承受能力','形神稳定 · 可以跨界')+line('已知通道','三处 · 一处可用','详情',()=>viewAscent('routes'))+row('东海古道','预计还可维持 '+s.days+' 日')+line('人间事务',pending==='已处理完毕'?pending:'尚有牵挂','查看',affairs)+hint('期限只属于本次开道。留在人间不会抹去已经取得的资格。')
+  go('暂留人间','stay');go('等待下次','wait');go('前往东海古道','check')
+ }else if(page==='routes'){
+  step=2;art='东大陆-山河底图-v01';label='通道详情　·　东大陆';title='东海古道'
+  body=p('海上日出时，古道显现。沿着已有的界域联系，可往神界。')+row('东海古道','已开放 · 预计余 '+s.days+' 日')+row('古代飞升台','阵基破损 · 无法开启')+row('宗门接引阵','未获通行许可')+hint('当前只有东海古道可用。抵达入口后仍能折返。')
+  go('返回','choice');go('前往东海古道','check')
+ }else if(page==='stay'||page==='wait'){
+  const wait=page==='wait';art=village;east=false;label='东大陆　·　留世';title=wait?'潮落之后':'再留一程'
+  body=p(wait?'东海上空的波动渐渐平息。古道隐去，你留下了等候下一次开道的消息。':'山村炊烟升起。你沿着熟悉的小路，慢慢往家中走去。')+row('飞升资格','保留')+row('东海古道',wait?'本次已关闭':'仍开放 · 余 '+s.days+' 日')+row('人间牵挂',pending)+hint(wait?'下一次开道时间未知。继续试阅将跳到下一次收到开道消息时。':'可以处理人间事务，再决定是否启程。')
+  act('处理事务',affairs)
+  if(wait)act('试阅下次开道',()=>{s.days=4;viewAscent('choice')});else go('重看去留','choice')
+ }else if(page==='things'){
+  art=village;east=false;label='飞升之前　·　东大陆';title='人间牵挂'
+  body=p(s.note||'案上有三封信。最上面那封字迹端正，是弟子寄来的。')+line('家书',s.letters?'未读 '+s.letters+' 封':'已读完','拆阅',s.letters?()=>{s.note=['门前的桂花开了，记得回来尝一口新茶。','溪桥已经修好，村里人托我给你道声谢。','师父，您走以后，我还能在院子里练剑吗？'][--s.letters];viewAscent('things')}:null)+line('溪桥之约',s.pledge?'尚未赴约':'已赴约','赴约',s.pledge?()=>{s.pledge=false;s.note='你去了溪桥。两个人一直坐到暮色爬上桥头。';viewAscent('things')}:null)+line('门下弟子',s.pupil?'等待答复':'已回信','答复',s.pupil?()=>{s.pupil=false;s.note='你给弟子留了话，院门的钥匙仍放在老地方。';viewAscent('things')}:null)+hint('这些牵挂可以留待日后。试阅中处理事务不推进院落时间。')
+  go('返回原处',s.returnTo)
+ }else if(page==='check'){
+  step=3;art=sea;east=false;label='东海古道　·　最后确认';title='跨越界域'
+  body=row('当前境界 / 目标','飞升　→　神界')+row('通道 / 风险','稳定 · 已知风险较低')+row('承受能力','元神与仙种稳定')+row('同行人物 / 灵兽','均无')+row('器灵 / 携带物','无独立器灵同行 · 携龙渊')+line('牵挂',pending,'查看',affairs)+hint('跨界后短期内可能无法返回。你离开的岁月里，人间仍会继续向前。')
+  go('暂缓飞升','choice');go(s.farewell?'回望故乡':'最后告别','farewell');go('踏入通道','gate')
+ }else if(page==='farewell'){
+  art=night;label='飞升之前　·　最后告别';title='回头看了一眼'
+  body=p('远处的灯火沿着山脊一点点亮起来。你在古道尽头停下脚步，回头看了一眼。')+quote('我会记得回家的路。')+row('尚挂念的事',pending)
+  s.farewell=true;go('回到古道','check')
+ }else if(['gate','wall','cross'].includes(page)){
+  const i=['gate','wall','cross'].indexOf(page);step=4+i;quarter=true;art='开启人生-大梦初醒-星河-v01';overlay=skySeal(false)
+  title=['界壁开启','穿过界域屏障','护持形神'][i];label='东海古道　·　'+['最后折返点','界域之间','跨界途中'][i]
+  body=p(['古道尽头，环形光纹次第亮起。回身仍能看见来时的石阶。','脚下的石阶隐入星光。远处传来一阵低沉的剑鸣，你仍能感知自己的呼吸。','两界灵气交错，仙种微微震动。龙渊的剑鸣贴近掌心，紊乱的气息渐渐平复。'][i])+row('通道','东海古道 · 通往神界')+row('生命状态',i===1?'形神联系波动':'元神与仙种稳定')+row('安全折返',i?'已越过折返点':'仍能退出')+hint(i?'仍在跨界途中，尚未完成生命蜕变。':'越过此处将无法沿原路立即返回。请确认是否继续。')
+  if(!i)go('折返人间','check')
+  go(['越过界壁','收束神识','循光前行'][i],['wall','cross','land'][i])
+ }else if(page==='land'||page==='adapt'){
+  const ok=page==='adapt';step=7;art=heaven;label='神界　·　初临';title=ok?'形神渐合':'云外第一步'
+  body=p('风从浮石之间吹来。脚下的古道重新有了重量，你试着吐纳，四周的气息却和人间大不相同。')+row('所在界域','神界')+row('当前境界','飞升')+row('天地环境',ok?'已适应':'尚待适应')+row('生命蜕变','尚未完成')
+  if(!ok)go('调息适应','adapt')
+  else act('完成生命蜕变',()=>{s.adapted=true;viewAscent('new')})
+ }else if(page==='new'){
+  step=8;art=heaven;label='神界　·　生命蜕变';title='玄仙下品'
+  body=p('最后一缕异样的气息散去。你放开神识，听见远处石阶上有风穿过。')+row('境界','飞升　→　玄仙下品')+row('跨界','已完成 · 神界')+row('人间牵挂',pending)+row('回望故乡',s.farewell?'已告别':'未停留')+hint('眼前的旧道还没有走完。可以从石门开始探查。')
+  act('神界主界面',enterHigh);go('探索神界','explore')
+ }else{
+  art=palace;label='神界　·　玄仙下品';title='古道遗址'
+  const sites=[['残碑',13,36,'碑面有一道向上盘旋的纹路，与穿越界壁时的光环相似。'],['石阶',45,60,'石阶上积着薄尘，只有一串脚印通往高处。'],['旧殿',32,17,'殿中空无一人。风过檐下，石铃响了一声。']]
+  overlay=sites.map(([n,x,y],i)=>'<button class="waypoint '+(s.site===i?'selected':s.visited.includes(i)?'seen':'')+'" style="left:'+x+'%;top:'+y+'%">'+(s.visited.includes(i)?'◆ ':'◇ ')+n+'</button>').join('')
+  body=p(s.site<0?'石阶穿过云海。点选左侧地点，记下初到神界的见闻。':sites[s.site][3])+sites.map(([n],i)=>row(n,s.visited.includes(i)?'已查探':'未查探')).join('')+hint('初探记录　'+s.visited.length+' / 3　·　'+(s.visited.length===3?'遗址见闻已收录。':'可自由选择顺序。'))
+  act('重新试阅',beginAscent);act('神界主界面',enterHigh);act('结束试阅',()=>d.close())
+ }
+ d.style.setProperty('--peak','url("'+art+'.png")')
+ d.style.backgroundSize=quarter?'202% 202%':'cover';d.style.backgroundPosition=quarter?'right top':'center'
+ const track=step?'<div class="track">'+Array.from({length:8},(_,j)=>'<i class="'+(j+1<step?'done':j+1===step?'current':'')+'"></i>').join('')+'<span>跨界　'+step+' / 8</span></div>':''
+ d.innerHTML='<button class="closeTrial" aria-label="退出飞升试阅">×</button><div class="sky '+(east?'east':'')+'">'+overlay+'<section class="'+(east?'right':'')+'"><small>'+label+'</small><h2>'+title+'</h2><div class="line"></div>'+track+body+'<footer></footer></section><div class="sigil">飞升与跨界　·　独立试阅</div></div>'
+ d.querySelector('.closeTrial').onclick=()=>d.close()
+ d.querySelectorAll('.tr button').forEach((b,i)=>b.onclick=links[i])
+ d.querySelectorAll('.waypoint').forEach((b,i)=>b.onclick=()=>{s.site=i;if(!s.visited.includes(i))s.visited.push(i);viewAscent('explore')})
+ actions.forEach(([n,f],i)=>{const b=document.createElement('button');b.textContent=n;b.onclick=f;if(i===actions.length-1)b.className='prime';d.querySelector('footer').append(b)})
+ if(!d.open)d.showModal()
+ d.focus()
+}
+function beginTrial(){
+ $('storm').style.backgroundSize='cover';$('storm').style.backgroundPosition='center'
+ thunder={page:'prep',hp:100,mp:100,ward:3,items:2,round:1,pos:1,move:-1,left:8,active:false,last:'',answer:-1}
+ showTrial('prep')
+}
+function stopTrial(){clearInterval(stormClock);if(thunder)thunder.active=false}
+// 试阅在同一个弹窗内切换，辅助阅读时跟随当前标题。
+new MutationObserver(()=>{
+ const d=$('storm')
+ d.setAttribute('aria-label',d.querySelector('h2')?.textContent||'灵虚天劫')
+}).observe($('storm'),{childList:true})
+$('storm').onclose=()=>{if(!$('storm').open)stopTrial()}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&thunder?.active){stopTrial();showTrial('fight')}})
+function showTrial(page){
+ const d=$('storm'),s=thunder
+ s.page=page
+ if(page!=='fight')stopTrial()
+ const row=(n,v)=>'<div class="tr">'+n+'<b>'+v+'</b></div>',p=t=>'<p>'+t+'</p>',quote=t=>'<blockquote>“'+t+'”</blockquote>',hint=t=>'<p class="hint">'+t+'</p>'
+ const acts=[],act=(name,f)=>acts.push([name,f]),go=(name,to)=>act(name,()=>showTrial(to))
+ let art=0,right=true,label='',title='',html=''
+ const record=()=>row('气血 / 灵力',s.hp+'%　/　'+s.mp+'%')+row('护阵余力',s.ward?s.ward+' 次':'已耗尽')+row('回春散',s.items+' 份')
+ const finish=()=>{act('重新试阅',beginTrial);act('返回院落',()=>d.close())}
+ if(page==='prep'){
+  label='元婴圆满　◇　静心入定';title='突破准备'
+  html=p('竹影落在窗上。你将龙渊横放膝前，收束神识，听见自己的呼吸渐渐平稳。')+row('目标境界','灵虚初期')+row('元婴与神魂','形神相合 · 可化神')+record()+hint('本例已布护阵，携有龙渊。确认后进入第六阶段元婴化神，之后中止可能损伤根基。')
+  act('暂缓突破',()=>d.close());go('确认化神','tide')
+ }else if(['tide','merge','void','heart'].includes(page)){
+  const i=['tide','merge','void','heart'].indexOf(page)
+  art=[7,0,2,3][i];right=i===1
+  label='天地考验　◇　第 '+(i+1)+' / 5 层';title=['天地灵潮','形神之劫','虚空之劫','本心之劫'][i]
+  html=p(['元婴化神，灵性升华。初见虚空后，山间灵气忽然倒灌，经脉渐渐发紧。','神魂与元婴的呼吸错开了半拍。若强行合拢，神魂也会受伤。','天地翻转，脚下的山路消失了。你辨不清方位，却能感觉到掌中龙渊微微震动。','雨声里，一个孩子抬头望着你。你认出了那双眼睛，也记起了自己一直不肯放下的事。'][i])+quote(['让灵气循经脉流转，别全压在一处。','先稳住一息，再让形神相合。','听见了。剑还在。','如果一直找不到她呢？'][i])+row(['经脉负担','形神联系','可辨线索','心魔所系'][i],['灵潮涌入','尚未同步','龙渊剑鸣','尚未与养母重逢'][i])+row('当前灵力',s.mp+'%')+hint(i===3?'这条路线里，寻找养母的心愿仍在。回应后进入第五层灵虚雷劫。':'消耗仅用于本次试阅。')
+  if(i===3){go('记住来路','cloud');go('继续找她','cloud')}
+  else for(const [n,cost] of [[['强压灵潮',12],['疏导经脉',2]],[['灵力护持',8],['调息合神',2]],[['循剑鸣而归',0]]][i])act(n+'　−'+cost,()=>{s.mp-=cost;showTrial(['merge','void','heart'][i])})
+ }else if(page==='cloud'){
+  right=false;art=1;title='劫云已至';label='第五层　◇　三九灵虚雷劫'
+  html=p('第一道雷正在云中凝聚。先选站位，再决定如何接下这一击。')+row('第一轮 · 淬身','第一至九道')+row('第二轮 · 炼神','第十至十八道')+row('第三轮 · 问道','第十九至二十七道')+hint('每道预警 8 秒。左右键换位，数字 1–6 切换应对，空格暂停。避开雷心可以减伤。')
+  go('查看战场','fight');act('开始渡劫',runStorm)
+ }else if(page==='memory'){
+  art=2;right=false;label='第二十六道之后　◇　还有人等我';title='雨里传来敲门声'
+  html=p('断峰上，你扶着龙渊跪在雨里。耳边传来熟悉的声音。')+quote('还不起床？奶奶说，再不起床，就不给你留早饭了。')+p('奶奶说，出门在外，记得照顾好自己。爷爷只说了一句。')+quote('累了就回来。')+hint('咚。　咚。　咚。　　　雷霆暂歇，伤势与消耗保留。')
+  go('低头看向胸口','answer')
+ }else if(page==='answer'){
+  art=4;right=false;label='第三轮 · 问道　◇　雷霆暂歇';title='还有人等我'
+  html='<div class="replies">'+trialReplies.map((t,i)=>'<button><span>0'+(i+1)+'</span>'+t+'</button>').join('')+'</div>'
+ }else if(page==='reply'){
+  art=s.answer===7?5:6;right=false;label='最后一道之前　◇　尚未落雷';title=s.answer===7?'回敲三次':'重新起身'
+  html=p(trialReplies[s.answer])+(s.answer===7?quote('娘。这一次，我会自己走回来。'):'')+record()+hint('回应不会恢复气血或替你挡雷。返回战场后，可先调整站位与护持。')
+  go('迎接最后一道','fight')
+ }else if(page==='formed'||page==='won'){
+  const won=page==='won';art=won?7:6;right=false;label=won?'第十二阶段　◇　灵虚稳固':'第十一阶段　◇　元神初成';title=won?'灵虚初期':'元神初成'
+  html=p(won?'山风吹散残云。你收回神识，山河的回响仍清晰可辨。':'第二十七道雷光渐息。元神已经凝聚，肉身与元神的联系还需要稳固。')+row('灵虚雷劫','已承受 27 道')+row('境界',won?'灵虚初期':'尚待稳固')+record()+hint(won?'晋升仅发生在试阅中，院落人物状态保留。':'稳固之后才会正式晋升。')
+  if(won){act('重新试阅',beginTrial);act('返回院落',()=>d.close());act('多年后 · 飞升',beginAscent)}else go('稳固形神','won')
+ }else if(page==='failed'||page==='drop'){
+  const severe=page==='drop';right=false;art=2;label='灵虚雷劫　◇　第 '+s.round+' 道';title=severe?'境界跌落':'渡劫失利'
+  html=p(severe?'雷光穿过护体灵力。元婴严重受损，同门及时稳住了尚存的气息。':'你撑住了最后一息，形神却已失衡。雷云散去，元神没能凝成。')+row('风险示例',severe?'五级 · 元婴严重破损':'四级 · 根基受损')+row('境界',severe?'跌出元婴圆满':'未晋升')+row('当世','仍可存续 · 需救治')+row('灵力余量',s.mp+'%')+hint('本例保留原身，先处理伤势。渡劫失败不会直接进入轮回。');finish()
+ }
+ d.style.setProperty('--peak','url("'+trialArts[page==='fight'?1:art]+'-v01.png")')
+ d.innerHTML='<button class="closeTrial" aria-label="结束试阅">×</button>'
+ if(page==='fight')paintStorm()
+ else{
+  d.insertAdjacentHTML('beforeend','<div class="shade '+(right?'sideR':art===7?'sunlit':'')+'"></div><section class="'+(right?'right':'')+'"><small>'+label+'</small><h2>'+title+'</h2><div class="line"></div>'+html+'<footer></footer></section><div class="sigil">灵虚天劫　·　独立试阅</div>')
+  d.querySelectorAll('.replies button').forEach((b,i)=>b.onclick=()=>{s.answer=i;showTrial('reply')})
+  acts.forEach(([t,f],i)=>{const b=document.createElement('button');if(i===acts.length-1)b.className='prime';b.textContent=t;b.onclick=f;d.querySelector('footer').append(b)})
+ }
+ d.querySelector('.closeTrial').onclick=()=>{stopTrial();d.close()}
+ if(!d.open)d.showModal()
+ d.focus()
+}
+const stormSkills=[['灵力护体','灵力 −6'],['催动龙渊','灵力 −10'],['运转功法','灵力 +14'],['调整阵法','阵力 −1'],['引雷入体','灵力 +22'],['回春散','气血 +30']]
+function canStorm(i){const s=thunder;return [s.mp>=6,s.mp>=10,true,s.ward>0,true,s.items>0&&s.hp<100][i]}
+function paintStorm(){
+ const d=$('storm'),s=thunder,n=s.round,phase=Math.floor((n-1)/9),target=(n+1)%3
+ const row=(a,b)=>'<div class="tr">'+a+'<b>'+b+'</b></div>'
+ const lane=['西侧','中段','东侧']
+ d.insertAdjacentHTML('beforeend','<div class="battle"><div class="count"><small>灵虚天劫　·　'+['第一轮　淬身','第二轮　炼神','第三轮　问道'][phase]+'</small><strong>第 '+n+' 道　/　27</strong><div class="ticks">'+Array.from({length:27},(_,i)=>'<i class="'+(i<n-1?'lit':i===n-1?'now':'')+'"></i>').join('')+'</div><small>已承受 '+(n-1)+' 道　·　'+(n===27?'天地法则异常':'雷霆凝聚')+'</small></div><div class="readings"><small>沈行舟　◇　元婴圆满</small>'+row('气血',s.hp+'%')+'<progress class="red" value="'+s.hp+'" max="100"></progress>'+row('灵力',s.mp+'%')+'<progress value="'+s.mp+'" max="100"></progress>'+row('神魂',s.hp>35?'清明':'虚弱')+row('形神联系',s.mp>15?'稳定':'波动')+row('护阵余力',s.ward?s.ward+' 次':'阵纹已灭')+'<div class="moves">'+lane.map((t,i)=>'<button class="'+(i===s.pos?'picked ':'')+(i===target?'hit':'')+'">'+(s.pos===i?'◆ ':'')+t+'</button>').join('')+'</div></div><button class="pause">'+(s.active?'暂停':s.left<8?'继续计时':'开始计时')+'</button><div class="warning"><small>'+(s.last||'左右换位　·　每道选一种应对')+'</small><b>雷心在'+lane[target]+'　·　'+(target===s.pos?'正中雷心，请换位':'已避开雷心')+'　｜　'+(s.move<0?'未选护持':stormSkills[s.move][0])+'　<span></span></b><progress max="8"></progress></div><div class="hot">'+stormSkills.map(([name,desc],i)=>'<button class="'+(i===s.move?'picked':'')+'" '+(canStorm(i)?'':'disabled')+'>'+(i+1)+'　'+name+'<small>'+(canStorm(i)?desc+(i===5?' · 余 '+s.items:''):i<2?'灵力不足':i===3?'阵力耗尽':!s.items?'药已用尽':'气血已满')+'</small></button>').join('')+'<button class="prime">立即接雷<small>结算当前一道</small></button></div></div>')
+ d.querySelectorAll('.moves button').forEach((b,i)=>b.onclick=()=>{s.pos=i;showTrial('fight')})
+ d.querySelectorAll('.hot button').forEach((b,i)=>b.onclick=()=>{if(i===6)return takeStorm();s.move=i;showTrial('fight')})
+ d.querySelector('.pause').onclick=()=>{if(!s.active)return runStorm();stopTrial();showTrial('fight')}
+ stormTime()
+}
+function stormTime(){
+ const s=thunder,w=$('storm').querySelector('.warning')
+ w.querySelector('span').textContent=(s.active?'':'暂停 · ')+s.left.toFixed(1)+' 秒'
+ w.querySelector('progress').value=s.left
+}
+function runStorm(){
+ stopTrial();thunder.active=true;showTrial('fight')
+ stormClock=setInterval(()=>{
+  if(!$('storm').open||thunder.page!=='fight')return stopTrial()
+  thunder.left=Math.max(0,thunder.left-.1)
+  if(thunder.left<.01)takeStorm();else stormTime()
+ },100)
+}
+function takeStorm(){
+ const s=thunder,n=s.round,i=s.move
+ if(s.page!=='fight')return
+ const hit=s.pos===(n+1)%3,base=(n===27?27:7+Math.floor((n-1)/9)*3)+(hit?9:0)
+ const loss=Math.max(0,base-([12,18,2,23,-5,0][i]||0))
+ s.mp=Math.min(100,s.mp+([-6,-10,14,0,22,0][i]||0))
+ if(i===3)s.ward--
+ if(i===5){s.items--;s.hp=Math.min(100,s.hp+30)}
+ const after=s.hp-loss
+ s.hp=Math.max(0,after);s.left=8;s.move=-1
+ s.last='第 '+n+' 道　·　'+(i<0?'未护持':stormSkills[i][0])+'　·　雷伤 '+loss
+ if(after<=0)return showTrial(after<=-8?'drop':'failed')
+ if(n===27)return showTrial('formed')
+ s.round++
+ showTrial(n===26?'memory':'fight')
+}
+function trialKeys(e){
+ if(e.repeat||e.altKey||e.ctrlKey||e.metaKey||thunder.page!=='fight')return
+ const d=$('storm')
+ if(e.code==='Space'){e.preventDefault();d.querySelector('.pause').click()}
+ if(/^[1-6]$/.test(e.key))d.querySelectorAll('.hot button')[+e.key-1].click()
+ if(['ArrowLeft','ArrowRight'].includes(e.key))d.querySelectorAll('.moves button')[Math.min(2,Math.max(0,thunder.pos+(e.key==='ArrowLeft'?-1:1)))].click()
+}
 const breathCases=[
  ['洞府遇险','命悬一线','灯焰晃了一下。你听见有人在外面拍打石门，想要回应，却连指尖也抬不起来。',['所在之地','大世界 · 听泉别院','救援机会','同门已至石门外','当前处境','气息微弱 · 尚能救治'],'先看救援能否赶上。此刻仍有生机。','濒死','重伤','仍在体内','尚存','未尽',[['若救援不及',2],['同门施救',1]]],
  ['同门施救','一息尚存','门开了。有人扶住你的肩，轻轻唤了两声。再睁眼时，案上的灯芯已经换过。',['救治结果','已脱离险境','后续调养','伤势未愈 · 暂停练剑','身份与因果','沿用当世记录'],'这次援救保住了原身，余寿继续计算。','获救','重伤趋稳','仍在体内','尚存','未尽',[['回看遇险',0],['结束试阅',-1]]],
@@ -3548,7 +4474,7 @@ $('mini').onclick=()=>{nav=!nav;navigate()}
 $('map').onclick=()=>act(3)
 $('dest').onclick=()=>walkTo(0)
 $('pickup').onclick=collectFloor
-$('help').onclick=()=>modal('界面演示','U 宗门　X 洞府　G 药园　S 灵兽　L 本命　O 养护　Z 炼器　A 炼丹　D 功法与术法　P 配招　U 切换预设（切磋中）\\n'.replace('\\n','\n')+kitText('1 探索　2 交互　3 切磋　H 隐藏界面　T 状态对照　J 结算预览　Shift+J 生死试阅　N 故友　K 手记\nM 院落地图，滚轮缩放，拖动平移。点击晨练收起追踪，Y 查看时辰天气，院中按 R 静修。\n点击金色标记靠近，Tab 切换，I 详情，E 拾取或查看。\n\nQ 斜斩　W 格挡　E 疾步　R 回春散\nL 状态效果　B 飘字对照　X 护盾\nTab 锁定　F 预警演练　G 招式五态\nW 格挡后按 Q 破防　Esc 收招。\n\n本页为独立样稿，角色、数值和冷却只作演示。'),state===2?[]:[['生死之间',()=>showBreath()]])
+$('help').onclick=()=>modal('界面演示','U 宗门　X 洞府　G 药园　S 灵兽　L 本命　O 养护　Z 炼器　A 炼丹　D 功法与术法　P 配招　U 切换预设（切磋中）\\n'.replace('\\n','\n')+kitText('1 探索　2 交互　3 切磋　H 隐藏界面　T 状态对照　J 结算预览　Shift+J 生死试阅　N 故友　K 手记\nM 院落地图，滚轮缩放，拖动平移。点击晨练收起追踪，Y 查看时辰天气，院中按 R 静修。\n点击金色标记靠近，Tab 切换，I 详情，E 拾取或查看。\n\nQ 斜斩　W 格挡　E 疾步　R 回春散\nL 状态效果　B 飘字对照　X 护盾\nTab 锁定　F 预警演练　G 招式五态\nW 格挡后按 Q 破防　Esc 收招。\n\n本页为独立样稿，角色、数值和冷却只作演示。'),state===2?[]:[['生死之间',()=>showBreath()],['灵虚天劫',beginTrial],['飞升与跨界',beginAscent],['神界初行',startHigh]])
 const visitState={tea:1,cash:16,rope:1,bought:false,bridge:false,lesson:false}
 function guestInventory(){
  const v=visitState
@@ -3695,6 +4621,7 @@ $('bye').onclick=()=>$('talk').close()
 function mode(i){win=false;if(i===1)return walkTo(swordTaken||pact.pin&&pact.stage==='pack'?1:0);change(i)}
 modes.forEach((n,i)=>$('switch').children[i].onclick=()=>mode(i))
 document.onkeydown=e=>{
+ if($('storm').open)return $('storm').querySelector('.battle')?trialKeys(e):undefined
  if($('breath').open||$('lineage').open)return
  if($('sect').open){
   if(!e.repeat&&!$('bagRisk').open&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&e.target.tagName!=='SELECT'){
@@ -3772,7 +4699,8 @@ const gateEntry=["门的另一边","三代刻痕","道纹重明","离村旧忆",
 const bridgeEntry=["这里以前没有桥","河湾今昔","茶摊问桥","陈氏木桥","洪水过后","桥上人家","桥边八事","茶钱过桥","桥史回访"].indexOf(decodeURIComponent(location.hash.slice(1)))
 const nightEntry=["里面有星星了","持剑问星","剑上初光","剑光满天","共枕星河","山巅八选","辨认星列","仙种星光","十六岁星落","封存星辰","摹写星图","星夜纪事"].indexOf(decodeURIComponent(location.hash.slice(1)))
 const lakeEntry=["你没有想过","水势有变","仙种分流","谷中成湖","湖畔问答","未曾安排","若有轻笑","内景静观","仙种传音"].indexOf(decodeURIComponent(location.hash.slice(1)))
-const entry=lakeEntry>=0?'仙种内观':nightEntry>=0?'五行流转':gateEntry>=0||bridgeEntry>=0?'文明变迁':decodeURIComponent(location.hash.slice(1))
+const rainEntry=['施法降雨','雨中抉择','山谷听雨','首雨纪事'].indexOf(decodeURIComponent(location.hash.slice(1)))
+const entry=rainEntry===0?'山川塑造':rainEntry>0?'第二场雨':lakeEntry>=0?'仙种内观':nightEntry>=0?'五行流转':gateEntry>=0||bridgeEntry>=0?'文明变迁':decodeURIComponent(location.hash.slice(1))
 mode(Math.max(0,modes.indexOf(entry)))
 const initial=samples.findIndex(s=>s[0]===entry)
 if(initial!==-1)sample(initial)
@@ -3806,6 +4734,90 @@ if(['灵感关','辨认灵息','突破成功','冲关失利','冲关准备不足
  if(['辨认灵息','突破成功','冲关失利'].includes(entry)){
   $('senseGo').click();$('senseBody').children[entry==='冲关失利'?0:1].click()
   if(entry!=='辨认灵息')$('senseGo').click()
+ }
+}
+const secretDemo=["秘境建立","入口布置","入境资格","试炼设计","传承宝物","秘境预演","后世寻门","三纹归流阵","传承抉择","秘境历史","抵达查验"].indexOf(entry)
+const worldDemo=secretDemo>=0?8:["天地创星","星核初凝","星辰管理","山川塑造","内外相照","第二场雨","五行流转","万物初生","文明变迁","内外岁月","星辰纪事"].indexOf(entry)
+if(worldDemo>=0){
+ startHigh();openSkills();openWorld()
+ const w=ascent.high.world,fw=()=>$('storm').querySelector('footer button:last-child').click()
+ if(worldDemo>0){
+  $('storm').querySelectorAll('footer button')[1].click()
+  fw();fw();fw()
+ }
+ if(worldDemo>=2){
+  fw();fw();fw();fw()
+  if(worldDemo===3)fw()
+  if(rainEntry===0)worldView('spell')
+  if(worldDemo===4)worldView('compare')
+ }
+ if(worldDemo>=5){
+  fw();$('storm').querySelectorAll('.spot').forEach((b,i)=>$('storm').querySelectorAll('.spot')[i].click())
+  fw();fw();fw()
+  if(rainEntry>0){
+   openRainStory(w,rainEntry>=2)
+   if(rainEntry===3){$('rainStory').close();worldView('history')}
+  }
+  if(worldDemo>=6)fw()
+  if(worldDemo>=7){fw();fw()}
+  if(worldDemo>=8){fw();fw();fw()}
+  if(worldDemo===9){w.scale=0.1;worldView('time')}
+  if(worldDemo===10)fw()
+ }
+}
+if(secretDemo>=0){
+ openSanctum()
+ const d=$('storm'),next=()=>d.querySelector('footer button:last-child').click()
+ for(let i=0;i<Math.min(5,secretDemo);i++)next()
+ if(secretDemo>=6){next();next();next()}
+ if(secretDemo>=7){d.querySelector('.hiddenGate').click();if(secretDemo===10)d.querySelectorAll('.dayPick button')[1].click();else next()}
+ if(secretDemo>=8&&secretDemo<=9)for(const i of [1,2,0])d.querySelectorAll('[data-rune]')[i].click()
+ if(secretDemo===9){d.querySelectorAll('footer button')[2].click();next()}
+}
+const skillDemo=["神识感知","天地观照","空间挪移","法相显化","混元领域","飞舟救援","元神远游"].indexOf(entry)
+if(skillDemo>=0){
+ startHigh();openSkills()
+ const forward=()=>$('storm').querySelector('footer button:last-child').click()
+ if(skillDemo===6)showSkills('travel')
+ else if(skillDemo){
+  forward()
+  $('storm').querySelectorAll('footer button')[1].click()
+  for(let i=0;i<[0,0,1,4,6,8][skillDemo];i++)forward()
+ }
+}
+const highDemo=["神界主界面","神界舆图","玄仙修炼","灵力运转","水行感悟","接引老人","跨界传讯","报个平安"].indexOf(entry)
+if(highDemo>=0){
+ startHigh()
+ const h=ascent.high
+ if(highDemo===1){h.pin=2;highView('map')}
+ if(highDemo===2)highView('study')
+ if(highDemo===3)highView('power')
+ if(highDemo===4){h.seen=true;h.place=2;highView('water')}
+ if(highDemo===5)highView('elder')
+ if(highDemo>5){h.jade=highDemo===6?'keep':'sent';highView('contact')}
+}
+const ascentDemo=["仙种内观","天地感应","飞升去留","人间牵挂","跨界确认","界壁开启","跨界通道","神界初临","玄仙下品","神界探索"].indexOf(entry)
+if(ascentDemo>=0){
+ beginAscent()
+ const button=()=>$('storm').querySelector('footer button:last-child').click()
+ if(ascentDemo>0){
+  $('storm').querySelector('footer button:nth-child(2)').click()
+  for(let i=0;i<[0,1,3,3,4,5,7,8,10,11][ascentDemo];i++)button()
+  if(ascentDemo===3)$('storm').querySelectorAll('.tr button')[1].click()
+  if(ascentDemo===9)$('storm').querySelector('.waypoint').click()
+ }
+}
+const trialDemo=["灵虚准备","本心之劫","劫云已至","渡劫战斗","问道回应","最后一道","灵虚稳固","境界跌落","渡劫失利"].indexOf(entry)
+if(trialDemo>=0){
+ beginTrial()
+ if(trialDemo===1)showTrial('heart')
+ if(trialDemo===2)showTrial('cloud')
+ if(trialDemo===3){Object.assign(thunder,{round:13,hp:78,mp:67,ward:1,move:0});showTrial('fight')}
+ if(trialDemo>=4){
+  Object.assign(thunder,{round:27,hp:trialDemo===7?12:trialDemo===8?25:38,mp:14,ward:0,items:0,pos:0,move:trialDemo>=7?-1:1})
+  showTrial(trialDemo===4?'answer':'fight')
+  if(trialDemo>=6)takeStorm()
+  if(trialDemo===6)$('storm').querySelector('footer button').click()
  }
 }
 const breathDemo=["濒死救援","同门施救","肉身陨落","神魂离体","法宝寄宿","重塑肉身","新身初醒","魂散灯残","真灵归途","真灵破灭"].indexOf(entry)
