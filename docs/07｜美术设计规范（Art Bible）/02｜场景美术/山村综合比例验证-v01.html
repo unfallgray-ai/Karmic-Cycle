@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>星落山村 · 井边村道综合比例验证</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#102421;color:#f8e7c0;font:clamp(14px,1.05vw,21px)/1.65 "Microsoft YaHei",sans-serif}main{width:min(96vw,142vh);margin:1em auto}
+header,section,nav,footer{display:flex;align-items:center;flex-wrap:wrap;gap:.48em}h1{font:1.85em KaiTi,serif;margin:0;letter-spacing:.06em}
+i{flex:1}small,footer{font-size:.88em;color:#bfd3c6}section,figure,footer{margin:1em 0}button,a{font:inherit;text-decoration:none;color:inherit}
+button{padding:.32em .76em;border:1px solid #859583;border-radius:4px;background:#1a3730;cursor:pointer}button[aria-pressed=true],button:hover{border-color:#e5be7f;background:#804929}
+a{color:#fad199}a:hover{text-decoration:underline}#map{display:block;width:100%;aspect-ratio:16/9;outline:1px solid #987847}#note{min-height:1.7em;color:#f7e5bd;margin:.5em 0}footer{padding-top:.75em;border-top:1px solid #48665d;gap:1em}
+body.print main,body.print figure{width:100%;margin:0}body.print :is(header,section,p,footer){display:none}body.print #map{outline:none}
+@media(max-width:810px){header i,section i{display:none}header,section{align-items:flex-start;flex-direction:column}button{padding:.28em .5em}#note{min-height:4.9em}}
+</style></head>
+<body><main>
+<header><h1>井边村道</h1><small>星落山村　／　综合比例验证</small><i></i><nav id="lens"></nav></header>
+<figure><svg id="map" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1672 940.5" role="img" aria-label="春晨村道，桃树荫下有石凳，左侧井边是背篓少年，堂屋前的石路通向村道，右侧村民与驮马货车相对。">
+<defs>
+<image id="stock" href="山村综合比例验证-人物与物件-v01.png" width="1536" height="1024"/>
+<image id="steed" href="山村综合比例验证-驮马-v01.png" width="1536" height="1024"/>
+<filter id="blur" x="-50%" y="-80%" width="210%" height="260%"><feGaussianBlur stdDeviation="2.1"/></filter>
+<pattern id="hatch" patternUnits="userSpaceOnUse" width="15" height="15" patternTransform="rotate(35)"><path d="M1 0V15" stroke="#e9f8e3" stroke-opacity=".28" stroke-width="1.6"/></pattern>
+</defs>
+<image href="山村综合比例验证-村道全景-v01.png" width="1672" height="941"/>
+<g id="floor"></g><g id="stage"></g><g id="rulers"></g>
+</svg></figure>
+<section><nav id="sites"></nav><i></i><nav id="layers"></nav></section>
+<p id="note"></p>
+<footer><a href="山村综合比例验证.md">量取记录</a><a href="山村人物与地图物件统一比例-v01.html">尺寸查表</a><a href="山村综合比例验证-日常-v01.png">无标注画面 ↗</a><i></i><small id="status"></small></footer>
+</main>
+<script>
+const q=s=>document.querySelector(s), U=116/225, adult=180*U, teen=172*U
+const views=[120,140,180], sites=['全景站位','门槛','石凳','井边','车马','村道']
+const people=[
+ [[571,525],[1021,534]],[[670,411],[723,411]],[[398,524],[584,522]],
+ [[401,528],[579,524]],[[1410,534],[1018,534]],[[810,641],[874,641]]
+]
+const centers=[[835,451],[697,393],[480,505],[570,485],[1136,480],[836,540]]
+const guidance=[
+ '先看少年与井栏，再看村民与马肩、车轮。院墙右段按低墙量取。切换镜距时，人物和场景一起缩放。',
+ '门槛顶到横梁下沿为 225 cm。少年头顶留 53 cm，成年人留 45 cm，发髻另占空间。',
+ '石凳同侧脚底至坐面为 45 cm，约为成年净高的四分之一。桃树根和石凳留在通道外。',
+ '只量近侧井壁。井栏高 85 cm，水桶高 36 cm，提梁和井架不计入。',
+ '近侧前蹄至耳尖约 205 cm。车轮取外径 110 cm，马车停在主通道北侧。',
+ '按试走图井边巷道的 208 px 标准投影宽度叠放通行带。它用于比较净宽，未验证碰撞。'
+]
+const params=new URLSearchParams(location.search)
+let place=0,z=1,guides=false,road=false,visible=true
+if(params.has('export')){
+ document.body.className='print'
+ const mode=params.get('export')
+ if(mode==='标准')z=0
+ if(mode==='标尺')guides=road=true
+ if(mode==='门槛'){z=2;place=1;guides=true}
+ if(mode==='无人')visible=false
+ if(sites[params.get('site')]){place=Number(params.get('site'));z=2;guides=true;road=place===5}
+}
+function group(x,y,content){return '<g transform="translate('+x+' '+y+')">'+content+'</g>'}
+function oval(x,y,w,h,a=.32,angle=0,soft=true){
+ return '<ellipse cx="'+x+'" cy="'+y+'" rx="'+w+'" ry="'+h+'" transform="rotate('+angle+' '+x+' '+y+')" fill="#432809" opacity="'+a+'" '+(soft?'filter="url(#blur)"':'')+'/>'
+}
+// 原图内取独立图块，按脚点或近侧着地点摆放。高与宽使用同一组物理参照。
+function tile(crop,origin,sx,sy=sx,id='stock'){
+ const [x,y,w,h]=crop
+ return '<svg x="'+((x-origin[0])*sx)+'" y="'+((y-origin[1])*sy)+'" width="'+w*sx+'" height="'+h*sy+'" viewBox="'+crop.join(' ')+'" preserveAspectRatio="none" overflow="hidden"><use href="#'+id+'"/></svg>'
+}
+function actor([x,y],young){
+ const a=young?teen:adult
+ const sprite=young?tile([141,465,215,544],[258,982],a/478):tile([616,467,228,536],[732,981],a/477)
+ return group(x,y,oval(20,6,31,8,.23,16)+oval(0,0,17,4,.5)+sprite)
+}
+function well(){
+ const wall=tile([85,20,365,435],[272,439],.294,85*U/113)
+ const pail=tile([1142,72,228,355],[1253,403],.095,36*U/145)
+ return group(469,518,oval(13,-15,57,22,.27,6)+oval(0,-14,48,17,.43)+wall)+
+ group(531,515,oval(4,-1,13,4,.31)+oval(0,-2,8,3,.44)+pail)
+}
+function seat(){
+ return group(340,522,oval(5,-3,43,6,.42)+tile([555,163,416,205],[766,340],.207,45*U/94))
+}
+function caravan(){
+ const horse=tile([190,50,1090,930],[641,914],205*U/794,205*U/794,'steed')
+ const s=110*U/198
+ const cart=tile([910,545,615,380],[1334,903],s)
+ return group(1092,532,
+ oval(75,-2,104,13,.25,3)+oval(159,-7,54,12,.30)+oval(167,1,20,4,.53)+
+ oval(0,-1,9,3,.52)+oval(-12,-6,8,3,.5)+oval(40,-15,7,3,.5)+oval(57,-10,8,3,.51)+
+ '<path d="M28 -51L81 -53M31 -49L80 -51" fill="none" stroke="#70472a" stroke-width="3"/>'+
+ horse+group(165,0,cart)+
+ '<path d="M-16 -53L37 -43L59 -37L61 -33L53 -32L34 -37L-16 -49Z" fill="#98613d" stroke="#492f21" stroke-width="1.4"/><path d="M-11 -52L35 -42L58 -35" fill="none" stroke="#e2bd83" stroke-width="1.3"/><circle cx="-14" cy="-51" r="2.6" stroke="#684932" fill="#d2a355"/>')
+}
+const jade='#95fae1',gold='#ffe096',white='#fff6e4'
+function pill(x,y,msg,w,c){
+ return group(x,y,'<rect x="'+(-w/2)+'" y="-14" width="'+w+'" height="28" fill="#112d28" fill-opacity=".94" stroke="'+c+'" stroke-width="1.2" rx="4"/><text y="5" text-anchor="middle" font-size="15" fill="'+c+'">'+msg+'</text>')
+}
+function rule(x,y,cm,tx,ty,t,w,c=gold){
+ const y2=y-cm*U,sy=ty<y2?y2:y
+ const d='M'+(x-6)+' '+y+'h12m-6 0V'+y2+'m-6 0h12M'+x+' '+sy+'L'+tx+' '+ty
+ return '<path d="'+d+'" fill="none" stroke="#242016" opacity=".8" stroke-width="4"/><path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="1.8"/>'+pill(tx,ty,t+'  '+cm,w,c)
+}
+function measures(){
+ let m=''
+ const [boy,man]=people[place]
+ if([0,1].includes(place))m+=rule(648,412,225,632,245,'堂屋净高',119)
+ if(place===0)m+=rule(981,412,155,1055,281,'院墙约',112)
+ if(place===2||(place===0&&z!==2))m+=rule(313,522,45,310,585,'坐面',88)
+ if([0,2,3].includes(place))m+=rule(463,518,85,435,589,'井栏',92)+rule(527,515,36,558,589,'桶口',88)
+ if([0,4].includes(place))m+=rule(1092,532,205,1074,377,'马耳',97)+rule(1257,532,110,1262,594,'轮径',98)
+ if(!visible)return m
+ if(place===1) return m+rule(688,411,172,791,276,'少年',96,jade)+rule(748,411,180,857,353,'成年',96,jade)
+ if(place===5) return m+rule(835,641,172,742,507,'少年',96,jade)+rule(900,641,180,950,507,'成年',96,jade)
+ const [x,y]=boy,[a,b]=man
+ if(place===2)return m+rule(x+20,y,172,x-62,y-142,'少年',96,jade)+rule(a+20,b,180,a+84,b-119,'成年',96,jade)
+ if(place===4)return m+rule(x-23,y,172,x-64,y-129,'少年',96,jade)+rule(a-24,b,180,a-106,b-119,'成年',96,jade)
+ if(place===3)return m+rule(x-22,y,172,x-88,y-132,'少年',96,jade)+rule(a+23,b,180,a+101,b-106,'成年',96,jade)
+ return m+rule(x+22,y,172,x+114,y-128,'少年',96,jade)+rule(a-24,b,180,a-106,b-119,'成年',96,jade)
+}
+function lane(){
+ const w=208*adult/120,t=637-w/2
+ const d='M0 '+t+'H1672v'+w+'H0Z'
+ return '<path d="'+d+'" fill="#23564a" fill-opacity=".22" stroke="#244c3a" stroke-width="3"/><path d="'+d+'" fill="url(#hatch)" stroke="'+jade+'" stroke-width="1.8" stroke-dasharray="12 5"/><path d="M0 637H1672" stroke="#edf2d2" stroke-width="1.4" stroke-dasharray="12 12"/>'+pill(836,680,'巷道净宽示意　·　标准 208 px',240,white)
+}
+function buttons(id,names,active,fn){
+ const nav=q(id);nav.replaceChildren()
+ names.forEach((name,i)=>{
+ const b=document.createElement('button')
+ b.textContent=name;b.setAttribute('aria-pressed',Array.isArray(active)?active[i]:active===i)
+ b.onclick=()=>{fn(i);draw();nav.children[i].focus({preventScroll:true})}
+ nav.append(b)
+ })
+}
+function draw(){
+ const goal=views[z],w=1920*adult/goal,h=w*9/16,[cx,cy]=centers[place]
+ const x=Math.max(0,Math.min(1672-w,cx-w/2)),y=Math.max(0,Math.min(941-h,cy-h/2))
+ q('#map').setAttribute('viewBox',[x,y,w,h].join(' '))
+ q('#stage').innerHTML=seat()+well()+caravan()+(visible?people[place].map((p,i)=>actor(p,!i)).join(''):'')
+ q('#floor').innerHTML=road?lane():''
+ q('#rulers').innerHTML=guides?measures()+pill(x+109,y+32,'竖高标尺　／　厘米',175,white):''
+ buttons('#sites',sites,place,i=>{place=i;visible=true;road=i===5})
+ buttons('#lens',['标准 120','日常 140','近景 180'],z,i=>z=i)
+ buttons('#layers',['人物','高度尺','通行带'],[visible,guides,road],i=>{if(i===0)visible=!visible;else if(i===1)guides=!guides;else road=!road})
+ q('#note').textContent=guidance[place]
+ q('#status').textContent='1080P　·　少年 '+Math.round(goal*172/180)+' px　／　成年 '+goal+' px'
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){place=0;z=1;guides=road=false;visible=true;draw()}})
+draw()
+</script></body></html>
