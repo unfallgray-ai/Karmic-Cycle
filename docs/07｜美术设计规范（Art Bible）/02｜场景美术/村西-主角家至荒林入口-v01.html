@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>星落山村 · 过溪入林</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#eee7ca;background:#102822;font:clamp(15px,1.1vw,20px)/1.55 'Microsoft YaHei',sans-serif}
+main{width:96%;max-width:2048px;margin:1em auto}header,section,footer,nav{display:flex;align-items:center;flex-wrap:wrap;gap:.5em}i{flex:1}
+h1{font:700 2em KaiTi,serif;letter-spacing:.08em;color:#ffe3ac;margin:0 .3em 0 0}
+button{font:inherit;cursor:pointer;color:inherit;padding:.32em .8em;background:#203b33;border:1px solid #789080;border-radius:.25em}
+button:hover,button[aria-pressed=true]{background:#80502e;border-color:#ebc98c;color:#fff2c2}
+small,footer{color:#bccfc0;font-size:.9em}a{color:#f2cd91;text-decoration:none}a:hover{text-decoration:underline}
+figure{margin:.8em auto;outline:1px solid #b7965d;width:min(100%,132vh);aspect-ratio:1585/992}figure.near{aspect-ratio:16/9;width:min(100%,146vh)}
+svg{width:100%;height:100%;display:block}#map{cursor:crosshair}#map text{font:600 19px 'Microsoft YaHei',sans-serif;letter-spacing:1px}
+section{margin:.72em 0}input{flex:1;min-width:8em;accent-color:#ecc487;cursor:pointer}output{min-width:3.2em;text-align:right}
+footer{padding-top:.8em;border-top:1px solid #527562;gap:1em}
+body.print :is(header,section,footer,p){display:none}body.print main,body.print figure{margin:0;width:100vw;height:100vh;outline:none;max-width:none}
+@media(max-width:720px){header,section{align-items:start;flex-direction:column}h1{font-size:1.8em}i{display:none}button{padding:.38em .52em}nav{gap:.38em}section.track{flex-direction:row;align-items:center}figure.near{aspect-ratio:4/3}}
+</style></head><body>
+<main><header><h1>过溪入林</h1><small>星落山村　／　村西 · 春晨</small><i></i><nav id="zoom"></nav></header>
+<figure>
+<svg id="map" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1585 992" role="img" aria-label="从东岸主角家院门下行，向西过木桥，在白纹岩旁转向荒林或山林猎径。">
+<image href="村西-主角家至荒林入口-v01.png" width="1585" height="992"/>
+<g id="lines"></g><g id="people"></g><g id="labels"></g>
+</svg></figure>
+<section><nav id="dest"></nav><i></i><nav id="layers"></nav></section>
+<section class="track"><button id="flip">转身回家</button><input type="range" id="dist" aria-label="沿路线查看" min="0" max="1000" value="0"><output id="percent" for="dist"></output></section>
+<section><nav id="stops"></nav><i></i><small id="size"></small></section>
+<p id="hint" aria-live="polite"></p>
+<footer><a href="初始山村-v04.html?place=H01&daily">全村巡视</a><a href="村西-主角家至荒林入口-v01.png">无字底图</a><a href="村西-路线标注-v01.png">路线标注</a><a href="H01-主角家房间导览-v01.html">院落导览</a><a href="P03-溪上桥与西岸岔路-v01.html">桥上错身</a><i></i><small>点击沿路定位　·　方向键移步　·　Esc 还原全景</small></footer>
+</main>
+<script>
+const q=s=>document.querySelector(s),map=q('#map'),args=new URLSearchParams(location.search)
+const W=1585,H=992,adult=48,teen=adult*172/180
+const names=['荒林入口','山林猎径','猎户家'],destIDs=['P08','P12','H08']
+const shared='M1197 403 Q1168 452 1186 512 L1196 586 1196 654 Q1196 677 1167 682 L1064 709 Q866 656 658 713 L593 711'
+const bend=' Q560 648 482 622 C378 585 303 560 388 485 C520 376 371 397 247 342'
+const tails=[' Q174 319 154 253 L123 231 133 199',' Q428 728 320 737 T20 801',' Q291 322 361 284 L445 247 454 212']
+const make=d=>{let a=document.createElementNS(map.namespaceURI,'path');a.setAttribute('d',d);return {d,a,len:a.getTotalLength()}}
+const fork=make(shared).len,split=make(shared+bend).len
+const paths=tails.map((s,i)=>make(shared+(i===1?'':bend)+s))
+const colors=['#ffe597','#a9f3d4','#fff7df']
+let route=Math.max(destIDs.indexOf(args.get('to')),0),zoom=0,back=false,person=true,labels=true,lines=args.has('lines'),measure=false
+let d=0
+function at(n){return paths[route].a.getPointAtLength(n)}
+function near(x,y){
+ let best=Infinity,l=0
+ for(let i=0;i<=paths[route].len;i+=2){
+  const p=at(i),v=(x-p.x)**2+(y-p.y)**2
+  if(v<best){best=v;l=i}
+ }
+ return l
+}
+const stops=[['堂屋',0],['院门',near(1196,608)],['桥心',near(864,685)],['白纹岩',fork],['林中弯道',near(405,468)]]
+function choose(i){
+ if(route!==i)d=Math.min(d,route===1||i===1?fork:split)
+ route=i;render()
+}
+function mark(x,y,ax,ay,t,k=0){
+ const width=32+[...t].reduce((w,c)=>w+(c.charCodeAt(0)>255?21:13),0),w=width/2
+ if(zoom){
+  const v=map.viewBox.baseVal,p=at(d)
+  if(ax-w<v.x||ax+w>v.x+v.width||ay-21<v.y||ay+21>v.y+v.height)return ''
+  if((person||measure)&&Math.abs(p.x-ax)<w+38&&ay>p.y-102&&ay<p.y+23)return ''
+ }
+ return '<g><path d="M'+x+' '+y+'L'+ax+' '+ay+'" stroke="#ffedc9" stroke-width="2.5"/><circle cx="'+x+'" cy="'+y+'" r="5" fill="'+colors[k]+'" stroke="#21352b" stroke-width="2"/><rect x="'+(ax-w)+'" y="'+(ay-20)+'" width="'+width+'" height="40" rx="6" fill="#0d2823" fill-opacity=".93" stroke="'+colors[k]+'"/><text x="'+ax+'" y="'+(ay+7)+'" fill="'+colors[k]+'" text-anchor="middle">'+t+'</text></g>'
+}
+function scene(){
+ return mark(1202,327,1202,225,'H01  主角家')+mark(874,736,881,802,'P03  溪上桥')+mark(95,188,118,90,'P08  荒林入口')+mark(608,636,655,559,'白纹岩')+mark(153,774,145,860,'P12  山林猎径',1)+mark(489,132,626,72,'H08  猎户家',2)+mark(1524,632,1490,742,'往村心',2)
+}
+function drawPaths(){
+ return [make(shared),make('M593 711'+bend),make('M247 342'+tails[0]),make('M593 711'+tails[1]),make('M247 342'+tails[2])].map(({d},i)=>{
+  const k=i<3?0:i-2
+  return '<g fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="'+d+'" stroke="#1b281f" stroke-width="8" opacity=".65"/><path d="'+d+'" stroke="'+colors[k]+'" stroke-width="4" '+(i>2?'stroke-dasharray="10 9"':'')+'/></g>'
+ }).join('')
+}
+function avatar(p){
+ const v=back?-10:10,a=at(d-v),b=at(d+v),dx=b.x-a.x,dy=b.y-a.y
+ const col=Math.abs(dy)>Math.abs(dx)?(dy<0?2:0):(dx>0?1:3)
+ return '<g transform="translate('+p.x+' '+p.y+') scale('+(teen/326)+')"><ellipse rx="69" ry="15" fill="#1e1e14" opacity=".43"/><svg x="-181" y="-347" width="362" height="362" viewBox="'+(362*col)+' 0 362 362" overflow="hidden"><image href="../03｜特效与界面/村口-背篓少年-v01.png" width="1448" height="1086"/></svg></g>'
+}
+function ruler(p){
+ const x=p.x>W-105?p.x-45:p.x+45,y=p.y
+ return '<g transform="translate('+x+' '+y+')" stroke="#12271e" stroke-width="4"><path id="scale" d="M-6 0H6 M0 0V-48 M-6 -48H6"/><use href="#scale" stroke="#ffffcd" stroke-width="2"/><text x="0" y="-58" fill="#ffffcd" text-anchor="middle" paint-order="stroke">180 cm</text></g>'
+}
+function menu(id,items,selected,act){
+ const box=q('#'+id)
+ if(box.childElementCount!==items.length){
+  box.replaceChildren(...items.map((s,i)=>{const b=document.createElement('button');b.onclick=()=>act(i);return b}))
+ }
+ items.forEach((s,i)=>{let b=box.children[i];b.textContent=s;b.setAttribute('aria-pressed',selected(i))})
+}
+function render(){
+ const {len}=paths[route];d=Math.max(0,Math.min(len,d))
+ const p=at(d)
+ q('figure').classList.toggle('near',!!zoom)
+ const h=zoom?1080*adult/zoom:H,w=zoom?h*map.clientWidth/map.clientHeight:W
+ const x=Math.max(0,Math.min(W-w,p.x-w/2)),y=Math.max(0,Math.min(H-h,p.y-h*.57))
+ map.setAttribute('viewBox',[x,y,w,h].join(' '))
+ q('#lines').innerHTML=lines?drawPaths():''
+ q('#people').innerHTML=(person?avatar(p):'')+(measure?ruler(p):'')
+ q('#labels').innerHTML=labels?scene():''
+ const frac=back?1-d/len:d/len
+ q('#dist').value=Math.round(frac*1000);q('#percent').value=Math.round(frac*100)+'%'
+ q('#flip').textContent=back?'转身出门':'转身回家'
+ menu('zoom',['区域全景','标准探索','日常镜距'],i=>[0,120,140][i]===zoom,i=>{zoom=[0,120,140][i];render()})
+ menu('dest',names,i=>i===route,choose)
+ menu('layers',['地名','路线','少年','人高尺'],i=>[labels,lines,person,measure][i],i=>{
+  if(i===0)labels=!labels
+  if(i===1)lines=!lines
+  if(i===2)person=!person
+  if(i===3)measure=!measure
+  render()
+ })
+ const points=stops.slice(0,route===1?4:5).concat([[names[route],len]])
+ menu('stops',points.map(a=>a[0]),i=>Math.abs(points[i][1]-d)<3,i=>{d=i<q('#stops').childElementCount-1?stops[i][1]:paths[route].len;render()})
+ q('#size').textContent=(zoom?'1080P 画面':'底图原尺寸')+'　成年 '+(zoom||adult)+' px　·　少年 '+Math.round((zoom||adult)*172/180)+' px'
+ const note=d<240?'堂屋石阶接院中踏石，桃树下是晒药架，柴棚在院门东侧。':d<430?'东行回村心，往西过木桥。回家认桃树与矮石墙之间的院门。':d<820?'沿拱桥中线过溪。北侧有白纹岩，东岸能看到院门。':d<fork+75?'白纹岩旁分路，向西北进林，沿低树桩向西南走猎径。':route===1?'向西南的猎径穿过疏草地，回村时向东找桥头。':d<split-70?'林道随岸线折返，溪流在东，朝北逐渐进入树荫。':route===2?'沿岔路上石阶，到达猎户家的茅屋前。':'两棵古树在荒林入口合拢，向东的支路通猎户家。'
+ q('#hint').textContent=(back?names[route]+' → 主角家':'主角家 → '+names[route])+'　·　'+note
+}
+q('#dist').oninput=e=>{const f=e.target.value/1000;d=paths[route].len*(back?1-f:f);render()}
+q('#flip').onclick=()=>{back=!back;render()}
+map.onclick=e=>{
+ const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(map.getScreenCTM().inverse())
+ const options=paths.map((r,i)=>{
+  let best=Infinity,l=0
+  for(let j=0;j<=r.len;j+=3){
+   const s=r.a.getPointAtLength(j),v=(s.x-p.x)**2+(s.y-p.y)**2
+   if(v<best){best=v;l=j}
+  }
+  return {i,l,best:best+(i===route?0:16)}
+ })
+ const {i,l}=options.sort((a,b)=>a.best-b.best)[0]
+ route=i;d=l;render()
+}
+document.onkeydown=e=>{
+ if(e.key==='Escape'){zoom=0;render()}
+ if(e.target===q('#dist'))return
+ if(['ArrowLeft','ArrowRight'].includes(e.key)){
+  e.preventDefault();d+=(back?-1:1)*(e.key==='ArrowLeft'?-1:1)*18;render()
+ }
+}
+window.addEventListener('resize',render)
+if(args.has('print')){document.body.className='print';person=false;lines=true}
+render()
+</script></body></html>
