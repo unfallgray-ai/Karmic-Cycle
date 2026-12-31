@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>还有人等我 · 灵虚雷劫八镜</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100dvh;background:radial-gradient(ellipse at 28% 0,#21333f,#0a1119 78%);color:#f5e7d2;font:clamp(14px,1vw,21px)/1.7 "Microsoft YaHei",sans-serif;display:grid;align-content:center}
+main{width:min(94vw,167vh);margin:auto;padding:1.1em 0}
+header,nav,footer,.row,.tools{display:flex;align-items:center;gap:.6em;flex-wrap:wrap}
+header{margin-bottom:1.25em}h1,h2{font:2.15em KaiTi,serif;letter-spacing:.1em;margin:0}h2{font-size:1.65em;margin:.45em 0}
+small,footer{font-size:.86em;color:#aac0c9}i{flex:1}b,em,time{font-weight:400;font-style:normal;color:#e0b87f}time{font:1em Georgia;letter-spacing:.04em}
+button,a{background:#122332;border:1px solid #8a7858aa;border-radius:3px;padding:.35em .88em;cursor:pointer;font:inherit;color:inherit;text-decoration:none}button:hover,a:hover,button:focus-visible,[aria-current=true]{background:#753629;border-color:#e4b780}
+button:disabled{opacity:.4;cursor:default}img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+#sheet{display:grid;grid-template-columns:repeat(4,1fr);gap:1.12em .95em}.tile{padding:0;text-align:left;overflow:hidden;background:#101e29}.tile .row{margin:.68em .8em 0}.tile strong{font:1.3em KaiTi}.sentence{display:block;color:#d1d6d5;font-size:.88em;margin:.38em .9em .88em}
+#track{display:flex;gap:4px;margin:1.2em 0 .7em}#track button{padding:.25em 0;color:#c9d9e2;font:.9em Georgia;position:relative;border:0;border-radius:0;border-top:3px solid #597687}#track .warm{border-color:#cd925d}#track .reply{border-color:#c15f46}#track button[aria-current=true]{color:white;border-color:#ffdd94}
+article{background:#0b1926;display:grid;grid-template-columns:73% 27%;align-items:center;border:1px solid #aa8d63}aside{padding:1.4em}p{color:#d4dfe4}blockquote{margin:1em 0 0;padding-left:1em;border-left:2px solid #b35742;color:#e9cb9d;font-size:.94em}
+footer{border-top:1px solid #b3966359;padding-top:1em;margin-top:1em}
+#toggle{background:#782f24;border-color:#c7885a}#toggle:hover{background:#954532}#meter{height:3px;background:#435464}#bar{height:100%;background:#edbd76;width:0}#status{color:#ebc68e}
+[hidden]{display:none!important}.plain article{display:block;border:0;max-width:124vh;margin:auto}.plain aside{display:none}
+@media(max-width:1100px){#sheet{grid-template-columns:repeat(2,1fr)}article{display:block}aside{padding:1em}header small{display:none}}
+@media(max-width:660px){body{display:block}main{width:94vw}h1{font-size:1.85em}#sheet{grid-template-columns:1fr}.tools{width:100%}header{margin-bottom:.8em}button,a{padding:.32em .52em}footer i{display:none}footer small{width:100%}#track button{min-width:1.8em}nav{gap:.36em}#status{width:100%}}
+</style></head>
+<body><main>
+<header><h1>还有人等我</h1><small>灵虚雷劫　／　第二十六道之后</small><i></i><div class="tools"><button id="home">八镜总览</button><button id="clean" hidden>隐藏说明</button><button id="toggle">▶ 试映分镜</button></div></header>
+<div id="sheet"></div>
+<article hidden><div><img id="scene" alt=""><div id="meter"><div id="bar"></div></div></div><aside><em id="lens"></em><h2></h2><p></p><blockquote></blockquote></aside></article>
+<div id="track" aria-label="分镜时长"></div>
+<nav><span id="status" aria-live="polite"></span><i></i><button id="prev" hidden>‹ 上一镜</button><button id="next" hidden>下一镜 ›</button><a id="original" target="_blank" rel="noopener" hidden>原画 ↗</a></nav>
+<footer><a href="心境-八景色谱.html">‹ 心境 · 八景色谱</a><a href="如果再等一天-八镜分镜.html">如果再等一天 ↗</a><small>选择八　／　轻敲胸口三次</small><i></i><small>静帧试映 · 无声　　← → 逐镜　　空格 播放或暂停　　Esc 总览</small></footer>
+</main><script>
+const files=["分镜-01-断峰-v01.png","心境-还有人等我-v01.png","分镜-03-唤早-v01.png","分镜-04-叮嘱-v01.png","分镜-05-听见-v01.png","分镜-06-回敲-v01.png","分镜-07-起身-v01.png","分镜-08-迎雷-v01.png"],shots=[["断峰","大远景",3,"第二十六道雷过后，他还跪着。","把人压在右下角。先让观众看清缺了一半的山，再找到撑住他的那把剑。","固定机位。阵纹已灭，留雨声和碎石滚落声。"],["窗影","中近景",3,"他抬起头，晨光落在脸上。","沿上一镜的视线推近。冷云还在，木窗的影子先爬上手背，再落到眼角。","雷声退远。女孩的第一句从这一镜末尾传来。"],["唤早","主观镜头",5,"“还不起床？”","切到枕边的高度。方格晨光从脸上接到被面，女孩从门后探出半个脑袋。","山村女孩　“还不起床？”<br>“奶奶说，再不起床，就不给你留早饭了。”"],["叮嘱","双人中景",5,"“累了就回来。”","门框留在画面两边。奶奶伸手，爷爷靠着门柱。听完最后一句，再离开院子。","奶奶　“出门在外，记得照顾好自己。”<br>爷爷　“累了就回来。”"],["听见","面部特写",4,"三声轻敲。他低下头，笑了。","切回雨里。三声过后才垂下眼睛，视线落向胸口。嘴角刚刚抬起，就停住。","只听见三声轻敲，不揭示来源。留出玩家选择的时间。"],["回敲","手部特写",4,"他在自己胸口，也轻轻敲了三下。","顺着目光切到衣襟。右手仍握着龙渊，左手慢慢抬起。最后一下，指节多停一息。","选择八的回应。三次轻触与上一镜呼应，沿用五岁时的动作。"],["起身","低角度中景",6,"“娘。这一次。我会自己走回来。”","他撑着龙渊站起。镜头随肩线升起，在他抬头时停下。红发带依旧向右飘。","主角　“娘。”<br>稍停。“这一次。”<br>“我会自己走回来。”"],["迎雷","背面远景",2,"第二十七道将落，交还操作。","切到身后，让人物站在先前的裂缝上。雷光刚探出云层，人与雷之间还隔着一段天空。","接回雷劫预警，留出应对时间。此处结束分镜，渡劫结果由实际操作决定。"]]
+const q=s=>document.querySelector(s),num=k=>String(k+1).padStart(2,'0')
+let at=-1,elapsed=0,running=false,then=0,raf=0
+q('#sheet').innerHTML=shots.map(([name,lens,sec,cap],k)=>'<button class="tile" onclick="seek('+k+')"><img src="'+files[k]+'" alt="'+name+'"><span class="row"><time>'+num(k)+'</time><strong>'+name+'</strong><i></i><small>'+lens+'　'+sec+' 秒</small></span><span class="sentence">'+cap+'</span></button>').join('')
+q('#track').innerHTML=shots.map(([name,lens,sec],k)=>'<button class="'+([2,3].includes(k)?'warm':k===5?'reply':'')+'" style="flex:'+sec+'" title="'+name+' · '+sec+' 秒" onclick="seek('+k+')">'+num(k)+'</button>').join('')
+function paint(){
+ const board=at<0
+ q('#sheet').hidden=!board
+ for(let el of ['article','#clean','#prev','#next','#original'])q(el).hidden=board
+ q('#home').setAttribute('aria-current',board)
+ q('#prev').disabled=at<=0
+ q('#next').disabled=at===7
+ q('#next').textContent=at===4?'选择八 ›':'下一镜 ›'
+ q('#clean').textContent=document.body.classList.contains('plain')?'显示说明':'隐藏说明'
+ document.querySelectorAll('#track button').forEach((el,k)=>el.setAttribute('aria-current',at===k))
+ if(!board){
+ const [name,lens,sec,cap,note,words]=shots[at]
+ q('#scene').src=q('#original').href=files[at]
+ q('#scene').alt=name
+ q('#lens').textContent=num(at)+' / 08　'+lens+'　'+sec+' 秒'
+ q('h2').textContent=name
+ q('p').textContent=note
+ q('blockquote').innerHTML=words
+ }
+ progress();labels()
+}
+function labels(){
+ const end=at===7&&elapsed>=2000,hold=at===4&&elapsed>=4000
+ q('#toggle').textContent=running?'Ⅱ 暂停':at<0?'▶ 试映分镜':hold?'▶ 继续看选择八':end?'↻ 重新试映':elapsed?'▶ 继续':'▶ 从此镜试映'
+ q('#status').textContent=at<0?'全长 32 秒　·　05 听见三声后暂停　／　06 起为选择八的演出':hold?'等待回应　·　本稿演示第八项':end?'交还操作　·　第二十七道尚未命中':num(at)+' / 08　'+(at<5?'选择前':'选择八')+'　·　'+(running?'试映中':'已暂停')
+}
+function progress(){q('#bar').style.width=(at<0?0:Math.min(100,elapsed/(shots[at][2]*10)))+'%'}
+function stop(){running=false;cancelAnimationFrame(raf)}
+function seek(k){stop();at=k;elapsed=0;if(k<0)document.body.classList.remove('plain');paint();window.scrollTo(0,0)}
+function tick(now){
+ if(!running)return
+ elapsed+=Math.max(0,now-then);then=now
+ const duration=shots[at][2]*1000
+ if(elapsed>=duration){
+ elapsed=duration
+ if(at===4||at===7){stop();progress();labels();return}
+ at++;elapsed=0;paint()
+ }
+ progress();raf=requestAnimationFrame(tick)
+}
+function toggle(){
+ if(running){stop();labels();return}
+ if(at<0||(at===7&&elapsed>=2000))seek(0)
+ else if(at===4&&elapsed>=4000)seek(5)
+ running=true;then=performance.now();labels();raf=requestAnimationFrame(tick)
+}
+q('#toggle').onclick=toggle
+q('#home').onclick=()=>seek(-1)
+q('#clean').onclick=()=>{document.body.classList.toggle('plain');paint()}
+q('#prev').onclick=()=>seek(at-1)
+q('#next').onclick=()=>seek(at+1)
+document.onkeydown=e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey)return
+ if(e.key==='Escape')seek(-1)
+ if(e.key==='ArrowLeft'&&at>0)seek(at-1)
+ if(e.key==='ArrowRight'&&at<7)seek(at+1)
+ if(e.code==='Space'){e.preventDefault();if(!e.repeat)toggle()}
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&running){stop();labels()}})
+paint()
+</script></body></html>

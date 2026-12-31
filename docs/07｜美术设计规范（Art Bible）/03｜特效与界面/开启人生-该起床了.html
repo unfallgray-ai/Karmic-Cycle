@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>因果轮回 · 该起床了</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#030e20;color:#fff3dc;font-family:KaiTi,STKaiti,serif;display:grid;min-height:100dvh;place-items:center}
+main{width:min(100vw,177.77778dvh);aspect-ratio:16/9;position:relative;overflow:hidden;container-type:inline-size;font-size:1.26cqw}
+#art,#shade{position:absolute;inset:0;pointer-events:none}
+#art{background:url('开启人生-该起床了-床前-v01.png') center/cover}
+#art.sheet{background-image:url('开启人生-该起床了-回应-v01.png');background-size:204% 204%}
+#shade{background:linear-gradient(0deg,#031329f7,transparent 28%),linear-gradient(90deg,transparent 43%,#0619318c 57%,#051731f2 71%,#031229fa)}
+.play #shade{background:linear-gradient(0deg,#031329f5,transparent 31%,transparent 87%,#02142a70)}
+.room #shade{background:linear-gradient(180deg,#07182ccf,transparent 16%,transparent 80%,#06152be0)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:.48em .8em}
+button:hover,button:focus-visible{color:#ffe09d;outline:1px solid #efc781;text-shadow:0 0 1em #fdb749}
+[hidden]{display:none!important}
+nav{position:absolute;right:3.7%;top:4%;display:flex;gap:1cqw;font-size:1.06cqw;color:#f5ddb2;text-shadow:0 1px 4px black}
+aside{position:absolute;right:5.2%;top:16%;width:34%;text-align:center}
+h2{margin:0;font-size:1.55cqw;font-weight:400;letter-spacing:.2em;color:#ffda91;display:flex;align-items:center;gap:1em}
+h2:before,h2:after{content:'';height:1px;flex:1;background:linear-gradient(90deg,transparent,#e1b675)}
+h2:after{transform:rotate(180deg)}
+#list{display:grid;gap:.53cqw;margin:2cqw 0 1.8cqw}
+#list button{display:flex;align-items:center;gap:1.5cqw;padding:.82cqw 1.25cqw;text-align:left;font-size:1.49cqw;background:linear-gradient(90deg,#263f5855,transparent);border-bottom:1px solid #e4c28247}
+#list button:hover,#list button:focus-visible{background:linear-gradient(90deg,#af783963,transparent);outline:0;box-shadow:inset 2px 0 #f7ca77}
+#list button:nth-child(5){margin-top:1.1cqw}
+#list button:nth-child(n+5){color:#ffda93}
+kbd{font:1.05cqw Georgia;color:#ffdb97;display:grid;place-items:center;border:1px solid #e6bd75;border-radius:50%;width:2cqw;height:2cqw}
+small{color:#dac7a8;font-size:1.04cqw;letter-spacing:.09em}
+footer{position:absolute;bottom:5.4%;left:5%;width:51%;text-shadow:0 2px 5px #000}
+.play footer{width:81%}
+#speaker{display:flex;align-items:center;gap:1cqw;color:#ffdc92;font-size:1.38cqw;letter-spacing:.16em}
+#speaker:after{content:'';width:16cqw;height:1px;background:linear-gradient(90deg,#dbbe89,transparent)}
+#speaker svg{width:2.25cqw}
+#text{font-size:1.91cqw;letter-spacing:.05em;margin:.75cqw 0 0}
+#next{position:absolute;bottom:5%;right:4%;font-size:1.35cqw;color:#ffdf9b}
+#beats{margin-top:1cqw;color:#ffe196;letter-spacing:.5em}
+#places button,#roomTitle{position:absolute;transform:translate(-50%,-50%);border:1px solid #d9b978;background:#06182ee6;border-radius:2em;color:#ffdf9a}
+#roomTitle{left:10%;top:7%;padding:.5em 1em}
+#places button:before{content:'✦　'}
+dialog{width:43cqw;background:#06182ff7;color:#ffeac2;border:1px solid #e6c384;border-radius:.5em;padding:2.2cqw;text-align:center;font-size:1.3cqw}
+dialog::backdrop{background:#010919a6}
+dialog p{line-height:1.8;white-space:pre-line;max-height:47vh;overflow:auto;text-align:left;margin:1.5em 0}
+dialog button{margin:0 .6em;border:1px solid #d9bc7d;border-radius:2em}
+</style>
+<main id="stage">
+<div id="art"></div><div id="shade"></div>
+<nav><button id="log">对话记录</button><button id="reset">重新回应</button><button id="dream">重看梦境</button></nav>
+<aside id="choices"><h2>如何回应</h2><div id="list"></div><small>点击选项，或按数字键 1 — 6</small></aside>
+<footer id="speech" aria-live="polite"><div id="speaker"><svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="18" stroke="#f2d18e"/><g transform="translate(20 20) rotate(45)" stroke="#ff6640" stroke-width="2"><rect x="-13" y="-5" width="26" height="10" rx="5"/><rect x="-5" y="-13" width="10" height="26" rx="5"/></g></svg><span id="who"></span></div><p id="text"></p><div id="beats" hidden></div></footer>
+<button id="next" hidden>继续　◇</button>
+<div id="room" hidden></div>
+<dialog id="dialog"><h2 id="heading"></h2><p id="body"></p><button id="close">返回</button><button id="ok">重新回应</button></dialog>
+</main>
+<script>
+const $=id=>document.getElementById(id)
+let nameText='沈长安'
+try{if(location.hash.startsWith('#kc='))nameText=JSON.parse(decodeURIComponent(location.hash.slice(4))).name||nameText}catch{}
+const girl='山村女孩',opening='不会真睡傻了吧？'
+const options=['再让我睡一会儿。','你怎么又跑进来了？','我刚才做了个很奇怪的梦。','你今天怎么起这么早？','伸手轻敲胸口三下','保持沉默，继续躺着']
+const replies=[
+[[0,'','她伸手抓住被角，轻轻往外一扯。'],[2,girl,'再睡一会儿？那我可要把被子抱走啦。']],
+[[0,girl,'是奶奶让我来叫你的。'],[2,girl,'你要是早些起来，还用得着我跑这一趟？']],
+[[1,girl,'什么梦？'],[0,girl,'快说说，梦里都有谁呀？']],
+[[2,girl,'我早就起来啦！'],[0,girl,'你瞧瞧，太阳都爬多高了。']],
+[[1,'','她愣了一下，随即忍不住笑了。'],[2,'','她也伸出手，轻轻敲了三下自己的胸口。',true],[2,girl,'都这么大了，还记得这个呀？'],[0,girl,'不过今天可不能赖床。'],[0,girl,'奶奶给你做了好吃的。'],[3,'','跑到门口，她忽然回过头。'],[3,girl,'还有……'],[3,girl,'生辰快乐！']],
+[[0,'','你闭上眼睛。床边安静了一小会儿。'],[2,girl,'好呀，那我可得换个法子叫你了。'],[3,'','她朝门外看了一眼，笑着跑了出去。']]
+]
+let branch=-1,index=-1,record=[],timer,ac
+function picture(k){
+ const el=$('art');el.className=k?'sheet':''
+ el.style.backgroundPosition=k?((k-1)%2?99:1)+'% '+(k>2?99:1)+'%':'center'
+}
+function tap(){
+ if(!ac||ac.state!=='running')return
+ const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain()
+ o.frequency.setValueAtTime(165,t);o.frequency.exponentialRampToValueAtTime(65,t+.09)
+ g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.0001,t+.12)
+ o.connect(g).connect(ac.destination);o.start();o.stop(t+.14)
+}
+function line([k,who,text,knock]){
+ picture(k);$('who').textContent=who||'晨光入室';$('text').textContent=text
+ record.push((who?who+'　':'')+text)
+ $('beats').hidden=!knock
+ if(!knock)return
+ $('next').disabled=true
+ let count=0
+ function beat(){
+ count++;tap();$('beats').textContent='◆'.repeat(count)+'◇'.repeat(3-count)
+ if(count===3){$('next').disabled=false;return}
+ timer=setTimeout(beat,430)
+ }
+ beat()
+}
+function start(){
+ clearTimeout(timer);$('next').disabled=false;branch=-1;index=-1;record=[]
+ $('stage').className='';$('next').hidden=$('room').hidden=$('reset').hidden=true
+ $('choices').hidden=$('speech').hidden=false
+ line([0,girl,opening])
+}
+function answer(i){
+ if(branch!==-1)return
+ branch=i;$('stage').className='play';$('choices').hidden=true;$('next').hidden=$('reset').hidden=false
+ if(i===4&&window.AudioContext){try{ac??=new AudioContext();ac.resume()}catch{}}
+ line([0,i<4?nameText:'',i===4?'你伸出手，轻轻敲了三下自己的胸口。':options[i],i===4])
+}
+options.forEach((text,i)=>{
+ const b=document.createElement('button');b.innerHTML='<kbd>'+(i+1)+'</kbd>'+text
+ b.onclick=()=>answer(i);$('list').append(b)
+})
+$('next').onclick=()=>{
+ if(branch<0||$('next').disabled||$('next').hidden)return
+ const lines=replies[branch]
+ if(++index<lines.length){line(lines[index]);return}
+ location.href='十六岁那年-卧房探索.html?reply='+(branch+1)+location.hash
+}
+function modal(heading,text,confirm=false){
+ $('heading').textContent=heading;$('body').textContent=text;$('ok').hidden=!confirm;$('dialog').showModal()
+}
+$('close').onclick=()=>$('dialog').close()
+$('ok').onclick=()=>{$('dialog').close();start()}
+$('reset').onclick=()=>modal('重新回应','重新开始床前对话，会清空这一次的对话记录。',true)
+$('log').onclick=()=>modal('对话记录',record.join('\n\n'))
+$('dream').onclick=()=>location.href='开启人生-大梦初醒.html'+location.hash
+document.onkeydown=e=>{
+ if(e.repeat||$('dialog').open)return
+ if(branch===-1&&/^[1-6]$/.test(e.key))answer(Number(e.key)-1)
+ else if(e.code==='Space'&&branch!==-1&&!$('next').hidden&&document.activeElement.tagName!=='BUTTON'){e.preventDefault();$('next').click()}
+}
+start()
+</script></html>
+

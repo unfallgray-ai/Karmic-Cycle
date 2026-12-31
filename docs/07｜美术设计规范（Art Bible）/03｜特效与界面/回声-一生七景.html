@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>回声 · 一生七景</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#203745,#060f1a 80%);color:#f6e2bd;font:clamp(14px,1.03vw,22px)/1.7 "Microsoft YaHei",sans-serif;min-height:100dvh;display:grid;align-content:center}main{width:min(94vw,172vh);margin:auto}header,footer,nav,section{display:flex;align-items:center;gap:.65em;flex-wrap:wrap}header,footer{padding:1em 0}b,h2{font:2.2em KaiTi;letter-spacing:.12em;margin:0}em,label{font-style:normal;color:#f1b56b}i{flex:1}small,footer{color:#adc0c7;font-size:.88em}button,a{font:inherit;cursor:pointer;color:inherit;border:1px solid #b8986380;background:#0a1a29;padding:.35em .76em;text-decoration:none;border-radius:3px}button:hover,a:hover,[aria-pressed=true]{background:#773225;border-color:#eabc79}article{display:grid;grid-template-columns:72% 28%;align-items:center;border:1px solid #ae8c5a;background:#091827}figure{position:relative;margin:0}img{display:block;width:100%}figure button{position:absolute;background:transparent;border:0;padding:0;border-radius:0}figure button:hover,figure button:focus-visible,figure button[aria-pressed=true]{background:#ffc76908;box-shadow:inset 0 0 0 2px #dba456}aside{padding:1.45em}h2{margin:.38em 0;color:#ffdd98;font-size:1.8em}p{margin:.5em 0 1em;color:#d7e0e2}section{padding-top:1em;border-top:1px solid #b6945a66;gap:.5em}section button{font-size:.9em}nav{gap:.4em}blockquote{margin:.9em 0 0;border-left:2px solid #ba5937;padding-left:1em;color:#d7bb8f}#detail{display:block;margin:.9em 0} @media(max-width:1050px){article{display:block}aside{padding:1em}main{width:94vw}header small{display:none}}@media(max-width:640px){button,a{padding:.35em .45em}nav{gap:.25em;font-size:.86em}header{gap:.4em}footer small{width:100%}}
+main{width:min(94vw,164vh)}figure{aspect-ratio:16/9;overflow:hidden}img{aspect-ratio:16/9;object-fit:cover}nav{display:grid;grid-template-columns:repeat(7,1fr);gap:.55em;margin-top:.8em}nav button{padding:0;overflow:hidden}nav span{display:block;padding:.3em 0;font-size:.94em}nav button:not([aria-pressed=true]) img{opacity:.78}nav button:hover img{opacity:1}#after{position:absolute;inset:0;clip-path:inset(0 0 0 var(--edge))}input{position:absolute;inset:0;margin:0;width:100%;height:100%;opacity:0;cursor:ew-resize;appearance:none;touch-action:pan-y}input::-webkit-slider-thumb{appearance:none;width:1px;height:100%}#line{position:absolute;inset:0 auto 0 var(--edge);width:2px;background:#ffebbb;pointer-events:none;box-shadow:0 0 3px #111}#line:after{content:'‹　›';position:absolute;top:50%;transform:translate(-48%,-50%);width:3em;text-align:center;line-height:3em;border-radius:50%;background:#11202ce0;border:1px solid}input:focus-visible+#line{outline:2px solid #fff}.tag{position:absolute;top:4%;background:#0a1925d9;padding:.25em .8em;pointer-events:none;border-left:2px solid #d88655}.origin{margin:.85em 0 0;display:block}#caption{font-size:.93em}
+@media(max-width:1050px){nav{grid-template-columns:repeat(4,1fr)}}@media(max-width:600px){nav{grid-template-columns:repeat(3,1fr);gap:.35em}b{font-size:1.55em}.tag{font-size:.82em}}
+</style>
+<main><header><b><em>◇</em> 回声</b><small>人生记忆　／　一生七景</small><i></i><button id="compare" onclick="toggle()">饭桌今昔</button><button id="style" onclick="notes=!notes;draw()">画面说明</button></header>
+<article><figure></figure><aside aria-live="polite"></aside></article><nav aria-label="七种记忆场景"></nav><footer><a href="故物-那一小块布.html">‹ 故物</a><a href="04-死亡轮回与因果.html">轮回意象</a><a href="心境-八景色谱.html">心境 · 八景色谱 ↗</a><i></i><small>独立情境试阅　·　左右键翻页　·　不改写人生经历</small><a id="art" target="_blank">查看原画 ↗</a></footer></main>
+<script>
+const files=["忆景-掌心野果-v01.png","忆景-一桌热面-v01.png","忆景-药香未散-v01.png","忆景-旧席空置-v01.png","04-遗迹中的前世残影-v01.png","忆景-隔世一招-v01.png","忆景-一生回望-v01.png"],q=s=>document.querySelector(s)
+const rows=[
+['童年记忆','掌心野果','一撮毛发','你想不起那天洞外是什么天气。只记得她摊开手，掌心里滚出一颗果子。果皮上还沾着水。','从孩子的眼高看洞口。只画养母伸来的手，把最暖的颜色留给野果。','五岁以前的感官片段。不给孩子补上当时无法理解的身世。'],
+['家庭回忆','一桌热面','爷爷的小木碗','奶奶把勺子举得老高，面条还是没断。爷爷先笑出了声。你捧着碗，竟也跟着笑得直不起腰。','春日暖光照清三张脸。木碗、桌角和桃树是重访时辨认这处院子的依据。','少年时代的一顿家常饭，具体动作是本稿的设想。'],
+['残缺往事','药香未散','八岁时的药瓶','你记得潮湿的泥土，嘴里有一点苦。听见脚步声时，那两道影子已经走到林子尽头了。','近处瓶底的青叶保持清晰。远处只留一高一矮两道背影，沿着纸纹淡出。','不凭这一幕确认救命者的姓名、容貌或如今的身份。'],
+['故人追忆','旧席空置','重返旧院','你把碗沿的缺口转到另一边。筷子摆好，坐了一会儿，才发现自己一直望着灶房那扇窗。','尽量复用团聚时的构图。冷色院落里，一线日光落在过去放着面锅的位置。','仅示范两位老人已离世、旧院与木碗仍在的分支。空席本身不能证实死讯。'],
+['前世片段','水下宫阙','遗迹中的倒影','手指碰到水面，断墙忽然有了屋檐。你看见一截陌生的衣袖。再想看清，那道水纹已经散了。','现实中的残柱保持实色。只在水面下露出褪色衣纹和宫殿，让涟漪截断线索。','沿用《遗迹中的前世残影》。一段倒影不足以认定前世身份。'],
+['隔世重现','手先记得','一招旧剑式','剑尖停住的那一刻，你才发觉，自己的手腕早已转到了这个角度。你说不出是谁教过你。','今身用实色，旧影用断墨。两人的手腕、剑尖朝向相互呼应，衣着和面容各不相同。','以另一世的练剑者为例。只在允许保留相应痕迹时出现，不自动继承功法或原剑。'],
+['临终回望','一生回望','手里的木碗','最先想起的，是那颗果子。接着有人笑了。山路上，背着包袱的少年还在往前走。','用山雾串起掌心、饭桌和出村的背影。夕照落回老人的手，回望在此结束。','只示范走过这些经历、木碗仍在身边的一条人生。临终回望不决定轮回去向。']]
+const compare=['饭桌今昔','又是一年春','拖动分界线','左边是那天的早饭，右边是多年后回到的旧院。试着沿桌边慢慢移动分界线。','以桃树、院墙和桌面判断视角。让光色、空座与器物的变化承担时间感。','两幅画取景略有差异。两个时刻独立存在，拖动只作构图对照。']
+let idx=Math.max(0,Math.min(6,parseInt(new URLSearchParams(location.search).get('scene'),10)-1||0)),paired=location.search.includes('v=pair'),notes=false,edge=64
+function go(j){idx=(j+7)%7;paired=false;draw()}
+function toggle(){paired=!paired;draw()}
+function draw(){
+const a=paired?compare:rows[idx],fig=q('figure')
+fig.style.setProperty('--edge',edge+'%')
+fig.innerHTML=paired?'<img src="'+files[1]+'" alt="团聚时的饭桌"><img id="after" src="'+files[3]+'" alt="多年后的空院"><div class="tag" style="left:3%">那年春天</div><div class="tag" style="right:3%">多年以后</div><input aria-label="对照两个春天" type="range" value="'+edge+'" oninput="edge=this.value;this.parentNode.style.setProperty(\'--edge\',edge+\'%\')"><div id="line"></div>':'<img src="'+files[idx]+'" alt="'+a[1]+'">'
+q('aside').innerHTML='<label>'+(paired?'02　／　04':'0'+(idx+1)+'　／　07')+'　　 '+a[0]+'</label><h2>'+a[1]+'</h2><p>'+a[3]+'</p><section><label>'+(notes?'画面说明':'记忆线索')+'</label></section><div id="caption">'+(notes?a[4]:a[2])+'</div><small class="origin">'+a[5]+'</small>'
+q('nav').innerHTML=rows.map((r,k)=>'<button aria-pressed="'+(paired?[1,3].includes(k):k===idx)+'" onclick="go('+k+')"><img src="'+files[k]+'" alt=""><span>'+r[0]+'</span></button>').join('')
+q('#compare').setAttribute('aria-pressed',paired);q('#compare').textContent=paired?'返回单幅':'饭桌今昔';q('#style').setAttribute('aria-pressed',notes);q('#style').textContent=notes?'记忆线索':'画面说明'
+q('#art').href=files[paired?1:idx];q('#art').textContent=paired?'团聚原画 ↗':'查看原画 ↗'
+}
+document.onkeydown=e=>{if(e.key==='Escape'&&paired)toggle();if(e.target.tagName!=='INPUT'&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();go(idx+(e.key==='ArrowLeft'?-1:1))}}
+draw()
+</script></html>

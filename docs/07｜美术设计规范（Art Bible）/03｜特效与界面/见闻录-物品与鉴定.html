@@ -1,0 +1,81 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>见闻录 · 物品与鉴定</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100dvh;display:grid;place-content:center;background:#040e1a;color:#fff2d8;--gold:#ffda91;--edge:#e7c58677;--mist:#bfd2df}
+main{position:relative;container-type:inline-size;width:min(100vw,calc((100dvh - 64px)*16/9));aspect-ratio:16/9;overflow:hidden;background:linear-gradient(105deg,#051529fa,#081e37f0 58%,#061527df),url("05-静修台底图-v01.png") center/cover}
+section{font:1.54cqw/1.52 KaiTi,serif}header,footer,.bar,.actions,.line{display:flex;align-items:center;gap:1.3cqw}header,.bar,.line{justify-content:space-between}header{padding:0 3.7cqw;height:5.7cqw;border-bottom:1px solid var(--edge);background:#061327a1}
+h1,h2,h3,p{margin:0;font-weight:400}h1{font-size:2.65cqw;letter-spacing:.38cqw;color:var(--gold)}h1:before{content:"◇";color:#e76234;margin-right:1cqw}h2{font-size:2.18cqw;letter-spacing:.08cqw}h3{font-size:1.58cqw;color:var(--gold)}small,select,input,output{font:1.08cqw/1.58 "Microsoft YaHei";color:var(--mist)}button,a{font:inherit;color:inherit;background:none;border:none;padding:0;text-decoration:none;cursor:pointer}button:hover,a:hover,:focus-visible{outline:1px solid var(--gold);outline-offset:2px;color:var(--gold)}input,select,textarea{background:#06172d;border:1px solid var(--edge);padding:.42cqw .7cqw}select{cursor:pointer}input{width:19cqw}input::placeholder{color:#adbfce}
+article,aside{position:absolute;top:7.8cqw;bottom:2.6cqw}article{left:3.6cqw;width:51.3cqw}.bar{margin-bottom:1.24cqw}#tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:1.06cqw 1.1cqw;max-height:41.1cqw;overflow:auto;padding:.14cqw}
+.tile{position:relative;height:12.64cqw;background:linear-gradient(#08192c,#081626);border:1px solid #c5ab724d;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.26cqw}
+.pic{display:block;aspect-ratio:1;background:url("见闻录-十二物绘卷-v01.png") var(--x) var(--y)/400% 300%;width:9.55cqw;mask-image:radial-gradient(ellipse 68% 68%,black 59%,transparent 104%)}
+.tile span{font-size:1.25cqw;white-space:nowrap;max-width:11.1cqw;overflow:hidden;text-overflow:ellipsis}.tile.on{color:var(--gold);border:1px solid #ffd28a;box-shadow:inset 0 0 1.3cqw #e5a04444}.tile.on:before{content:'◆';position:absolute;top:-.15cqw;left:.28cqw;font-size:1.03cqw}
+aside{right:3.6cqw;width:38.5cqw;background:radial-gradient(ellipse at top,#1e3854,#07182c 63%);padding:1.35cqw 2cqw;border:.28cqw double var(--edge)}
+aside .pic{width:17cqw;margin:-1cqw auto -.3cqw;mask-image:radial-gradient(ellipse 64% 65%,black 60%,transparent 100%)}.line{position:relative;z-index:1}.stamp{border:1px solid #da9666;color:#f0c78e;font-size:1.16cqw;padding:.1cqw .65cqw;border-radius:1cqw}
+aside h2{padding-bottom:.36cqw;border-bottom:1px solid var(--edge);margin-bottom:.68cqw}aside p{font-size:1.42cqw;margin:.42cqw 0 .75cqw;line-height:1.5}.actions{position:absolute;bottom:1.62cqw;left:2cqw;right:2cqw;gap:1.25cqw;border-top:1px solid var(--edge);padding-top:1.08cqw;font-size:1.38cqw}
+.red,.ghost{background:linear-gradient(#96321a,#5b180f);border:.28cqw double #e5b975;padding:.32cqw 1.26cqw;white-space:nowrap}.ghost{background:#081b34cb;border:1px solid var(--edge)}
+dialog{font:1.55cqw/1.5 KaiTi,serif;width:46cqw;background:#091d32;color:inherit;border:.32cqw double #d2af73;padding:2.25cqw;max-height:48cqw;overflow:auto}dialog::backdrop{background:#020915bb}dialog p{margin:.85cqw 0 1.55cqw;font-size:1.42cqw;overflow-wrap:anywhere}dialog h2{margin-bottom:1.2cqw}textarea{display:block;resize:none;width:100%;font:inherit;color:inherit;margin:1cqw 0}.empty{grid-column:1/-1;margin:6cqw 0;text-align:center}footer{padding:12px;justify-content:center;flex-wrap:wrap;color:#c2d2dc;font:14px/1.6 "Microsoft YaHei"}[hidden],.print footer{display:none!important}.print main{width:100vw}.print{overflow:hidden}@media(max-width:1000px){body:not(.print){display:block;overflow:auto}body:not(.print) main{min-width:1000px}}
+</style><main><section>
+<header><h1>见闻录</h1><div class="line"><input type="search" aria-label="搜索已知记录" placeholder="搜索已知名称、来源与批注"><select aria-label="按篇目筛选"></select><button class="ghost" onclick="clearFilters()">全部</button></div><a href="行旅手记-任务与见闻.html?v=item">行旅手记　›</a></header>
+<article><div class="bar"><h3>亲见与所闻</h3><output></output></div><div id="tiles"></div></article><aside></aside><dialog></dialog></section></main>
+<footer>独立图鉴样例 · 仅展示当前已知内容　<button onclick="choose(2)">溪石辨识</button><button onclick="choose(4)">残剑调查</button><button onclick="choose(10)">旧瓶线索</button><button onclick="resetAll()">重置样例</button>刷新后重置<a href="村口行商-交易交互.html">村口行商 ↗</a></footer>
+<script>
+const $=s=>document.querySelector(s),q=new URLSearchParams(location.search)
+const cats=['草木','兽禽','矿物','丹药','器物','阵法','符箓','典籍','奇珍','遗物','疑物','旧物']
+const entries=[
+[['溪边白花','亲眼所见','山村溪岸','白花成簇，叶缘有细齿。溪边还有一种叶形极相似的草。','只画下了花叶，药性尚未辨明。']],
+[['林间赤狐','亲眼所见','山林旧路','耳尖色深，颈下有一圈白毛。在石上停了一会儿，转身钻进林子。','只见过这只赤狐，尚无依据判断它是否为妖兽。']],
+[['一块溪石','发现异常','十六岁 · 溪边拾得','灰黑色，表面有几丝亮纹。握在手里，比同样大的石头沉得多。','起初只当它是一块普通石头。','请教铁匠'],
+['沉重的溪石','无法判断','村中铁匠 · 当面请教','铁匠掂了掂，说从未见过这样的石头，劝我先留下。','我收进了家中的木箱。仅凭分量，还不能认定材质。','多年后重查'],
+['沉星铁','已确认','多年后 · 炼器典籍与原物','学会炼器后，我从旧木箱里找出溪石，逐项比对典籍中的纹理与比重，认出是沉星铁。','早年以为只是寻常溪石的判断已纠正。']],
+[['褐色药丸','亲眼所见','村中药铺','三枚褐色药丸放在白瓷碟上，表面能看见细碎的粉末。','未看过方子，不能凭颜色断定药效。']],
+[['一柄生锈的长剑','发现异常','初次观察 · 实物在手','剑身遍布锈迹，剑尖断裂，比普通铁剑沉重。柄尾还残留几道模糊的纹路。','严重破损。纹路的含义尚不清楚。','请工匠辨认'],
+['材质不明的残破古剑','初步推测','工匠鉴定 · 当面查验','金属异常冰冷，锻法特殊。铁匠认为它并非取自附近矿山，疑有寒性。','柄尾的纹路可能是某种标记。','长期调查'],
+['寒渊剑','部分已确认','长期调查 · 典籍与实物互证','约三千年前以寒髓玄铁制成，原为灵宝。如今损毁严重，封印未解。','已确认寒气凝聚与残存剑意。封印的来由仍待查。']],
+[['铜纹阵盘','亲眼所见','集市摊位','盘上有数道同心圆纹，外圈刻着方位。','没有见过它运转，阵法用途待查。']],
+[['朱纹黄符','亲眼所见','集市摊位','黄纸上画着朱色线条，纸角有折痕。','未辨明符文，不能确认用途。']],
+[['基础锻体法','读过','晨练 · 旧抄本','蓝布书衣，线装。书中记有站稳、调息和收势的练习。','读过招式，不代表已经掌握这门功法。']],
+[['蚌中珠','亲眼所见','渡口集市','贝壳内侧泛着彩光，白珠圆润，表面映着水色。','未见采集经过，产地只有商贩的一面之词。']],
+[['半枚玉佩','亲眼所见','村中旧箱','青玉有雕纹，断口不齐，系着一缕已经褪色的红绳。','缺失的另一半与原主均无从确认。']],
+[['一只旧药瓶','尚未辨明','八岁 · 故乡木箱','青白瓷瓶，瓶里空空的。打开瓶塞，仍能闻到一丝淡淡的药香。','曾盛过药物，药名与来历尚不清楚。','请教老者'],
+['一只旧药瓶','得到线索','后来 · 老者亲见','老者看过空瓶和封瓶手法，辨过残留药气，说曾在东大陆最北边的雪原见过类似的瓶子。','仅是一条地域线索。瓶中仍空，药名和来历未明。']],
+[['借来的猎弓','亲历','十六岁 · 陈猎户家','为进山寻药借来一把普通猎弓，约好三日后送还。','归还后，借弓的经历仍可查阅。']]]
+let id=10,steps=entries.map(()=>0),notes=entries.map(()=>''),lost=false
+const esc=t=>t.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const record=i=>entries[i][steps[i]],historyOf=i=>entries[i].slice(0,steps[i]+1)
+const pic=i=>'<i class="pic" style="--x:'+i%4*100/3+'%;--y:'+Math.floor(i/4)*50+'%"></i>'
+$('select').innerHTML='<option value="-1">全部篇目</option>'+cats.map((n,i)=>'<option value="'+i+'">'+n+'篇</option>').join('')
+function matches(){let query=$('input').value.trim(),cat=+$('select').value;return entries.map((_,i)=>i).filter(i=>(cat===-1||i===cat)&&[cats[i],notes[i],...historyOf(i).flatMap(x=>x.slice(0,5))].join(' ').includes(query))}
+function clearFilters(){$('select').value=-1;$('input').value='';draw()}
+function choose(i){id=i;clearFilters()}
+function resetAll(){steps.fill(0);notes.fill('');lost=false;choose(10)}
+function draw(){
+let ids=matches();if(!ids.includes(id))id=ids[0]??-1
+$('output').textContent='当前显示 '+ids.length+' 条'
+$('#tiles').innerHTML=ids.map(i=>'<button class="tile '+(i===id?'on':'')+'" title="'+cats[i]+'篇 · '+record(i)[0]+'" aria-pressed="'+(i===id)+'" onclick="id='+i+';draw()">'+pic(i)+'<span>'+record(i)[0]+'</span></button>').join('')||'<div class="empty">没有找到相关记录。<br><button class="ghost" onclick="clearFilters()">清除筛选</button></div>'
+if(id<0){$('aside').innerHTML='<h3>可按已知名称、来源或自己的批注查找。</h3>';return}
+let [name,state,src,body,info,act]=record(id),gone=lost&&id===2
+let action=act&&!gone?'<button class="red" onclick="investigate()">'+act+'</button>':''
+let link=({10:['行旅手记-任务与见闻.html?v=item','返回手记'],11:['行旅手记-任务与见闻.html?v=promise','借弓承诺'],7:['人物簿-功法交互.html','功法页']})[id]
+if(!action&&link)action='<a class="ghost" href="'+link[0]+'">'+link[1]+' ↗</a>'
+$('aside').innerHTML='<div class="line"><h3>'+cats[id]+'篇</h3><span class="stamp">'+(gone?'原物遗失':state)+'</span></div>'+pic(id)+'<h2>'+name+'</h2><small>'+src+'</small><p>'+body+'</p><small>'+(gone?'只剩当年手记，无法查验原物。':info)+'</small><div class="actions">'+action+'<button onclick="logbook()">鉴定记录</button><button onclick="note()">'+(notes[id]?'修改批注':'写批注')+'</button>'+(id===2&&!gone&&steps[2]<2?'<button onclick="lose()">模拟遗失</button>':'')+'</div>'
+}
+function modal(title,body){$('dialog').innerHTML='<div class="line"><h2>'+title+'</h2><button class="ghost" onclick="closeBox()">关闭</button></div>'+body;$('dialog').showModal()}
+function closeBox(){$('dialog').close()}
+function logbook(){modal('辨识沿革',historyOf(id).map(([name,state,src,body,info])=>'<h3>'+name+'　·　'+state+'</h3><small>'+src+'</small><p>'+body+' '+info+'</p>').join('')+(lost&&id===2?'<p>后来原物遗失，暂不能继续查验。</p>':'')+(notes[id]?'<h3>个人批注 · 未作证据</h3><p>'+esc(notes[id])+'</p>':''))}
+function note(){modal('个人批注','<small>仅记下自己的想法，不更改鉴定结果。最多 120 字。</small><textarea aria-label="个人批注" maxlength="120" rows="3">'+esc(notes[id])+'</textarea><button class="red" onclick="saveNote()">保存批注</button>');$('textarea').focus()}
+function saveNote(){notes[id]=$('textarea').value.trim();closeBox();draw()}
+function lose(){modal('模拟溪石遗失','<p>旧有记录仍可查阅。失去原物后，不能凭手记继续实物鉴定。重置样例可重新试阅。</p><button class="red" onclick="lost=true;closeBox();draw()">确认遗失</button>')}
+function investigate(){
+if(!record(id)[5]||id===2&&lost)return
+let text=id===2&&steps[2]?'多年后，你已学会炼器。旧木箱中的原石仍在手边，案上放着可供查阅的矿物典籍。':id===4&&steps[4]?'多年间，你寻访了工匠，查阅旧典，反复比对剑身与柄尾的纹路。':id===10?'后来遇见一位老者。取出旧瓶，请他看一看瓶口的封法和残留的药气。':'把原物交给村里的铁匠，请他当面查验。'
+modal(record(id)[5],'<p>'+text+'</p><button class="red" onclick="advance()">查看结果</button>')}
+function advance(){if(record(id)[5]&&!(id===2&&lost))steps[id]++;closeBox();draw()}
+$('input').oninput=$('select').onchange=draw
+if(q.has('print'))document.body.className='print'
+let v=q.get('v')
+if(v==='stone'||v==='lost'){id=2;steps[2]=1;lost=v==='lost'}
+if(v==='sword'||v==='identified'){id=4;steps[4]=v==='sword'?0:2}
+if(v==='smith'){id=4;steps[4]=1}
+if(v==='bottle')steps[10]=1
+draw()
+if(v==='identified')logbook()
+</script></html>

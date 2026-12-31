@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>因果轮回 · 确认此生</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#020e1d;color:#ffeed1;display:grid;place-items:center;min-height:100dvh;font-family:KaiTi,STKaiti,serif}
+main{position:relative;container-type:inline-size;aspect-ratio:16/9;width:min(100vw,177.77dvh);overflow:hidden;background:linear-gradient(0deg,#031329 0%,#031329e8 8%,transparent 27%),linear-gradient(90deg,#031226fc,#061a33ed 29%,transparent 42% 57%,#051730f2 70%,#031227fc),url('开启人生-镜中容貌-底图-v01.png') center/cover}
+section,aside{position:absolute;top:4%;bottom:16%;width:29%;left:3%;display:flex;flex-direction:column;justify-content:space-between;text-align:center;font-size:1.29cqw}
+aside{left:auto;right:3%;top:6%;bottom:17%}
+header{height:5cqw;position:relative;display:grid;place-items:center}
+header svg{position:absolute;width:100%;height:100%}
+h1,h2,h3,p{margin:0}
+h1{font-size:3cqw;letter-spacing:.14em;padding-left:.14em;color:#ffdf95;text-shadow:0 0 1.3cqw #ffb23d77}
+small{font-size:1.07cqw;letter-spacing:.15em;color:#eed193}
+h2{font-size:1.46cqw;letter-spacing:.18em;color:#ffdc92;font-weight:400;display:flex;align-items:center;gap:1em}
+h2:before,h2:after{content:'';height:1px;flex:1;background:linear-gradient(90deg,transparent,#deb472)}
+h2:after{transform:rotate(180deg)}
+h3{font-size:2.4cqw;letter-spacing:.16em;font-weight:400}
+#bio{line-height:1.9}
+#stats,#known,#extra{display:grid;grid-template-columns:1fr 1fr;gap:.7cqw 1.8cqw}
+.stat,.line{display:flex;align-items:center;justify-content:space-between;padding:.5em .4em;border-bottom:1px solid #d7b5734a}
+.stat{background:linear-gradient(90deg,transparent,#28507450,transparent)}
+strong{font-weight:400;font-size:1.45cqw;color:#ffda8a}
+.line span{color:#ebc783}
+.line{font-size:1.22cqw;gap:.5em}
+.talent{display:flex;justify-content:center;align-items:center;gap:.7em;min-height:2.5cqw}
+.talent svg{width:2.5cqw}
+#extra .talent:before{content:'◇';color:#f3be65}
+.center{position:absolute;bottom:12%;width:34%;left:33%;font-size:1.32cqw;text-align:center;line-height:1.8;text-shadow:0 2px 3px black,0 0 .8em black;background:radial-gradient(ellipse,#04172dc9,transparent 74%)}
+footer{position:absolute;bottom:3%;left:4%;right:4%;display:flex;justify-content:space-between;align-items:center;font-size:1.3cqw}
+button{font:inherit;color:inherit;padding:.46em 1em;cursor:pointer;background:#0b213b;border:1px solid #b59661;border-radius:2em;min-width:10cqw}
+button:hover,button:focus-visible{outline:1px solid #ffe7a8;outline-offset:3px;color:#fff1b5}
+.gold,.gold:hover{font-weight:bold;color:#492404;background:linear-gradient(#fff1b8,#edb358);border:1px solid #ffdf97;outline:1px solid #c7964b;outline-offset:3px;min-width:13cqw;box-shadow:0 0 1.7cqw #feb95040}
+footer div{display:flex;gap:1.3cqw}
+footer small{letter-spacing:.05em}
+dialog{width:48cqw;background:#06192efd;border:1px solid #e6c489;border-radius:.5em;padding:2.25cqw;text-align:center;color:#fff0d4;font-size:1.23cqw}
+dialog::backdrop{background:#010918b5}
+dialog p{margin:1.6em 0;white-space:pre-line;line-height:1.95}
+#actions{display:flex;justify-content:center;flex-wrap:wrap;gap:1.4cqw}
+.wide{grid-column:1/-1}
+</style>
+<main>
+<section><small>开启人生　·　玖</small><header><svg viewBox="0 0 560 100" fill="none" stroke="#d8b470"><path d="M0 54h118m324 0h118M142 45Q280 -33 418 45M142 66Q280 124 418 66" opacity=".6"/><path fill="#ffe2a1" d="M88 45l3 7 9 2-9 2-3 7-3-7-9-2 9-2zM472 45l3 7 9 2-9 2-3 7-3-7-9-2 9-2z"/><circle cx="280" cy="6" r="6" fill="#f7d693"/><circle cx="255" cy="8" r="3"/><circle cx="305" cy="8" r="3"/><g transform="translate(280 92) rotate(45)" stroke="#ff5638" stroke-width="2.4"><rect x="-15" y="-5" width="30" height="10" rx="5"/><rect x="-5" y="-15" width="10" height="30" rx="5"/></g></svg><h1>确认此生</h1></header>
+<h3 id="person"></h3><div id="bio"></div>
+<h2>基础属性</h2><div id="stats"></div><small id="total"></small></section>
+<aside>
+<h2>已显现天赋</h2><div id="known"></div>
+<h2>自选天赋</h2><div id="extra"></div>
+<h2>此生初卷</h2><div id="facts"></div>
+</aside>
+<p class="center">你在山林与村庄中度过了少年岁月。<br>如今，你即将迎来十六岁的生辰。</p>
+<footer><div><button id="edit">返回修改</button><button id="save">保存预设</button></div><small id="notice"></small><div><button id="details">查看详情</button><button id="finish" class="gold">确认此生</button></div></footer>
+<dialog id="dlg"><h2 id="title"></h2><p id="info"></p><div id="actions"></div></dialog>
+</main>
+<script src="开启人生-创建资料.js"></script>
+<script>
+const $=id=>document.getElementById(id),demo=!location.hash.startsWith('#kc=')
+if(demo)Object.assign(draft,{name:'沈长安',identity:['沈','长安','阿安'],family:'沈',follow:true,auto:true,primary:'剑道之志',talents:['剑道直觉','专心致志','胆气过人'],flaws:[],talentLeft:0,points:[1,0,0,2,1,1,0,0]})
+const d=draft
+d.name??='沈长安';d.base??=[16,18,17,14,14,15,11,16];d.points??=Array(8).fill(0)
+d.talents??=[];d.flaws??=[]
+const names='力量 体魄 耐力 身法 反应 感知 精神 意志'.split(' '),stories='柴薪满院 寒暑不辍 山路迢迢 林间嬉戏 动静之间 草木有声 灯下旧书 风雪如常'.split(' ')
+const final=d.base.map((v,i)=>v+d.points[i]),left=6-d.points.reduce((a,v)=>a+[0,1,3][v],0)
+const paths=['M6 12L10 5 14 7 12 10 10 9 10 14Q15 11 18 14L20 10 23 12 22 19Q14 23 5 18Z','M14 4Q18 8 23 8Q23 20 14 24Q5 20 5 8Q10 8 14 4ZM14 9L17 14 14 19 11 14Z','M3 20L12 6 17 15 20 11 25 20ZM14 20L17 15M9 11L12 13 14 10','M3 14Q14 2 25 14Q14 26 3 14ZM10 14a4 4 0 1 0 8 0a4 4 0 1 0 -8 0']
+function el(id,cls,t){const v=document.createElement('div');v.className=cls;v.textContent=t;$(id).append(v);return v}
+function render(){
+ for(const id of ['stats','known','extra','facts'])$(id).replaceChildren()
+ $('person').textContent=d.name
+ $('bio').innerText='小名　'+(d.identity?.[2]||'未填')+'　·　男　·　十六岁\n山村少年　·　凡人　·　健康'
+ names.forEach((n,i)=>{const v=el('stats','stat',n);const b=document.createElement('strong');b.textContent=d.hidden?'—':final[i];v.append(b)})
+ $('total').textContent=d.hidden?'已暂隐数值 · 可在详情中恢复':'属性总量　'+final.reduce((a,v)=>a+v,0)+'　　灵根尚未检测'
+ ;['天生神力','筋骨强健','山林之子','野性直觉'].forEach((t,i)=>{
+ const v=el('known','talent',t);v.insertAdjacentHTML('afterbegin','<svg viewBox="-2 -2 32 32" stroke="#efca80" fill="none" stroke-linejoin="round"><circle cx="14" cy="14" r="15"/><path stroke-width="1.4" d="'+paths[i]+'"/></svg>')
+ })
+ if(d.hidden||!d.talents.length)el('extra','wide',d.hidden?'已暂隐 · 入世后逐步发现':'未选择')
+ else d.talents.forEach(t=>el('extra','talent',t))
+ for(const [key,value] of [['主要倾向',d.primary||'未指定'],['次要倾向',d.secondary||'未指定'],['可选缺陷',d.flaws.join('、')||'无'],['未尽之潜',left+' 点'],['存档模式','普通']]){
+ const v=el('facts','line',value),b=document.createElement('span');b.textContent=key;v.prepend(b)
+ }
+ $('notice').textContent=demo?'示例人物　·　普通模式':'创建预览　·　尚未建档'
+}
+function modal(title,body,actions){
+ $('title').textContent=title;$('info').textContent=body;$('actions').replaceChildren()
+ for(const [label,fn,gold] of actions){const b=document.createElement('button');b.textContent=label;b.className=gold?'gold':'';b.onclick=()=>{$('dlg').close();fn?.()};$('actions').append(b)}
+ $('dlg').showModal()
+}
+$('edit').onclick=()=>modal('返回修改','选择要调整的内容，其余选择会保留。',[...[0,1,3,4,5].map(i=>[stages[i],()=>visit(i,true)]),['取消']])
+function details(){
+ const list=stories.map((s,i)=>s+'　'+['寻常经历','时常如此','多年坚持'][d.points[i]]+(d.hidden?'':'　　'+names[i]+'　'+d.base[i]+' ＋ '+d.points[i]+' ＝ '+final[i]))
+ modal('人物详情',[d.name+'　·　'+(d.appearance||['清秀少年','匀称','山村少年']).join('　·　'),'灵根尚未检测　·　未尽之潜 '+left+' 点',...list].join('\n'),[['过往岁月',()=>visit(2,true)],...(d.hidden?[['恢复显示',()=>{d.hidden=false;render()}]]:[]),['返回']])
+}
+$('details').onclick=details
+$('save').onclick=()=>{
+ const {identity,look,primary,secondary,talents,flaws,base,points}=d
+ const obj={identity,look,primary,secondary,flaws,points}
+ if(!d.hidden)Object.assign(obj,{talents,base})
+ const a=document.createElement('a');a.download=d.name+'-创建预设.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)
+ $('notice').textContent=d.hidden?'已导出可见选择，暂隐项未写入':'已导出预设　·　尚未建档'
+}
+$('finish').onclick=()=>modal('此生将启','你已经决定了自己的姓名、容貌与少年时的成长经历。\n从此刻起，你所迈出的每一步，都将成为这一生的一部分。\n\n当前为网页预览，不会建立正式存档。',[['返回修改',()=>$('edit').click()],['开启此生',startDream,true]])
+window.addEventListener('pageshow',()=>document.querySelectorAll('section,aside,footer,.center').forEach(el=>el.style.opacity=1))
+function startDream(){ document.querySelectorAll('section,aside,footer,.center').forEach(el=>{el.style.transition='opacity 1s';el.style.opacity=0});setTimeout(()=>location.href='开启人生-大梦初醒.html?from=confirm'+location.hash,1050) }
+render()
+</script></html>
+
+
+

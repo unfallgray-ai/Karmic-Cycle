@@ -1,0 +1,26 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>百工器谱 · 兵器与法宝</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4ecde;color:#263e39;font:clamp(14px,1vw,22px)/1.65 "Microsoft YaHei",sans-serif;min-height:100dvh;display:grid;align-content:center}main{width:min(95vw,172vh);margin:auto}header,footer,nav,section{display:flex;align-items:center;gap:.65em;flex-wrap:wrap}header,footer{padding:.9em 0}b,h2{font:2em KaiTi;letter-spacing:.12em;margin:0}em,label{font-style:normal;color:#9f4024}i{flex:1}small,footer{color:#796347;font-size:.88em}button,a{font:inherit;cursor:pointer;color:inherit;border:1px solid #c3a77c;background:#fff9eb;padding:.38em .78em;text-decoration:none;border-radius:3px}button:hover,a:hover,[aria-pressed=true]{background:#254842;color:#ffeac1}article{display:grid;grid-template-columns:72% 28%;align-items:center;border:1px solid #b89665;background:#fff9ee}figure{position:relative;margin:0}img{display:block;width:100%}figure button{position:absolute;border:0;background:transparent;padding:0;border-radius:0}figure button[aria-pressed=true],figure button:hover{background:#ffffff12;box-shadow:inset 0 0 0 2px #a14323,inset 0 0 20px #97432218}figure button[aria-pressed=true]:before{content:'◆';color:#a14323;position:absolute;left:50%;top:-.8em;transform:translateX(-50%)}aside{padding:1.4em}h2{margin:.35em 0}p{margin:.5em 0 1em}section{padding-top:1em;border-top:1px solid #ceba9a;gap:.4em}section button{font-size:.9em}footer{margin-top:.3em}#hint{display:block;padding:.9em 0 0}nav{gap:.4em}
+@media(max-width:1050px){article{display:block}aside{padding:1em}main{width:94vw}header small{display:none}}@media(max-width:600px){button,a{padding:.35em .48em}nav{gap:.25em;font-size:.88em}header{gap:.4em}footer small{width:100%}figure button[aria-pressed=true]:before{display:none}}
+</style><main><header><b><em>◇</em> 百工器谱</b><small>兵器与法宝　／　造型手记</small><i></i><nav></nav></header><article><figure></figure><aside></aside></article><small id="hint"></small><footer><a href="石坪试招-十二境斗法.html">‹ 石坪试招</a><a href="见闻录-物品与鉴定.html">见闻录</a><a href="龙渊-初见与重逢.html">龙渊专卷 ↗</a><i></i><small>左右键切换器物　·　名称与造型仅供试阅</small><a id="art" target="_blank">打开原画 ↗</a></footer></main>
+<script>
+const files=["器谱-七阶剑谱-v01.png","器谱-九种器型-v01.png","器谱-归燕五态-v01.png","器谱-三件异宝-v01.png"],tabs=['七阶剑谱','九种器型','归燕五态','三件异宝']
+const rows=[
+['凡俗器物|旧铁剑|缠绳握柄配窄铁格。棕灰锈斑沿剑身散开，刃口还留着磨砺的亮边。','法器|朱结剑|黄铜剑格压住剑根，红穗系在柄侧。细直刃面只留一道冷光。','灵器|青璧剑|环形玉首与叶片状剑格相呼应。玉色由剑脊向两侧渐浅，边缘仍能看清。','法宝|归燕剑|双燕合抱一颗琥珀，金线从燕翼间延至剑尖。红穗、燕形剑格和琥珀贯穿五种状态。','灵宝|沧浪剑|盘龙横卧在宽剑格上。青铜绿留在鳞片间，细银浪纹沿深青剑身盘旋。','仙器|流云剑|云形银饰收住珠白剑身，浅绿长绦衬出半透明刃缘。','神器|列宿剑|环形剑格包住深色圆心，细金星线嵌入黑色剑面。远看先认圆环，近看才见星位。'],
+['剑|双刃直脊|剑尖与剑柄共用一条直线。挥动时先看尖端，再循剑脊回到手腕。','刀|单刃弧背|前段上挑，刃腹饱满。刀光沿弧面扫过，保留刀背的暗边。','枪|长杆红缨|枪头、红缨和长杆依次展开。突刺看枪尖，收势时红缨才落下。','鼎|三足双耳|厚腹压低重心，三足之间保留空隙。俯视时靠双耳和口沿识别。','钟|悬钮垂舌|上窄下阔，钟舌露出口沿。与石坪试招的悬钟呼应，波纹从钟口发出。','印|龙钮方台|上部盘曲，下部平直。下压时保留方形底面，阴影先投到地上。','镜|圆面短柄|圆框与短柄形成清晰轮廓。反光只掠过镜面，避开握柄和手指。','幡|长杆垂幅|直杆标出握持方向，布幅随风延迟展开。远看保留飘带之间的空隙。','葫芦|双腹束腰|小口、收腰和下腹构成辨认依据。开启时只在瓶口表现气流。'],
+['初成|双燕衔珠|剑格中的琥珀尚未点亮。深蓝剑身仅留一条金线，红穗完整。','认主|一线相连|以神识印记为例，琥珀亮起，剑脊泛出细光。此时只表示联系初成。','损毁|中段折断|剑身斜断，琥珀黯淡，红穗散开。保留两截断口的方向，供修复时核对。','修复|金线接锋|断口以金线接合，散穗重新束紧。斜缝留在原处，记录这次损伤。','温养|旧痕生枝|示例中，持有者后来与归燕建立本命联系。经长期温养，枝纹沿剑脊生长，断处金缝仍在。'],
+['精锻神兵|伏虎刀|虎形护手、皮革绕柄和刃面锻纹表现工艺。刀身不附发光特效。','上古仙器|云鹤镜|古铜镜缘局部泛青，双鹤围住镜中山川。磨旧的流苏与温润玉柄保留年代感。','混沌至宝|浑天仪|黑石裂隙间露出星旋。金环围绕石核交错悬浮，最亮处收在器物内部。']]
+const hints=['七层按物品系统的装备品阶排列。同阶品质另行评定，图上的装饰多少不决定强弱。','器物按画面分别缩放。实际长度、握点和佩挂位置需结合角色模型校准。','同一柄剑的一种经历。认主与本命联系分开建立，温养不会自动提升品阶。','三种造型分别强调锻工、年代与特殊材质。名称为美术示例，不增加装备品阶。']
+const q=s=>document.querySelector(s),v=new URLSearchParams(location.search).get('v')
+let page=['sword','type','life','rare'].indexOf(v);if(page<0)page=0
+let pos=[3,4,3,2]
+function go(i){pos[page]=i;draw()}
+function draw(){
+let a=rows[page],j=pos[page],r=a[j].split('|')
+q('nav').innerHTML=tabs.map((n,k)=>'<button aria-pressed="'+(page===k)+'" onclick="page='+k+';draw()">'+n+'</button>').join('')
+q('figure').innerHTML='<img src="'+files[page]+'" alt="'+tabs[page]+'">'+a.map((s,k)=>{let c=page===1?3:a.length,h=page===1?[0,26.2,61.5,100]:[0,100],y=Math.floor(k/c);return '<button aria-label="'+s.split('|')[1]+'" aria-pressed="'+(j===k)+'" style="left:'+100*(k%c)/c+'%;width:'+100/c+'%;top:'+h[y]+'%;height:'+(h[y+1]-h[y])+'%" onclick="go('+k+')"></button>'}).join('')
+q('aside').innerHTML='<label>0'+(j+1)+'　／　'+r[0]+'</label><h2>'+r[1]+'</h2><p>'+r[2]+'</p><section>'+a.map((s,k)=>'<button aria-pressed="'+(j===k)+'" onclick="go('+k+')">'+s.split('|')[0]+'</button>').join('')+'</section>'+(page===0&&j===3?'<p><button onclick="page=2;go(0)">查看归燕剑的经历 ›</button></p>':'')
+q('#hint').textContent=hints[page];q('#art').href=files[page]}
+document.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();let n=rows[page].length;go((pos[page]+n+(e.key==='ArrowLeft'?-1:1))%n)}}
+draw()
+</script></html>

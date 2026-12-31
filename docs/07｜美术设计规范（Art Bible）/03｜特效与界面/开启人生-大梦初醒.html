@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>因果轮回 · 大梦初醒</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100dvh;background:#000;display:grid;place-items:center;color:#fff2d4;font-family:KaiTi,STKaiti,serif}
+main{width:min(100vw,177.77778dvh);aspect-ratio:16/9;background:#01030b;position:relative;overflow:hidden;container-type:inline-size}
+.scene,canvas,#shade{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.scene{background-size:204% 204%;opacity:0}
+#shade{background:linear-gradient(0deg,#020a19ed,transparent 27%,transparent 86%,#00102b59)}
+#caption{position:absolute;left:0;right:0;bottom:13%;text-align:center;font-size:2.1cqw;letter-spacing:.12em;text-shadow:0 2px 5px black,0 0 14px #000}
+#label{position:absolute;top:4.5%;left:3.6%;letter-spacing:.24em;color:#ffdf9c;font-size:1.35cqw;text-shadow:0 1px 4px #000}
+#label:before{content:'✦';margin-right:.8em}
+nav{position:absolute;top:3.6%;right:3%;background:#031128af;border-radius:2em;padding:.1em .5em;border:1px solid #dac08e66}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;padding:.52em .85em;font-size:1.15cqw}
+button:hover,button:focus-visible{color:#ffcf71;outline:1px solid #f4cc84;border-radius:2em}
+footer{position:absolute;bottom:3%;width:94%;left:3%;display:flex;gap:1.2em;align-items:center;font-size:1.1cqw;color:#f4ddb3}
+input{flex:1;min-width:0;cursor:pointer;appearance:none;background:linear-gradient(90deg,#ffda8c var(--p),#d1dcf066 var(--p));height:2px}
+input::-webkit-slider-thumb{appearance:none;width:.8cqw;height:.8cqw;transform:rotate(45deg);background:#ffe8b3;box-shadow:0 0 8px #ffbf42}
+.ui{transition:opacity .35s}
+.quiet .ui{opacity:0;pointer-events:none}
+#end{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;background:radial-gradient(#031430ee,#010817f2);text-align:center;letter-spacing:.2em}
+#end[hidden]{display:none}
+h1{font-size:4.5cqw;margin:.4em 0;letter-spacing:.22em;color:#ffe2a1;text-shadow:0 0 2cqw #efad485e}
+h2{font-size:1.7cqw;font-weight:400;color:#e3c284;margin:0 0 2em}
+#end button{margin:.5em;border:1px solid #f4ce87;border-radius:2em;min-width:10cqw;font-size:1.35cqw}
+#end p{font-size:1.15cqw}
+</style>
+<main id="film" tabindex="0">
+<canvas id="fx" width="1600" height="900"></canvas><div id="shade"></div>
+<div id="label" class="ui"></div>
+<nav class="ui"><button id="sound">开启音效</button><button id="speed">1×</button><button id="replay">重看</button><button id="skip">跳至唤醒　›</button></nav>
+<div id="caption" aria-live="polite"></div>
+<footer class="ui"><button id="play">Ⅱ　暂停</button><span id="time"></span><input id="seek" aria-label="演出进度" type="range" min="0" max="128" step=".05" value="0"><span>02:08</span><button id="back">返回人物页</button></footer>
+<div id="end" hidden><h1>因果轮回</h1><h2>第一部　·　命运</h2><p><button id="wake" style="color:#442508;background:#ffdc91">该起床了　›</button></p><div><button onclick="location.href='星落山村-初行手记.html'">该起床了　›</button><button id="again">重看梦境</button><button id="return">返回人物页</button></div></div>
+</main>
+<script>
+const $=id=>document.getElementById(id),film=$('film'),ctx=$('fx').getContext('2d')
+const params=new URLSearchParams(location.search),clamp=x=>Math.max(0,Math.min(1,x))
+const start=[0,4,18,33,46,54,69,80,111]
+const scenes=start.map((s,i)=>{
+ const el=document.createElement('div'),k=i-1
+ el.className='scene'
+ el.style.backgroundImage='url("开启人生-'+(i===0?'镜中容貌-底图':k<4?'大梦初醒-星河':'大梦初醒-命途')+'-v01.png")'
+ el.style.backgroundPosition=i?((k%2?'99%':'1%')+' '+(k%4>=2?'99%':'1%')):'center'
+ if(!i)el.style.backgroundSize='cover'
+ film.insertBefore(el,$('fx'));return el
+})
+const lines=[[28,32,'你还是来了。'],[38,44,'若有来世，你我还做兄弟如何？'],[57,61,'孩子……'],[63,68,'活下去。'],[74,79,'娘……'],[85,90,'你相信命运吗？'],[92,97,'有些事情，即便再来一次……'],[98,103,'我依然会做出同样的选择。'],[105,106.6,'喂！'],[107,109,'醒醒！'],[109.5,113,'太阳都快晒到屁股了！'],[114,117,'怎么？'],[118,124,'睡了一觉，连我都不认识啦？']]
+const dust=Array.from({length:380},()=>[Math.random()*1600,Math.random()*900,Math.random()*2+.4,Math.random()*6.28])
+let t=Number(params.get('at'))||0,playing=!params.has('at'),rate=1,last=performance.now(),touch=last,ac,gain,filter,enabled=false
+function wake(){touch=performance.now();film.classList.remove('quiet')}
+function mix(){
+ if(!ac)return
+ const wet=t<17||t>=54&&t<69,storm=t>=46&&t<69
+ filter.frequency.value=storm?1450:wet?900:420
+ gain.gain.setTargetAtTime(enabled&&playing?(storm?.19:wet?.085:t>=111?.035:.012):0,ac.currentTime,.08)
+}
+$('sound').onclick=()=>{
+ if(!ac){
+ ac=new AudioContext();const buffer=ac.createBuffer(1,ac.sampleRate*4,ac.sampleRate),samples=buffer.getChannelData(0)
+ for(let i=0;i<samples.length;i++)samples[i]=Math.random()*2-1
+ const src=ac.createBufferSource();src.buffer=buffer;src.loop=true
+ filter=ac.createBiquadFilter();filter.type='lowpass';gain=ac.createGain();gain.gain.value=0
+ src.connect(filter).connect(gain).connect(ac.destination);src.start()
+ }
+ ac.resume();enabled=!enabled;$('sound').textContent=enabled?'关闭音效':'开启音效';mix()
+}
+function drop(){
+ if(!enabled)return
+ const o=ac.createOscillator(),g=ac.createGain(),now=ac.currentTime
+ o.frequency.setValueAtTime(510,now);o.frequency.exponentialRampToValueAtTime(1660,now+.13)
+ g.gain.setValueAtTime(.16,now);g.gain.exponentialRampToValueAtTime(.0001,now+.31)
+ o.connect(g).connect(ac.destination);o.start();o.stop(now+.32)
+}
+function light(x,y,r,a,color='255,222,155'){
+ const g=ctx.createRadialGradient(x,y,0,x,y,r)
+ g.addColorStop(0,'rgba('+color+','+clamp(a)+')');g.addColorStop(1,'rgba('+color+',0)')
+ ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2)
+}
+function effects(){
+ ctx.clearRect(0,0,1600,900)
+ if(t>=10&&t<11){const y=458*(t-10)**2;light(795,y,20,.9);ctx.fillStyle='white';ctx.beginPath();ctx.ellipse(795,y,5,10,0,0,7);ctx.fill()}
+ if(t>=11&&t<17){light(795,458,65,clamp(1-(t-11)/1.4))
+ for(let k=0;k<5;k++){
+ const a=t-11-k*.29;if(a<=0)continue
+ const r=220*Math.sqrt(a)
+ ctx.save();ctx.translate(795,458);ctx.scale(1,.52)
+ const glow=ctx.createRadialGradient(0,0,Math.max(0,r-12),0,0,r+13)
+ for(const [stop,color] of [[0,'#001e3400'],[.32,'#00182870'],[.5,'#ffefbdbb'],[.57,'#e2ffff55'],[1,'#96dcff00']])glow.addColorStop(stop,color)
+ ctx.globalAlpha=clamp(1-a/4.5);ctx.fillStyle=glow;ctx.fillRect(-r-15,-r-15,2*r+30,2*r+30);ctx.restore()
+ }
+ }
+ if(t>=54&&t<69){
+ ctx.strokeStyle='#b2def577';ctx.beginPath()
+ for(const [x,y,r] of dust){const h=(y+t*800*r)%960;ctx.moveTo(x,h);ctx.lineTo(x-8*r,h+24*r)}ctx.stroke()
+ }else if(t<16||t>=17&&t<104||t>112){
+ const sky=t>=17&&t<33
+ for(const [x,y,r,a] of dust){
+ if(!sky&&a>1.15)continue
+ const v=(.6+.4*Math.sin(t*1.6+a))*(sky?clamp((t-17)/5):.55)
+ light(x+Math.sin(t*.3+a)*9,y+Math.cos(t*.45+a)*13,r*(sky?1.7:3),v)
+ }
+ }
+ if(t>17&&t<32)light(800,99,110,clamp((t-17)/2)*(.64+.2*Math.sin(t*2)))
+ if(t>=101&&t<106){
+ const u=clamp((t-102)/3),x=1100-u*570,y=100+u*730
+ light(x,y,200,clamp(t-101));light(x,y,46,1)
+ ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+u*300,y-u*385);ctx.lineWidth=5;ctx.strokeStyle='#fff2c3';ctx.stroke()
+ }
+ const flash=Math.max(clamp(1-Math.abs(t-46)*3),clamp(1-Math.abs(t-105)/1.2))
+ if(flash){ctx.fillStyle='rgba(255,244,213,'+flash+')';ctx.fillRect(0,0,1600,900)}
+}
+function draw(){
+ t=Math.min(128,Math.max(0,t))
+ if(t===128)playing=false
+ $('end').hidden=t<128
+ scenes.forEach((el,i)=>{
+ const stop=[5.6,17,34,46,54,69,80,106,128][i]
+ const a=i?clamp((t-start[i])/(i===2?5:1.45)):1
+ el.style.opacity=Math.min(a,clamp((stop-t)/(i===1?4:i===8?3:1.2)))
+ if(i===1)el.style.filter='blur('+clamp((t-12)/4)*10+'px)'
+ })
+ effects()
+ $('label').textContent=t<22?'水中之人':t<105?'大梦初醒':'晨光入室'
+ const cue=lines.find(([a,b])=>t>=a&&t<b)
+ const text=cue?'“'+cue[2]+'”':''
+ if($('caption').textContent!==text)$('caption').textContent=text
+ $('caption').style.opacity=cue?clamp(Math.min(t-cue[0],cue[1]-t)*4):0
+ $('seek').value=t;$('seek').style.setProperty('--p',t/1.28+'%')
+ $('time').textContent=[Math.floor(t/60),Math.floor(t%60)].map(n=>String(n).padStart(2,'0')).join(':')
+ $('play').textContent=playing?'Ⅱ　暂停':'▷　继续'
+ $('skip').hidden=t>=105
+ mix()
+}
+function jump(v,run=playing){t=v;last=performance.now();playing=run;wake();draw()}
+function tick(now){
+ if(playing){
+ const prev=t;t+=Math.min(.15,(now-last)/1000)*rate
+ if(prev<11&&t>=11)drop()
+ draw()
+ if(now-touch>3200&&t<128)film.classList.add('quiet')
+ }
+ last=now;requestAnimationFrame(tick)
+}
+$('play').onclick=()=>jump(t,!playing)
+$('seek').oninput=e=>jump(Number(e.target.value))
+$('speed').onclick=()=>{rate=({1:1.5,1.5:2,2:.5,.5:1})[rate];$('speed').textContent=rate+'×'}
+$('replay').onclick=$('again').onclick=()=>jump(0,true)
+$('skip').onclick=()=>jump(105,true)
+$('return').onclick=$('back').onclick=()=>{if(params.has('from')&&history.length>1)history.back();else location.href='开启人生-确认此生.html'+location.hash}
+film.onpointermove=film.onpointerdown=film.onfocusin=wake
+film.onclick=e=>{if(!e.target.closest('nav,footer,button,#end'))$('play').click()}
+document.onkeydown=e=>{
+ wake()
+ if(t>=128||e.target.tagName==='INPUT')return
+ if(e.code==='Space'){e.preventDefault();$('play').click()}
+ if(e.key==='ArrowRight')jump(t+5)
+ if(e.key==='ArrowLeft')jump(t-5)
+}
+document.onvisibilitychange=()=>{if(document.hidden&&playing)jump(t,false)}
+$('wake').onclick=()=>location.href='开启人生-该起床了.html'+location.hash
+draw();requestAnimationFrame(tick)
+</script></html>
+
+

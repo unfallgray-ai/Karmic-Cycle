@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>不愿醒来的梦 · 山村重逢十二镜</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100dvh;background:radial-gradient(ellipse at 28% 0,#21333f,#0a1119 78%);color:#f5e7d2;font:clamp(14px,1vw,21px)/1.7 "Microsoft YaHei",sans-serif;display:grid;align-content:center}
+main{width:min(94vw,167vh);margin:auto;padding:1.1em 0}
+header,nav,footer,.row,.tools{display:flex;align-items:center;gap:.6em;flex-wrap:wrap}
+header{margin-bottom:1.25em}h1,h2{font:2.15em KaiTi,serif;letter-spacing:.1em;margin:0}h2{font-size:1.65em;margin:.45em 0}
+small,footer{font-size:.86em;color:#aac0c9}i{flex:1}b,em,time{font-weight:400;font-style:normal;color:#e0b87f}time{font:1em Georgia;letter-spacing:.04em}
+button,a{background:#122332;border:1px solid #8a7858aa;border-radius:3px;padding:.35em .88em;cursor:pointer;font:inherit;color:inherit;text-decoration:none}button:hover,a:hover,button:focus-visible,[aria-current=true]{background:#753629;border-color:#e4b780}
+button:disabled{opacity:.4;cursor:default}img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+#sheet{display:grid;grid-template-columns:repeat(4,1fr);gap:1.12em .95em}.tile{padding:0;text-align:left;overflow:hidden;background:#101e29}.tile .row{margin:.68em .8em 0}.tile strong{font:1.3em KaiTi}.sentence{display:block;color:#d1d6d5;font-size:.88em;margin:.38em .9em .88em}
+#track{display:flex;gap:4px;margin:1.2em 0 .7em}#track button{padding:.25em 0;color:#c9d9e2;font:.9em Georgia;position:relative;border:0;border-radius:0;border-top:3px solid #597687}#track .warm{border-color:#cd925d}#track .reply{border-color:#c15f46}#track button[aria-current=true]{color:white;border-color:#ffdd94}
+article{background:#0b1926;display:grid;grid-template-columns:73% 27%;align-items:center;border:1px solid #aa8d63}aside{padding:1.4em}p{color:#d4dfe4}blockquote{margin:1em 0 0;padding-left:1em;border-left:2px solid #b35742;color:#e9cb9d;font-size:.94em}
+footer{border-top:1px solid #b3966359;padding-top:1em;margin-top:1em}
+#toggle{background:#782f24;border-color:#c7885a}#toggle:hover{background:#954532}#meter{height:3px;background:#435464}#bar{height:100%;background:#edbd76;width:0}#status{color:#ebc68e}
+[hidden]{display:none!important}.plain article{display:block;border:0;max-width:124vh;margin:auto}.plain aside{display:none}
+@media(max-width:1100px){#sheet{grid-template-columns:repeat(2,1fr)}article{display:block}aside{padding:1em}header small{display:none}}
+@media(max-width:660px){body{display:block}main{width:94vw}h1{font-size:1.85em}#sheet{grid-template-columns:1fr}.tools{width:100%}header{margin-bottom:.8em}button,a{padding:.32em .52em}footer i{display:none}footer small{width:100%}#track button{min-width:1.8em}nav{gap:.36em}#status{width:100%}}
+
+#compare{display:grid;grid-template-columns:repeat(3,1fr);gap:1em}
+#compare .tile{align-self:stretch}#compare .sentence{line-height:1.9;margin-bottom:1.2em}
+#compare strong{font-size:1.48em}
+@media(min-width:1101px){body.board main{width:min(94vw,148vh);padding:.5em 0}body.board{font-size:clamp(13px,min(1vw,1.49vh),22px)}.board header{margin-bottom:.72em}.board footer{margin-top:.65em;padding-top:.7em}#sheet{gap:.65em 1em}.tile .row{margin:.32em .72em 0}.tile .sentence{margin:.1em .8em .46em}.board #track{margin:.78em 0 .48em}}
+@media(max-width:850px){#compare{grid-template-columns:1fr}.tools{font-size:.89em;gap:.36em}#track{gap:2px}#track button{min-width:1.4em}.tools button{padding:.42em .52em}}
+</style></head>
+<body><main>
+<header><h1>不愿醒来的梦</h1><small>山村重逢　／　梦里一日，洞中七百年</small><i></i><div class="tools"><button id="home">十二镜总览</button><button id="echo">三处呼应</button><button id="clean" hidden>隐藏说明</button><button id="toggle">▶ 试映分镜</button></div></header>
+<div id="sheet"></div>
+<div id="compare" hidden></div><article hidden><div><img id="scene" alt=""><div id="meter"><div id="bar"></div></div></div><aside><em id="lens"></em><h2></h2><p></p><blockquote></blockquote></aside></article>
+<div id="track" aria-label="分镜时长"></div>
+<nav><span id="status" aria-live="polite"></span><i></i><button id="leave" hidden>立即破境</button><button id="prev" hidden>‹ 上一镜</button><button id="next" hidden>下一镜 ›</button><a id="original" target="_blank" rel="noopener" hidden>原画 ↗</a></nav>
+<footer><a href="如果再等一天-八镜分镜.html">‹ 如果再等一天</a><small>原故事路线　／　院中选二，月下选七</small><i></i><small>静帧试映 · 无声　　← → 逐镜　　空格 播放或暂停　　Esc 总览</small></footer>
+</main><script>
+const files=["分镜-03-唤早-v01.png","开启人生-该起床了-床前-v01.png","山村梦-03-院中相见-v01.png","山村梦-04-面汤-v01.png","山村梦-05-练剑-v01.png","山村梦-06-上山-v01.png","山村梦-07-家常-v01.png","山村梦-08-月下-v01.png","山村梦-09-三叩-v01.png","山村梦-10-七百年-v01.png","山村梦-11-衣领-v01.png","山村梦-12-出关-v01.png"],shots=[["木窗","枕边视角",5,"“还不起床？”","鸟鸣先到。窗格把晨光分成小块，落在几千年没见过的被面上。熟悉的声音从门外传来。","“还不起床？”<br>“奶奶说，再不起床，就不给你留早饭了。”"],["挥手","主观近景",3,"“不会真睡傻了吧？”","她探身过来，手在眼前晃了晃。沿用十六岁开局的床前画面，让玩家和主角同时认出这个早晨。","“不会真睡傻了吧？”<br>停一拍，他还在看她。"],["院中相见","门内全景",5,"哥哥竟然也在。","爷爷修着背篓，奶奶端着面。十六岁时早已离村的哥哥，正坐在石阶上擦木剑。他知道自己在做梦了。","“快去洗手。”<br>“面都快凉了。”"],["一口面","近景",7,"眼泪落进了碗里。","第一口过后他摇了摇头。再吃一口，镜头落到面汤上。等那圈涟漪散开，他才回答。","“怎么了？”　“是不是不好吃？”<br>“好吃。”<br>“还是和以前一样好吃。”"],["练剑","双人全景",3,"补好的背篓搁在石阶上。","他帮爷爷补完背篓，又跟着哥哥练了一下午。两把木剑朝着同一个方向，他笑得连眼睛都闭上了。","从碗边的筷子切到伸出的木剑。画面右侧留出修好的背篓。"],["上山","大远景",3,"女孩走在前面，又回头看了看他。","让她的回头接上清晨床前的笑。两人沿山径走向右上方，山村在身后渐渐变小。","把傍晚的阳光留在草尖，下一镜换成桌上那盏灯。"],["家常","桌边近景",4,"奶奶说了很久，他一直听着。","早饭时他低着头。现在他枕着手臂，一直望着奶奶。她一边剥豆子一边说话。","留住桌沿、窗格和月亮的位置。等人走了，再看一遍院子。"],["月下","固定远景",10,"“我知道。可我真的很想他们。”","桌上那盏灯已经收走。声音从身后响起，画里始终只有他。沉默一会儿，他笑了笑。","“你明明知道这一切都是假的。”<br>“为什么还不愿意醒来？”<br>“我知道。”　“可我真的很想他们。”<br>“那你愿意永远留在这里吗？”"],["三叩","侧面近景",7,"“记得给我留一碗面。”","他回头望着奶奶的房门。过了很久，才走上前用指节轻轻敲了三下。门环没动，木门一直关着。","“奶奶。”<br>“明天早上……”<br>“记得给我留一碗面。”"],["七百年","固定远景",5,"木门变成了洞府的石门。","他睁开眼睛。床边那片晨光，只剩下石门底的一道细线。镜头不动，等他慢慢坐定。","自他闭关，已过整整七百年。"],["衣领","手部近景",4,"他捋平衣领，轻轻拍了两下肩膀。","他起身，翻好衣领，捋平。曾经别人替他做过的事，如今他自己做了一遍。","第一下。第二下。<br>手在肩上多停一刻。"],["出关","背面远景",4,"这一回，是他自己推开的门。","机位留在洞府里。他推开石门，抬脚迈进清晨。开场有人推门叫醒他，结尾由他自己走出去。","止于跨过门槛。突破结果另行判定。"]]
+const q=s=>document.querySelector(s),num=k=>String(k+1).padStart(2,'0')
+let early=false,at=-1,elapsed=0,running=false,then=0,raf=0
+q('#sheet').innerHTML=shots.map(([name,lens,sec,cap],k)=>'<button class="tile" onclick="seek('+k+')"><img src="'+files[k]+'" alt="'+name+'"><span class="row"><time>'+num(k)+'</time><strong>'+name+'</strong><i></i><small>'+lens+'　'+sec+' 秒</small></span><span class="sentence">'+cap+'</span></button>').join('')
+q('#track').innerHTML=shots.map(([name,lens,sec],k)=>'<button class="'+([2,7].includes(k)?'reply':k<9?'warm':'')+'" style="flex:'+sec+'" title="'+name+' · '+sec+' 秒" onclick="seek('+k+')">'+num(k)+'</button>').join('')
+
+const echoes=[[1,'叫醒','《该起床了》','同一张床，同一只挥动的手。几千年过去，女孩还在问他是不是睡傻了。'],[8,'敲门三下','《明天还有》','小时候，奶奶答应明天再做面。如今，他站在门外，先替自己要了明早那一碗。'],[10,'轻拍两下','《衣领》','没有人替他整理衣领了。他翻好，捋平，又在自己的肩上轻轻拍了两下。']]
+q('#compare').innerHTML=echoes.map(([k,name,story,text])=>'<button class="tile" onclick="seek('+k+')"><img src="'+files[k]+'" alt="'+name+'"><span class="row"><time>'+num(k)+'</time><strong>'+name+'</strong><i></i><small>'+story+'</small></span><span class="sentence">'+text+'</span></button>').join('')
+function paint(){
+ document.body.classList.toggle('board',at===-1)
+ q('#sheet').hidden=at!==-1
+ q('#compare').hidden=at!==-2
+ for(let el of ['article','#clean','#prev','#next','#original'])q(el).hidden=at<0
+ q('#home').setAttribute('aria-current',at===-1)
+ q('#echo').setAttribute('aria-current',at===-2)
+ q('#prev').disabled=at<=0
+ q('#next').disabled=at===11
+ q('#next').textContent=at===2?'坐下吃面 ›':at===7?'走向房门 ›':'下一镜 ›'
+ q('#clean').textContent=document.body.classList.contains('plain')?'显示说明':'隐藏说明'
+ document.querySelectorAll('#track button').forEach((el,k)=>el.setAttribute('aria-current',at===k))
+ if(at>=0){
+ const [name,lens,sec,cap,note,words]=shots[at]
+ q('#scene').src=q('#original').href=files[at]
+ q('#scene').alt=name
+ q('#lens').textContent=num(at)+' / 12　'+lens+'　'+sec+' 秒'
+ q('h2').textContent=name
+ q('p').textContent=note
+ q('blockquote').innerHTML=words
+ }
+ if(early){q('#lens').textContent='院中相见　／　第一项';q('h2').textContent='立即破境';q('p').textContent='他看清了院子里的情景，随即从幻境中醒来。';q('blockquote').textContent='此处结束预览。闭关时长和突破结果按实际经历处理。';q('#next').hidden=true;q('#prev').textContent='‹ 回到院中';q('#scene').alt='洞府醒来'}else q('#prev').textContent='‹ 上一镜'
+ progress();labels()
+}
+function finished(){return at>=0&&elapsed>=shots[at][2]*1000}
+function labels(){
+ if(early){q('#toggle').textContent='↻ 重新试映';q('#leave').hidden=true;q('#status').textContent='立即破境　·　跳过梦中相聚与告别';return}
+ const end=at===11&&finished(),hold=(at===2||at===7)&&finished()
+ q('#leave').hidden=at!==2
+ q('#toggle').textContent=running?'Ⅱ 暂停':at<0?'▶ 试映分镜':hold?(at===2?'▶ 选二 · 坐下吃面':'▶ 选七 · 走向房门'):end?'↻ 重新试映':elapsed?'▶ 继续':'▶ 从此镜试映'
+ q('#status').textContent=at===-2?'清晨、深夜、醒后　／　点选画面查看分镜':at<0?'原路线 60 秒　·　院中相见与月下去留各停一次':hold?(at===2?'院中相见　·　他知道自己随时可以离开。':'月下去留　·　“那你愿意永远留在这里吗？”'):end?'梦已醒　·　此处交还操作':num(at)+' / 12　'+(at<3?'入梦':at<7?'相聚':at<9?'告别':'醒来')+'　·　'+(running?'试映中':'已暂停')
+}
+function progress(){q('#bar').style.width=(at<0?0:Math.min(100,elapsed/(shots[at][2]*10)))+'%'}
+function stop(){running=false;cancelAnimationFrame(raf)}
+function seek(k,short=false){stop();early=short;at=k;elapsed=0;if(k<0)document.body.classList.remove('plain');paint();window.scrollTo(0,0)}
+function tick(now){
+ if(!running)return
+ elapsed+=Math.max(0,now-then);then=now
+ const duration=shots[at][2]*1000
+ if(elapsed>=duration){
+ elapsed=duration
+ if(at===2||at===7||at===11){stop();progress();labels();return}
+ at++;elapsed=0;paint()
+ }
+ progress();raf=requestAnimationFrame(tick)
+}
+function toggle(){
+ if(running){stop();labels();return}
+ if(early||at<0||(at===11&&finished()))seek(0)
+ else if(finished())seek(at+1)
+ running=true;then=performance.now();labels();raf=requestAnimationFrame(tick)
+}
+q('#toggle').onclick=toggle
+q('#leave').onclick=()=>seek(9,true)
+q('#echo').onclick=()=>seek(-2)
+q('#home').onclick=()=>seek(-1)
+q('#clean').onclick=()=>{document.body.classList.toggle('plain');paint()}
+q('#prev').onclick=()=>seek(early?2:at-1)
+q('#next').onclick=()=>seek(at+1)
+document.onkeydown=e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey)return
+ if(e.key==='Escape')seek(-1)
+ if(e.key==='ArrowLeft'&&at>0)seek(early?2:at-1)
+ if(e.key==='ArrowRight'&&!early&&at<11)seek(Math.max(0,at+1))
+ if(e.code==='Space'){e.preventDefault();if(!e.repeat)toggle()}
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&running){stop();labels()}})
+seek(location.search==='?echo'?-2:-1)
+</script></body></html>

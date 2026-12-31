@@ -1,0 +1,105 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>洞府 · 听泉别院</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100dvh;display:grid;place-content:center;background:#040e19;color:#fff2db;--gold:#ffda8d;--muted:#bdd4de;--line:#d8ad695c}
+main{position:relative;width:min(100vw,calc((100dvh - 64px)*16/9));aspect-ratio:16/9;container-type:inline-size;overflow:hidden;background:radial-gradient(ellipse at 90% 0%,#22435b,#06162a 62%)}
+section,dialog{font:1.55cqw/1.56 KaiTi,serif}figure,aside,header,.site,.stock,.base{position:absolute}figure{margin:0;inset:0 26% 0 0;background:linear-gradient(#030e2188,transparent 17%,transparent 82%,#061629be),url("洞府-听泉别院-v01.png") center/cover;border-right:2px solid #cfa662}
+header,.line,.group,.stock,footer,.base{display:flex;align-items:center;gap:1cqw}.line,.base,header,.stock{justify-content:space-between}header{top:2%;left:4%;right:4%;text-shadow:0 2px 5px black}h1,h2,h3,p{margin:0;font-weight:400}h1{letter-spacing:.3cqw;font-size:2.75cqw}h2{letter-spacing:.2cqw;font-size:2.3cqw;color:var(--gold)}h3{font-size:1.5cqw;color:var(--gold)}
+small,.muted{font:1.06cqw/1.65 "Microsoft YaHei";color:var(--muted)}button,a{font:inherit;color:inherit;border:0;padding:0;background:none;text-decoration:none;cursor:pointer}button:hover,a:hover,:focus-visible{outline:1px solid var(--gold);outline-offset:2px;color:var(--gold)}button:disabled{opacity:.5;cursor:default;outline:0}
+.site,.badge{background:#04182ee8;border:1px solid #f4d796b0;border-radius:2cqw;white-space:nowrap;padding:.14cqw 1.1cqw;font-size:1.39cqw;box-shadow:0 .15cqw .6cqw #100b0b70}
+.site{transform:translate(-50%,-50%);text-shadow:0 1px 2px black}.site:before{content:'◇ ';color:var(--gold)}.site.on{background:linear-gradient(#aa431f,#631609);border-color:#ffe6a0;box-shadow:0 0 1.3cqw #feb544}.site.on:before{content:'◆ '}.site.on:after{content:"";position:absolute;width:1px;height:1.35cqw;background:#ffdb84;bottom:100%;left:50%}
+.stock{bottom:2.8%;left:3%;right:3%;font-size:1.38cqw}.stock .group{background:#03182bd9;border:1px solid var(--line);padding:.46cqw 1.2cqw}.stock span{color:var(--gold)}
+aside{left:76.15%;right:2.15%;top:4.4%;bottom:4%}.label{padding-bottom:.86cqw;border-bottom:1px solid var(--line);margin-bottom:1.2cqw}.label h3{letter-spacing:.22cqw}
+aside p,dialog p{font:1.17cqw/1.75 "Microsoft YaHei";color:#d4e0e5;margin:.75cqw 0 1.2cqw}.stats{border-block:1px solid var(--line);padding:.36cqw 0;margin:1.1cqw 0 1.5cqw}.stats .line{min-height:3.12cqw;font-size:1.32cqw}.stats b{font-weight:400;color:var(--gold)}.red,.ghost{background:#071b31ee;border:1px solid #c99e60a6;white-space:nowrap;font-size:1.35cqw;padding:.37cqw 1.2cqw}.red{border:.28cqw double #edc687;background:linear-gradient(#953217,#60180e)}aside .red{width:100%;margin-bottom:.85cqw}.base{bottom:0;left:0;right:0;padding-top:1.17cqw;border-top:1px solid var(--line)}.base button{font-size:1.27cqw}.tip{border-left:.17cqw solid #dea85e;padding-left:1cqw;margin:1.4cqw 0}.tip p{font-size:1.08cqw}
+dialog{width:42cqw;max-height:48cqw;overflow:auto;color:inherit;background:linear-gradient(120deg,#193952,#06162c);border:.31cqw double #e1bf80;padding:2cqw}dialog::backdrop{background:#010916ba}dialog .line{padding:.52cqw 0;border-bottom:1px solid var(--line)}dialog .group{margin-top:1.45cqw}footer{justify-content:center;flex-wrap:wrap;color:var(--muted);font:14px/1.6 "Microsoft YaHei";padding:12px;gap:1.5em}
+#inside{position:fixed;inset:0;z-index:5;background:#041225;display:grid;grid-template-rows:44px 1fr;font:16px "Microsoft YaHei"}#inside .line{padding:0 4vw;border-bottom:1px solid var(--line)}iframe{width:100%;height:100%;border:0}
+.print main{width:100vw}.print footer,[hidden]{display:none!important}.print{overflow:hidden}@media(max-width:1000px){body:not(.print){display:block;overflow:auto}body:not(.print) main{min-width:1000px}}
+</style>
+<main><section></section><dialog></dialog></main>
+<footer>1–7 选址　·　独立经营样例，刷新重置 <button onclick="location.reload()">重新试阅</button><a href="洞府-听泉别院-v01.png" target="_blank" rel="noopener">查看原画 ↗</a><a href="宗门-栖霞剑宗.html" target="_blank" rel="noopener">宗门总览 ↗</a><a href="家书-道侣与家庭.html" target="_blank" rel="noopener">家书 · 道侣与家庭 ↗</a><a href="岁月录-溪桥百年.html" target="_blank" rel="noopener">岁月录 ↗</a></footer>
+<div id="inside" hidden><div class="line"><button onclick="leave()">‹ 返回听泉别院</button><span id="room"></span><small>院内预览 · 暂存本次进度</small></div><iframe title="山间药园与灵兽" id="garden" hidden></iframe><iframe title="丹房与剑炉" id="lab" hidden></iframe></div>
+<script>
+const $=s=>document.querySelector(s),q=new URLSearchParams(location.search)
+const sites=[
+['居所',61,26,'银杏树下是起居正堂，西厢可整理成客房。','增设客房',4,2],
+['修炼室',15,21,'瀑声隔开山路上的喧闹。入定前，记得安排药园与阵法。','添置静心蒲团',2,1],
+['炼丹房',29,47,'药炉临溪，便于汲水。开炉前可研读丹方，拣选草药。','添置药架',3,1],
+['炼器坊',15,81,'石炉靠近下游，沿溪堆放矿料。可在此锻造青锋剑。','增设矿架',2,4],
+['灵田',76,48,'竹渠从山上引来泉水。可以整地播种，也可留养成熟的灵草。','铺设田边石阶',1,3],
+['灵兽园',80,74,'竹篱围着一片草坡。到溪边看看，也许会遇见愿意同行的伙伴。','加固围栏',4,1],
+['阵法核心',47,79,'阵台守在山门石阶上。防御阵阻挡侵扰，隐匿阵遮掩踪迹。','扩充阵基',2,4]]
+let id=0,wood=12,stone=10,crystals=18,levels=sites.map(()=>1),wards=[true,false],log=[],visitors=false,days=0,training=0,active='',pending=0
+let g={day:1,date:'春',open:3,ripe:1,wilt:0,dry:0,herbs:0,joined:false,guard:false,patrol:0},rooms=[[0,0,8],[0,0,8]],ready={}
+const btn=(t,f,c='ghost',off=false)=>'<button class="'+c+'" onclick="'+f+'" '+(off?'disabled':'')+'>'+t+'</button>'
+const row=(a,b)=>'<div class="line"><span>'+a+'</span><b>'+b+'</b></div>'
+const cost=()=> (wards[0]?2:0)+(wards[1]?1:0)
+function closeBox(){$('dialog').close()}
+function modal(t,body){let d=$('dialog');d.innerHTML=row('<h2>'+t+'</h2>',btn('关闭','closeBox()',''));d.insertAdjacentHTML('beforeend',body);if(!d.open)d.showModal();d.scrollTop=0}
+function add(t){log.unshift('第 '+g.day+' 日　·　'+t)}
+function choose(i){id=i;draw()}
+function draw(){
+let [name,x,y,desc,project]=sites[id],up=levels[id]===2,rate=cost(),acts='',stats='',tip=''
+if(!id){
+stats=row('居住者',visitors?'沈行舟、陆青山':'沈行舟')+row('客房',up?visitors?'已入住':'空置':'尚未整修')+row('已扩建',levels.filter(v=>v===2).length+' / 7 处')
+tip=up?'客房已备妥，可邀请好友小住。':'整修西厢后，可邀请好友陆青山来访。'
+acts=btn('查看库房','warehouse()','red')+(up?btn(visitors?'送别好友':'邀请陆青山','visit()'):'')
+}else if(id===1){
+stats=row('今日',g.date+' · 第 '+g.day+' 日')+row('累计静修',training+' 日')+row('药园巡守',g.guard?'阿雪':'暂无')
+tip='静修期间全院同步推进。阵法每日消耗 '+rate+' 枚灵石，灵草会继续生长。'
+acts=btn('闭关三日','rest(3)','red')+btn('静修一日','rest(1)')
+}else if(id===2||id===3){
+let [state,n,m]=rooms[id-2];stats=row('炉况',['待备料','炼制中','已收炉'][state])+row('炉记',n+' 笔')+row(id===2?'白花灵草':'青铁矿',m+' 份')
+tip='工坊自备材料。返回别院后，当前工序仍会保留。'
+acts=btn(id===2?'进入丹房':'进入剑炉','enter()','red',!ready.lab)
+}else if(id===4||id===5){
+stats=id===4?row('已开放',g.open+' / 4 畦')+row('成熟 / 缺水',g.ripe+' / '+g.dry+' 畦')+row('药篓 · 白花灵草',g.herbs+' 份'):row('同行伙伴',g.joined?'阿雪':'尚未结伴')+row('守护安排',g.guard?'巡守中':'未安排')+row('累计巡守',g.patrol+' 日')
+tip=id===4?'药园与别院共用天历。田间木料单独管理。':'阿雪成年后可邀请巡守。饱腹或体力不足时会自行休息。'
+acts=btn(id===4?'照料灵田':'探望灵兽','enter()','red',!ready.garden)
+}else{
+stats=row('防御阵',wards[0]?'运行中':'已关闭')+row('隐匿阵',wards[1]?'运行中':'已关闭')+row('每日消耗',cost()+' 灵石')
+tip=rate?'按当前用量可维持 '+Math.floor(crystals/rate)+' 日。余量不足时两阵一同停转。':'阵法已停转，暂不消耗灵石。'
+acts=btn((wards[0]?'关闭':'开启')+'防御阵','toggle(0)','red')+btn((wards[1]?'关闭':'开启')+'隐匿阵','toggle(1)')}
+$('section').innerHTML='<figure><header><h1>听泉别院</h1><span class="badge">'+g.date+' · 第 '+g.day+' 日</span></header>'+sites.map(([t,x,y],j)=>'<button class="site '+(j===id?'on':'')+'" style="left:'+x+'%;top:'+y+'%" onclick="choose('+j+')">'+t+'</button>').join('')+'<div class="stock"><div class="group"><span>府库</span>木料 '+wood+'　石料 '+stone+'　灵石 '+crystals+'</div>'+btn('别院记事','journal()')+'</div></figure><aside><div class="line label"><h3>洞府经营</h3><small>自建 · 山居</small></div><div class="line"><h2>'+name+'</h2><small>'+(up?'已扩建':'初建')+'</small></div><p>'+desc+'</p><div class="stats">'+stats+'</div>'+acts+'<div class="tip"><h3>'+(up?project+' · 已完成':'院中提示')+'</h3><p>'+tip+'</p></div><div class="base">'+btn(up?'已竣工':'扩建','upgrade()','ghost',up)+btn('推进一天','rest(1,false)','')+'</div></aside>'
+}
+function warehouse(){modal('别院府库',row('木料',wood)+row('石料',stone)+row('阵用灵石',crystals)+'<p>木石用于扩建。田间木料与工坊原料由各处另行保管。</p>'+sites.map(([n],i)=>row(n,levels[i]===2?'已扩建':'初建')).join(''))}
+function upgrade(){let [n,,,,p,w,s]=sites[id],ok=wood>=w&&stone>=s
+modal(p,row('木料',wood+' → '+(wood>=w?wood-w:'缺 '+(w-wood)))+row('石料',stone+' → '+(stone>=s?stone-s:'缺 '+(s-stone)))+'<p>'+(id===0?'西厢改为客房，开放邀请好友小住。':'本次只记录设施扩建与物资变化，不改变工坊或田间参数。')+'</p>'+btn(ok?'确认扩建':'物资不足','build()','red',!ok))}
+function build(){let [n,,,,p,w,s]=sites[id];if(levels[id]>1||wood<w||stone<s)return;levels[id]=2;wood-=w;stone-=s;add(n+' · '+p+'，用木料 '+w+'、石料 '+s+'。');closeBox();draw()}
+function visit(){if(levels[0]<2)return;visitors=!visitors;add(visitors?'陆青山应邀住进西厢。':'陆青山告辞下山。');draw()}
+function toggle(i){if(!wards[i]&&crystals<cost()+(i?1:2)){modal('灵石不足','<p>府库余量不足以维持两阵当前安排，请先核对消耗。</p>');return}wards[i]=!wards[i];add((i?'隐匿阵':'防御阵')+(wards[i]?'开启。':'停转。'));draw()}
+function journal(){modal('别院记事',log.map(t=>'<p>'+t+'</p>').join('')||'<p>今日尚无变动。</p>')}
+function rest(n,med=true){
+if(!ready.garden||pending)return
+modal(med?'静修安排':'推进天历',row('经过',n+' 日')+row('阵法需用',cost()*n+' 灵石，现有 '+crystals)+row('药园',g.ripe+' 畦成熟，'+g.dry+' 畦缺水')+row('巡守',g.guard?'阿雪 · 体力 '+g.energy:'未安排')+'<p>其间无人自动收药、浇水。缺水和过熟都可能导致枯萎。'+(cost()*n>crystals?'灵石不足，阵法将停转。':'')+'</p><div class="group">'+btn('确认推进','advance('+n+','+med+')','red')+btn('先去药园','closeBox();choose(4);enter()')+'</div>')}
+function advance(n,med){if(pending||!ready.garden)return;pending={n,med,from:g.day,ore:crystals,watch:g.patrol,loss:g.wilt};closeBox();send('garden','rest'+n)}
+function send(key,msg){$('#'+key).contentWindow.postMessage(msg,'*')}
+function enter(){let key=id<4?'lab':'garden';if(!ready[key])return
+active=key;$('#room').textContent=sites[id][0];$('#inside').hidden=false;$('#'+key).hidden=false;send(key,['pill','forge','garden','pet'][id-2])}
+function leave(){if(!active)return;send(active,'leave');$('#'+active).hidden=true;$('#inside').hidden=true;active='';draw()}
+function updateGarden(next){
+let elapsed=Math.max(0,next.day-g.day)
+g=next
+if(elapsed){
+for(let i=0;i<elapsed;i++){
+if(cost()>crystals){wards=[false,false];add('灵石不足，阵法停转。')}
+crystals-=cost()}
+days+=elapsed
+if(!pending)add('药园天历推进 '+elapsed+' 日，阵法按日结算。')}
+if(pending&&g.day>=pending.from+pending.n){
+let a=pending;pending=0;if(a.med)training+=a.n
+let summary=(a.med?'静修':'经过')+a.n+' 日，阵法消耗 '+(a.ore-crystals)+' 枚灵石，巡守 '+(g.patrol-a.watch)+' 日。'
+add(summary);modal(a.med?'出关回顾':'今日记事','<p>'+summary+'</p>'+row('新增枯萎',Math.max(0,g.wilt-a.loss)+' 畦')+row('当前成熟',g.ripe+' 畦')+row('剩余灵石',crystals)+ '<div class="group">'+btn('照看药园','closeBox();choose(4);enter()','red')+'</div>')}}
+addEventListener('message',e=>{
+let x=e.data;if(!x||typeof x!=='object')return
+if(e.source===$('#garden').contentWindow&&x.estate==='garden'){ready.garden=true;updateGarden(x)}
+else if(e.source===$('#lab').contentWindow&&x.estate==='lab'){ready.lab=true;rooms=x.rooms}
+else return
+draw()})
+document.onkeydown=e=>{if($('dialog').open)return;if(e.key==='Escape')leave();if(!active&&/^[1-7]$/.test(e.key))choose(+e.key-1)}
+if(q.has('print'))document.body.className='print'
+$('#garden').src='山间药园-灵田经营.html?estate=1'
+$('#lab').src='人物簿-技艺交互.html?estate=1'
+let v=q.get('v');choose(({retreat:1,garden:4,ward:6})[v]||0)
+if(v==='upgrade')upgrade()
+if(v==='ward')toggle(1)
+if(v==='guest'){build();visit()}
+</script></html>

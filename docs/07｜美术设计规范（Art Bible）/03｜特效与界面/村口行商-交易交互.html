@@ -1,0 +1,96 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>交易 · 村口行商</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100dvh;display:grid;place-content:center;background:#030e1a;color:#fff2d9;--a:url("NPC交易-D-因果命轮-以物抵价-v01.png");--b:url("见闻录-十二物绘卷-v01.png");--gold:#ffdc91;--mist:#c0d8e6;--line:#c5a46988}
+main{width:min(100vw,calc((100dvh - 65px)*16/9));aspect-ratio:16/9;position:relative;overflow:hidden;container-type:inline-size;background:var(--a) center/100% 100%}
+section{font:1.52cqw/1.5 KaiTi,serif}
+header,.line,.btns,.row,footer,.step{display:flex;align-items:center;gap:.8cqw}.line,header,.row{justify-content:space-between}button,a,input{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:none}button:hover,a:hover,:focus-visible{outline:1px solid var(--gold);outline-offset:2px;color:var(--gold)}button:disabled{opacity:.42;cursor:default;outline:0}
+header{height:5.45cqw;padding:0 4cqw;background:linear-gradient(90deg,#06162afc 27%,transparent 39% 60%,#06162afc 73%)}header button{font-size:1.3cqw}header .on{color:var(--gold);border-bottom:1px solid}small,output{font:1.06cqw/1.55 "Microsoft YaHei",sans-serif;color:var(--mist)}
+.board{position:absolute;inset:5.45cqw 3.35cqw 5.32cqw;display:grid;grid-template-columns:1fr 1.05fr 1fr;gap:.72cqw;background:#06172b}
+.panel{position:relative;background:linear-gradient(145deg,#122c46,#06152a 67%);border:.32cqw double #caa867;padding:1.25cqw 1.42cqw;min-width:0}.face,.icon{display:block;flex:none;background:var(--a) var(--x) var(--y)/100cqw 56.25cqw}.face{width:6.9cqw;height:6.9cqw;border-radius:50%;border:1px solid #e4b267}.trader{background: url("人物簿-故人与旧识-v01.png") 50% 100%/300% 200%}
+h1,h2,h3,p{margin:0;font-weight:400}h1{font-size:2.12cqw;color:var(--gold);letter-spacing:.18cqw}h2{font-size:1.74cqw}h3{font-size:1.46cqw;color:var(--gold)}.balance{color:#a5e5e8;font-size:1.75cqw}.head{height:7.25cqw}.row{height:6.37cqw;border-bottom:1px solid #c6b79044}.row.chosen{background:linear-gradient(90deg,#a9782b40,transparent)}.item{display:flex;align-items:center;gap:.82cqw;text-align:left}.item small{display:block}.icon{width:5.1cqw;height:5.1cqw;border-radius:.4cqw;box-shadow:0 0 0 1px var(--line)}.sword{background:var(--b) 0 50%/400% 300%}.step{gap:.48cqw}.step button{width:2.15cqw;height:2.15cqw;border:1px solid var(--line);border-radius:50%;background:#071b31;color:var(--gold);line-height:1}.step span{min-width:1.5cqw;text-align:center}
+.caption{margin:.7cqw 0 .25cqw;border-block:1px solid var(--line);padding:.39cqw 0}.foot{position:absolute;bottom:1.3cqw;left:1.45cqw;right:1.45cqw}
+.bill{background:radial-gradient(ellipse at top,#1f3a58,#06172d 71%)}.bill h1{text-align:center;margin-bottom:.7cqw}.bill .line{font-size:1.36cqw;line-height:1.72}.cart{max-height:15.8cqw;overflow:auto;scrollbar-width:thin}.cart h3{border-bottom:1px solid var(--line);margin:.48cqw 0;padding-bottom:.2cqw}.total{margin:.85cqw 0;border:.26cqw double #b29357;color:var(--gold);text-align:center;padding:.36cqw;font-size:1.86cqw;background:#65472144}.red,.ghost{padding:.27cqw 1.15cqw;white-space:nowrap;border:1px solid var(--line);background:#071b31}.red{border:.3cqw double #f0c788;background:linear-gradient(#9f331c,#5d170e)}.bill .btns{justify-content:space-between;margin-top:.74cqw}.bill .red{flex:1}
+.notice{position:absolute;bottom:1.25cqw;left:4%;width:92%;font-size:1.24cqw;text-align:center;text-shadow:1px 2px 3px black;background:#04152be8;padding:.24cqw}
+dialog{background:linear-gradient(125deg,#17344d,#051528);width:42cqw;max-height:49cqw;overflow:auto;border:.34cqw double #ddb87b;color:inherit;padding:2cqw 2.4cqw}dialog::backdrop{background:#010918bd}dialog p{margin:1.25cqw 0}dialog .line{border-bottom:1px solid var(--line);padding:.54cqw 0}dialog .btns{flex-wrap:wrap;margin-top:1.25cqw}dialog .icon{zoom:1.65}input{width:9cqw;background:#041429;border:1px solid var(--line);padding:.3cqw}footer{justify-content:center;gap:1.5cqw;flex-wrap:wrap;color:var(--mist);font:14px/1.65 "Microsoft YaHei";padding:12px}.print main{width:100vw}.print footer,[hidden]{display:none!important}.print{overflow:hidden}@media(max-width:1000px){body:not(.print){display:block;overflow:auto}body:not(.print) main{min-width:1000px}}
+</style><main><section><div id="page"></div><dialog></dialog></section></main>
+<footer><a href="见闻录-物品与鉴定.html">‹ 见闻录</a><button onclick="reset(mode)">重置本场</button><button onclick="changeDemo()">找零练习</button><a href="NPC交易-D-因果命轮-以物抵价-v01.png">交易原稿 ↗</a>独立样稿 · 切换场景后各自保留，刷新重置</footer>
+<script>
+const $=s=>document.querySelector(s),q=new URLSearchParams(location.search)
+const products=[
+['普通干粮',2,1,71.3,22.1,2,'油纸包好的干粮，够在山路上吃一顿。'],
+['普通麻绳',3,2,8.65,22.1,3,'麻股拧得紧实，适合捆扎行装。'],
+['普通止血药',4,2,77.82,22.1,3,'瓶口扎着红布。摊主称是村里常备的止血药。'],
+['生锈的长剑',6,3,0,0,4,'剑尖断裂，锈迹很厚。握在手里，分量比普通铁剑重。'],
+['晒干的草叶',3,1,15.18,22.1,2,'一把晒干的叶子，药性未辨明。'],
+['山果',2,1,21.65,22.1,1,'今晨摘下的果子，表皮还有些露水。'],
+['旧布料',4,2,8.65,28.42,3,'洗净的布料，边角略有磨损。']]
+const names=['村口行商','陆青山'],blank=()=>products.map(()=>0)
+function initial(m){let give=blank(),take=blank();take[0]=2;take[2]=1;if(m)give[1]=1;else take[1]=1
+return {cash:16,fund:m?32:286,bag:[0,1,0,0,3,4,2],stock:[12,6,5,1,0,0,0],give,take,offer:null,logs:[],exam:false,inspect:false}}
+let mode=0,worlds=[initial(0),initial(1)],w=worlds[0],message=''
+const btn=(t,fn,c='ghost',disabled=false)=>'<button class="'+c+'" onclick="'+fn+'" '+(disabled?'disabled':'')+'>'+t+'</button>'
+const line=(l,r)=>'<div class="line"><span>'+l+'</span><span>'+r+'</span></div>'
+const label=i=>i===3&&w.inspect?'残破古剑':products[i][0]
+function icon(i){let p=products[i];return '<i class="icon '+(i===3?'sword':'')+'" style="--x:'+ (2.55-p[3])+'cqw;--y:'+(2.55-p[4])+'cqw"></i>'}
+function price(i,buy){return products[i][buy?1:mode&&i===1?5:2]}
+function sum(buy){return w[buy?'take':'give'].reduce((v,n,i)=>v+n*price(i,buy),0)}
+function net(){return w.offer??(sum(true)-sum(false))}
+function valid(){return (sum(true)+sum(false)>0)&&net()<=w.cash&&-net()<=w.fund&&w.take.every((n,i)=>n>=0&&n<=w.stock[i]&&w.give[i]>=0&&w.give[i]<=w.bag[i]&&!(n&&w.give[i]))}
+function update(b,i,d){
+let arr=b?w.take:w.give,other=b?w.give:w.take
+if(arr[i]+d<0||arr[i]+d>(b?w.stock:w.bag)[i])return
+let changed=w.offer!==null;arr[i]+=d;other[i]=0;w.offer=null;draw(changed?'清单已变，原议价失效。请重新核对。':'')}
+function reset(m){worlds[m]=initial(m);switchTo(m)}
+function switchTo(m){mode=m;w=worlds[m];draw()}
+function clearCart(){w.give=blank();w.take=blank();w.offer=null;draw('已清空本次清单。')}
+function side(b){
+let counts=b?w.stock:w.bag,arr=b?w.take:w.give
+let rows=counts.map((count,i)=>{if(!count)return ''
+return '<div class="row '+(arr[i]?'chosen':'')+'"><button class="item" onclick="details('+i+')">'+icon(i)+'<span>'+label(i)+'<small>'+(b?'单价 ':'抵价 ')+price(i,b)+'　·　'+(b?'库存 ':'持有 ')+count+'</small></span></button><div class="step">'+btn('−','update('+b+','+i+',-1)','',!arr[i])+'<span>'+arr[i]+'</span>'+btn('＋','update('+b+','+i+',1)','',arr[i]>=count)+'</div></div>'}).join('')
+return '<div class="panel"><div class="line head"><i class="face '+(b&&!mode?'trader':'')+'" style="--x:'+(b?-69.65:-6.8)+'cqw;--y:-6.5cqw"></i><div><h2>'+(b?names[mode]:'沈行舟')+'</h2><small>'+(b?'可用资金':'随身灵石')+'</small></div><span class="balance">◇ '+(b?w.fund:w.cash)+'</span></div><div class="line caption"><h3>'+(b?'对方货物':'我的行囊')+'</h3><small>'+(b?'选购数量':'出售或抵价')+'</small></div><div style="max-height:26.2cqw;overflow:auto;scrollbar-width:thin">'+(rows||'<p>暂无可交易物品</p>')+'</div><div class="foot line"><small>'+(b?'点物品查看估价与线索':'成交后余额')+'</small><h3>'+(b?'共 '+counts.filter(Boolean).length+' 种':w.cash-net()+' 灵石')+'</h3></div></div>'}
+function lines(b){return w[b?'take':'give'].map((n,i)=>n?line(label(i)+' × '+n,n*price(i,b)):'').join('')||'<small>尚未选取</small>'}
+const due=n=>n>0?'我需补付 '+n:n<0?'对方补付 '+(-n):'双方无需补付'
+function draw(msg=''){
+let n=net(),empty=!sum(true)&&!sum(false)
+message=msg||'点击物品查看详情，按 ＋ 或 − 调整数量。计价单位为下品灵石。'
+if(n>w.cash)message='还差 '+(n-w.cash)+' 枚下品灵石。可减少选购、议价或加入抵价物。'
+if(-n>w.fund)message='对方资金不足，请减少出售数量。'
+$('#page').innerHTML='<header><div class="btns">'+names.map((t,i)=>btn(t,'switchTo('+i+')',i===mode?'on':'')).join('')+'</div><div class="btns">'+btn('成交记录','historyBox()','')+'　'+btn('清空清单','clearCart()','')+'</div></header><div class="board">'+side(false)+'<div class="panel bill"><h1>交易清单</h1><div class="cart"><h3>我方交付</h3>'+lines(false)+'<h3>我方获得</h3>'+lines(true)+'</div><div class="foot">'+line('货款合计',sum(true))+line('抵价合计',sum(false))+(w.offer!==null?line('议价减免',sum(true)-sum(false)-n):'')+'<div class="total">'+(empty?'尚未选货':due(n))+'</div>'+line('交易后我方剩余',w.cash-n)+'<div class="btns">'+btn('议价','negotiate()','ghost',n<=0)+btn('核对交易','review()','red',!valid())+'</div></div></div>'+side(true)+'</div><div class="notice" role="status">'+message+'</div>'}
+function closeBox(){$('dialog').close()}
+function modal(t,body){let d=$('dialog');d.innerHTML='<div class="line"><h1>'+t+'</h1>'+btn('返回','closeBox()','')+'</div>'+body;if(!d.open)d.showModal();d.scrollTop=0}
+function details(i){
+let p=products[i]
+modal(label(i),'<div class="btns">'+icon(i)+'<p>'+p[6]+'</p></div>'+line('参考估价',p[5])+line('对方卖价',price(i,true))+line('对方收价',price(i,false))+(i===3?'<p>'+(w.inspect?'工匠认为锻法特殊，金属似有寒性。材质仍未确认，商人没有改价。':'目前只能确认外观与重量。')+'</p><div class="btns">'+(!w.inspect?btn('请工匠掌眼','inspectSword()','red'):'')+(w.bag[3]?'<a class="ghost" target="_blank" rel="noopener" href="见闻录-物品与鉴定.html?v='+(w.inspect?'smith':'sword')+'">带入鉴定样例 ↗</a>':'')+'</div>':'<p>本次买卖按对方报价结算，最终差额以确认单为准。</p>'))
+}
+function inspectSword(){w.inspect=true;draw();details(3)}
+function negotiate(){
+let base=sum(true)-sum(false)
+if(base<=0)return
+modal('商量价钱','<p>货款扣除抵价物后，原需补付 '+base+' 枚下品灵石。你打算出多少？</p><form><label>我的出价　<input required type="number" min="1" step="1" max="'+base+'" value="'+Math.max(1,base-1)+'"></label>　<button class="red">报个价</button></form><p id="reply" role="status"></p><small>议价为演示规则。谈妥后仍须核对交易。</small>')
+$('form').onsubmit=e=>{e.preventDefault();let v=$('input').valueAsNumber,limit=Math.ceil(base*.8)
+if(!Number.isInteger(v)||v<1||v>base)return
+if(v<limit){$('#reply').textContent='“这价低了些。至少得补 '+limit+' 枚，你再想想。”';return}
+w.offer=v;closeBox();draw('对方同意补付 '+v+' 枚。报价已更新，尚未成交。')}
+}
+function review(){if(!valid())return;let n=net()
+modal('核对交易','<h3>我方交付</h3>'+lines(false)+'<h3>我方获得</h3>'+lines(true)+line('原差额',due(sum(true)-sum(false)))+line('下品灵石实交 / 找回',Math.max(0,n)+' / 0')+line('对方支付',Math.max(0,-n))+line('我方余额',w.cash+' → '+(w.cash-n))+line('对方余额',w.fund+' → '+(w.fund+n))+'<div class="btns">'+btn('确认成交','commit()','red')+btn('再想想','closeBox()')+'</div>')}
+function commit(){
+if(!$('dialog').open||!valid())return
+let n=net(),text=arr=>arr.map((x,i)=>x?label(i)+' × '+x:'').filter(Boolean).join('、')||'无'
+w.logs.unshift('<h3>第 '+(w.logs.length+1)+' 笔　·　'+due(n)+'</h3><p>交付　'+text(w.give)+'<br>获得　'+text(w.take)+'<br>抵价 '+sum(false)+'　货款 '+sum(true)+'　议价减免 '+(sum(true)-sum(false)-n)+'<br>我方余 '+(w.cash-n)+'　对方余 '+(w.fund+n)+'</p>')
+w.cash-=n;w.fund+=n;w.stock.forEach((_,i)=>{let d=w.take[i]-w.give[i];w.bag[i]+=d;w.stock[i]-=d})
+closeBox();clearCart();draw('成交。'+due(n)+(n?' 枚下品灵石':'')+'，行囊与对方库存已更新。')}
+function historyBox(){modal('成交记录 · '+names[mode],w.logs.join('<hr>')||'<p>还没有成交记录。</p>')}
+function changeDemo(full=false){modal('找零练习 · 独立示例','<p>应付 126 枚下品灵石。你只带了两枚中品，每枚可折一百枚下品。</p>'+line('交出','中品 2 枚')+line('应找回','下品 74 枚')+line('对方可用零钱',full?'下品 80 枚':'下品 20 枚')+(full?'<p>找回下品 74 枚，实付折合下品 126 枚。</p>'+btn('返回找零不足示例','changeDemo()'):'<p>还缺 54 枚零钱。你打算怎么办？</p><div class="btns">'+['更换支付方式','添购商品','商行兑换','协商赊账','放弃找零','放弃交易'].map((t,i)=>btn(t,'option('+i+')')).join('')+'</div><p id="choice"></p>'+btn('查看足额找零','changeDemo(true)','red'))+'<p><small>仅作支付方案对照，不影响主清单与余额。</small></p>')}
+function option(i){if(i===5){closeBox();return}
+if(i===4){modal('再次确认放弃找零','<p>将放弃全部 74 枚下品找零，实付折合 200 枚下品。此为独立练习。</p><div class="btns">'+btn('确认多付 74 枚','finishDemo()','red')+btn('取消','changeDemo()')+'</div>');return}
+$('#choice').textContent=['若另带下品 26 枚，可用中品 1 枚加下品 26 枚恰好付清。','再购价值 54 枚的物品后，总价 180 枚，可找回 20 枚。','若能将一枚中品换成一百枚下品，可用另一枚中品和 26 枚下品付清。','可商量先付一枚中品，余下 26 枚下品须对方同意赊欠。'][i]}
+function finishDemo(){modal('练习结束','<p>放弃找零 74 枚，实付折合 200 枚下品灵石。主清单未变。</p>')}
+if(q.has('print'))document.body.className='print'
+let v=q.get('v');switchTo(v==='barter'?1:0)
+if(v==='offer')negotiate()
+if(v==='sword')details(3)
+if(v==='change')changeDemo()
+if(v==='sell'){clearCart();update(false,4,2);update(false,5,1)}
+if(v==='review')review()
+</script></html>
