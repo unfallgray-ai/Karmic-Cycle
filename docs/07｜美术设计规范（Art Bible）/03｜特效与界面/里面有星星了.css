@@ -1,0 +1,74 @@
+/* 山巅支线。界面按院落的 16:9 容器缩放，星光坐标与原画共用画幅。 */
+#peakNight{--gold:#ffe2a3;--mint:#a3e7dc;position:fixed;width:97cqw;height:54.56cqw;max-width:none;max-height:none;padding:0;overflow:hidden;border:1px solid #bda57687;border-radius:.45cqw;background:#05162b;color:#ecf3f6;font:1.28cqw KaiTi,STKaiti,serif;text-align:left;text-shadow:0 1px 5px #001126}
+#peakNight::backdrop{background:#010915f7}
+#peakNight .shot,#peakNight .veil,#peakNight .lights{position:absolute;inset:0;pointer-events:none}
+#peakNight .shot{background:center/cover url("剧情-山巅初夜-v01.png")}
+#peakNight .raised{background-image:url("剧情-持剑问星-v01.png")}
+#peakNight .recline{background-image:url("剧情-共枕星河-v01.png")}
+#peakNight .young{width:50%;background:url("龙渊-星落与显形-v01.png") left center/200% 100%}
+#peakNight .veil{background:linear-gradient(180deg,#0313269c,transparent 18%,transparent 79%,#03102293),radial-gradient(ellipse 45% 35% at 90% 84%,#031121db 14%,transparent)}
+#peakNight.sheet .veil{background:linear-gradient(90deg,transparent 24%,#04152855 40%,#041527f0 55%,#031123fa 81%),linear-gradient(#020e2188,transparent 20%,transparent 73%,#011226c9)}
+#peakNight.chart .veil{background:linear-gradient(90deg,#041327a3 32%,#031326e8 60%,#031122fa),linear-gradient(transparent 45%,#011020d9)}
+#peakNight.flashback .veil{background:linear-gradient(90deg,transparent 33%,#041528 50%,#031225f7),linear-gradient(#020e21bc,transparent 23%,transparent 74%,#011226b3)}
+#peakNight button{margin:0;padding:.58em 1.1em;font:1.16cqw KaiTi;color:var(--gold);border:1px solid #e9bd7777;background:#061d33d1}
+#peakNight button:is(:hover,:focus-visible,[aria-pressed=true]){background:#124045;border-color:#95e8db;color:#bcfff1;outline-offset:2px}
+#peakNight button.primary{background:linear-gradient(#fff0c1,#e6b468);color:#0b1e33;font-weight:bold;text-shadow:none}
+#peakNight button.primary:hover{background:#fff1c9}
+#peakNight button:disabled{opacity:.52;cursor:default}
+#peakNight header{position:absolute;top:2.2cqw;left:3.1cqw;right:2.4cqw;display:flex;align-items:center;color:var(--gold);gap:1.12cqw}
+#peakNight header strong{font:1.94cqw KaiTi;letter-spacing:.13em}
+#peakNight header svg{width:3.58cqw}
+#peakNight header small{font-size:1.05cqw;letter-spacing:.06em;padding-left:1.18cqw;border-left:1px solid #f5d69988;color:#d0eee9}
+#peakNight header .quiet{margin-left:auto;border:none;font-size:1.05cqw;color:#deedef;background:#04142377}
+#peakNight header .close{font-size:1.55cqw;width:2.68cqw;height:2.68cqw;padding:0}
+#peakNight header .quiet:hover{color:#ffe5b1}
+#peakNight section{position:absolute;bottom:3.15cqw;right:4.05cqw;width:34.85cqw}
+#peakNight:not(.sheet,.chart):has(.sit) section{width:25.9cqw}
+#peakNight:not(.sheet,.chart):has(.recline) section{width:30.7cqw}
+#peakNight .eyebrow{font-size:1.09cqw;color:var(--mint);letter-spacing:.17em;display:flex;align-items:center;gap:.88cqw}
+#peakNight .eyebrow:before{content:'';height:.42cqw;width:.42cqw;transform:rotate(45deg);border:1px solid var(--gold)}
+#peakNight .eyebrow:after{content:'';flex:1;background:linear-gradient(90deg,#9de5d99c,transparent);height:1px}
+#peakNight h2{font:2.27cqw/1.42 KaiTi;letter-spacing:.065em;margin:.84cqw 0;color:var(--gold);text-shadow:0 1px 8px #000}
+#peakNight section p{font:1.3cqw/1.84 KaiTi;margin:.68cqw 0;color:#ebf5ff;white-space:pre-line}
+#peakNight section .tip{font:1.11cqw/1.75 KaiTi;color:#a2ded5}
+#peakNight footer{margin-top:1.62cqw;display:flex;gap:.72cqw;align-items:center}
+#peakNight footer .primary{margin-left:auto}
+#peakNight .filament{position:absolute;pointer-events:none;left:3.75cqw;bottom:2.35cqw;display:flex;align-items:center;gap:.65cqw}
+#peakNight .filament span{height:.36cqw;width:.36cqw;transform:rotate(45deg);border:1px solid #d4ddea85}
+#peakNight .filament .done{background:#92d5cb;border-color:#92d5cb}
+#peakNight .filament .here{background:#ffdc8b;border-color:#ffe6b3;box-shadow:0 0 .66cqw #ffb947;scale:1.45}
+#peakNight .filament:after{content:'';width:7cqw;height:1px;background:linear-gradient(90deg,#e3c996c9,transparent)}
+#peakNight :is(.point,.gem){position:absolute;pointer-events:none;translate:-50% -50%;width:var(--size);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fffaea 0 3%,#ffdc8e 5%,#ffa7387d 13%,#ef983528 31%,transparent 70%)}
+#peakNight .gem:after,#peakNight .gem:before{content:'';position:absolute;left:8%;top:48.8%;width:84%;height:2.4%;background:linear-gradient(90deg,transparent,#fff9db,transparent)}
+#peakNight .gem:after{transform:rotate(90deg) scaleX(.82)}
+#peakNight .lights{mix-blend-mode:screen}
+#peakNight .lights .point{background:radial-gradient(circle,#fffce7 0 10%,#ffd284 14%,#ffbe6455 26%,#f6a74912 47%,transparent 70%)}
+#peakNight .lights .gem{filter:drop-shadow(0 0 .75cqw #ffa834)}
+#peakNight .halo{background:radial-gradient(ellipse 50% 28% at 50% 31%,#ffba5710,transparent)}
+#peakNight:is(.sheet,.chart) section{top:9.25cqw;bottom:3.7cqw;display:flex;flex-direction:column;width:37.1cqw}
+#peakNight:is(.sheet,.chart) footer{margin-top:auto}
+#peakNight .routes{display:grid;grid-template-columns:1fr 1fr;gap:.68cqw;margin:1.12cqw 0 .86cqw}
+#peakNight .routes button{border-radius:.24cqw;border-color:#d1b77c61;background:linear-gradient(120deg,#15344ac4,#061a3063);display:flex;gap:1cqw;align-items:center;padding:1.06cqw .99cqw}
+#peakNight .routes i{font:1.03cqw KaiTi;color:var(--mint);border-right:1px solid #82b8b778;padding-right:.87cqw}
+#peakNight blockquote{margin:1.28cqw 0;padding:1.1cqw 1.26cqw;border-left:2px solid #edc980;background:linear-gradient(90deg,#c3954e25,transparent);font:1.43cqw/1.8 KaiTi;color:#ffe4ac;white-space:pre-wrap;overflow-wrap:anywhere}
+#peakNight .row{display:flex;align-items:center;justify-content:space-between;min-height:3.55cqw;border-bottom:1px solid #d3b77e38;color:#bfdae4;font-size:1.17cqw}
+#peakNight .row b{font-weight:400;color:#ffdfa7}
+#peakNight .modes{display:flex;gap:.7cqw;margin:1cqw 0}
+#peakNight .modes button{flex:1;padding:.68em .12em;border-radius:.25cqw}
+#peakNight textarea{box-sizing:border-box;resize:none;width:100%;font:1.23cqw/1.68 KaiTi;color:#fbe2b2;background:#031427;border:1px solid #ddbd7166;border-radius:.24cqw;margin:.9cqw 0;padding:.8cqw}
+#peakNight .wheel{position:absolute;left:5.7cqw;top:8.32cqw;width:39cqw;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 55% 45%,#0d435e98,#04182dd6 62%,transparent 69%)}
+#peakNight .wheel svg{position:absolute;inset:0;width:100%;height:100%;fill:none}
+#peakNight .wheel text{font:13px KaiTi;fill:#f2d29d;text-anchor:middle}
+#peakNight button.pin{position:absolute;translate:-50% -50%;width:3.2cqw;height:3.2cqw;background:none;border:1px dashed #f2cc8191;padding:0;border-radius:50%}
+#peakNight button.pin[aria-pressed=true]{border-style:solid;border-color:var(--mint);box-shadow:0 0 .79cqw #93f9e344}
+#peakNight .pin .gem{top:50%;left:50%;--size:4.9cqw}
+#peakNight .wheelLabel{position:absolute;bottom:3.1cqw;left:5.7cqw;width:39cqw;text-align:center;color:#bedfdf;font-size:1.12cqw;letter-spacing:.11em}
+#peakNight .bare{position:absolute;inset:0;width:100%;border:0;background:transparent;border-radius:0}
+#peakNight .bare:is(:hover,:focus-visible){background:transparent;outline:none}
+#peakNight .bare:focus-visible:after{content:'返回';position:absolute;bottom:3%;right:3%;color:#fce9c5}
+#peakNight.invisible :is(header,aside,section,.filament,.veil){display:none}
+#storm .cosmos nav:has(button:nth-child(6)) button{font-size:1.02cqw;letter-spacing:.025em;white-space:nowrap}
+@media(prefers-reduced-motion:no-preference){
+ #peakNight .lights .point{animation:peakBreathe 3.8s ease-in-out var(--delay) infinite alternate}
+ @keyframes peakBreathe{from{opacity:.46}to{opacity:1}}
+}
