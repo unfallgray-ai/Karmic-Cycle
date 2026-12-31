@@ -1,0 +1,238 @@
+﻿{
+  "version": "01",
+  "eyes": [
+    {
+      "id": "E01",
+      "name": "杏眼",
+      "width": 100,
+      "open": 32,
+      "tilt": 2,
+      "crease": 2,
+      "lower": 36
+    },
+    {
+      "id": "E02",
+      "name": "长杏",
+      "width": 111,
+      "open": 26,
+      "tilt": 2,
+      "crease": 2,
+      "lower": 36
+    },
+    {
+      "id": "E03",
+      "name": "短杏",
+      "width": 89,
+      "open": 33,
+      "tilt": 1,
+      "crease": 1,
+      "lower": 36
+    },
+    {
+      "id": "E04",
+      "name": "阔杏",
+      "width": 103,
+      "open": 38,
+      "tilt": 1,
+      "crease": 3,
+      "lower": 36
+    },
+    {
+      "id": "E05",
+      "name": "细长单睑",
+      "width": 113,
+      "open": 22,
+      "tilt": 2,
+      "crease": 0,
+      "lower": 36
+    },
+    {
+      "id": "E06",
+      "name": "内双",
+      "width": 106,
+      "open": 25,
+      "tilt": 2,
+      "crease": 1,
+      "lower": 36
+    },
+    {
+      "id": "E07",
+      "name": "盖睑",
+      "width": 100,
+      "open": 23,
+      "tilt": 0,
+      "crease": 4,
+      "lower": 36
+    },
+    {
+      "id": "E08",
+      "name": "窄缝",
+      "width": 109,
+      "open": 18,
+      "tilt": 1,
+      "crease": 1,
+      "lower": 36
+    },
+    {
+      "id": "E09",
+      "name": "微挑",
+      "width": 101,
+      "open": 30,
+      "tilt": 5,
+      "crease": 2,
+      "lower": 36
+    },
+    {
+      "id": "E10",
+      "name": "丹凤",
+      "width": 114,
+      "open": 24,
+      "tilt": 10,
+      "crease": 1,
+      "lower": 27
+    },
+    {
+      "id": "E11",
+      "name": "短锋",
+      "width": 91,
+      "open": 29,
+      "tilt": 8,
+      "crease": 0,
+      "lower": 36
+    },
+    {
+      "id": "E12",
+      "name": "扬弧",
+      "width": 108,
+      "open": 36,
+      "tilt": 8,
+      "crease": 3,
+      "lower": 36
+    },
+    {
+      "id": "E13",
+      "name": "微垂",
+      "width": 100,
+      "open": 31,
+      "tilt": -4,
+      "crease": 2,
+      "lower": 36
+    },
+    {
+      "id": "E14",
+      "name": "长垂",
+      "width": 112,
+      "open": 26,
+      "tilt": -7,
+      "crease": 2,
+      "lower": 36
+    },
+    {
+      "id": "E15",
+      "name": "圆垂",
+      "width": 94,
+      "open": 37,
+      "tilt": -5,
+      "crease": 3,
+      "lower": 36
+    },
+    {
+      "id": "E16",
+      "name": "覆尾",
+      "width": 104,
+      "open": 25,
+      "tilt": -8,
+      "crease": 4,
+      "lower": 36
+    },
+    {
+      "id": "E17",
+      "name": "圆眼",
+      "width": 97,
+      "open": 41,
+      "tilt": 0,
+      "crease": 2,
+      "lower": 36
+    },
+    {
+      "id": "E18",
+      "name": "短圆单睑",
+      "width": 87,
+      "open": 38,
+      "tilt": 1,
+      "crease": 0,
+      "lower": 36
+    },
+    {
+      "id": "E19",
+      "name": "深褶",
+      "width": 100,
+      "open": 36,
+      "tilt": 2,
+      "crease": 3,
+      "lower": 36
+    },
+    {
+      "id": "E20",
+      "name": "饱满下睑",
+      "width": 98,
+      "open": 35,
+      "tilt": 0,
+      "crease": 2,
+      "lower": 49
+    }
+  ],
+  "folds": [
+    "单睑",
+    "内双",
+    "窄褶",
+    "宽褶",
+    "覆盖"
+  ],
+  "gap": [
+    0.82,
+    0.91,
+    1,
+    1.09,
+    1.18
+  ],
+  "angles": [
+    -8,
+    -4,
+    0,
+    4,
+    8
+  ],
+  "colors": [
+    "乌褐",
+    "深棕",
+    "栗棕",
+    "蜜珀",
+    "松碧",
+    "靛青",
+    "银灰",
+    "古金"
+  ],
+  "hex": [
+    "#2c201e",
+    "#483124",
+    "#774125",
+    "#ad7334",
+    "#477361",
+    "#465873",
+    "#919597",
+    "#be9345"
+  ],
+  "pupil": [
+    0.2,
+    0.32,
+    0.46,
+    0.62
+  ],
+  "scales": [
+    100,
+    120,
+    140,
+    160
+  ]
+}
