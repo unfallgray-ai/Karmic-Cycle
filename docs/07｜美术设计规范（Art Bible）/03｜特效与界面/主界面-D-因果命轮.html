@@ -4,6 +4,7 @@
 <link rel="stylesheet" href="门的另一边.css">
 <link rel="stylesheet" href="这里以前没有桥.css">
 <link rel="stylesheet" href="里面有星星了.css">
+<link rel="stylesheet" href="你没有想过.css">
 <style>
 *{box-sizing:border-box}body{margin:0;display:grid;min-height:100dvh;place-items:center;background:#020d1b;color:#fff0d3;font-family:KaiTi,STKaiti,serif}
 main{--gold:#ffdb90;--yard:url('../02｜场景美术/H01-主角家完整院落-v01.png');width:min(100vw,177.77778dvh);aspect-ratio:16/9;container-type:inline-size;position:relative;overflow:hidden;isolation:isolate;background:var(--yard) center/cover}
@@ -3770,7 +3771,8 @@ if(self!==top)$('cycle').style.display='none'
 const gateEntry=["门的另一边","三代刻痕","道纹重明","离村旧忆","石门八答","授法于人","石门纪事","封门之后"].indexOf(decodeURIComponent(location.hash.slice(1)))
 const bridgeEntry=["这里以前没有桥","河湾今昔","茶摊问桥","陈氏木桥","洪水过后","桥上人家","桥边八事","茶钱过桥","桥史回访"].indexOf(decodeURIComponent(location.hash.slice(1)))
 const nightEntry=["里面有星星了","持剑问星","剑上初光","剑光满天","共枕星河","山巅八选","辨认星列","仙种星光","十六岁星落","封存星辰","摹写星图","星夜纪事"].indexOf(decodeURIComponent(location.hash.slice(1)))
-const entry=nightEntry>=0?'五行流转':gateEntry>=0||bridgeEntry>=0?'文明变迁':decodeURIComponent(location.hash.slice(1))
+const lakeEntry=["你没有想过","水势有变","仙种分流","谷中成湖","湖畔问答","未曾安排","若有轻笑","内景静观","仙种传音"].indexOf(decodeURIComponent(location.hash.slice(1)))
+const entry=lakeEntry>=0?'仙种内观':nightEntry>=0?'五行流转':gateEntry>=0||bridgeEntry>=0?'文明变迁':decodeURIComponent(location.hash.slice(1))
 mode(Math.max(0,modes.indexOf(entry)))
 const initial=samples.findIndex(s=>s[0]===entry)
 if(initial!==-1)sample(initial)
@@ -4010,4 +4012,4 @@ if(['约期将至','桥头抉择','合力修桥','陆青山留信','约定追踪
 }
 if(entry==='溪桥旧事')meet('chat')
 if(entry==='以物抵价')meet('barter')
-</script><script src="门的另一边.js"></script><script src="这里以前没有桥.js"></script><script src="里面有星星了.js"></script></html>
+</script><script src="门的另一边.js"></script><script src="这里以前没有桥.js"></script><script src="里面有星星了.js"></script><script src="你没有想过.js"></script></html>

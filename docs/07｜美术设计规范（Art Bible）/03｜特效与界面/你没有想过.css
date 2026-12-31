@@ -1,0 +1,46 @@
+/* 混元仙种内景。对话与播放控件只占上下边缘，河道保持完整。 */
+#lakeScene{--gold:#ffe2a1;--jade:#ade9d8;position:fixed;width:97cqw;height:54.56cqw;max-width:none;max-height:none;padding:0;overflow:hidden;border-radius:.45cqw;border:1px solid #ccb47eac;background:#062136;color:#fff1cf;font:1.26cqw KaiTi,STKaiti,serif;text-align:left;text-shadow:0 .09em .35em #001429}
+#lakeScene::backdrop{background:#010d1bf5}
+#lakeScene .valley,#lakeScene .shore,#lakeScene .shade,#lakeScene .mist{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#lakeScene .shore{background:url("剧情-湖畔金叶-v01.png") center/cover}
+#lakeScene .shade{background:linear-gradient(180deg,#011329bb,transparent 19%,transparent 62%,#04192c6b 72%,#021326d9 89%,#021023fa)}
+#lakeScene button{display:inline-flex;align-items:center;justify-content:center;gap:.6cqw;padding:.55em 1em;background:#04182dbd;font:1.14cqw KaiTi;color:#ffe6b3;border:1px solid #f1cf8780;border-radius:2em;margin:0;transition:background .18s}
+#lakeScene button:hover,#lakeScene button:focus-visible{color:#fff0c4;border-color:var(--gold);background:#104053e0;outline-offset:2px}
+#lakeScene button svg{width:1.38cqw;height:1.38cqw;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+#lakeScene header,#lakeScene footer{position:absolute;display:flex;align-items:center;gap:.76cqw;left:3.2cqw;right:3.2cqw}
+#lakeScene header{top:2.04cqw}
+#lakeScene header .crest{width:3.8cqw;filter:drop-shadow(0 .12cqw .25cqw #052132)}
+#lakeScene header strong{font:1.91cqw KaiTi;color:var(--gold);letter-spacing:.12em;margin:0 .42cqw}
+#lakeScene header small{font-size:1.09cqw;color:#d6faf2;letter-spacing:.13em;padding-left:1.1cqw;border-left:1px solid #fbdb9f99}
+#lakeScene #lkHide{margin-left:auto}
+#lakeScene #lkClose,#lakeScene #lkSound,#lakeScene #lkPrev,#lakeScene #lkNext{width:2.84cqw;height:2.84cqw;padding:0}
+#lakeScene #lkSound[aria-pressed=true]{color:var(--jade);border-color:#8fdbd39c}
+#lakeScene .line{position:absolute;left:10%;right:10%;bottom:9.15cqw;text-align:center}
+#lakeScene .speaker{display:flex;align-items:center;justify-content:center;gap:1.35cqw;color:var(--gold);font:1.3cqw KaiTi;letter-spacing:.25em;margin-bottom:.95cqw}
+#lakeScene .speaker:before,#lakeScene .speaker:after{content:"";width:8.5cqw;height:.64cqw;background:linear-gradient(90deg,transparent,currentColor);clip-path:polygon(0 45%,92% 45%,96% 0,100% 50%,96% 100%,92% 55%,0 55%)}
+#lakeScene .speaker:after{transform:rotate(180deg)}
+#lakeScene .line[data-kind=voice] .speaker{color:var(--jade)}
+#lakeScene h2{margin:0;font:1.98cqw/1.52 KaiTi;letter-spacing:.083em;color:#fff7df;text-shadow:0 1px 6px #011224,0 1px 2px #011224}
+#lakeScene .line[data-kind=title] h2,#lakeScene .line[data-kind=last] h2{font-size:2.62cqw;color:var(--gold);letter-spacing:.16em}
+#lakeScene .line[data-kind=hint] h2{font-size:1.5cqw;color:#e2f5ef}
+#lakeScene .line[data-kind=still]{opacity:0}
+#lakeScene footer{bottom:2.25cqw}
+#lakeScene .rail{display:flex;align-items:center;gap:.26cqw;letter-spacing:.11em;color:#b5c9db;font-size:1.04cqw}
+#lakeScene .rail span{display:flex;align-items:center;gap:.9cqw}
+#lakeScene .rail span+span:before{content:"";height:1px;width:2.8cqw;background:#acc7ce7d;margin-left:.45cqw}
+#lakeScene .rail .done{color:var(--jade)}
+#lakeScene .rail .now{color:var(--gold)}
+#lakeScene .rail .now:after{content:"";width:.46cqw;height:.46cqw;background:var(--gold);box-shadow:0 0 .7cqw #f0a24a;transform:rotate(45deg);margin-right:.15cqw}
+#lakeScene #lkPlay{background:linear-gradient(#ffeebc,#e4b76e);border-color:#ffe5a5;color:#092037;text-shadow:none;font-weight:bold;min-width:7.8cqw;height:2.84cqw}
+#lakeScene #lkPlay:hover{background:#fff1c7}
+#lakeScene .time{margin-left:auto;color:#d9eeef;letter-spacing:.08em;font:1.04cqw KaiTi;font-variant-numeric:tabular-nums}
+#lakeScene .track{position:absolute;inset:auto 3.35cqw 6.32cqw;height:1.85cqw;display:flex;align-items:center}
+#lakeScene input{width:100%;appearance:none;cursor:pointer;outline-offset:.44cqw;height:2px;background:linear-gradient(90deg,#f8cf82 var(--at),#9bb9c765 var(--at));margin:0}
+#lakeScene input::-webkit-slider-thumb{appearance:none;width:.83cqw;height:.83cqw;background:#ffe5a9;transform:rotate(45deg);border:1px solid #fff3ca;box-shadow:0 0 .6cqw #f8cf82}
+#lakeScene input::-moz-range-thumb{width:.83cqw;height:.83cqw;background:#ffe5a9;transform:rotate(45deg);border:none}
+#lakeScene .returnView{display:none}
+#lakeScene.clearView :is(header,footer,.line,.shade,.track){display:none}
+#lakeScene.clearView .returnView{display:block;position:absolute;inset:0;width:100%;background:transparent;border:0;border-radius:0}
+#storm .sky footer:has(.lakeLink){gap:.38cqw}
+#storm .sky footer:has(.lakeLink) button{font-size:1.02cqw;padding:.62em .7em}
+@media(prefers-reduced-motion:reduce){#lakeScene button{transition:none}}
