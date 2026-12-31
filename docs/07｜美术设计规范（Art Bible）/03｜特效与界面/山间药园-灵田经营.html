@@ -1,0 +1,174 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>山间药园 · 灵田经营</title>
+<style>
+*{box-sizing:border-box}body{margin:0;display:grid;place-content:center;min-height:100dvh;background:#030d19;color:#fff2d9;--gold:#ffda92;--line:#d0af7466;--light:#c3d8e3}
+main{width:min(100vw,calc((100dvh - 64px)*16/9));aspect-ratio:16/9;container-type:inline-size;overflow:hidden;position:relative;background:radial-gradient(ellipse at top right,#214258,#07192f 65%)}
+section,dialog{font:1.55cqw/1.55 KaiTi,serif}figure,aside,.bed,figure header,.gardenFoot,.actions{position:absolute}figure{margin:0;inset:0 auto 0 0;width:56.25%;background:url("灵田-山间药园-v01.png") center/cover;border-right:2px solid #bea16a}figure:before{content:"";position:absolute;inset:0;background:linear-gradient(#041525b8,transparent 18%,transparent 85%,#041525df)}
+header,.row,.buttons,footer,.actions,.gardenFoot{display:flex;align-items:center;gap:1.18cqw}header,.row,.actions,.gardenFoot{justify-content:space-between}
+figure header,.gardenFoot{inset:3% 5% auto;text-shadow:0 2px 4px #031222}.gardenFoot{inset:auto 5% 2.5%}
+h1,h2,h3,p{margin:0;font-weight:400}h1{font-size:2.9cqw;letter-spacing:.3cqw}h2{font-size:2.3cqw;color:var(--gold);letter-spacing:.15cqw}h3{font-size:1.62cqw;color:var(--gold)}small,output{font:1.1cqw/1.6 "Microsoft YaHei";color:var(--light)}
+button,a{font:inherit;color:inherit;text-decoration:none;cursor:pointer;background:none;border:0;padding:0}button:hover,a:hover,:focus-visible{outline:1px solid var(--gold);outline-offset:2px;color:var(--gold)}button:disabled{opacity:.46;cursor:default;outline:0}
+.bed{border-radius:.5cqw}.bed.on{outline:.19cqw solid #ffe8a3;box-shadow:0 0 1.2cqw #fda332,inset 0 0 1.8cqw #f1b23366}.bed.lock{background:#0b1c28a8}.bed .label{position:absolute;top:3%;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:1.18cqw;color:#fff2ce;background:#08192de6;border:1px solid var(--line);border-radius:1.5cqw;padding:.12cqw .85cqw;z-index:2}.bed.on .label{background:#812910}.bed i,.sprig{display:block;background:url("灵田-白花灵草四态-v01.png") var(--x) var(--y)/200% 200%;aspect-ratio:1;filter:drop-shadow(0 .35cqw .23cqw #160b08ab)}.bed i{position:absolute;transform:translate(-50%,-50%) scale(var(--s));width:29%}.sprig{width:8.3cqw;flex:none}
+aside{left:59.4%;right:3.2%;top:4.6%;bottom:4.8%}aside header{border-bottom:1px solid var(--line);padding-bottom:1.15cqw}.tag{background:#071829dc;border:1px solid var(--line);border-radius:2cqw;padding:.22cqw 1cqw;font-size:1.32cqw;color:var(--gold)}
+.hero{display:flex;align-items:center;gap:1.55cqw;margin:1cqw 0;height:9cqw}.stats{border-block:1px solid var(--line);padding:.45cqw 0}.stats .row{height:3.45cqw}.meter{width:15cqw;height:.57cqw;background:#071120;border-radius:1cqw;overflow:hidden}.meter b{display:block;height:100%;background:#79d2b9}.stats output{width:8cqw;text-align:right}.stats span{min-width:7.5cqw}
+.tip{margin:1.55cqw 0;border-left:.19cqw solid #c99750;padding-left:1.15cqw}.tip p{font:1.2cqw/1.7 "Microsoft YaHei";color:var(--light);margin-top:.35cqw}.actions{bottom:0;left:0;right:0;padding-top:1.16cqw;border-top:1px solid var(--line)}.red,.ghost{padding:.37cqw 1.12cqw;white-space:nowrap;border:1px solid var(--line);background:#071c32db;font-size:1.44cqw}.red{border:.3cqw double #f0c588;background:linear-gradient(#a53618,#58170e)}.buttons{flex-wrap:wrap}.drawer{max-height:23cqw;overflow:auto}dialog{width:44cqw;max-height:47cqw;overflow:auto;background:linear-gradient(135deg,#19384d,#061528);color:inherit;border:.32cqw double var(--gold);padding:2.3cqw}dialog::backdrop{background:#051222bb}dialog p{margin:1.12cqw 0}dialog .row{padding:.55cqw 0;border-bottom:1px solid var(--line)}dialog .buttons{margin-top:1.5cqw}
+footer{justify-content:center;color:var(--light);font:14px/1.6 "Microsoft YaHei";padding:12px;flex-wrap:wrap}.print main{width:100vw}.print footer{display:none}.print{overflow:hidden}@media(max-width:1000px){body:not(.print){display:block;overflow:auto}body:not(.print) main{min-width:1000px}}
+</style><main><section></section><dialog></dialog></main><footer><a id="estateLink" href="洞府-听泉别院.html">洞府总览 ↗</a><button id="petLink" onclick="showPet()">灵兽相遇</button><a href="人物簿-技艺交互.html">‹ 炼丹与炼器</a>1–4 切换田块　·　独立试种，刷新重置　<button onclick="reset()">重置药园</button><button onclick="rules()">试种说明</button></footer>
+<script>
+const $=s=>document.querySelector(s),q=new URLSearchParams(location.search)
+const names=['东篱','泉眼','南畦','石坡'],soil=['沃土','湿壤','疏土','砂壤'],pos=[[12,34.7,34,21.7],[50.8,34.7,33.6,21.7],[8.6,61,37,26],[51.6,61,38,26]]
+const btn=(t,f,c='ghost',off=false)=>'<button class="'+c+'" onclick="'+f+'" '+(off?'disabled':'')+'>'+t+'</button>'
+const row=(a,b)=>'<div class="row"><span>'+a+'</span><span>'+b+'</span></div>'
+const patch=(growth=-1,water=0)=>({open:true,tilled:true,growth,water,boost:false,feeds:0,dry:0,age:0,blue:false,wilt:false})
+let beds,day,id,seeds,wood,qi,stock,logs
+const now=()=>beds[id],date=()=>['春','夏','秋','冬'][Math.floor((day-1)/10)%4],stamp=()=>date()+' · 第 '+day+' 日'
+function init(){beds=[patch(100,2),patch(60,1),patch(20,2),{...patch(),open:false,tilled:false}];beds[1].feeds=1;day=1;id=0;seeds=8;wood=5;qi=5;stock=[0,0,0];logs=[];draw()}
+function log(t){logs.unshift(stamp()+'　'+names[id]+'　'+t)}
+function closeBox(){$('dialog').close()}
+function modal(t,body){let d=$('dialog');d.innerHTML=row('<h2>'+t+'</h2>',btn('关闭','closeBox()',''))+body;if(!d.open)d.showModal();d.scrollTop=0}
+function reset(){modal('重置药园','<p>清除本次收成、灵兽与田间记录，回到春日初始场景。</p>'+btn('确认重置','closeBox();newDog();init();hidePet()','red'))}
+function rules(){modal('试种说明','<p>每十天换季。白花灵草春、夏、秋可播种，冬季休种。沃土和湿壤每日生长 20，疏土和砂壤每日生长 15。夏季多长 5，冬季减半。</p><p>引水浇足三日。灵灌补足水分，当日额外生长 20，耗灵气 2。每日恢复 1，最多 6。成熟前至少两次灵灌且未受旱，开花时出现蓝花变异。</p><p>缺水停长，连续两日受旱会枯萎。成熟后留养两日可提高产量，留养满四日会凋谢。药龄、季节、变异与收成都为演示规则。</p>')}
+function state(b){return !b.open?'待扩建':!b.tilled?'待开垦':b.wilt?'已枯萎':b.growth<0?'可播种':b.growth===100?(b.blue?'蓝花变异':b.age>=2?'足龄':'已成熟'):!b.water?'缺水':b.growth>=40?'含苞':'幼苗'}
+const sprite=b=>b.blue?3:b.growth>=100?2:b.growth>=40?1:0
+const xy=n=>'--x:'+(n%2*100)+'%;--y:'+(n>=2?100:0)+'%'
+function field(b,k){let [x,y,w,h]=pos[k],plants=''
+if(b.growth>=0&&!b.wilt)for(let i=0;i<8;i++)plants+='<i style="'+xy(sprite(b))+';left:'+(13+i%4*24)+'%;top:'+(i<4?39:76)+'%;--s:'+(b.growth<40?.65:b.growth<100?.87:1)*(i%3===0?.96:1.04)+'"></i>'
+return '<button class="bed '+(id===k?'on ':'')+(!b.open?'lock':'')+'" style="left:'+x+'%;top:'+y+'%;width:'+w+'%;height:'+h+'%" onclick="pick('+k+')">'+plants+'<span class="label">'+names[k]+' · '+state(b)+'</span></button>'}
+function pick(k){id=k;draw()}
+function work(a){
+let b=now()
+if(a==='expand'&&!b.open&&wood>=3){wood-=3;b.open=true;log('扩建，消耗木料 3')}
+else if(a==='till'&&b.open&&!b.tilled){b.tilled=true;log('翻土开垦')}
+else if(a==='plant'&&b.tilled&&b.growth<0&&seeds>0&&date()!=='冬'){seeds--;beds[id]=patch(0,1);log('播下白花灵草')}
+else if(a==='clear'&&b.wilt){beds[id]=patch();log('清除枯株')}
+else if(b.growth>=0&&!b.wilt){
+if(a==='water'&&b.water<3){b.water=3;log('引溪水灌溉')}
+if(a==='boost'&&qi>=2&&!b.boost&&b.growth<100){b.boost=true;b.feeds++;b.water=3;qi-=2;log('灵灌一次')}}
+draw()}
+function next(){
+let rain=beds.map((b,i)=>!b.wilt&&b.growth>=0&&(b.dry&&!b.water||b.age>=3)?names[i]:'').filter(Boolean)
+if(rain.length)modal('留意田间风险','<p>'+rain.join('、')+' 的灵草将因连续缺水或留养过久而枯萎。可先浇水或采收。</p>'+btn('仍然推进','closeBox();tick()','red'))
+else tick()}
+function tick(){
+let season=date(),keep=id;day++;qi=Math.min(6,qi+1)
+beds.forEach((b,k)=>{if(b.growth<0||b.wilt)return;id=k
+let grown=b.growth>=100
+if(grown)b.age++
+if(b.water>0){b.water--;b.dry=0
+if(!grown){let speed=(k<2?20:15)+(season==='夏'?5:0)
+b.growth=Math.min(100,b.growth+(season==='冬'?Math.floor(speed/2):speed)+(b.boost?20:0))
+if(b.growth===100){b.blue=b.feeds>=2&&!b.hurt;log(b.blue?'蓝花变异，另行收存':'白花盛开')}}}
+else{b.dry++;b.hurt=true;log('缺水停长')}
+if(b.dry>=2||b.age>=4){b.wilt=true;log('植株枯萎')}
+b.boost=false})
+id=keep;if(typeof petDay==='function'&&document.querySelector('#pet'))petDay();draw()}
+const crops=['未熟草叶','白花灵草','蓝花变株']
+function yieldOf(b){return b.growth<100?[0,1]:[b.blue?2:1,2+(b.age>=2?1:0)-(b.hurt?1:0)]}
+function harvest(){let b=now();if(b.wilt||b.growth<40)return
+let [k,n]=yieldOf(b)
+modal(k?'确认采收':'提前采收','<p>'+names[id]+'　·　'+state(b)+'</p>'+row('预计入篓',crops[k]+' × '+n)+row('收回种子',k===1?'1 粒':'无')+'<p>'+(k===0?'提前割取只能得到未熟草叶，不能代替丹方中的白花灵草。':k===2?'蓝花尚未辨明药性，将单独保存。':b.age<2?'再留养至第二日可多收一份。留养四日会凋谢。':'此时已足龄，继续留养不会增产。')+'</p>'+btn('收入药篓','collect()','red')+'　'+btn('继续留养','closeBox()'))}
+function collect(){let b=now();if(b.wilt||b.growth<40)return;let [k,n]=yieldOf(b);stock[k]+=n;if(k===1)seeds++;log('采收'+crops[k]+' × '+n);beds[id]=patch();draw();basket()}
+function basket(){modal('药篓与种子',crops.map((t,i)=>row(t,stock[i]+' 份')).join('')+row('白花灵草种子',seeds+' 粒')+'<p>养元丹每炉用白花灵草 2 份。未熟草叶和蓝花变株不能替代。</p>'+(stock[1]>=2?'<a class="red" target="_blank" rel="noopener" href="人物簿-技艺交互.html?herb='+stock[1]+'">带入丹房试炼 ↗</a><p><small>新页以药篓数量作为白花灵草初始库存，两个样稿各自结算。</small></p>':'<small>普通白花灵草还差 '+(2-stock[1])+' 份。</small>'))}
+function journal(){modal('田间记录','<div class="drawer">'+(logs.map(t=>'<p>'+t+'</p>').join('')||'<p>本次尚无田间操作。</p>')+'</div>')}
+function meter(t,n,max,end,c){return '<div class="row"><span>'+t+'</span><div class="meter"><b style="width:'+n*100/max+'%;background:'+c+'"></b></div><output>'+end+'</output></div>'}
+function draw(){
+let b=now(),live=b.growth>=0&&!b.wilt,mature=b.growth===100
+let info=!b.open?'修好石坡的围栏和水渠，可再开一畦。扩建后还要翻土才能播种。':!b.tilled?'水渠已经修好。翻松表土，把碎石拣出来。':b.wilt?'先清除枯株，再重新播种。':!live?date()==='冬'?'冬日休种，等到春天再播种。':'播种消耗一粒种子。引水后再推进日期，全园共同生长。':mature?(b.blue?'花色已变，药性未明。采下后单独存放。':'现在可收 '+yieldOf(b)[1]+' 份。')+(b.age<2?'留养到第 2 日可再多收一份。':'已经足龄。')+'第 4 日凋谢。':b.boost?'灵灌已生效，推进一天可额外生长 20。':!b.water?'土壤已干。缺水时停长，连续两日缺水会枯萎。':'灵灌可加快生长。成熟前灵灌两次且不受旱，开花时可见蓝花变株。'
+let actions=!b.open?btn('扩建 · 木料 3',"work('expand')",'red',wood<3):!b.tilled?btn('翻土开垦',"work('till')",'red'):b.wilt?btn('清除枯株',"work('clear')",'red'):!live?btn('播种 · 1 粒',"work('plant')",'red',!seeds||date()==='冬'):btn('引溪灌溉',"work('water')",'ghost',b.water===3)+(!mature?btn('灵灌 · 2',"work('boost')",'ghost',b.boost||qi<2):'')+btn(mature?'采收':'提前采收','harvest()','red',b.growth<40)
+let warn=beds.map((v,i)=>v.growth>=0&&!v.wilt&&!v.water?names[i]:'').filter(Boolean)
+$('section').innerHTML='<figure><header><h1>山间药园</h1><span class="tag">'+stamp()+'</span></header>'+beds.map(field).join('')+'<div class="gardenFoot"><span>灵气 '+qi+' / 6　·　木料 '+wood+'　·　种子 '+seeds+'</span>'+btn('药篓　'+stock.reduce((x,y)=>x+y,0),'basket()')+'</div></figure><aside><header><h2>'+names[id]+'　<span class="tag">'+soil[id]+'</span></h2>'+btn('田间记录','journal()','')+'</header><div class="hero"><i class="sprig" style="'+xy(live?sprite(b):0)+';opacity:'+(live?1:.42)+'"></i><div><h2>'+(live?(b.blue?'蓝花变株':'白花灵草'):state(b))+'</h2><small>'+(live?state(b)+'　·　'+(mature?'留养 '+b.age+' 日':'灵灌 '+b.feeds+' 次'):'适种 · 白花灵草')+'</small></div></div><div class="stats">'+meter('生长',live?b.growth:0,100,live?b.growth+'%':'—','#e0b460')+meter('水分',live?b.water:0,3,live?'可用 '+b.water+' 日':'—','#78c4e2')+meter('全园灵气',qi,6,qi+' / 6','#7ed2b1')+'</div><div class="tip"><h3>'+(mature?'采收时机':'照料提示')+'</h3><p>'+info+'</p></div><div class="buttons">'+actions+'</div><div class="actions"><small>'+(warn.length?warn.join('、')+' 缺水':'全园共用天历')+'</small>'+btn('推进一天　›','next()','red')+'</div></aside>'
+}
+document.onkeydown=e=>{if(pet.hidden&&!$('dialog').open&&/^[1-4]$/.test(e.key))pick(+e.key-1)}
+if(q.has('print'))document.body.className='print'
+init()
+switch(q.get('v')){case 'grow':pick(2);work('boost');break;case 'blue':pick(1);work('boost');tick();break;case 'harvest':harvest();break;case 'expand':pick(3);break;case 'basket':harvest();collect();break}
+</script>
+<style>
+#pet{position:absolute;inset:0;z-index:3;background:radial-gradient(ellipse at 68% 10%,#1c3850,#07192f 70%);font:1.56cqw/1.55 KaiTi,serif}
+#pet .portrait{position:absolute;inset:0 auto 0 0;width:42%;background:linear-gradient(transparent 72%,#041426ec),url("灵兽-溪边与药园-v01.png") left center/200% auto;border-right:1px solid #bb975e}
+#pet .portrait.adult{background-position:center,right center}#pet .caption{position:absolute;left:3cqw;bottom:2.1cqw;text-shadow:0 2px 4px #041220}
+#pet article{position:absolute;inset:2.65cqw 3.5cqw 2.8cqw 45.8cqw}#pet header{padding-bottom:1.22cqw;border-bottom:1px solid var(--line)}#pet .tabs{display:flex;gap:2cqw}#pet .active{color:var(--gold);border-bottom:1px solid var(--gold)}
+#pet .heading{padding:1.5cqw 0}#pet h1{font-size:2.8cqw;letter-spacing:.21cqw}#pet .stats{padding:.76cqw 0}#pet .stats .meter{width:24cqw}#pet .stats output{width:10cqw}
+#pet .copy{padding:1.6cqw 0}#pet p{font-size:1.54cqw;line-height:1.75;margin:.7cqw 0 1.35cqw}#pet .history{max-height:32cqw;overflow:auto;scrollbar-width:thin;margin-top:1.25cqw}#pet .history p{border-bottom:1px solid var(--line);padding-bottom:1cqw;margin-top:.2cqw;font-size:1.4cqw}#pet .caption h1{color:#fff2ce}#pet .caption small{color:#f6e2c4}
+#pet .actions{justify-content:space-between}#pet button:disabled{opacity:.5}#pet .intro{margin-top:3cqw}#pet .intro p{font-size:1.78cqw;line-height:1.92}
+</style>
+<div id="pet" hidden></div>
+<script>
+const pet=$('#pet');$('main').append(pet)
+let dog,tabPet=0
+function newDog(){dog={joined:false,near:false,days:0,bond:20,energy:85,food:70,fed:false,played:false,guard:false,practiced:false,patrol:0,report:[],say:'溪边有只灰耳白犬。你走近一步，它就往后缩了缩。'};tabPet=0}
+newDog()
+const adult=()=>dog.days>=2
+function recordPet(t){dog.say=t;dog.report.unshift([stamp(),t])}
+function meet(){dog.near=true;recordPet('你把食物放在石上，退到几步外。它吃完后，试探着走到了你脚边。');showPet()}
+function joinDog(){if(dog.joined||!dog.near)return;dog.joined=true;recordPet('走到岔路口，白犬仍跟在你身后。你给它取名「阿雪」，在药园屋檐下给它安了窝。');showPet()}
+function care(action){
+if(!dog.joined)return
+if(action==='feed'&&!dog.fed){dog.fed=true;dog.food=Math.min(100,dog.food+35);dog.bond=Math.min(100,dog.bond+10);recordPet('阿雪吃完了碗里的饭，又把空碗推到你跟前。')}
+if(action==='play'&&!dog.played&&dog.energy>=15&&!dog.guard){dog.played=true;dog.energy-=15;dog.bond=Math.min(100,dog.bond+15);recordPet('你把布球抛向草地。它叼回来，轻轻搁在你掌心。')}
+showPet()}
+function petDay(){
+if(!dog.joined)return
+dog.days++;dog.played=dog.fed=dog.practiced=false
+if(dog.days===2)recordPet('阿雪满一岁了。蓝绳上的小铜铃随脚步轻响，它已经能跟你一起巡园。')
+dog.food=Math.max(0,dog.food-15)
+if(dog.guard&&dog.energy>=25&&dog.food>=15){
+dog.patrol++;dog.energy-=25
+let event=dog.patrol%2===1?'阿雪在东篱外发现野兔，叫了两声，野兔钻回林中。':'阿雪沿竹篱巡了一圈，在水车旁歇脚。'
+recordPet(event);logs.unshift(stamp()+'　护园　'+event)
+}else{
+if(dog.guard){dog.guard=false;recordPet('阿雪回窝休息，巡守暂停。补足食物和体力后可重新邀请。');logs.unshift(stamp()+'　阿雪暂停巡守。')}
+dog.energy=Math.min(100,dog.energy+25)}
+}
+function reason(){return !adult()?'阿雪还没满一岁，先陪它长大。':dog.bond<40?'亲密达到 40 后，再试着邀请它。':dog.food<30?'阿雪饿了，先给它添饭。':dog.energy<25?'它有些疲倦，需要休息。':''}
+function guard(){if(!dog.guard&&reason())return;dog.guard=!dog.guard;recordPet(dog.guard?'你指了指竹篱。阿雪摇着尾巴，沿田埂跑去。':'你唤回阿雪，解下它的巡园铃。');showPet(1)}
+function train(){if(reason()||dog.guard||dog.practiced)return;dog.practiced=true;dog.energy-=20;dog.bond=Math.min(100,dog.bond+5);recordPet('同伴举起木盾。阿雪从侧面吠叫，吸引了他的注意。你趁机绕到盾后，随即吹哨让它归队。');showPet(2)}
+function passPet(n){let before=dog.patrol,start=dog.days,loss=beds.filter(b=>b.wilt).length
+for(let i=0;i<n;i++)tick()
+if(n>1)recordPet('出关时，阿雪已与你相伴 '+dog.days+' 日。这次闭关 '+(dog.days-start)+' 日，巡守 '+(dog.patrol-before)+' 日，新增枯萎田块 '+(beds.filter(b=>b.wilt).length-loss)+' 块。')
+showPet(n>1?3:tabPet)}
+function waitPet(n){
+let warning=beds.map((b,i)=>!b.wilt&&b.growth>=0&&(b.water<n||b.age+n>=4&&b.growth===100)?names[i]:'').filter(Boolean)
+modal(n>1?'闭关三日':'度过一日','<p>药园与灵兽一同推进 '+n+' 日。'+(dog.guard?'阿雪每日巡守消耗 25 体力，体力不足会自行休息。':'阿雪留在窝边休息。')+'</p><p>'+(warning.length?warning.join('、')+' 可能缺水或过熟。阿雪只负责巡守，不代替浇水和采收。':'田间水分暂时足够。')+'</p>'+btn('确认推进','closeBox();passPet('+n+')','red')+'　'+btn('先看药园','closeBox();hidePet()'))}
+function hidePet(){pet.hidden=true;$('section').hidden=false;$('#petLink').textContent=dog.joined?'灵兽 · 阿雪':'灵兽相遇';draw()}
+function showPet(t=tabPet){
+tabPet=dog.joined?t:0;pet.hidden=false;$('section').hidden=true
+let age=dog.days<2?'未满一岁':'一岁'+(dog.days===2?'':'又 '+(dog.days-2)+' 日')
+if(dog.days>=367)age=(1+Math.floor((dog.days-2)/365))+' 岁又 '+((dog.days-2)%365)+' 日'
+let head='<div class="portrait '+(adult()?'adult':'')+'"><div class="caption"><h1>'+(dog.joined?'阿雪':'溪边初遇')+'</h1><small>山犬　·　'+age+'　／　'+(dog.joined?'相伴 '+dog.days+' 日':'星落山村')+'</small></div></div><article><header><div class="tabs">'+(dog.joined?['相伴','护园','协战','经历'].map((n,i)=>btn(n,'showPet('+i+')',i===tabPet?'active':'')).join(''):'<h2>灵兽相遇</h2>')+'</div>'+btn('山间药园　›','hidePet()','')+'</header>'
+if(!dog.joined){pet.innerHTML=head+'<div class="intro"><h3>'+stamp()+'　·　溪边</h3><h1>一只小白犬</h1><p>'+dog.say+'</p><div class="tip"><h3>观察</h3><p>它的前爪沾了些泥，听见脚步声会竖起耳朵。附近没见到其他人。</p></div></div><div class="actions">'+btn('暂时离开','hidePet()')+(dog.near?btn('收留同行','joinDog()','red'):btn('放下食物，退后等候','meet()','red'))+'</div></article>';return}
+let content='',why=reason()
+if(tabPet===0)content='<h3>今日相处</h3><p>'+dog.say+'</p><div class="buttons">'+btn(dog.fed?'今日已喂':'添饭　＋35','care(\'feed\')','ghost',dog.fed)+btn(dog.played?'今日已玩':'抛布球　−15 体力','care(\'play\')','ghost',dog.played||dog.energy<15||dog.guard)+'</div>'
+if(tabPet===1)content='<h3>药园巡守　·　累计 '+dog.patrol+' 日</h3><p>'+(dog.guard?'阿雪正在看护药园。每天消耗 25 体力。它能驱赶闯入的野兔，浇水和采收仍由你安排。':why||'阿雪抬头望着你，尾巴扫过门槛。它愿意去守一守田埂。')+'</p><div class="buttons">'+btn(dog.guard?'唤回休息':'邀请巡守','guard()','ghost',!dog.guard&&!!why)+btn('闭关三日','waitPet(3)','red',!dog.guard)+'</div>'
+if(tabPet===2)content='<h3>同伴对练　·　引开注意</h3><p>'+(dog.practiced?dog.say:dog.guard?'阿雪还在巡守。先去护园页唤它回来。':why||'持盾的同伴已经就位。让阿雪从侧面牵制，等你绕过木盾再吹哨召回。')+'</p>'+btn(dog.practiced?'今日已练':'开始配合　−20 体力','train()','ghost',dog.guard||dog.practiced||!!why)
+let history='<div class="history">'+dog.report.map(([date,text])=>'<small>'+date+'</small><p>'+text+'</p>').join('')+'</div>'
+pet.innerHTML=head+'<div class="row heading"><h2>'+(tabPet===3?'相伴足迹':'阿雪　<small>温顺 · 警觉</small>')+'</h2><span class="tag">'+(dog.guard?'药园巡守':adult()?'成年 · 随行':'幼年 · 随行')+'</span></div>'+(tabPet===3?history:'<div class="stats">'+meter('亲密',dog.bond,100,dog.bond+' / 100','#e7b069')+meter('饱腹',dog.food,100,dog.food+' / 100','#79c7b9')+meter('体力',dog.energy,100,dog.energy+' / 100','#8bc5e8')+'</div><div class="copy">'+content+'</div>')+'<div class="actions"><small>'+stamp()+'　·　与药园同历</small>'+btn('度过一日　›','waitPet(1)','red')+'</div></article>'}
+function demoPet(){
+let v=q.get('v')
+if(!['meet','care','guard','combat','story'].includes(v))return
+showPet()
+if(v==='meet')return
+meet();joinDog();care('feed');care('play')
+if(v==='care')return
+passPet(2);care('feed')
+if(v==='combat'){train();return}
+guard()
+if(v==='story')passPet(3)}
+demoPet()
+if(parent!==window&&q.has('estate')){
+$('#estateLink').hidden=true
+document.querySelector('footer [onclick="reset()"]').hidden=true
+document.querySelectorAll('a').forEach(a=>{a.target='_blank';a.rel='noopener'})
+const sendEstate=()=>parent.postMessage({estate:'garden',day,date:date(),open:beds.filter(b=>b.open).length,ripe:beds.filter(b=>b.growth===100&&!b.wilt).length,wilt:beds.filter(b=>b.wilt).length,dry:beds.filter(b=>b.growth>=0&&!b.wilt&&!b.water).length,herbs:stock[1],guard:dog.guard,joined:dog.joined,patrol:dog.patrol,energy:dog.energy,food:dog.food,adult:adult()},'*')
+new MutationObserver(sendEstate).observe($('main'),{subtree:true,childList:true})
+addEventListener('message',e=>{
+if(e.source!==parent)return
+if(e.data==='garden')hidePet()
+if(e.data==='pet')showPet()
+if(e.data==='leave'&&$('dialog').open)closeBox()
+if(e.data==='rest1'||e.data==='rest3'){hidePet();for(let i=0;i<(e.data==='rest3'?3:1);i++)tick()}
+sendEstate()
+})
+sendEstate()
+}
+</script>
+</html>

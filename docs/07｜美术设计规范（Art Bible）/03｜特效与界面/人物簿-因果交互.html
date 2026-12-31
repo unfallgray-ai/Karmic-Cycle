@@ -21,7 +21,7 @@ const data=[
 ['北坡踪迹','去年冬天','听闻','商队脚夫说，他最后一次看见许郎中，是在北坡山道。','这条消息只能说明脚夫的说法，郎中后来去了哪里，仍待查证。','待核实',8,'秦掌柜',7]]
 const tabs=['因果图','往事','未了心愿','命运'],lists=[[],[4,1,0,2,5,6,8,3,7],[4,5,7],[0,5,6,7]],labels=['','依发生先后排列　·　亲历与转述分别记录','尚未兑现的约定与牵挂','当世转折　·　只记已经发生的变化']
 let view=0,id=0,z=0,historyStack=[]
-$('nav').innerHTML=['总览','修炼','装备','技艺','关系','因果','生平'].map((t,i)=>'<a aria-label="'+t+'" href="'+(['人物簿-属性交互.html','人物簿-功法交互.html','人物簿-行囊交互.html',null,'人物簿-关系交互.html','人物簿-因果交互.html'][i]||'人物簿-七页预览.html?page='+i)+'"></a>').join('')
+$('nav').innerHTML=['总览','修炼','装备','技艺','关系','因果','生平'].map((t,i)=>'<a aria-label="'+t+'" href="'+(['人物簿-属性交互.html','人物簿-功法交互.html','人物簿-行囊交互.html',null,'人物簿-关系交互.html','人物簿-因果交互.html'][i]||(i===6?'人物簿-生平交互.html':(i===3?'人物簿-技艺交互.html':'人物簿-七页预览.html?page='+i)))+'"></a>').join('')
 $('.bar').innerHTML=tabs.map((t,i)=>'<button onclick="show('+i+')">'+t+'</button>').join('')
 $('#plane').innerHTML=[[0,32,54,20,36],[1,13.4,30,13,23],[2,52.5,56,13,24],[3,52.3,25,11,20],[4,11.7,67,11,20]].map(([i,x,y,w,h])=>'<button class="hit" title="'+data[i][0]+'" aria-label="'+data[i][0]+'" style="left:'+x+'%;top:'+y+'%;width:'+w+'%;height:'+h+'%" onclick="pick('+i+')"></button>').join('')
 function scaleBy(d){z=Math.min(2,Math.max(-1,z+d));$('#plane').style.transform='scale('+(1+.045*z)+')'}
@@ -46,4 +46,5 @@ $('input').oninput=()=>{id=matches()[0]??-1;render()}
 document.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();back()}else if(e.target!==$('input')&&/^[1-4]$/.test(e.key))show(+e.key-1)}
 if(params.has('print'))document.body.className='print'
 show(({list:1,wish:2,fate:3})[params.get('v')]||0);historyStack=[]
+if(params.get('event')==='3'){home();pick(3)}
 </script></html>

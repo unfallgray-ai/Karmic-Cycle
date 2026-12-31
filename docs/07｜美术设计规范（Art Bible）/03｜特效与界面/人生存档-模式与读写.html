@@ -1,0 +1,53 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>人生存档 · 故乡清晨</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100dvh;display:grid;place-content:center;background:#040f1b;color:#ffefd3;--gold:#ffdc92;--edge:#cca35d7a;--muted:#bfd0d8}
+main{position:relative;container-type:inline-size;aspect-ratio:16/9;width:min(100vw,calc((100dvh - 66px)*16/9));background:linear-gradient(90deg,#051525fc 1%,#051525eb 30%,#08182b99 44%,transparent 58%),url("开启人生-人生所向-底图-v01.png") center/cover;overflow:hidden}
+section{font:1.55cqw/1.55 KaiTi,serif;position:absolute;inset:0}nav,header,footer,.line,.controls,.tabs,.row{display:flex;align-items:center;gap:1.3cqw}
+nav{padding:1.1cqw 4cqw;background:linear-gradient(#020c1cee,#05172ba3);border-bottom:1px solid var(--edge);gap:3.4cqw}nav b{letter-spacing:.35cqw;font-size:1.95cqw;color:var(--gold);font-weight:400;margin-right:1cqw}nav small{margin-left:auto}
+a,button,select{font:inherit;color:inherit;background:none;border:0;padding:0;text-decoration:none;cursor:pointer}button:hover,a:hover,:focus-visible{color:var(--gold);outline:1px solid var(--gold);outline-offset:3px}button:disabled{opacity:.55;cursor:default;outline:0}nav .on{color:#ffde95;text-shadow:0 0 1cqw #f98519;border-bottom:1px solid}
+article{position:absolute;left:5%;width:37%;top:16%}h1,h2,p,dl{margin:0;font-weight:400}h1{font-size:3.55cqw;letter-spacing:.38cqw;line-height:1.35}h2{font-size:2.2cqw;color:var(--gold);letter-spacing:.2cqw}small,dt,.meta{font:1.06cqw/1.65 "Microsoft YaHei",sans-serif;color:var(--muted)}
+.tabs{margin:1.85cqw 0;gap:0;border-block:1px solid var(--edge)}.tabs button{flex:1;padding:.6cqw 0;letter-spacing:.25cqw}.tabs .on,.row.on{color:var(--gold);background:linear-gradient(90deg,#99622d75,#ba863442);box-shadow:inset 3px 0 #e8ab58}
+dl{display:grid;grid-template-columns:8cqw auto;gap:.9cqw 0;margin:1.3cqw 0;border-block:1px solid var(--edge);padding:1.35cqw 0;align-items:baseline}dd{margin:0}dt{color:#ebc58b}.controls{margin-top:1.8cqw;gap:2cqw}.red,.ghost{display:inline-block;padding:.4cqw 1.65cqw;border:.3cqw double #d9b67c;letter-spacing:.12cqw}.red{background:linear-gradient(130deg,#a83821,#5b120e)}.ghost{background:#091a2f99;border-width:1px}
+main.book{background:linear-gradient(90deg,#031226fa,#061629df 40%,#08172b9e),url("开启人生-人生所向-底图-v01.png") center/cover}.book article{top:15%;width:39%}.line{justify-content:space-between;margin-bottom:1.5cqw}.row{width:100%;border-bottom:1px solid var(--edge);padding:1.15cqw 1cqw;text-align:left}.row i{width:8cqw;aspect-ratio:1.55;background:center/cover;border:1px solid var(--edge)}.row span{flex:1}.row small{display:block}.row strong{font-weight:400;font-size:1.25cqw;color:#edcb8a}
+aside{position:absolute;right:5%;top:15%;width:46%;bottom:6%;background:#07182cf2;border:.32cqw double var(--edge);padding:0 2cqw}figure{height:14cqw;margin:0 -2cqw .5cqw;background:center/cover;mask-image:linear-gradient(black 70%,transparent)}aside dl{gap:.5cqw;margin:.85cqw 0;padding:.9cqw 0}aside .controls{margin-top:1.1cqw}aside p{font-size:1.36cqw;min-height:4.3cqw}.note{margin-top:1.5cqw;display:block}.resume{position:absolute;inset:0;background:center/cover;z-index:-1}.resume:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#031426fa 2%,#031427ed 31%,transparent 76%)}
+dialog{background:#091d32;color:inherit;width:38cqw;border:.35cqw double #d2af73;padding:2.7cqw}dialog::backdrop{background:#010915b5}dialog p{margin-top:1cqw}footer{justify-content:center;color:var(--muted);font:14px/1.6 "Microsoft YaHei";padding:12px;flex-wrap:wrap}select{color:var(--gold);background:#0b2238;padding:3px 6px}.print main{width:100vw}.print footer{display:none}.print{overflow:hidden}@media(max-width:1000px){body:not(.print){display:block;overflow:auto}body:not(.print) main{min-width:1000px}}
+</style><main><section></section></main><footer>离线演示 · 刷新后重置 <label>切换示例人生　<select><option>普通 · 沈行舟</option><option>沉浸 · 沈行舟</option><option>硬核 · 沈行舟</option></select></label><button id="end">模拟当世终结</button><button onclick="location.reload()">重置示例</button><a href="主菜单-故乡清晨-v01.png">主菜单原稿 ↗</a><a href="游戏设置-交互样稿.html">游戏设置 ↗</a></footer>
+<script>
+const $=s=>document.querySelector(s),modes=['普通','沉浸','硬核'],rules=[
+['自在行旅','可手动保存，也可自动保存','可主动读取历史存档','可读旧档，或就此结束人生'],
+['随境而行','手动保存受限','严格限制，具体条件待定','当世结束，保留人生记录'],
+['落子无悔','以自动保存为主','旧档不能恢复已终结的人生','永久结束当世，仍可查阅生平']]
+const scenery=['05-静修台底图-v01.png','../02｜场景美术/H01-主角家完整院落-v01.png','../02｜场景美术/初始山村-v02.png']
+const make=(m,i=0)=>({m,i,where:['银杏山门','故乡旧院','山村溪谷'][i],time:['二十三岁 · 春三月初八','十六岁 · 春二月初六','八岁 · 秋九月初一'][i],event:['晨课过后，师父让我独自静坐片刻。','院里落了一地桃花。明日就要离家了。','爷爷牵着我的手，带我去溪边认路。'][i]})
+const worlds=modes.map((_,m)=>({m,ended:false,now:make(m),slots:[make(m),m===2?null:make(m,1),null]}))
+let w=worlds[0],view=0,choice=0,slot=0,msg=''
+const q=new URLSearchParams(location.search),style=r=>'background-image:url(&quot;'+scenery[r.i]+'&quot;)',btn=(label,fn,cls='red',off=false)=>'<button class="'+cls+'" onclick="'+fn+'" '+(off?'disabled':'')+'>'+label+'</button>'
+function go(v,k=0){view=v;slot=k;msg='';draw()}
+function policy(){let [title,...desc]=rules[choice];return '<article><h1>选择人生模式</h1><small>开卷前选定，此后随这段人生一同保存。</small><div class="tabs">'+modes.map((t,i)=>btn(t,'choice='+i+';draw()',i===choice?'on':'')).join('')+'</div><h2>'+title+'</h2><dl>'+desc.map((d,i)=>'<dt>'+['存档','历史读取','当世终结'][i]+'</dt><dd>'+d+'</dd>').join('')+'</dl><small>肉身死亡后，若神魂仍能存续，当世便可继续。</small><div class="controls">'+btn('开启人生　›','create()')+btn('读取旧档','go(2)','')+'</div></article>'}
+function confirmBox(title,text,act){
+let d=$('dialog');d.innerHTML='<h2>'+title+'</h2><p>'+text+'</p><div class="controls">'+btn('确认','accept()')+btn('取消','cancelBox()','ghost')+'</div>';window.cancelBox=()=>d.close();window.accept=()=>{d.close();act()};d.showModal()}
+function create(){let m=choice;confirmBox('开启'+modes[m]+'人生',rules[m][3]+'。将另建一份示例人生，原有记录保留。',()=>{w={m,ended:false,now:make(m,2),slots:[make(m,2),null,null]};worlds.push(w);$('select').add(new Option(modes[m]+' · 新卷 '+(worlds.length-3)));go(4)})}
+function endLife(){if(w.ended)return;confirmBox('模拟当世终结',rules[w.m][3]+'。此处假定已无存续与救援机会。',()=>{(w.ends??=[]).push(w.now.time+' · '+w.now.where);w.ended=true;go(3)})}
+function allowed(){return view===1?!w.ended&&!w.m&&slot>0:!!w.slots[slot]&&(!w.m||(!w.ended&&slot===0))}
+function commit(){
+if(!allowed())return
+let r=w.slots[slot],saving=view===1
+confirmBox(saving?(r?'覆盖手动存档':'写入空位'):'读取'+modes[w.m]+'存档',saving?(r?'将用「'+w.now.where+'」替换「'+r.where+'」的进度。':'将当前进度另存到手动档 '+slot+'。'):'回到'+r.time+'，地点为'+r.where+'。未保存的进度将丢失。',()=>{
+if(saving){w.slots[slot]={...w.now};msg='已保存到手动档 '+slot+' · '+w.now.time;draw()}
+else{w.now={...r};w.ended=false;go(4)}})}
+function book(){
+const saving=view===1,r=w.slots[slot],preview=saving?w.now:r||w.now
+let reason=msg||(saving?(w.ended?'当世已终结，不能继续保存。':!slot?'自动档由系统管理。':w.m===1?'沉浸模式的手动保存条件待定，本例暂不可用。':w.m===2?'硬核模式以自动保存为主，本例只展示自动档。':r?'确认后将替换左侧选中的手动档。':'将当前进度另存为新的手动档。'):!r?'此处尚未写入进度。':w.ended&&w.m?'当世已终结，旧档仅供查阅。':w.m&&slot?'本例只开放最近一次自动档。':r.event)
+return '<article><div class="line"><h1>'+(saving?'保存进度':'读取存档')+'</h1><small>青溪界　·　'+modes[w.m]+'</small></div>'+w.slots.map((s,i)=>'<button class="row '+(i===slot?'on':'')+'" onclick="go('+view+','+i+')"><i style="'+(s?style(s):'')+'"></i><span>'+(s?s.where:'空位')+'<small>'+(s?s.time:'尚无记录')+'</small></span><strong>'+(i?(w.m===2?'预留':'手动 '+i):'自动')+'</strong></button>').join('')+'<small class="note">本地示例　·　云同步关闭<br>槽位数量与受限模式的开放条件仅供预览。</small></article><aside><figure style="'+style(preview)+'"></figure><h2>'+(saving?'当前进度':r?'沈行舟':'空位')+'　<small>'+modes[w.m]+'模式　·　'+(w.ended?'当世已终':'当世未尽')+'</small></h2><dl><dt>游戏时间</dt><dd>'+(r||saving?preview.time:'—')+'</dd><dt>所在地点</dt><dd>'+(r||saving?preview.where:'—')+'</dd></dl><p aria-live="polite">'+reason+'</p><div class="controls">'+btn(saving?'保存进度':'载入此档','commit()','red',!allowed())+btn('人生记录','go(3)','')+'</div></aside>'}
+function record(){
+let r=w.now,e=w.ended
+return '<article><h1>'+(view===4?'身在'+r.where:'人生记录')+'</h1><small>青溪界　·　沈行舟　·　'+modes[w.m]+'模式</small>'+(w.ends?.length&&!e?'<details style="font-size:1.15cqw;max-height:5cqw;overflow:auto"><summary style="cursor:pointer">历次终结记录（'+w.ends.length+'）</summary>'+w.ends.join('<br>')+'</details>':'')+'<dl><dt>人生状态</dt><dd>'+(e?'当世已终':'当世未尽')+'</dd><dt>最近进度</dt><dd>'+r.time+'</dd><dt>地点</dt><dd>'+r.where+'</dd></dl><p>'+(e?rules[w.m][3]+'。':r.event)+'</p><div class="controls">'+(e?(w.m?'':btn('读取旧档','go(2)')):btn('保存进度','go(1,1)'))+btn('重新启程','choice=w.m;go(0)','ghost')+'</div><small class="note">'+(e?'<a href="人物簿-生平交互.html?v=end">查看独立终局示例 ↗</a>':'<a href="人物簿-生平交互.html">查看生平样稿 ↗</a>')+'</small></article>'}
+function draw(){
+$('select').selectedIndex=worlds.indexOf(w);$('#end').disabled=w.ended;$('#end').onclick=endLife
+$('main').className=view===1||view===2?'book':''
+$('section').innerHTML='<nav><b>因果轮回</b>'+['开启人生','保存进度','读取存档','人生记录'].map((t,i)=>btn(t,'go('+i+','+(i===1?1:0)+')',i===view?'on':'')).join('')+'<small>离线样稿　·　'+(view===0?'新卷':modes[w.m]+'模式')+'</small></nav>'+(view===0?policy():view<3?book():record())+'<dialog></dialog>'
+}
+$('select').onchange=e=>{w=worlds[e.target.selectedIndex];choice=w.m;go(3)}
+if(q.has('print'))document.body.className='print'
+switch(q.get('v')){case 'save':go(1,1);break;case 'load':go(2);break;case 'end':w=worlds[2];(w.ends??=[]).push(w.now.time+' · '+w.now.where);w.ended=true;go(3);break;case 'lock':w=worlds[2];w.ended=true;go(2);break;default:draw()}
+</script></html>

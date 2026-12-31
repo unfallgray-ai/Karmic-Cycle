@@ -1,0 +1,76 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>师承录 · 栖霞剑宗</title>
+<style>
+*{box-sizing:border-box}body{margin:0;display:grid;place-content:center;min-height:100dvh;background:#030d19;color:#fff1d9;--gold:#ffdb94;--ink:#091c31;--edge:#ddb77365;--mist:#bcd3e0}
+main{container-type:inline-size;position:relative;width:min(100vw,calc((100dvh - 64px)*16/9));aspect-ratio:16/9;background:radial-gradient(ellipse at 30% 25%,#21425b,#08192e 66%);overflow:hidden}
+section,dialog{font:1.55cqw/1.62 KaiTi,serif}figure,article,aside,figcaption,.actions,.tail{position:absolute}
+figure{margin:0;inset:0 auto 0 0;width:28.2%;background:linear-gradient(transparent 74%,#021324e0),url("师承-奉茶授艺与赠剑-v01.png") var(--x) center/300% 100%;border-right:1px solid #bd9c62}
+figcaption{bottom:2.4cqw;left:2.55cqw;text-shadow:0 2px 3px #000}
+article{inset:2.9cqw 27.4cqw 3cqw 31.5cqw}aside{inset:0 0 0 auto;width:24.6%;background:linear-gradient(160deg,#061426c7,#112b43);border-left:1px solid var(--edge);padding:3cqw 2.1cqw}
+header,.row,.group,.actions,footer,.tail{display:flex;align-items:center;gap:1.18cqw}header,.row,.actions,.tail{justify-content:space-between}
+header{padding-bottom:1cqw;border-bottom:1px solid var(--edge);color:var(--gold);letter-spacing:.18cqw}
+button,a{font:inherit;text-decoration:none;color:inherit;border:0;background:none;padding:0;cursor:pointer}button:hover,a:hover,:focus-visible{color:var(--gold);outline:1px solid var(--gold);outline-offset:2px}button:disabled{opacity:.45;cursor:default;outline:0}
+h1,h2,h3,p{margin:0;font-weight:400}h1{font-size:3.16cqw;margin:1.55cqw 0 .9cqw;letter-spacing:.28cqw}h2{font-size:2.12cqw;letter-spacing:.16cqw}h3{font-size:1.55cqw;color:var(--gold);letter-spacing:.14cqw}
+small,output{font:1.06cqw/1.65 "Microsoft YaHei";color:var(--mist)}
+p{font-size:1.68cqw;line-height:1.86;margin:1cqw 0}
+blockquote{margin:1.65cqw 0;padding:1cqw 1.45cqw;color:#ffe2a7;border-left:2px solid #dcad60;background:linear-gradient(90deg,#b4894633,transparent);font-size:1.77cqw}
+.actions,.tail{left:0;right:0;bottom:0;border-top:1px solid var(--edge);padding-top:1.15cqw}.tail{left:2.1cqw;right:2.1cqw;bottom:3cqw}
+.red,.ghost{font-size:1.4cqw;background:#081a2e;border:1px solid var(--edge);padding:.35cqw 1.28cqw;white-space:nowrap}.red{background:linear-gradient(#a9391d,#611709);border:.28cqw double #efc37b;padding-inline:1.8cqw}
+.node{position:relative;border-left:1px solid #97784b;margin-left:.56cqw;padding:0 0 1.65cqw 1.7cqw}.node:before{content:"◇";position:absolute;left:-.72cqw;top:0;color:var(--gold);background:#0a1b30}.node.on:before{content:"◆"}.node.on{color:var(--gold)}.node:last-child{padding-bottom:0;border-color:transparent}.tree{margin:2cqw 0}.row{border-bottom:1px solid #d1b27c40;padding:.5cqw 0;font-size:1.34cqw}.row span:last-child{color:var(--gold)}.note{margin-top:1.25cqw}.choice{display:flex;align-items:center;width:100%;gap:1cqw;text-align:left;font-size:1.48cqw;padding:.52cqw .7cqw;border-bottom:1px solid var(--edge)}.choice:hover{background:linear-gradient(90deg,#b481383d,transparent)}kbd{font:1.15cqw Georgia;color:var(--gold);border:1px solid var(--edge);padding:.24cqw .48cqw}
+dialog{background:#0a2036;border:.28cqw double #d6ae6a;color:inherit;width:43cqw;max-height:47cqw;padding:2.4cqw;overflow:auto}dialog::backdrop{background:#020915c2}dialog p{font-size:1.42cqw;border-bottom:1px solid var(--edge);padding-bottom:.6cqw}footer{justify-content:center;flex-wrap:wrap;font:14px/1.7 "Microsoft YaHei";padding:12px;color:var(--mist)}
+.print main{width:100vw}.print footer{display:none}.print{overflow:hidden}@media(max-width:1000px){body:not(.print){display:block;overflow:auto}body:not(.print) main{min-width:1000px}}
+</style><main><section></section><dialog></dialog></main><footer><a href="宗门-栖霞剑宗.html">‹ 栖霞剑宗</a>独立叙事样稿　·　试阅分支不写入存档 <button onclick="restart()">重新试阅</button><a href="师承-奉茶授艺与赠剑-v01.png" target="_blank" rel="noopener">三联原画 ↗</a></footer>
+<script>
+const $=s=>document.querySelector(s),q=new URLSearchParams(location.search)
+const btn=(t,f,c='ghost')=>'<button class="'+c+'" onclick="'+f+'">'+t+'</button>'
+const row=(a,b)=>'<div class="row"><span>'+a+'</span><span>'+b+'</span></div>'
+const list=(xs,f)=>xs.map((t,i)=>btn('<kbd>'+('ABCDEF'[i])+'</kbd>'+t,f+'('+i+')','choice')).join('')
+const lessons=[['握剑','孩子把指节攥得发白，一抬手，剑尖便开始发抖。','把手往下挪，松开几分。','木剑终于稳了下来。'],['站稳','他刚迈出第一步，身子已经探出了半尺。','先收回前脚，站稳再动。','他在石阶前来回走了几遍，脚下终于有了分寸。'],['留力','少年一剑递出，用尽了力气，来不及回身。','再出剑时，给自己留一分余力。','他收剑转身，稳稳接住了第二招。']]
+const opts=['正因为重要，才想交给你。','借给你的，记得回来还我。','等你有了自己的剑，再还给我。','那就让它自己选吧。','也好，你应该有一柄自己的剑。','收回旧剑，另赠一件装备。']
+let stage,lesson,answer,ending,events,token,instructed,held,owner,pledge,proof
+function restart(){stage=lesson=proof=0;answer=ending=-1;events=[];token='';instructed=false;held=owner='沈行舟';pledge='无';draw()}
+function modal(t,b){let d=$('dialog');d.innerHTML='<header><h2>'+t+'</h2>'+btn('关闭','closeBox()','')+'</header>'+b;if(!d.open)d.showModal();d.scrollTop=0}
+function closeBox(){$('dialog').close()}
+function historyBox(){modal('师门手记',events.map((t,i)=>'<p><small>第 '+(i+1)+' 记</small><br>'+t+'</p>').join('')||'<p>尚未行拜师礼。</p>')}
+function next(t){if(t)events.push(t);stage++;draw()}
+function train(){if(stage!==3||lesson>=3)return;events.push('授业 · '+lessons[lesson][0]+'。'+lessons[lesson][3]);lesson++;instructed=false;draw()}
+function selectAnswer(i){if(stage!==6)return;answer=i;draw()}
+function depart(result){
+if(stage!==6||answer<0)return
+ending=answer
+if(answer===0&&result===1){held=owner='弟子';token='受赠旧剑'}
+else if(answer===1||answer===2){held='弟子';pledge=answer===1?'游历归来时':'有自己的剑后';token='借用旧剑'}
+else if(answer===5)token=result===1?'受赠护腕':'受赠披风'
+else token=answer===3?'旧剑未回应':answer===0?'婉谢赠剑':'自行寻剑'
+events.push('辞行 · '+token+'。旧剑归'+owner+'所有，由'+held+'携带。'+(pledge==='无'?'':'还剑之约：'+pledge+'。'))
+stage=7;draw()}
+function reconsider(){events.pop();answer=ending=-1;held=owner='沈行舟';pledge='无';token='';stage=6;draw()}
+function confirmTeach(){modal('传授范围','<p>只演示师父准许外传的松风起势。弟子需要亲自习练，剑谱原卷仍留在藏经阁。</p>'+btn('示范第一式',"closeBox();next('传授松风起势，未转交剑谱原卷。')",'red'))}
+function showAction(t,f,other=''){return '<div class="actions">'+(other||'<small>师门旧事　·　试阅</small>')+btn(t,f,'red')+'</div>'}
+function content(){
+switch(stage){
+case 0:return '<h1>一盏拜师茶</h1><p>二十一岁那年，师姐领你走上石阶。堂前的银杏落了一地。</p><p>老人把木剑搁在膝上，问你愿不愿意从最寻常的起手式练起。</p><blockquote>“愿意。”</blockquote><small>奉茶后，记下你与师父的师承。外门身份与宗门职务另行记录。</small>'+showAction('奉茶行礼',"next('师父接过拜师茶，沈行舟正式拜入门下。')",btn('暂缓拜师',"modal('暂缓拜师','<p>你把茶盏放回桌上。今日还未拜师，日后仍可再来。</p>')"))
+case 1:return '<h1>师父的第一课</h1><p>老人接过茶，领你到院中。你刚抬起木剑，他就拿剑鞘轻轻点了点你的后脚跟。</p><blockquote>“先站稳。”</blockquote><p>多年后，一个抱着木剑的孩子站在你的院门外。</p>'+showAction('多年后 · 开门',"next('多年后，院外来了一个想学剑的孩子。')")
+case 2:return '<h1>轮到你做师父</h1><p>他行了礼，双手把木剑捧到你面前。剑柄上缠着一截旧布，显然已经练了很多回。</p><blockquote>“我能跟您学剑吗？”</blockquote><small>收下他后，可以传授基础剑法。收徒不会直接授予宗门真传资格。</small>'+showAction('收为弟子',"next('收下求剑的孩子，约定每日清晨在院里练剑。')",btn('先看他练剑',"modal('庭前试剑','<p>孩子把木剑握得太紧，连手腕都在抖。你想起自己第一次拿剑的样子。</p>')"))
+case 3:{
+let l=lessons[lesson]
+return '<h1>庭前授业</h1>'+lessons.map(([n],i)=>row('第 '+(i+1)+' 课　'+n,i<lesson?'已练习':i===lesson?'正在学':'待传授')).join('')+(l?'<p>'+l[1]+'</p><blockquote>'+(instructed?'“'+l[2]+'”':'你走到他身后，示意他把动作放慢。')+'</blockquote>'+showAction(instructed?'让他再试一次':'示范 · '+l[0],instructed?'train()':'instructed=true;draw()',lesson?'<small>'+lessons[lesson-1][3]+'</small>':''):'<p>三课练完，他递剑时终于留得住力气。你取出木剑，准备传授松风起势。</p>'+showAction('传授功法','confirmTeach()'))}
+case 4:return '<h1>一式又一年</h1><p>你把松风起势拆成几个动作，逐一演给他看。往后的许多年里，院中的落叶扫了一遍又一遍。</p><blockquote>他终于能够独自走完起势、转身和收剑。</blockquote><small>这一段试阅将时间推进到弟子学成。基础剑课与功法传授记录都会保留。</small>'+showAction('查看出师请求',"next('弟子多年习练，已能独立运用松风起势。')")
+case 5:return '<h1>山门外的路</h1><p>天还没亮，他就背着行囊站在门前。</p><blockquote>“师父。”<br>“弟子想出去走走。”</blockquote><p>你看了看他的行囊，问他想好了没有。他点了点头。</p><small>准许出师后，师徒关系仍然保留。旧剑是否交给他，由你们另行决定。</small>'+showAction('准许出师',"next('弟子学成出师，师承仍在。')",btn('回看授业','historyBox()'))
+case 6:
+if(answer<0)return '<h1>剑是你的了</h1><p>你取下旧剑。他却摇头，说这柄剑对你太重要了。</p>'+list(opts,'selectAnswer')
+return '<h1>临行一言</h1><blockquote>'+opts[answer]+'</blockquote><p>'+['他低头看着剑柄，迟迟没有伸手。','他答应游历归来时交还。旧剑仍归你所有。','他会在寻得自己的剑后归还旧剑。','你把剑横放在石阶上。这一次，剑没有回应。','你把旧剑收回架上。他决定下山后为自己寻一柄剑。','你收回旧剑，打开了柜子。挑一件他用得上的行装吧。'][answer]+'</p><div class="group">'+(answer===0?btn('他愿意收下','depart(1)','red')+btn('他仍然婉谢','depart(0)'):answer===5?btn('赠护腕','depart(1)','red')+btn('赠披风','depart(0)'):btn('记下约定，送他下山','depart(1)','red'))+'</div>'+showAction('重选回应','answer=-1;draw()','<small>弟子回应为分支演示</small>')
+case 7:return '<h1>山门送别</h1><h3>'+token+'</h3><p>'+(owner==='弟子'?'你将他握剑的手往下挪了挪。他问起剑名，你笑着说。':held==='弟子'?'他把剑系在行囊旁，又向你郑重行了一礼。':'他朝你挥了挥手。回到屋里，旧剑还在兵器架上。')+'</p>'+(owner==='弟子'?'<blockquote>“以前的名字，留在它的故事里了。”<br>“往后叫什么，你自己取吧。”</blockquote>':'')+row('旧剑归属',owner)+row('目前持有',held)+row('归还约定',pledge)+showAction('多年后','stage=8;draw()',btn('改看其他分支','reconsider()'))
+case 8:return '<h1>手别攥得那么紧</h1><p>多年后，你在一座陌生的小城里看见一个孩子练剑。旁边的年轻人俯下身，替他调整握剑的手。</p><blockquote>“手别攥得那么紧。”<br>“放松一点。”</blockquote><p>'+(owner==='弟子'?'那柄剑换了新的剑穗。剑身上那道很浅的刻痕还在。':'你没有看清他用的剑，只在院门外站了很久。')+'</p>'+showAction('跨世线索试阅','stage=9;draw()',btn('回看送别','stage=7;draw()'))
+case 9:return '<h1>后世的残页</h1><small>第二部《轮回》　·　独立设想</small><p>新一世，你在旧阁中翻到一张剑诀残页。纸角的墨迹已经洇开。</p>'+row('招式图',proof?'与旧谱起势相合':'尚未比对')+row('传授者',proof>1?'旧册记为沈行舟':'未查证')+row('与今生的关系','无法确认')+'<p>'+(proof===2?'这份记录能说明谁教过这一式。仅凭同一招式，无法认定今生的身份。':'从留下的实物与记载里，寻找这段剑法的来处。')+'</p>'+showAction(['比对剑谱','查阅师门旧册','回看当世'][proof],proof===2?'stage=7;proof=0;draw()':'proof++;draw()')
+}}
+function draw(){
+let scene=stage<2?0:stage<5?1:2
+let tree=stage===9?[['旧阁残页','所见之物'],['剑法源流',proof?'见于旧谱':'尚待查证'],['今生身份','无从推断']]:[['师父',stage?'授业恩师':'尚未拜师'],['沈行舟',stage>2?'受业 · 授业':'求学者'],['门下弟子',stage>=6?'学成出师':stage>=3?'随师习剑':'尚未收徒']]
+$('section').innerHTML='<figure style="--x:'+scene*50+'%"><figcaption><small>栖霞剑宗　·　师承录</small><h2>'+['银杏下奉茶','庭前授剑','山门送别'][scene]+'</h2></figcaption></figure><article><header>师承与传授 <small>'+['拜师','入门','收徒','剑课','传功','出师','赠剑','辞行','再会','后世'][stage]+'</small></header>'+content()+'</article><aside><h2>'+(stage===9?'所知线索':'师承一脉')+'</h2><div class="tree">'+tree.map(([name,t],i)=>'<div class="node '+(i===Math.min(2,scene+1)?'on':'')+'">'+name+'<br><small>'+t+'</small></div>').join('')+'</div>'+(stage===9?'<small>当世关系与旧剑均未自动继承。</small>':'<h3>授业进度</h3>'+row('剑课',lesson+' / 3')+row('松风起势',stage>=5?'已习得':stage===4?'已传授':'未传授')+row('旧剑持有',held)+'<div class="note"><small>'+(events.at(-1)||'奉茶后开始记录师承。')+'</small></div>')+'<div class="tail">'+(stage===9?btn('回到当世','stage=7;proof=0;draw()'):btn('师门手记','historyBox()'))+'<a href="宗门-栖霞剑宗.html" target="_blank" rel="noopener">宗门 ↗</a></div></aside>'}
+document.onkeydown=e=>{if(!$('dialog').open&&stage===6&&answer<0&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&/^[a-f]$/i.test(e.key))selectAnswer(e.key.toUpperCase().charCodeAt(0)-65)}
+if(q.has('print'))document.body.className='print'
+restart()
+if(q.has('print')&&q.get('v')!=='tea'){
+next('奉茶拜师');next('庭前初见');next('收徒');train();instructed=true
+if(q.get('v')!=='teach'){train();train();next('传授松风起势');next('弟子学成');if(q.get('v')!=='leave'){next('弟子学成出师，师承仍在。');if(q.get('v')!=='choices'){selectAnswer(0);depart(1);if(q.get('v')==='future'){stage=9;proof=2}}}}draw()}
+</script></html>

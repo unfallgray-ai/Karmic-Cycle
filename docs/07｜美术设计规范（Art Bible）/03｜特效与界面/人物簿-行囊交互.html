@@ -104,7 +104,7 @@ $('#search').oninput=$('#quality').onchange=filterChange
 $('#bag').onclick=()=>{bag=0;batch=false;filterChange()};$('#store').onclick=()=>{bag=1;batch=false;filterChange()}
 $('#sort').onclick=()=>{items.sort((a,b)=>b.fav-a.fav||b.q-a.q||a.id-b.id);msg='已按收藏、品质整理';render()}
 $('#reset').onclick=reset
-$('nav').innerHTML=['总览','修炼','装备','技艺','关系','因果','生平'].map((n,i)=>'<a aria-label="'+n+'" title="'+n+'" href="'+(i===0?'人物簿-属性交互.html':i===1?'人物簿-功法交互.html':i===2?'#':(i===4?'人物簿-关系交互.html':(i===5?'人物簿-因果交互.html':'人物簿-七页预览.html?page='+i)))+'"></a>').join('')
+$('nav').innerHTML=['总览','修炼','装备','技艺','关系','因果','生平'].map((n,i)=>'<a aria-label="'+n+'" title="'+n+'" href="'+(i===0?'人物簿-属性交互.html':i===1?'人物簿-功法交互.html':i===2?'#':(i===4?'人物簿-关系交互.html':(i===5?'人物簿-因果交互.html':(i===6?'人物簿-生平交互.html':(i===3?'人物簿-技艺交互.html':'人物簿-七页预览.html?page='+i)))))+'"></a>').join('')
 document.onkeydown=e=>{if(e.key==='Escape'){if(batch)toggleBulk();else if(preview||historyOpen){preview=historyOpen=false;render()}else clearFilter()}}
 const params=new URLSearchParams(location.search);if(params.has('print'))document.body.className='print'
 reset();if(params.has('preview')){preview=true;render()}if(params.has('storage'))$('#store').click()

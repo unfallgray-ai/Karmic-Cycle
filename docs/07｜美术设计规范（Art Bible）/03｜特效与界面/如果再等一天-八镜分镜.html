@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>如果再等一天 · 山洞问心八镜</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100dvh;background:radial-gradient(ellipse at 28% 0,#21333f,#0a1119 78%);color:#f5e7d2;font:clamp(14px,1vw,21px)/1.7 "Microsoft YaHei",sans-serif;display:grid;align-content:center}
+main{width:min(94vw,167vh);margin:auto;padding:1.1em 0}
+header,nav,footer,.row,.tools{display:flex;align-items:center;gap:.6em;flex-wrap:wrap}
+header{margin-bottom:1.25em}h1,h2{font:2.15em KaiTi,serif;letter-spacing:.1em;margin:0}h2{font-size:1.65em;margin:.45em 0}
+small,footer{font-size:.86em;color:#aac0c9}i{flex:1}b,em,time{font-weight:400;font-style:normal;color:#e0b87f}time{font:1em Georgia;letter-spacing:.04em}
+button,a{background:#122332;border:1px solid #8a7858aa;border-radius:3px;padding:.35em .88em;cursor:pointer;font:inherit;color:inherit;text-decoration:none}button:hover,a:hover,button:focus-visible,[aria-current=true]{background:#753629;border-color:#e4b780}
+button:disabled{opacity:.4;cursor:default}img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+#sheet{display:grid;grid-template-columns:repeat(4,1fr);gap:1.12em .95em}.tile{padding:0;text-align:left;overflow:hidden;background:#101e29}.tile .row{margin:.68em .8em 0}.tile strong{font:1.3em KaiTi}.sentence{display:block;color:#d1d6d5;font-size:.88em;margin:.38em .9em .88em}
+#track{display:flex;gap:4px;margin:1.2em 0 .7em}#track button{padding:.25em 0;color:#c9d9e2;font:.9em Georgia;position:relative;border:0;border-radius:0;border-top:3px solid #597687}#track .warm{border-color:#cd925d}#track .reply{border-color:#c15f46}#track button[aria-current=true]{color:white;border-color:#ffdd94}
+article{background:#0b1926;display:grid;grid-template-columns:73% 27%;align-items:center;border:1px solid #aa8d63}aside{padding:1.4em}p{color:#d4dfe4}blockquote{margin:1em 0 0;padding-left:1em;border-left:2px solid #b35742;color:#e9cb9d;font-size:.94em}
+footer{border-top:1px solid #b3966359;padding-top:1em;margin-top:1em}
+#toggle{background:#782f24;border-color:#c7885a}#toggle:hover{background:#954532}#meter{height:3px;background:#435464}#bar{height:100%;background:#edbd76;width:0}#status{color:#ebc68e}
+[hidden]{display:none!important}.plain article{display:block;border:0;max-width:124vh;margin:auto}.plain aside{display:none}
+@media(max-width:1100px){#sheet{grid-template-columns:repeat(2,1fr)}article{display:block}aside{padding:1em}header small{display:none}}
+@media(max-width:660px){body{display:block}main{width:94vw}h1{font-size:1.85em}#sheet{grid-template-columns:1fr}.tools{width:100%}header{margin-bottom:.8em}button,a{padding:.32em .52em}footer i{display:none}footer small{width:100%}#track button{min-width:1.8em}nav{gap:.36em}#status{width:100%}}
+#pins button{position:absolute;transform:translate(-50%,-50%);color:#fff1cb;background:#14292eef;box-shadow:0 0 0 4px #fad59928,0 1px 10px #0006;border:1px solid #fde5ae;width:clamp(25px,2.3vw,48px);aspect-ratio:1;border-radius:50%;padding:0;font:1em Georgia}
+#pins button[aria-current=true],#pins button:hover{background:#913c27}
+#places{display:flex;flex-wrap:wrap;gap:.4em;margin-top:1em;font-size:.9em}#places button{padding:.2em .55em}
+@media(max-width:660px){.tools{font-size:.9em;gap:.45em}#toggle{margin-left:auto}#status{font-size:.95em}}
+</style></head>
+<body><main>
+<header><h1>如果再等一天</h1><small>山洞问心　／　首次结丹 · 第七阶段</small><i></i><div class="tools"><button id="home">八镜总览</button><button id="explore">山洞探索</button><button id="clean" hidden>隐藏说明</button><button id="toggle">▶ 试映分镜</button></div></header>
+<div id="sheet"></div>
+<article hidden><div><div style="position:relative"><img id="scene" alt=""><div id="pins" hidden></div></div><div id="meter"><div id="bar"></div></div></div><aside><em id="lens"></em><h2></h2><p></p><blockquote></blockquote><div id="places" hidden></div></aside></article>
+<div id="track" aria-label="分镜时长"></div>
+<nav><span id="status" aria-live="polite"></span><i></i><button id="prev" hidden>‹ 上一镜</button><button id="next" hidden>下一镜 ›</button><a id="original" target="_blank" rel="noopener" hidden>原画 ↗</a></nav>
+<footer><a href="还有人等我-八镜分镜.html">‹ 还有人等我</a><a href="不愿醒来的梦-十二镜分镜.html">不愿醒来的梦 ↗</a><small>牵手路线　／　先选三，再选五</small><i></i><small>静帧试映 · 无声　　← → 逐镜　　空格 播放或暂停　　Esc 总览</small></footer>
+</main><script>
+const files=["问心-01-小手-v01.png","问心-02-第一日-v01.png","问心-03-第二日-v01.png","问心-04-第三日-v01.png","问心-05-最后一颗-v01.png","问心-06-平视-v01.png","问心-07-牵手-v01.png","问心-08-雨歇-v01.png"],shots=[["小手","主观特写",3,"一滴。两滴。他低下头。","灵力运转声里混进两滴雨。洞府消失，视野里先出现一双小手，掌心捧着四颗野果。","让观众先认出手变小了，再退开看山洞。"],["第一日","固定全景",4,"洞外的脚印还清清楚楚。","他坐在母亲铺的干草上，怀里还剩几颗野果。脚印把视线引向林子深处。","这里交还山洞探索。点「山洞探索」可逐处查看六个细节。"],["第二日","同机位",3,"他抱紧双膝，仍望着那条路。","暮色压下来，孩子把下巴搁在臂弯里。脚边露出一颗野果，泥里的脚印只剩浅坑。","守住洞顶的滴水和右侧弯松。雨声不断，留出饥饿的肠鸣。"],["第三日","同机位",6,"“如果她明天就回来了呢？”","他攥着最后一颗野果，准备出去找吃的。脚印已经被冲净，第一步还没迈完，声音就让他停住了。","洞口的声音只提出一种可能。<br>第一轮 · 第三项<br>“你怎么知道她明天会回来？”"],["最后一颗","近景",7,"“想。我一直都想见她。”","他低头看了很久，终于承认自己想见她。等他重新望向洞外，再给出第二次选择。","“那为什么不留下来？”<br>第二轮 · 第五项<br>“因为当年的我，已经尽力了。”"],["平视","双人中景",11,"“娘回来以后，找不到我怎么办？”","他恢复如今的身体。洞里还坐着五岁的自己。他走回干草旁，慢慢蹲下，听孩子说完。","“那我们就出去找她。”<br>“能找到吗？”<br>“我不知道。”<br>“那要是找不到呢？”"],["牵手","手部特写",6,"“那也先去找点吃的。”","大手摊开等着。孩子看看手，又望了一眼洞口，终于自己把小手放了上去。","停在手掌相触的瞬间。雨声从这一刻开始淡去。"],["雨声渐远","内视",4,"金丹雏形依然在缓缓旋转。","掌心的暖色留在暗处，化成一点还在聚拢的金光。让灵力运转声重新浮上来。","回到首次结丹第七阶段判定。后续天地考验和结丹结果另行处理。"]]
+const q=s=>document.querySelector(s),num=k=>String(k+1).padStart(2,'0')
+const clues=[
+[73,82,"脚印","一串深脚印踏进林子里。最近的那一枚已经积满了水。","再过两天，这条路上就只剩下水。"],
+[12,90,"干草","母亲铺的草窝还在。往里挪一挪，雨就够不着了。","让草叶保留一点暖黄，和洞口的青灰隔开。"],
+[28,64,"野果","他把果子搂在怀里。那颗带叶子的，一直留到了最后。","留意那片叶子，第三天它还在手里。"],
+[8,23,"抓痕","石壁上有几道旧痕，位置比他坐下时的头顶还高。","抓痕留在原位，衬出孩子起身前后的高度。"],
+[82,40,"林中微光","隔着密密的雨，远处似乎亮了一下。看不清是什么。","无论停留多久，林中都不出现人影。"],
+[37,86,"小小的自己","脚尖刚刚碰到湿地。他低头才发觉，自己又只有五岁了。","以孩子坐下来的高度看向洞外。"]]
+let exploring=false
+let at=-1,elapsed=0,running=false,then=0,raf=0
+q('#sheet').innerHTML=shots.map(([name,lens,sec,cap],k)=>'<button class="tile" onclick="seek('+k+')"><img src="'+files[k]+'" alt="'+name+'"><span class="row"><time>'+num(k)+'</time><strong>'+name+'</strong><i></i><small>'+lens+'　'+sec+' 秒</small></span><span class="sentence">'+cap+'</span></button>').join('')
+q('#track').innerHTML=shots.map(([name,lens,sec],k)=>'<button class="'+([2,3].includes(k)?'warm':k===5?'reply':'')+'" style="flex:'+sec+'" title="'+name+' · '+sec+' 秒" onclick="seek('+k+')">'+num(k)+'</button>').join('')
+function inspect(j){
+ const [, ,name,note,detail]=clues[j]
+ q('#lens').textContent='山洞探索　／　'+num(j)+' · 06'
+ q('h2').textContent=name
+ q('p').textContent=note
+ q('blockquote').textContent=detail
+ document.querySelectorAll('[data-spot]').forEach(b=>b.setAttribute('aria-current',+b.dataset.spot===j))
+}
+q('#pins').innerHTML=clues.map(([x,y,n],j)=>'<button data-spot="'+j+'" style="left:'+x+'%;top:'+y+'%" aria-label="'+n+'" onclick="inspect('+j+')">'+(j+1)+'</button>').join('')
+q('#places').innerHTML=clues.map(([x,y,n],j)=>'<button data-spot="'+j+'" onclick="inspect('+j+')">'+(j+1)+' '+n+'</button>').join('')
+q('#explore').onclick=()=>{if(exploring){seek(1);return}seek(1);document.body.classList.remove('plain');exploring=true;paint();inspect(0)}
+function paint(){
+ const board=at<0
+ q('#sheet').hidden=!board
+ for(let el of ['article','#clean','#prev','#next','#original'])q(el).hidden=board
+ q('#pins').hidden=q('#places').hidden=!exploring
+ q('#clean').hidden=board||exploring
+ q('#explore').textContent=exploring?'退出探索':'山洞探索'
+ q('#home').setAttribute('aria-current',board)
+ q('#prev').disabled=at<=0
+ q('#next').disabled=at===7
+ q('#next').textContent=at===3?'第三项 ›':at===4?'第五项 ›':'下一镜 ›'
+ q('#clean').textContent=document.body.classList.contains('plain')?'显示说明':'隐藏说明'
+ document.querySelectorAll('#track button').forEach((el,k)=>el.setAttribute('aria-current',at===k))
+ if(!board){
+ const [name,lens,sec,cap,note,words]=shots[at]
+ q('#scene').src=q('#original').href=files[at]
+ q('#scene').alt=name
+ q('#lens').textContent=num(at)+' / 08　'+lens+'　'+sec+' 秒'
+ q('h2').textContent=name
+ q('p').textContent=note
+ q('blockquote').innerHTML=words
+ }
+ progress();labels()
+}
+function finished(){return at>=0&&elapsed>=shots[at][2]*1000}
+function labels(){
+ const end=at===7&&finished(),hold=(at===3||at===4)&&finished()
+ q('#toggle').textContent=running?'Ⅱ 暂停':at<0?'▶ 试映分镜':exploring?'▶ 从第一日试映':hold?(at===3?'▶ 选三 · 追问':'▶ 选五 · 牵手'):end?'↻ 重新试映':elapsed?'▶ 继续':'▶ 从此镜试映'
+ q('#status').textContent=at<0?'全长 44 秒　·　04 和 05 镜末暂停　／　可单独探索第一日的山洞':exploring?'点选图中标记，查看六处细节':hold?(at===3?'第一轮　·　“你怎么知道她明天会回来？”':'第二轮　·　“因为当年的我，已经尽力了。”'):end?'幻境消散　·　回到第七阶段判定':num(at)+' / 08　'+(at<4?'山洞':at===4?'追问':at===7?'内视':'牵手')+'　·　'+(running?'试映中':'已暂停')
+}
+function progress(){q('#bar').style.width=(at<0?0:Math.min(100,elapsed/(shots[at][2]*10)))+'%'}
+function stop(){running=false;cancelAnimationFrame(raf)}
+function seek(k){stop();exploring=false;at=k;elapsed=0;if(k<0)document.body.classList.remove('plain');paint();window.scrollTo(0,0)}
+function tick(now){
+ if(!running)return
+ elapsed+=Math.max(0,now-then);then=now
+ const duration=shots[at][2]*1000
+ if(elapsed>=duration){
+ elapsed=duration
+ if(at===3||at===4||at===7){stop();progress();labels();return}
+ at++;elapsed=0;paint()
+ }
+ progress();raf=requestAnimationFrame(tick)
+}
+function toggle(){
+ if(running){stop();labels();return}
+ if(exploring)seek(1)
+ else if(at<0||(at===7&&finished()))seek(0)
+ else if((at===3||at===4)&&finished())seek(at+1)
+ running=true;then=performance.now();labels();raf=requestAnimationFrame(tick)
+}
+q('#toggle').onclick=toggle
+q('#home').onclick=()=>seek(-1)
+q('#clean').onclick=()=>{document.body.classList.toggle('plain');paint()}
+q('#prev').onclick=()=>seek(at-1)
+q('#next').onclick=()=>seek(at+1)
+document.onkeydown=e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey)return
+ if(e.key==='Escape')seek(-1)
+ if(e.key==='ArrowLeft'&&at>0)seek(at-1)
+ if(e.key==='ArrowRight'&&at<7)seek(at+1)
+ if(e.code==='Space'){e.preventDefault();if(!e.repeat)toggle()}
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&running){stop();labels()}})
+paint()
+if(location.search==='?cave')q('#explore').click()
+</script></body></html>

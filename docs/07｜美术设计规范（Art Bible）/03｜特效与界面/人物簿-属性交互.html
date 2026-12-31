@@ -51,7 +51,7 @@ let [n,c,f,s]=elems[element];return line('五灵根','学院初检 · 已知')+'
 
 function draw(){let active=document.activeElement,inside=$('section').contains(active);$('section').innerHTML=[overview,life,quality,roots][tab]();if(inside)$('section button[aria-pressed=true]')?.focus({preventScroll:true})}
 function show(i){tab=i;document.body.classList.toggle('early',young);$('#realm').textContent=young?'凡人':'凝元初期';$('#summary').innerHTML=value('年龄',young?'16 岁':'23 岁')+value('性别','男')+(young?value('状态','生机勃勃'):value('余寿','约七百年'))
-$('nav').innerHTML=young?'初入山村　·　人物属性':nav.map((t,j)=>'<a title="'+t+'" aria-label="'+t+'" href="'+(j===1?'人物簿-功法交互.html':j===2?'人物簿-行囊交互.html':j?(j===4?'人物簿-关系交互.html':(j===5?'人物簿-因果交互.html':'人物簿-七页预览.html?page='+j)):'?tab=0')+'"></a>').join('')
+$('nav').innerHTML=young?'初入山村　·　人物属性':nav.map((t,j)=>'<a title="'+t+'" aria-label="'+t+'" href="'+(j===1?'人物簿-功法交互.html':j===2?'人物簿-行囊交互.html':j?(j===4?'人物簿-关系交互.html':(j===5?'人物簿-因果交互.html':(j===6?'人物簿-生平交互.html':(j===3?'人物簿-技艺交互.html':'人物簿-七页预览.html?page='+j)))):'?tab=0')+'"></a>').join('')
 document.querySelectorAll('.tabs button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
 document.querySelectorAll('.switch button').forEach((b,j)=>b.setAttribute('aria-pressed',j===Number(!young)))
 $('#hint').textContent=young?'初识自身　·　十六岁':'人物簿　/　'+tabs[i]

@@ -21,7 +21,7 @@ footer{padding:10px 0;justify-content:center;font-size:14px;color:#b5c9d8;gap:16
 </style><main><nav aria-label="人物簿"></nav>
 <section><header><div class="tabs"></div><input type="search" class="search" placeholder="搜索人物、旧物或地点" aria-label="搜索人物、旧物或地点"><select aria-label="按消息状态筛选"><option>全部状态</option><option>有音讯</option><option>待核实</option><option>失联</option><option>失踪</option><option>已故</option></select></header>
 <div class="filters"></div><div id="stage"></div><div class="legend"></div></section><aside aria-live="polite"></aside></main>
-<footer><button onclick="reset()">恢复全图</button><span>1–3 切换视图　·　Esc 返回　·　人物与经历含演示内容</span><a href="人物簿-七页预览.html?page=4">关系原稿 ↗</a></footer>
+<footer><button onclick="reset()">恢复全图</button><span>1–3 切换视图　·　Esc 返回　·　人物与经历含演示内容</span><a href="人物簿-七页预览.html?page=4">关系原稿 ↗</a><a href="家书-道侣与家庭.html" target="_blank" rel="noopener">家书 · 道侣与家庭 ↗</a></footer>
 <script>
 const $=s=>document.querySelector(s),params=new URLSearchParams(location.search)
 const types=['全部','亲属','师承','情感','恩怨','势力','故人'],views=['关系图','人物列表','时间线']
@@ -80,7 +80,7 @@ stage.scrollTop=y
 $('.legend').innerHTML='<span>共 '+ids.length+' 人</span>'+(view===0?'<span><i></i>与我相识　<i style="border-top-style:dashed;border-color:#aec7cb"></i>彼此关联　<i style="border-color:#ff8664"></i>当前选择</span>':view===2?'<button onclick="reverse=!reverse;draw()">'+(reverse?'最早在前':'最近在前')+' ⇅</button>':'<span>人物　·　关系　·　关联地点或势力　·　消息状态</span>')+'<button onclick="reset()">全部重置 ↺</button>'
 detailsOnly()}
 function buttons(selector,list,func){list.forEach((t,k)=>{let b=document.createElement('button');b.textContent=t;b.onclick=()=>func(k);$(selector).append(b)})}
-$('nav').innerHTML=['总览','修炼','装备','技艺','关系','因果','生平'].map((n,i)=>'<a title="'+n+'" aria-label="'+n+'" href="'+(['人物簿-属性交互.html','人物簿-功法交互.html','人物簿-行囊交互.html',null,'#'][i]||(i===5?'人物簿-因果交互.html':'人物簿-七页预览.html?page='+i))+'"></a>').join('')
+$('nav').innerHTML=['总览','修炼','装备','技艺','关系','因果','生平'].map((n,i)=>'<a title="'+n+'" aria-label="'+n+'" href="'+(['人物簿-属性交互.html','人物簿-功法交互.html','人物簿-行囊交互.html',null,'#'][i]||(i===5?'人物簿-因果交互.html':(i===6?'人物簿-生平交互.html':(i===3?'人物簿-技艺交互.html':'人物簿-七页预览.html?page='+i))))+'"></a>').join('')
 $('nav a:nth-child(5)').onclick=e=>{e.preventDefault();reset()}
 buttons('.tabs',views,show);buttons('.filters',types,k=>{solo=-1;group=k;trace=false;draw()})
 $('input').oninput=$('select').onchange=()=>{solo=-1;trace=false;draw()}

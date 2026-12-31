@@ -1,0 +1,54 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>生死之间 · 死亡与轮回</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100dvh;display:grid;place-content:center;color:#fff5de;background:#070f16;--gold:#f5d08c;--ice:#bddee2;--soul:url("04-神魂离体与存续-v01.png");--old:url("04-凡人辞世与修士坐化-v01.png");--mist:url("04-北境地府与轮回意象-v01.png");--home:url("../02｜场景美术/初始山村-v02.png")}
+main{width:min(100vw,calc((100dvh - 62px)*16/9));aspect-ratio:16/9;container-type:inline-size;position:relative;overflow:hidden;background:#0c1c29}
+section{height:100%;font:1.5cqw/1.7 KaiTi,"STKaiti",serif;isolation:isolate}
+.art,.veil,.sheet,nav,.edge{position:absolute}.art,.veil{inset:0;z-index:-2}.art{background:var(--mist) 50% 68%/cover}
+.veil{z-index:-1;background:linear-gradient(90deg,transparent 27%,#06172545 46%,#081927e8 68%,#051523fa),linear-gradient(0deg,#06101adb,transparent 15%,transparent 80%,#05111ebd)}
+.edge{inset:1cqw;border:1px solid #f6deb746;pointer-events:none}.edge:before,.edge:after{position:absolute;content:"◇";color:var(--gold);line-height:1;top:-.8cqw;left:-.8cqw}.edge:after{inset:auto -.8cqw -.8cqw auto}
+.sheet{width:36cqw;right:6cqw;top:7.3cqw}.kicker{color:var(--gold);font-size:1.45cqw;letter-spacing:.24cqw;display:flex;align-items:center;gap:1cqw}.kicker:before{content:"";width:3cqw;border-top:1px solid}
+h1{font-weight:400;font-size:5.3cqw;letter-spacing:.6cqw;line-height:1.3;margin:1cqw 0;text-shadow:0 .2cqw 1cqw #010810}
+p{margin:0;min-height:6.5cqw;font-size:1.72cqw;line-height:1.75;letter-spacing:.04cqw}
+dl{border-block:1px solid #cab08963;margin:1.3cqw 0 2.1cqw;padding:1cqw 0;display:grid;grid-template-columns:8cqw 1fr;gap:.45cqw;font:1.18cqw/1.8 "Microsoft YaHei",sans-serif}dt{color:var(--gold);letter-spacing:.25cqw}dd{margin:0;color:#e2eced}
+a,button{font:inherit;color:inherit;border:0;padding:0;background:none;text-decoration:none;cursor:pointer}button:hover,a:hover,:focus-visible{color:var(--gold);outline:1px solid var(--gold);outline-offset:3px}.actions,nav,footer,.mark{display:flex;align-items:center;gap:1.6cqw}.actions button,.actions a{border-bottom:1px solid #dec59d80;font-size:1.48cqw}.actions .primary{background:linear-gradient(120deg,#90331f,#581b15);border:.32cqw double #dab372;min-width:14cqw;padding:.4cqw 1.6cqw;letter-spacing:.12cqw;text-align:center}.primary:after{content:"　›";color:var(--gold)}
+nav{left:4%;right:4%;bottom:3.8%;font-size:1.28cqw;gap:2.6cqw}nav [aria-current=true]{color:var(--gold);border-bottom:1px solid;padding:.24cqw 0}nav button:last-child{margin-left:auto}.mark{position:absolute;left:4%;top:5%;font-size:1.67cqw;letter-spacing:.45cqw;text-shadow:0 1px 3px black}.mark b{font-weight:400;background:#832c1d;border:.28cqw double #edc38a;color:#ffebc4;line-height:1;padding:.3cqw;letter-spacing:0}
+.soul .art,.old .art{width:29cqw;height:56.25cqw;left:12cqw;background:var(--soul) var(--x) center/auto 104%;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 90%,transparent)}
+.old .art{background-image:var(--old);width:42cqw;left:7cqw}
+.soul,.old{background:radial-gradient(ellipse at 26% 42%,#65757c,#24333e 37%,#081725 76%)}.old{background:radial-gradient(ellipse at 26% 42%,#a47a56,#473b34 38%,#171e26 74%)}.old .veil,.soul .veil{background:linear-gradient(0deg,#05131eee,transparent 15%,transparent 90%,#07152066),linear-gradient(90deg,transparent 42%,#081725de 67%)}
+.birth .art{background:var(--home) center/cover}
+footer{justify-content:center;flex-wrap:wrap;color:#b8cbd6;font:14px/1.7 "Microsoft YaHei";padding:12px}footer select{background:#102235;color:#ffe5b6;padding:4px;border:1px solid #938168}
+.print main{width:100vw}.print footer{display:none}.print{overflow:hidden}@media(max-width:1000px){body:not(.print){display:block;overflow:auto}body:not(.print) main{min-width:1000px}}
+</style><main><section></section></main><footer><label>情境试阅　<select aria-label="跳转情境"></select></label><button onclick="back()">Esc　回看上页</button><a href="人物簿-生平交互.html">人物簿 · 生平</a><a href="04-死亡轮回与因果.html">概念原稿</a>离线样稿 · 不改变存档<a href="人生存档-模式与读写.html">人生存档 ↗</a></footer>
+<script>
+const $=s=>document.querySelector(s),params=new URLSearchParams(location.search)
+const states={
+danger:['soul',0,'洞府遇险','命悬一线','灯焰一晃，眼前暗了下去。石门外，有人在喊你的名字。','肉身','重伤濒死，尚有微弱气息','神魂','仍在体内，尚有救治机会','同门施救','saved','若肉身不保','leave'],
+saved:['soul',0,'救援已至','一息尚存','有人扶住你的肩，缓缓将药渡入口中。再睁眼时，灯芯已经换过。','肉身','脱离险境，伤势仍需调养','当世','原有经历、身份与因果延续','回看遇险','danger'],
+leave:['soul',50,'肉身消亡','神魂离体','你低下头，看见衣袖正散作尘埃。石案上那盏灯，竟还没有熄。','肉身','生机已绝','神魂','意识尚清，仍能独立存续','凝神自守','stay','若神魂消散','lost'],
+stay:['soul',100,'神魂存续','此生未尽','你还记得来时的路，也认得门外的声音。试着伸手，月光穿过指间。','神魂','已稳住魂体，仍有自主意识','当世','沿用原有记忆、因果与剩余寿元','回看离体','leave'],
+lost:['soul',100,'存续已尽','魂散灯残','最后一点灯影也远了。此后再无人听见洞府中的回应。','存续','神魂已散，无残魂或外力救援','真灵','尚存，当世已终','查看归途','bridge','若真灵破灭','broken'],
+broken:['soul',100,'特殊结局','真灵破灭','灯下只余一层薄灰。此人的生命本源已消亡。','当世','已终结','轮回','真灵破灭，无法转生','回看情境','danger'],
+home:['old',0,'故乡旧院','安然辞世','窗外银杏落了一地。握着家人的手，沈行舟在熟悉的屋里走完了一生。','当世','寿元耗尽，自然辞世','真灵','本例符合轮回条件','一生回顾','life','查看归途','bridge'],
+sage:['old',100,'山巅松下','大限已至','松针落在膝头。最后一息归于山风，云海渐渐漫过石台。','当世','寿元耗尽，自然坐化','真灵','本例符合轮回条件','查看归途','bridge'],
+bridge:['mist',0,'当世已终　·　轮回意象','真灵归途','长桥尽处，灯火一盏盏没入白雾。身后那一生，已留在岁月里。','当世','生平已收卷','真灵','已归入轮回，原身不可再复生','转生预览','birth','回看情境','back'],
+birth:['birth',0,'第二部《轮回》　·　示例','又见人间','溪谷里传来第一声啼哭。河道改了几处，旧桥上仍有人赶早市。','岁月','世界继续前行，旧日因果仍可能延续','新生','另得肉身，旧有身份与行囊不随身','新生取名','name','回看归途','bridge']
+}
+let id='bridge',stack=[]
+const roots={danger:'洞府遇险',home:'故乡辞世',sage:'修士坐化',bridge:'真灵归途',birth:'转生预览'}
+function jump(k){if(k==='back')return back();if(k!==id)stack.push(id);id=k;draw()}
+function back(){id=stack.pop()||'danger';draw()}
+function action(t,k,cls=''){let link={life:'人物簿-生平交互.html?v=end&from=return',name:'开启人生-名姓由来.html'}[k];return link?'<a class="'+cls+'" href="'+link+'">'+t+'</a>':'<button class="'+cls+'" onclick="jump(\''+k+'\')">'+t+'</button>'}
+function draw(){
+let [style,x,part,title,body,k1,v1,k2,v2,t,k,t2,next]=states[id],s=$('section')
+s.className=style;s.style.setProperty('--x',x+'%')
+s.innerHTML='<div class="art" style="opacity:'+({lost:.21,broken:.05}[id]||1)+'"></div><div class="veil"></div><div class="edge"></div><div class="mark"><b>命</b>生死之间</div><div class="sheet" aria-live="polite"><div class="kicker">'+part+'</div><h1>'+title+'</h1><p>'+body+'</p><dl><dt>'+k1+'</dt><dd>'+v1+'</dd><dt>'+k2+'</dt><dd>'+v2+'</dd></dl><div class="actions">'+action(t,k,'primary')+(next?action(t2,next):'')+'</div></div><nav aria-label="独立情境预览">'+Object.entries(roots).map(([key,name])=>'<button aria-current="'+(key===(roots[id]?id:'danger'))+'" onclick="jump(\''+key+'\')">'+name+'</button>').join('')+'<button onclick="back()">‹　回看</button></nav>'
+$('select').value=id
+}
+$('select').innerHTML=Object.entries(states).map(([k,v])=>'<option value="'+k+'">'+v[3]+'</option>').join('')
+$('select').onchange=e=>jump(e.target.value)
+document.onkeydown=e=>{if(e.key==='Escape')back()}
+if(params.has('print'))document.body.className='print'
+if(Object.hasOwn(states,params.get('v')))id=params.get('v')
+if(id==='bridge')stack.push('home')
+draw()
+</script></html>

@@ -1,0 +1,57 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>人物簿 · 生平长卷</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#030c18;color:#fff3db;display:grid;place-content:center;min-height:100dvh;--gold:#ffda92;--edge:#c8a57188;--art:url("人物簿-D-因果命轮-生平-v01.png");--village:url("../02｜场景美术/初始山村-v02.png");--yard:url("../02｜场景美术/H01-主角家完整院落-v01.png");--valley:url("../02｜场景美术/初始山村-周边溪谷全景-v01.png");--gate:url("../02｜场景美术/06-山门溪桥四季光影.png")}
+main{container-type:inline-size;position:relative;width:min(100vw,calc((100dvh - 60px)*16/9));aspect-ratio:16/9;overflow:hidden;background:var(--art) center/100% 100%}
+nav{height:7%;padding:0 3.55% 0 21.9%;display:flex}nav a{flex:1}
+a,button{font:inherit;color:inherit;background:none;text-decoration:none;cursor:pointer;border:none;padding:0}a:hover,button:hover,:focus-visible{outline:1px solid var(--gold);color:var(--gold);outline-offset:1px}
+section,aside,article,.controls,.modes,.end{position:absolute}section{inset:7% 0 0;font:1.75cqw/1.48 KaiTi,serif;background:linear-gradient(160deg,#041328,#0c223f 55%,#06162c 86%,#163456)}
+aside{inset:0 69.6% 8% 0;border-right:1px solid var(--edge);padding:0 2.5cqw 0 3.3cqw;background:radial-gradient(ellipse at 5% 110%,#2f5275,transparent 45%)}header,.controls,.modes,footer,.node,.links{display:flex;align-items:center;justify-content:space-between}
+header{height:5.5cqw;border-bottom:1px solid var(--edge);font-size:2.75cqw}small{font:1.08cqw/1.6 "Microsoft YaHei";color:#c1d4e7}
+.node{height:10.2cqw;position:relative;width:100%;text-align:left;gap:1.6cqw;padding-left:2.2cqw}
+.node:before{content:"✦";color:var(--gold);position:absolute;left:-.6cqw;text-shadow:0 0 .7cqw #ff8b28}
+.node:after{content:"";position:absolute;left:.18cqw;top:60%;height:80%;width:1px;background:linear-gradient(#d38f41,#cb4721,#f0c471)}
+.node:last-child:after{display:none}.node span{flex:1;border-bottom:1px solid var(--edge);padding-bottom:.4cqw}.node small{display:block;margin-bottom:.2cqw}
+i{display:block;width:8.95cqw;height:8.95cqw;border-radius:50%;background:var(--art) -6.98cqw var(--y)/100cqw 56.25cqw;box-shadow:0 0 0 .12cqw #c59d60}
+.active{color:var(--gold);text-shadow:0 0 .6cqw #e77f37}.active i{box-shadow:0 0 0 .24cqw #ffdc8d,0 0 1.4cqw #ff9b32}
+article{inset:0 0 9.6% 30.4%}.scene{height:32cqw;background:var(--art) -30.4cqw -4cqw/100cqw 56.25cqw;mask-image:linear-gradient(black 78%,transparent 99%)}.village{background:var(--village) center/cover}.yard{background:var(--yard) center/cover}.gate{background:var(--gate) right top/200% auto}.valley{background:var(--valley) center/cover}
+.copy{position:absolute;top:28.8cqw;left:4cqw;right:4cqw;text-shadow:0 1px 5px #041325}h1,h2,p{margin:0;font-weight:400}h1{border-bottom:1px solid var(--edge);font-size:3cqw;letter-spacing:.22cqw}em{font:1.2cqw KaiTi;color:var(--gold);border:1px solid var(--edge);padding:.18cqw .7cqw;border-radius:1cqw;vertical-align:middle;margin-left:1.4cqw;letter-spacing:.06cqw}p{margin-top:.6cqw}.links{margin-top:1.2cqw;justify-content:start;gap:3cqw}.red,.links a,.modes button,.controls button{padding:.16cqw 1.28cqw;border-radius:2cqw}.red,.modes .active{background:linear-gradient(#92290e,#5a1206);box-shadow:inset 0 0 0 1px #ffcf84,inset 0 0 0 .33cqw #641705,inset 0 0 0 .39cqw #f9b858}.links a{border:1px solid var(--edge)}
+.modes{inset:auto 0 0;height:4.9cqw;justify-content:start;gap:1cqw;padding-left:2.6cqw;border-top:1px solid var(--edge);background:#061529ed;font-size:1.55cqw}.controls{right:3cqw;bottom:1.05cqw;font-size:1.55cqw;gap:1cqw}button:disabled{opacity:.36;cursor:default}
+.end{inset:0 0 4.9cqw;background:#06162b}.end .scene{height:100%;mask-image:linear-gradient(90deg,transparent 3%,#0005 48%,black 85%),linear-gradient(0deg,transparent,black 40%);mask-composite:intersect}.end .copy{left:6%;top:7%;width:46%;background:linear-gradient(90deg,#031529bd,transparent);padding:2cqw}.end h1{font-size:4.1cqw;letter-spacing:.45cqw;margin:.8cqw 0 1.5cqw}.end h2{font-size:1.6cqw;color:var(--gold);letter-spacing:.25cqw}.end p{line-height:1.8;margin-bottom:1.2cqw}.end .red{margin-top:1.3cqw;font-size:1.5cqw;padding:.45cqw 2cqw}
+footer{justify-content:center;gap:1.6em;font:14px/1.5 "Microsoft YaHei";padding:12px 0;color:#afc7da}.print main{width:100vw}.print footer{display:none}.print{overflow:hidden}@media(max-width:1040px){body:not(.print){display:block;overflow:auto}body:not(.print) main{min-width:1040px}}
+</style>
+<main><nav></nav><section></section></main><footer>演示经历与结局　·　方向键翻页　·　Esc 返回长卷 <a href="人物簿-七页预览.html?page=6">查看生平原稿 ↗</a></footer>
+<script>
+const $=s=>document.querySelector(s),q=new URLSearchParams(location.search)
+const pages=['人物簿-属性交互.html','人物簿-功法交互.html','人物簿-行囊交互.html','人物簿-技艺交互.html','人物簿-关系交互.html','人物簿-因果交互.html','人物簿-生平交互.html']
+$('nav').innerHTML=['总览','修炼','装备','技艺','关系','因果','生平'].map((t,i)=>'<a title="'+t+'" aria-label="'+t+'" href="'+pages[i]+'"></a>').join('')
+const past=[
+['8 岁','山村初醒','village','故乡山村','天刚亮，爷爷就牵着我去溪边认路。<br>他说，雨后要踩发白的石头，青的那块滑。','爷爷',5],
+['16 岁','庭前练剑','yard','离家前夕','院里的桃花落了一地。我把起手式练了十来遍。<br>奶奶坐在檐下缝行囊，到收针才喊我吃饭。','奶奶',2],
+['20 岁','溪桥往事','','亲历','那年我二十岁，与陆青山修好了木桥。<br>黄昏时，桥上又响起了脚步声。','陆青山',0],
+['23 岁','故人音讯','gate','听闻 · 待核实','茶商说在山脚见到一个背剑青年，眉眼像青山。<br>我问他那人可曾进山。他摇了摇头。','陆青山',0]]
+const deeds=[
+['故乡','识得归途','village','行迹','从溪边回家，要经过两处石阶、一棵老桃树。<br>幼时爷爷教我认的路，离家多年，我还记得。','爷爷',5],
+['习武','庭前千练','yard','习艺','从前练剑，院里总留着一串乱脚印。<br>离家前那个春天，我终于能在一块青砖上稳稳收势。','奶奶',2],
+['乡里','合力修桥','','助人','与陆青山补好两块桥板，村民得以重新过河。<br>桥头的老人送来热茶，陪我们坐到日落。','茶摊翁',10],
+['师承','拜入山门','gate','修行','二十一岁那年，师姐领我走上石阶。<br>师父收我入门，教的第一件事，还是站稳脚跟。','师父',1]]
+const ending=[
+['一生回顾','归山听水','village','沈行舟晚年回了故乡，住进旧院。<br>他把剑挂在门后，在檐下摆了一张木匠案。','那年冬天，他在家中寿终。<br>案上还留着半截削好的木钉。','当世已终　·　寿元耗尽'],
+['身后影响','桥上人来','valley','次年春汛，溪桥又松了一块板。村里几个年轻人带着木槌，沿他当年留下的钉眼，一颗颗敲进新钉。','日落前，挑担的脚夫赶上了回家的路。','乡里记事　·　溪桥'],
+['轮回前夕','此卷已收','gate','最后收入卷中的，是桥头一盏未还的茶。<br>那年青山有没有回到山门，卷中始终没有确切的记载。','旧事留在这一卷里。','真灵归入轮回　·　去向未明']]
+let mode=0,n=2,last=2
+function show(m,k){if(mode===0)last=n;mode=m;n=k??(m===0?last:m===1?2:0);draw()}
+function flip(d){const max=mode===2?2:3;if(n+d>=0&&n+d<=max)show(mode,n+d)}
+function draw(){
+let out='',end=mode===2,max=end?2:3
+if(!end){
+let arr=mode?deeds:past,[age,title,img,kind,body,who,id]=arr[n]
+out='<aside><header>沈行舟<small>'+(mode?'成就拾遗':'23 岁　·　当世')+'</small></header>'+arr.map(([a,b],i)=>'<button aria-pressed="'+(i===n)+'" class="node '+(i===n?'active':'')+'" onclick="show(mode,'+i+')"><i style="--y:-'+[10.46,21.05,31.75,42.84][i]+'cqw"></i><span><small>'+a+'</small>'+b+'</span></button>').join('')+'</aside><article><div class="scene '+img+'"></div><div class="copy"><h1>'+title+'<em>'+kind+'</em></h1><p>'+body+'</p><div class="links"><a href="'+pages[4]+'?person='+id+'">人物 · '+who+' ↗</a>'+((n===2||(!mode&&n===3))?'<a class="red" href="'+pages[5]+(n===3?'?event=3':'')+'">追溯因果</a>':'<button class="red" onclick="show('+(1-mode)+','+(mode&&n===3?2:n)+')">'+(mode?'回看长卷':'查看成就')+'</button>')+'</div></div></article>'
+}else{
+let [part,title,img,a,b,c]=ending[n]
+out='<div class="end"><div class="scene '+img+'"></div><div class="copy"><h2>终局示例　·　'+part+'</h2><h1>'+title+'</h1><p>'+a+'</p><p>'+b+'</p><small>'+c+'</small><br><button class="red" onclick="'+(n<2?'flip(1)':'show(0)')+'">'+(n<2?ending[n+1][0]+'　›':'返回当世长卷')+'</button>'+(n===2?'<a style="font-size:1.45cqw;margin-left:2cqw;color:var(--gold)" href="生死之间-死亡与轮回.html?v=bridge">真灵归途　›</a>':'')+'</div></div>'
+}
+$('section').innerHTML=out+'<div class="modes">'+['人生长卷','成就','终局示例'].map((t,i)=>'<button class="'+(mode===i?'active':'')+'" onclick="show('+i+')">'+t+'</button>').join('')+'</div><div class="controls"><button onclick="flip(-1)" '+(n?'':'disabled')+'>‹ 上一页</button><small>'+(n+1)+' / '+(max+1)+'</small><button onclick="flip(1)" '+(n===max?'disabled':'')+'>下一页 ›</button></div>'}
+document.onkeydown=e=>{if(e.altKey||e.ctrlKey||e.metaKey)return;if(e.key==='ArrowRight')flip(1);if(e.key==='ArrowLeft')flip(-1);if(e.key==='Escape')show(0)}
+if(q.has('print'))document.body.className='print'
+show(...({deeds:[1,2],end:[2,0],after:[2,1],cycle:[2,2]})[q.get('v')]||[0,2])
+</script></html>

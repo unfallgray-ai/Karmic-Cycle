@@ -1,0 +1,26 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>龙渊 · 初见与重逢</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#203745,#060f1a 80%);color:#f6e2bd;font:clamp(14px,1.03vw,22px)/1.7 "Microsoft YaHei",sans-serif;min-height:100dvh;display:grid;align-content:center}main{width:min(94vw,172vh);margin:auto}header,footer,nav,section{display:flex;align-items:center;gap:.65em;flex-wrap:wrap}header,footer{padding:1em 0}b,h2{font:2.2em KaiTi;letter-spacing:.12em;margin:0}em,label{font-style:normal;color:#f1b56b}i{flex:1}small,footer{color:#adc0c7;font-size:.88em}button,a{font:inherit;cursor:pointer;color:inherit;border:1px solid #b8986380;background:#0a1a29;padding:.35em .76em;text-decoration:none;border-radius:3px}button:hover,a:hover,[aria-pressed=true]{background:#773225;border-color:#eabc79}article{display:grid;grid-template-columns:72% 28%;align-items:center;border:1px solid #ae8c5a;background:#091827}figure{position:relative;margin:0}img{display:block;width:100%}figure button{position:absolute;background:transparent;border:0;padding:0;border-radius:0}figure button:hover,figure button:focus-visible,figure button[aria-pressed=true]{background:#ffc76908;box-shadow:inset 0 0 0 2px #dba456}aside{padding:1.45em}h2{margin:.38em 0;color:#ffdd98;font-size:1.8em}p{margin:.5em 0 1em;color:#d7e0e2}section{padding-top:1em;border-top:1px solid #b6945a66;gap:.5em}section button{font-size:.9em}nav{gap:.4em}blockquote{margin:.9em 0 0;border-left:2px solid #ba5937;padding-left:1em;color:#d7bb8f}#detail{display:block;margin:.9em 0} @media(max-width:1050px){article{display:block}aside{padding:1em}main{width:94vw}header small{display:none}}@media(max-width:640px){button,a{padding:.35em .45em}nav{gap:.25em;font-size:.86em}header{gap:.4em}footer small{width:100%}}
+</style><main><header><b><em>◇</em> 龙渊</b><small>命运之剑　／　初见与重逢</small><i></i><nav></nav></header><article><figure></figure><aside></aside></article><footer><a href="百工器谱-兵器与法宝.html">‹ 百工器谱</a><a href="故物-那一小块布.html">故物 · 山村手记 ↗</a><i></i><small>美术试阅　·　左右键翻阅　·　选择仅在本页生效</small><a id="art" target="_blank">打开原画 ↗</a></footer></main>
+<script>
+const files=["龙渊-古剑与后配鞘-v01.png","龙渊-剑体六态-v01.png","龙渊-星落与显形-v01.png","龙渊-草绳与故乡-v01.png"],tabs=['星落初见','剑体细览','六态对照','旧日草绳'],order=[2,0,1,3],q=s=>document.querySelector(s)
+const rows=[
+['星落之夜|光中有影|十六岁那晚，少年伸手去碰一团金光。光里只有一道极淡的轮廓，转眼便隐去了。','初次显形|一滴血|采药时意外受伤，少年第一次看清这把玄黑古剑。血滴悬在掌心上方。少年拒绝再给，剑尖便低了下去。'],
+['古剑|藏锋|双刃平直，玄黑底色隐约透青。两侧只留一线银白，收敛时看上去像一柄寻常古剑。','后配剑鞘|深木素鞘|深色木鞘只在鞘口和鞘尾包铜。此为日后配制的方案，原剑是否带鞘仍待确定。','环首|留一处空|深色缠柄方便握持，环首可穿绳。若玩家愿意，山村女孩编的那根草绳就系在这里。','剑格|角与翼|两端略向上挑，借龙角的弧线勾出轮廓。凤翼收成几道浅刻，远看仍是素铜剑格。','剑脊|骨中藏髓|始龙骨的纹理伏在剑脊中间，暗金和暗红细线沿着两侧延伸。材料来源只供美术参考。'],
+['收敛|玄黑古剑|剑锋压低反光，骨纹几乎融进剑身。寻常鉴定无法据此确认它的品阶。','血液共鸣|暗红一线|暗红纹只在剑身内部亮起。第一次共鸣不会替主角完成认主，也不会开放全部权能。','灵性苏醒|幽青微明|骨纹间的微光顺剑脊浮起。早期可以用轻颤和剑鸣回应，仍无法正常交谈。','重创|剑体裂损|斜裂横过剑身，碎片剥离。示例取自超出承受极限的重创。日常挥剑不会频繁造成这种损伤。','完全复苏|星藏剑中|剑身深处浮现星点，骨纹与凤髓微光交织。此处以动用相关权能时的命运丝线作示例，最终形态仍留白。','归朴|草绳如旧|细丝隐去，银锋重归暗处。此时最容易被人记住的，或许只是剑柄上的一根草绳。'],
+['童年旧物|一根草绳|山村女孩小时候编的草绳，从少年的手腕或腰间移到龙渊环首。结打得很小，末端还露着几根草茎。','相伴多年|这一次，它没有喝|初见时，血滴停在半空。多年后，血沿剑身落向地面。它宁愿自己多裂一道，也把力量留给了故人。']]
+const hints=['两幕相隔一段时日。采药是初次显形的一种演出方案。','环首与后配木鞘为本稿造型提案。','六幅为同一柄剑的独立状态，排列不规定经历顺序。','系上原绳后，卸下仍是同一件旧物。草绳没有修炼加成。']
+let page=Math.max(0,['intro','parts','states','cord'].indexOf(new URLSearchParams(location.search).get('v'))),pos=[0,0,4,0],bond=0
+function pick(j){pos[page]=j;draw()}
+function draw(){
+const k=pos[page],a=rows[page],r=a[k].split('|'),f=files[order[page]]
+q('nav').innerHTML=tabs.map((t,j)=>'<button aria-pressed="'+(j===page)+'" onclick="page='+j+';draw()">'+t+'</button>').join('')
+const cuts=[0,18.6,34.4,50,65.8,81.5,100],zones=[[[0,0,50,100],[50,0,50,100]],[[0,0,100,29],[0,29,100,21],[0,50,32,50],[32,50,34,50],[66,50,34,50]],a.map((_,j)=>[cuts[j],0,cuts[j+1]-cuts[j],100]),[]][page]
+q('figure').innerHTML='<img src="'+f+'" alt="'+tabs[page]+'">'+zones.map(([x,y,w,h],j)=>'<button aria-label="'+a[j].split('|')[0]+'" style="left:'+x+'%;top:'+y+'%;width:'+w+'%;height:'+h+'%" aria-pressed="'+(k===j)+'" onclick="pick('+j+')"></button>').join('')
+let choices='<section>'+a.map((s,j)=>'<button aria-pressed="'+(j===k)+'" onclick="pick('+j+')">'+s.split('|')[0]+'</button>').join('')+'</section>'
+if(page===0&&k===1)choices+='<label id="detail">今生联系 · 情境对照</label><section>'+['暂缓认主','正式认主','自愿炼为本命'].map((s,j)=>'<button aria-pressed="'+(j===bond)+'" onclick="bond='+j+';draw()">'+s+'</button>').join('')+'</section><small>'+['保留特殊因果联系。今生尚未认主，本命位置仍可自选。','假设已完成正式认主。仍可另选本命法宝，也可改用其他兵器。','假设日后满足条件，主角主动进一步炼化。首次共鸣时无法一步完成。'][bond]+'</small>'
+q('aside').innerHTML='<label>卷 0'+(page+1)+'　／　'+r[0]+'</label><h2>'+r[1]+'</h2><p>'+r[2]+'</p>'+choices+(page===0&&k===1?'':'<small id="detail">'+hints[page]+'</small>')+((page===0&&!k)||page===3?'<blockquote>于你而言，这是初见。<br>于我而言，却是重逢。</blockquote>':'')
+q('#art').href=f}
+document.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();let n=rows[page].length;pick((pos[page]+n+(e.key==='ArrowLeft'?-1:1))%n)}}
+draw()
+</script></html>

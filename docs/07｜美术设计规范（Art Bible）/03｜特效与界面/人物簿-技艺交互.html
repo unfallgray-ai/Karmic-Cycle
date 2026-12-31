@@ -1,0 +1,95 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>人物簿 · 炼丹与炼器</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100dvh;display:grid;place-content:center;background:#030d19;color:#fff0d5;--gold:#ffdb8f;--mist:#c2d5e2;--edge:#dec18366}
+main{container-type:inline-size;width:min(100vw,calc((100dvh - 64px)*16/9));aspect-ratio:16/9;position:relative;overflow:hidden;background:radial-gradient(ellipse at 68% 12%,#183653,#06182f 63%,#061221)}
+nav{height:7%;padding:0 3.55% 0 21.9%;display:flex;background:url("人物簿-D-因果命轮-技艺-v01.png") top/100% auto}nav a{flex:1}
+section{font:1.57cqw/1.5 KaiTi,serif}figure,article,.actions{position:absolute}
+figure{margin:0;inset:7% auto 0 0;width:41.2%;background:url("技艺-丹房与剑炉-v01.png") left center/200% auto;border-right:1px solid #c49b59}
+figure:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 72%,#030e1bf0)}
+figcaption{position:absolute;bottom:2.2cqw;left:3cqw;right:2.7cqw;z-index:1;text-shadow:0 2px 3px black}
+article{left:44.5%;right:3.6%;top:6.15cqw;bottom:2.65cqw}
+h1,h2,h3,p{margin:0;font-weight:400}h1{font-size:3.08cqw;letter-spacing:.25cqw}h2{font-size:2.1cqw;color:var(--gold)}h3{font-size:1.56cqw;color:var(--gold)}small,output,select{font:1.1cqw/1.6 "Microsoft YaHei",sans-serif;color:var(--mist)}
+button,a,select{font:inherit;cursor:pointer;padding:0;text-decoration:none;color:inherit;background:none;border:0}button:hover,a:hover,:focus-visible{outline:1px solid var(--gold);outline-offset:2px;color:var(--gold)}button:disabled{opacity:.4;cursor:default;outline:0}
+.row,.group,.actions,footer,.line,.tabs{display:flex;align-items:center;gap:1.3cqw}.row,.line,.actions{justify-content:space-between}
+.tabs{border:1px solid var(--edge);gap:0}.tabs button{padding:.3cqw 2cqw;letter-spacing:.2cqw}
+.on,.red{background:linear-gradient(#993217,#58160e);box-shadow:inset 0 0 0 1px #ffcf87,inset 0 0 0 .27cqw #711e0e,inset 0 0 0 .34cqw #cfa464;color:#fff2c7}.red,.ghost{padding:.4cqw 1.6cqw;white-space:nowrap}.ghost,select{border:1px solid var(--edge);background:#071b31}select{padding:.35cqw .8cqw;font-size:1.36cqw}.title{margin:1.45cqw 0 1cqw;border-bottom:1px solid var(--edge);padding-bottom:.64cqw}
+.badge{border:1px solid #be975b;border-radius:2cqw;color:var(--gold);font-size:1.25cqw;letter-spacing:.1cqw;padding:.1cqw 1cqw}
+.line{border-bottom:1px solid #b3ccdf30;padding:.85cqw 0}.material{height:5.05cqw}.material i{width:3.95cqw;height:3.95cqw;background:url("见闻录-十二物绘卷-v01.png") var(--x) var(--y)/400% 300%;border:1px solid #b09969;border-radius:50%}.material span{width:9cqw}.material small{width:8.7cqw}.qty{width:9cqw;justify-content:space-between}.qty button{width:2.15cqw;height:2.15cqw;line-height:1;border:1px solid #9e865d;border-radius:50%;color:var(--gold)}
+.details{border-left:.18cqw solid #bd9557;padding:0 1.25cqw;margin-top:1.48cqw}.details p{font:1.18cqw/1.7 "Microsoft YaHei";color:var(--mist);margin-top:.32cqw}
+.actions{bottom:0;left:0;right:0;border-top:1px solid var(--edge);padding-top:1.25cqw}.steps{display:flex;gap:.8cqw;margin:1.8cqw 0 2.6cqw}.steps span{flex:1;text-align:center;font-size:1.38cqw;border-bottom:2px solid #546b7a;padding:.65cqw 0;color:#afc4d0}.steps .active{border-color:#ffb53e;color:var(--gold);background:linear-gradient(transparent,#a86b233d)}
+.gauge{margin:2cqw 0 1.45cqw}.scale{margin:1cqw 0 .5cqw;position:relative;height:2.45cqw;display:flex;align-items:center}.scale:before{position:absolute;content:"";width:100%;height:1cqw;border-radius:.6cqw;background:linear-gradient(90deg,#316794,#a88452,#bf4028)}.band{position:absolute;height:1.7cqw;border:.16cqw solid #ffe2a2;background:#fff1a84a}.scale input{appearance:none;margin:0;z-index:1;width:100%;background:none;cursor:pointer}.scale input::-webkit-slider-thumb{appearance:none;background:#fff3ba;border:.18cqw solid #995a15;box-shadow:0 0 .8cqw #ff9700;width:1.85cqw;height:1.85cqw;transform:rotate(45deg)}
+dialog{font:1.5cqw/1.6 KaiTi,serif;background:linear-gradient(115deg,#19374e,#061428);color:inherit;border:.28cqw double #e2af67;padding:2.1cqw 2.6cqw;width:47cqw;max-height:48cqw;overflow:auto}dialog::backdrop{background:#010819bd}dialog p{margin:1.25cqw 0}dialog .group{margin-top:1.6cqw}footer{justify-content:center;color:var(--mist);padding:12px;font:14px/1.65 "Microsoft YaHei";flex-wrap:wrap}.print main{width:100vw}.print footer,[hidden]{display:none!important}.print{overflow:hidden}@media(max-width:1000px){body:not(.print){display:block;overflow:auto}body:not(.print) main{min-width:1000px}}
+</style>
+<main><nav></nav><section></section><dialog></dialog></main><footer><a id="estateLink" href="洞府-听泉别院.html">洞府总览 ↗</a><a href="山间药园-灵田经营.html">山间药园 ↗</a><a href="人物簿-七页预览.html?page=3">技艺原稿 ↗</a><a href="见闻录-物品与鉴定.html">见闻录 ↗</a>离线试炼 · 配方、火候与品质均为演示值　<button onclick="reset()">重置当前工坊</button></footer>
+<script>
+const $=s=>document.querySelector(s),q=new URLSearchParams(location.search)
+const links=['属性交互','功法交互','行囊交互','技艺交互','关系交互','因果交互','生平交互']
+$('nav').innerHTML=['总览','修炼','装备','技艺','关系','因果','生平'].map((t,i)=>'<a title="'+t+'" aria-label="'+t+'" href="人物簿-'+links[i]+'.html"></a>').join('')
+const recipes=[
+{type:'炼丹',name:'养元丹',book:'丹方',place:'丹房',tool:'蟠龙铜炉',items:[['白花灵草',0,2],['凝露珠',8,1],['赤砂丸',3,1]],opts:['灵木火','炉心火'],intro:'先分拣草叶，研开赤砂。药性提纯后再合液，最后收小火温养。',steps:[['提炼药性',60,'让药香透出，别让叶缘焦黑。'],['融合药液',45,'缓缓合入凝露珠，让药液聚成一股。'],['凝丹温养',25,'收小火，等丹丸表面凝出细润的光泽。']],study:'比较两次收丹的记录。火势太急，丹衣容易开裂。稳住余火，丹丸才能成形。',bad:'药液散失，留下废丹。',loss:'一炉药材已耗尽，废丹不能服用。'},
+{type:'炼器',name:'青锋剑',book:'器图',place:'剑炉',tool:'山石锻炉',items:[['青铁矿',2,2],['阵纹铜盘',5,1],['引纹符',6,1]],opts:['平脊 · 回纹','厚脊 · 直纹'],intro:'先提纯青铁，锻出剑脊。照铜盘走向刻纹，待灵纹稳定后淬炼温养。',steps:[['熔炼提纯',75,'熔开青铁，分出杂质。'],['锻打塑形',60,'沿剑脊向两侧锻打，使剑身受力均匀。'],['铭刻灵纹',30,'降下炉温，让刻痕与引纹符相合。'],['淬炼温养',45,'稳住余火，待刃面色泽均匀再收炉。']],study:'厚脊比平脊更难塑形。选厚脊时，第二道工序所需火力更高。',bad:'剑胚未能成形，留下可回收的余料。',loss:'回收青铁矿一份，其他投入已消耗。'}]
+const init=()=>({stock:[8,4,4],take:[0,0,0],opt:0,study:false,stage:0,heat:50,log:[],records:[],result:null})
+let mode=0,states=[init(),init()],s=states[0],r=recipes[0]
+const btn=(t,fn,c='ghost',off=false)=>'<button class="'+c+'" onclick="'+fn+'" '+(off?'disabled':'')+'>'+t+'</button>'
+const line=(a,b)=>'<div class="line"><span>'+a+'</span><span>'+b+'</span></div>'
+const ready=()=>s.take.every((n,i)=>n===r.items[i][2]&&n<=s.stock[i])
+const target=i=>r.steps[i][1]+(mode&&s.opt&&i===1?10:0)
+const tolerance=()=>10+(s.study?5:0)
+function closeBox(){$('dialog').close()}
+function modal(title,body){let d=$('dialog');d.innerHTML='<div class="row"><h2>'+title+'</h2>'+btn('关闭','closeBox()','')+'</div>'+body;if(!d.open)d.showModal();d.scrollTop=0}
+function switchTo(m){mode=m;s=states[m];r=recipes[m];draw()}
+function reset(){modal('重置'+r.place,'<p>将清除本工坊的演示记录并补满材料。</p>'+btn('确认重置','closeBox();states[mode]=init();switchTo(mode)','red'))}
+function study(){modal('研读'+r.book+' · '+r.name,'<p>'+r.study+'</p>'+r.steps.map(([t],i)=>line(t,'参考火力　'+target(i))).join('')+'<p>整理心得后，本工坊的火候容差由上下 10 放宽到上下 15。仅在样稿中生效。</p>'+btn(s.study?'已整理心得':'整理心得','s.study=true;closeBox();draw()','red',s.study))}
+function adjust(i,n){s.take[i]=Math.max(0,Math.min(r.items[i][2],s.stock[i],s.take[i]+n));draw()}
+function fill(){s.take=r.items.map((a,i)=>Math.min(a[2],s.stock[i]));draw()}
+function prepare(){
+let rows=r.items.map(([name,k,n],i)=>'<div class="line material"><div class="group"><i style="--x:'+k%4*100/3+'%;--y:'+Math.floor(k/4)*50+'%"></i><span>'+name+'</span><small>库存 '+s.stock[i]+' 份</small><small>需 '+n+' 份</small></div><div class="group qty">'+btn('−','adjust('+i+',-1)','',!s.take[i])+s.take[i]+btn('＋','adjust('+i+',1)','',s.take[i]>=Math.min(n,s.stock[i]))+'</div></div>').join('')
+return '<div class="row"><h3>选取材料</h3>'+btn('按'+r.book+'配齐','fill()','')+'</div>'+rows+line(r.tool+'　·　'+(mode?'剑身结构':'火源'),'<select aria-label="工艺方案" onchange="s.opt=this.selectedIndex;draw()">'+r.opts.map((v,i)=>'<option '+(i===s.opt?'selected':'')+'>'+v+'</option>').join('')+'</select>')+'<div class="details"><h3>工序提要</h3><p>'+r.intro+'</p></div><div class="actions">'+btn('研读'+r.book,'study()')+'<small>'+(ready()?'材料齐备':s.stock.some((v,i)=>v<r.items[i][2])?'库存不足，可重置本工坊':'尚未配齐')+'</small>'+btn('准备开炉　›','ask()','red',!ready())+'</div>'}
+function ask(){if(!ready()||s.stage)return;modal('核对投入',r.items.map(([t,,n])=>line(t,n+' 份')).join('')+'<p>'+r.tool+'　·　'+r.opts[s.opt]+'</p><p>开炉即扣除材料。若火候偏差过大，'+r.loss+'</p>'+btn('确认开炉','start()','red'))}
+function start(){if(!ready()||s.stage)return;closeBox();s.stock=s.stock.map((x,i)=>x-s.take[i]);s.stage=1;s.heat=mode?55:s.opt?70:45;draw()}
+function control(){
+let i=s.log.length,t=target(i),a=t-tolerance(),b=t+tolerance(),last=i===r.steps.length-1
+return '<div class="steps">'+r.steps.map(([name],j)=>'<span class="'+(i===j?'active':'')+'">'+(i>j?'✓ ':'')+name+'</span>').join('')+'</div><h2>'+r.steps[i][0]+'</h2><p>'+r.steps[i][2]+'</p><div class="gauge"><div class="row"><h3>调节火力</h3><small>适宜区间　'+a+' – '+b+'</small></div><div class="scale"><i class="band" style="left:'+a+'%;width:'+(b-a)+'%"></i><input aria-label="调节火力" type="range" min="0" max="100" step="5" value="'+s.heat+'" oninput="s.heat=+this.value;feedback()"></div><div class="row"><small>微火</small><output></output><small>烈火</small></div></div><div class="details"><h3>炉前记录</h3><p>'+(s.log.length?s.log.map(x=>x.name+'　'+x.heat+' · '+x.text).join('　／　'):'本炉材料已投入。滑动调火，确认后推进一道工序。')+'</p></div><div class="actions"><small>第 '+(i+1)+' 道　/　共 '+r.steps.length+' 道</small>'+btn(last?'收炉验品':'确认火候　›','advance()','red')+'</div>'}
+function feedback(){let d=s.heat-target(s.log.length);$('output').textContent='火力 '+s.heat+'　·　'+(Math.abs(d)<=tolerance()?'火候适宜':d<0?'偏低，宜添火':'偏高，宜收火')}
+function advance(){
+if(s.stage!==1)return
+let i=s.log.length,t=target(i),diff=s.heat-t,err=Math.abs(diff)
+s.log.push({name:r.steps[i][0],heat:s.heat,err,text:err<=tolerance()?'适宜':diff>0?'过热':'火力不足',a:t-tolerance(),b:t+tolerance()})
+if(err>tolerance()+15||s.log.length===r.steps.length){
+let misses=s.log.filter(x=>x.text!=='适宜').length,failed=err>tolerance()+15||misses>=2
+let grade=failed?'炼制失败':misses?'普通':s.log.every(x=>x.err<=5)?'上品':'良品'
+let label=failed?r.bad:mode?'青锋剑一柄　·　'+r.opts[s.opt]:'养元丹 '+(grade==='上品'?3:2)+' 枚'
+if(failed&&mode)s.stock[0]++
+s.result={grade,label,failed,log:s.log.slice(),scheme:r.opts[s.opt],num:s.records.length+1}
+s.records.unshift(s.result);s.stage=2
+}
+draw()}
+function logLines(x){return x.log.map(e=>line(e.name,'火力 '+e.heat+'　·　'+e.text+'　／　适宜 '+e.a+'–'+e.b)).join('')}
+function result(){
+let x=s.result,off=x.log.find(y=>y.text!=='适宜')
+return '<div class="row"><h2>'+x.grade+'</h2><small>第 '+x.num+' 炉　·　'+x.scheme+'</small></div><p>'+x.label+'</p>'+logLines(x)+'<div class="details"><h3>'+(x.failed?'失误复盘':'验品手记')+'</h3><p>'+(off?off.name+'时'+off.text+'，下次可将火力调到 '+(off.a+off.b)/2+'。':mode?'剑身平直，纹路连贯。已记录制作者沈行舟与本炉工序。':'丹丸成形，色泽均匀。药效还需另行辨识。')+(x.failed?r.loss:'')+'</p></div><div class="actions">'+btn('查看炉记','historyBox()')+btn('再炼一炉','again()','red')+'</div>'}
+function again(){s.stage=0;s.take=[0,0,0];s.result=null;s.log=[];draw()}
+function historyBox(){modal(r.place+' · 炉记',s.records.map(x=>'<p>第 '+x.num+' 炉　'+x.grade+'　·　'+x.scheme+'</p><small>'+x.label+(mode&&!x.failed?'　制作者 · 沈行舟':'')+'</small>'+logLines(x)).join('')||'<p>还没有收炉记录。</p>')}
+function draw(){
+$('section').innerHTML='<figure style="background-position:'+(mode?'right':'left')+' center"><figcaption><h2>'+r.place+'　·　'+r.tool+'</h2><small>'+r.opts[s.opt]+'　／　'+(s.study?'已整理心得':'按原稿试炼')+'</small></figcaption></figure><article><div class="row"><div class="tabs">'+recipes.map((v,j)=>btn(v.type,'switchTo('+j+')',mode===j?'on':'')).join('')+'</div>'+btn('炉记　'+s.records.length,'historyBox()','')+'</div><div class="row title"><h1>'+r.name+'</h1><span class="badge">'+['备料','炼制中','收炉'][s.stage]+'</span></div>'+(s.stage===0?prepare():s.stage===1?control():result())+'</article>'
+if(s.stage===1)feedback()}
+if(q.has('print'))document.body.className='print'
+if(q.has('herb')&&/^\d{1,6}$/.test(q.get('herb')))states[0].stock[0]=Number(q.get('herb'))
+let v=q.get('v')
+switchTo(['forge','sword','failure'].includes(v)?1:0)
+if(v==='study')study()
+if(['heat','success','sword','failure'].includes(v)){fill();start();if(v==='heat'){s.heat=60;advance()}else if(v==='failure'){s.heat=25;advance()}else while(s.stage===1){s.heat=target(s.log.length);advance()}}
+if(parent!==window&&q.has('estate')){
+$('#estateLink').hidden=true
+document.querySelectorAll('a').forEach(a=>{a.target='_blank';a.rel='noopener'})
+const sendEstate=()=>parent.postMessage({estate:'lab',rooms:states.map(x=>[x.stage,x.records.length,x.stock[0]])},'*')
+new MutationObserver(sendEstate).observe($('section'),{childList:true})
+addEventListener('message',e=>{
+if(e.source!==parent)return
+if(e.data==='leave'&&$('dialog').open)closeBox()
+if(e.data==='pill'||e.data==='forge')switchTo(e.data==='forge'?1:0)
+sendEstate()
+})
+sendEstate()
+}
+</script></html>
