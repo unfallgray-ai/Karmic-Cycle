@@ -1,0 +1,23 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>因果命轮 · 五态对照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#020b19;color:#ffedc9;font-family:KaiTi,STKaiti,serif}
+main{display:grid;width:min(98vw,171vh);grid-template-columns:repeat(3,1fr);gap:.8vw;container-type:inline-size}
+section,a{position:relative;overflow:hidden;height:26cqw;border:1px solid #9675468c;background:radial-gradient(ellipse at top,#193457,#06162b);color:inherit;text-decoration:none}
+section{padding:2.6cqw 2.2cqw}h1{font-size:3.25cqw;margin:1.6cqw 0 .8cqw;letter-spacing:.12em;color:#ffda93}
+small{font-size:1.15cqw;color:#deb97b;letter-spacing:.2em}
+p{font-size:1.34cqw;line-height:1.65;margin:0 0 1.5cqw}
+section a{font-size:1.37cqw;padding:.52em 1.1em;border-radius:2em}
+iframe{border:0;position:absolute;left:0;bottom:4.1cqw;width:380%;height:auto;aspect-ratio:16/9;pointer-events:none}
+a:hover,a:focus-visible{border-color:#ffde95;outline:1px solid #ffde95}
+span{position:absolute;bottom:0;width:100%;height:4.1cqw;display:grid;place-items:center;font-size:1.25cqw;background:#081c34;color:#f0dcb5}
+</style>
+<main><section><small>因果轮回　·　主界面 D</small><h1>因果命轮</h1><p>点击任一状态，进入院落试用。<br>按 T 切换对照栏，按 3 进入切磋。</p><a href="主界面-D-因果命轮.html#健康">进入院落　›</a></section></main>
+<script>
+const titles=['健康','受伤','濒死','灵力枯竭','突破契机']
+const notes=['三环平稳，白鹤舒展','朱痕叠在外环，突出气血','轮缘开裂，危急提示缓慢明灭','灵力环断开，疾步暂不可用','金色花瓣展开，等待择机闭关']
+titles.forEach((name,i)=>{
+ const a=document.createElement('a');a.href='主界面-D-因果命轮.html#'+name
+ a.innerHTML='<iframe src="'+a.href+'" title="'+name+'" tabindex="-1"></iframe><span>'+notes[i]+'</span>'
+ document.querySelector('main').append(a)
+})
+</script></html>
