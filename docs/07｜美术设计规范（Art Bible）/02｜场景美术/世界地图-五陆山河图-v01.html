@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>因果轮回 · 五陆山河图</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#06192c;color:#fcf0d1;font:16px/1.65 "Microsoft YaHei",sans-serif}
+main{max-width:1930px;margin:auto;padding:1.1rem 2.2vw}
+header,nav,footer{display:flex;gap:.55em;align-items:center;flex-wrap:wrap}
+header{margin-bottom:1em;justify-content:space-between}
+h1,h2{font:bold 2em KaiTi,serif;letter-spacing:.1em;margin:0}
+h1 span{font:15px 'Microsoft YaHei',sans-serif;color:#c9ab74;letter-spacing:.22em}
+button{font:inherit;cursor:pointer;color:#f9e6bd;background:transparent;padding:.38em .88em;border:1px solid #547082;border-radius:3px}
+button:hover,button[aria-pressed=true]{background:#254759;color:#ffdc96;border-color:#d2b47e}
+article{display:grid;grid-template-columns:minmax(0,1fr) clamp(280px,23vw,364px);gap:1.5vw}
+figure{margin:0;align-self:start;position:relative;outline:1px solid #957c50;overflow:hidden}
+svg{display:block;width:100%;height:auto;user-select:none}
+#atlas{touch-action:pan-y}
+#atlas text{font-family:KaiTi,serif}
+#atlas [data-land]{cursor:pointer;outline:none}
+#atlas [data-land]:is(:hover,:focus-visible) .halo,#atlas [data-land].chosen .halo{opacity:1}
+#atlas [data-land].chosen .plate{fill:#583325}
+#atlas .halo{opacity:0}
+#atlas .geo{font-size:23px;letter-spacing:.17em;fill:#d0e6df}
+#atlas .script{font-size:21px;letter-spacing:.17em;fill:#efd594}
+#atlas .label{font-size:34px;font-weight:700;letter-spacing:.09em;fill:#fff3d9}
+#atlas .notes{font:19px 'Microsoft YaHei',sans-serif;fill:#c4d8dc;letter-spacing:.09em}
+aside{border-block:1px solid #826b47;background:linear-gradient(140deg,#112e43,#0a1f31);padding:1.1em 1.2em}
+h2{color:#ffe4a5;margin:.6em 0}
+h3{color:#dcb87a;font-size:.93em;margin:1.35em 0 .25em;font-weight:500;letter-spacing:.12em}
+p{margin:0;color:#e5e9de}
+#lands{gap:.4em}
+#lands button{padding:.2em .55em;font-size:.95em}
+#note{border-top:1px solid #415765;margin-top:1.3em;padding-top:1em;color:#b5ced4;font-size:.9em}
+a{color:#edca8d;text-decoration:none}a:hover{text-decoration:underline}
+footer{margin-top:1em;gap:1.4em;font-size:.9em;color:#9db9c8}
+footer span{margin-left:auto}
+[hidden]{display:none!important}
+body.export main{margin:0;padding:0;max-width:none}body.export :is(header,aside,footer){display:none}
+body.export article{display:block}body.export figure{outline:none}
+@media(max-width:1060px){article{grid-template-columns:1fr}body{font-size:15px}aside{padding:1em}header{gap:1em}footer span{margin-left:0}}
+@media(max-width:600px){button{padding:.4em .6em}h1{font-size:1.65em}nav{gap:.3em}footer{gap:.7em}}
+</style></head>
+<body>
+<main>
+<header><h1>五陆山河图　<span>世界总览</span></h1><nav id="modes" aria-label="图层"></nav></header>
+<article><figure>
+<svg id="atlas" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1536 1024" aria-label="五陆山河图。中部平原群山，北为冰原，东为河谷，西为荒漠，南为群岛。">
+<defs>
+<g id="diamond"><path d="M0 -9L9 0 0 9 -9 0Z" stroke="#112b38" stroke-width="3" fill="#fff0bc"/><circle r="3" fill="#af481e"/></g>
+<g id="ship" stroke="#152837" stroke-width="2" stroke-linejoin="round" fill="#f6d99c">
+<path d="M-19 4L-10 6 19 4 13 11 -11 11Z"/><path d="M-2 6V-19 Q-9 -13 -15 2 L-2 1Z M1 -14 Q12 -9 13 1H1Z"/><path d="M-14 15H13" stroke="#c3e8e4"/></g>
+<g id="needle"><path d="M0 -57L9 -9 0 0 -9 -9Z" fill="#efd198" stroke="#f9dea6"/><path d="M0 -50V-1L7 -9Z" fill="#77552c"/></g>
+<g id="sun"><circle r="28" fill="#ff8438" opacity=".26"/><circle r="21" fill="#d4532d" stroke="#fff0a7" stroke-width="2"/><circle r="15" fill="#ffda78"/></g>
+</defs>
+<image href="世界地图-五大陆地形-v01.png" width="1536" height="1024"/>
+<g id="decor">
+<path d="M24 80V24H80M1456 24H1512V80M24 944V1000H80M1456 1000H1512V944" stroke="#dfbb77" stroke-width="2" fill="none"/>
+<g transform="translate(61 68)">
+<text font-weight="bold" font-size="44" fill="#ffe8ad" letter-spacing="5" y="23">五陆山河图</text>
+<path d="M0 48H241" stroke="#cda66c"/><path d="M114 48L121 42 128 48 121 54Z" fill="#efcc85"/>
+<text class="script" y="86">因果轮回 · 世界篇</text></g>
+<g transform="translate(1407 122)" stroke="#e6c082" fill="none">
+<circle r="55"/><circle r="47" stroke-dasharray="1 5.15" stroke-width="5"/>
+<use href="#needle"/><use href="#needle" transform="rotate(90) scale(.84)"/><use href="#needle" transform="rotate(180) scale(.84)"/><use href="#needle" transform="rotate(270) scale(.84)"/>
+<circle r="6" fill="#173049" stroke-width="2"/>
+<text y="-65" text-anchor="middle" font-size="26" fill="#ffdf96" stroke="none">北</text></g>
+<g class="geo" text-anchor="middle"><text x="416" y="224">北部冰海</text><text x="1082" y="302">东部海峡</text><text x="391" y="373">西部海峡</text><text x="548" y="713">南方海域</text></g>
+<g transform="translate(66 958)"><text class="script" id="caption">山川形势</text></g>
+<text class="notes" x="1470" y="958" text-anchor="end">首部 · 地理草案　／　非等距</text>
+</g>
+<g id="sea"></g>
+<g id="light">
+<path d="M1472 531Q774 694 63 531" fill="none" stroke="#66371f" stroke-width="10" opacity=".75"/>
+<path d="M1472 531Q774 694 63 531" fill="none" stroke="#ffe196" stroke-width="5"/>
+<g fill="#ffe5a4" stroke="#66371f" stroke-width="2"><path d="M1042 602l26 -15 -5 12 8 10Z"/><path d="M444 594l26 -9 -7 11 5 12Z"/></g>
+<use href="#sun" x="1466" y="533"/><use href="#sun" x="769" y="612"/><use href="#sun" x="68" y="532"/>
+<g font-size="26" fill="#ffedc2" text-anchor="middle" stroke="#4d2a18" stroke-width="5" paint-order="stroke"><text x="1466" y="587">日出</text><text x="769" y="671">午时</text><text x="68" y="587">日落</text></g>
+</g>
+<g id="labels"></g>
+</svg>
+</figure>
+<aside><nav id="lands" aria-label="选择大陆"></nav><div aria-live="polite"><h2 id="region"></h2><p id="summary"></p><h3 id="topic"></h3><p id="detail"></p><h3 id="sub"></h3><p id="cross"></p><p id="note"></p></div></aside>
+</article>
+<footer><a href="世界地图-五大陆地形-v01.png">无字地形图</a><a href="世界地图-五大陆总览-v01.png">五陆总览</a><a href="世界地图-跨海航路-v01.png">跨海航路</a><a href="世界地图-金乌行迹-v01.png">金乌行迹</a><a href="世界地图-总纲.md">地图总纲</a><span>点选陆名查看地理关系　·　Esc 返回总览</span></footer>
+</main>
+<script>
+const q=id=>document.getElementById(id)
+const lands=[
+ ['五陆总览','','','中心大陆居四方之间，面积最大。海峡将各陆分开，南方岛链横贯外海。','中陆西缘的高山挡住水汽。向西进入荒漠，向东则有迎海的河谷和冲积平原。','北方冰海与南方热带岛链相对。东大陆北端的雪原隔海遥望北大陆。','中陆连接其余四陆。东西之间也可以绕行南方群岛。','金乌每日东升西落，轨迹偏南，午时经过中心大陆南部上空。'],
+ ['中心大陆','土',[732,508],'五陆中面积最大，山脊环抱内陆，湖盆、河谷与东南湾岸相连。','西侧山系绵延，东侧地势渐缓。腹地平原适合形成跨区通路和交易枢纽。','温带大陆性气候，夏热冬冷，四季分明。修仙宗门最为密集。','北接冰海，西望沙岸，向东有两处跨海方向，南端通往群岛。','金乌午时经过南部上空。昼夜温差与内陆气候另行表现。'],
+ ['东大陆','木',[1294,471],'主角的故乡，也是第一大陆。海风携水汽深入河谷，四季分明。','最北端是雪原，其南另有高山。西缘为峡谷，中部为丘陵，向东汇入海岸平原。','南部湖泽密布，温暖湿润。中部是南北气候的分界，人类人口最多。','西岸隔海对望中陆，西南沿海接南方群岛。','东岸最先迎来晨光，春雨与晨雾集中在河谷。'],
+ ['南大陆','火',[756,848],'一座狭长主岛与多列岛弧围合浅海。深水航道穿过珊瑚礁与岛屿之间。','主岛起伏明显，岸线破碎。外海留有深水通道，近岸多浅滩。','热带海洋气候，雨旱分季。五行属火，南方海域的水属性资源最集中。','向北连接中心大陆，东西两翼分别通往荒漠海岸与东大陆。台风季有封航风险。','最接近金乌运行轨迹，日照充足，终年炎热湿润。'],
+ ['西大陆','金',[209,472],'山地、沙海与断裂的红色高原环抱狭长绿洲。古文明集中于此。','东侧山地背风少雨。绿洲沿地下水出露地带分布，内陆湖不直接连通外海。','白昼酷热，夜间寒冷。沙暴影响穿越荒漠的商旅。','东渡海峡抵达中心大陆，向东南可顺岛链进入南方海域。','西陆最后迎来日落。余晖沿赤色台地与沙丘延伸。'],
+ ['北大陆','水',[752,125],'横跨北方的独立冰陆，冰川切开沿岸山脉，形成狭长海湾。','常年积雪，南岸峡湾面向中心大陆。东北隔海另有东大陆的雪原。','冬季极夜与暴风雪影响远行，夏季短暂，五陆之中人口最少。','南岸与中心大陆北岸相望。冰况影响通行，具体开放时段待定。','离金乌轨迹最远，斜射光弱。冬季极夜已确定，夜间回程机制暂不画入。']
+]
+// 陆块编号、起点、曲线控制点、终点。落点仅用于地理构图。
+const routes=[
+ [1,5,749,291,689,248,765,188],
+ [1,4,477,415,401,477,310,427],
+ [1,2,990,449,1071,387,1156,466],
+ [1,2,911,594,1046,697,1148,565],
+ [1,3,768,700,752,752,847,783],
+ [4,3,280,602,389,741,559,806],
+ [2,3,1217,639,1179,778,1002,801]
+]
+const args=new URLSearchParams(location.search)
+let mode=['land','sea','sun','blank'].indexOf(args.get('view')),selected=0
+if(mode<0)mode=0
+if(args.has('export'))document.body.className='export'
+const modes=['山川形势','跨海航路','金乌行迹','无字地形']
+function buttons(id,items,fn){
+ items.forEach((name,i)=>{const b=document.createElement('button');b.textContent=name;b.onclick=()=>{fn(i);draw()};q(id).append(b)})
+}
+buttons('modes',modes,i=>{mode=i;if(i===3)selected=0})
+buttons('lands',['全图','中','东','南','西','北'],i=>{selected=i;if(mode===3)mode=0})
+lands.slice(1).forEach(([name,element,[x,y]],j)=>{
+ const w=j===0?109:92
+ q('labels').insertAdjacentHTML('beforeend','<g data-land="'+(j+1)+'" role="button" tabindex="0" aria-label="'+name+'" transform="translate('+x+' '+y+')">'+
+ '<rect class="halo" x="'+(-w-5)+'" y="-32" width="'+(2*w+10)+'" height="64" rx="12" fill="none" stroke="#fff1a5" stroke-width="4"/>'+
+ '<rect class="plate" x="'+(-w)+'" y="-27" width="'+(2*w)+'" height="54" rx="8" fill="#061c2bea" stroke="#e6c487" stroke-width="2"/>'+
+ '<text class="label" x="-19" y="11" text-anchor="middle">'+name+'</text><rect x="'+(w-44)+'" y="-16" width="32" height="32" rx="3" fill="#a93c2c" stroke="#e69566"/>'+
+ '<text x="'+(w-28)+'" y="9" fill="#ffeed5" text-anchor="middle" font-size="25">'+element+'</text></g>')
+})
+for(const g of q('labels').children){
+ const pick=()=>{selected=selected===+g.dataset.land?0:+g.dataset.land;draw()}
+ g.onclick=pick;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick()}}
+}
+function lanes(){
+ q('sea').innerHTML=routes.map(([a,b,x,y,cx,cy,u,v])=>{
+  const path='M'+x+' '+y+'Q'+cx+' '+cy+' '+u+' '+v
+  return '<g opacity="'+(!selected||a===selected||b===selected?1:.17)+'"><path d="'+path+'" fill="none" stroke="#06182c" stroke-width="6"/><path d="'+path+'" stroke="#ffe4a5" stroke-width="3.4" stroke-dasharray="7 7" stroke-linecap="round" fill="none"/><use href="#diamond" x="'+x+'" y="'+y+'"/><use href="#diamond" x="'+u+'" y="'+v+'"/><use href="#ship" x="'+((x+2*cx+u)/4)+'" y="'+((y+2*cy+v)/4)+'"/></g>'
+ }).join('')
+}
+function draw(){
+ for(const [i,b] of [...q('modes').children].entries())b.setAttribute('aria-pressed',i===mode)
+ for(const [i,b] of [...q('lands').children].entries())b.setAttribute('aria-pressed',i===selected)
+ for(const g of q('labels').children){g.classList.toggle('chosen',+g.dataset.land===selected);g.setAttribute('aria-pressed',+g.dataset.land===selected)}
+ for(const id of ['decor','labels','sea','light'])q(id).style.display=mode===3||id==='sea'&&mode!==1||id==='light'&&mode!==2?'none':''
+ if(mode===1)lanes()
+ const L=lands[selected]
+ q('caption').textContent=['山川形势　／　朱印记五行','跨海航路　／　虚线为航程示意，菱形为拟靠岸处','金乌行迹　／　自东向西，午过中陆之南',''][mode]
+ q('region').textContent=L[0]+(selected?' · '+L[1]:'')
+ q('summary').textContent=L[3]
+ q('topic').textContent=mode===1?'海上联系':mode===2?'日照与季候':'山川骨架'
+ q('detail').textContent=L[mode===1?6:mode===2?7:4]
+ q('sub').textContent=mode===1?'拟接大陆':selected?'气候与地域':'南北分界'
+ q('cross').textContent=mode!==1?L[5]:selected?[...new Set(routes.filter(([a,b])=>a===selected||b===selected).map(([a,b])=>lands[a===selected?b:a][0]))].join('　·　'):'四条由中陆出发的方向，另有东南、西南两处连接。中陆至东陆保留两线。'
+ q('note').textContent=['世界层只定方位、山海与气候。朱印表示地域五行。神界与星辰空间另列。','图上七条曲线仅表示大陆之间的联系。靠岸位置、航期和船程待定，未列出隐藏航路。','日行线只示意方向，不按里程或纬度定标。四季摆动与夜间回程仍待确定。','无字底图保留地表、水系与海岸线，便于后续核对各大陆轮廓。'][mode]
+}
+document.onkeydown=e=>{if(e.key==='Escape'){selected=0;mode=0;draw()}}
+draw()
+</script></body></html>
