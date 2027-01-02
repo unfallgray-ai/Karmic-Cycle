@@ -2,6 +2,7 @@
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>因果轮回 · 主界面 D · 自家庭院</title>
 <link rel="stylesheet" href="第二场雨.css">
+<link rel="stylesheet" href="玄仙修行.css">
 <script src="第二场雨.js"></script>
 <link rel="stylesheet" href="门的另一边.css">
 <link rel="stylesheet" href="这里以前没有桥.css">
@@ -2066,7 +2067,7 @@ function highView(page){
  }else if(page==='study'){
   art='../02｜场景美术/03-上古仙宫-v01';label='玄仙下品　·　修炼诊断';title='玄仙修炼'
   body=bar+row('元神','稳定')+row('混元仙种','运转正常')+row('水行法则',skill)+p(s.lesson?'撤去灵力后，溪水便回到原来的河道。想让水流长久转向，还要研究山势与水源。':'你能驱使溪水转向，却还没试过水流离开掌控后会发生什么。')+hint('功课记录随本次试阅保留。一次引水不会突破境界。')
-  go('返回','home');go('灵力运转','power');act('前往云溪',()=>moveTo(2,'water'))
+  go('返回','home');go('灵力运转','power');act('漫长修行',()=>openImmortalStudy());act('前往云溪',()=>moveTo(2,'water'))
  }else if(page==='power'){
   art='心境-万家灯远-v01';mark=skySeal(true);label='玄仙修炼　·　周天';title='灵力运转'
   body=bar+row('灵力循环',s.flow?'已调息 '+s.flow+' 次':'尚未调息')+row('道体与元神','稳定')+row('本次可恢复',Math.min(24,100-s.power)+'%')+p(s.power===100?'灵力已经充盈。可以收功，或前往云溪练习。':'将散在四肢的灵力缓缓收回，沿经脉运转一周。')+hint('调息与引水共用同一份灵力。')
@@ -5024,4 +5025,4 @@ if(['约期将至','桥头抉择','合力修桥','陆青山留信','约定追踪
 }
 if(entry==='溪桥旧事')meet('chat')
 if(entry==='以物抵价')meet('barter')
-</script><script src="门的另一边.js"></script><script src="这里以前没有桥.js"></script><script src="里面有星星了.js"></script><script src="你没有想过.js"></script></html>
+</script><script src="门的另一边.js"></script><script src="这里以前没有桥.js"></script><script src="里面有星星了.js"></script><script src="你没有想过.js"></script><script src="玄仙修行.js"></script></html>

@@ -1,0 +1,57 @@
+#storm .years{position:absolute;inset:0;background:linear-gradient(90deg,transparent 25%,#041b3155 41%,#04192ef5 59%,#03132a 78%,#04162c),linear-gradient(#031831aa,transparent 24%,transparent 64%,#011024e6);color:#ffedcf}
+#storm .years section{inset:3.45cqw 4.2cqw 3.15cqw auto;width:36cqw}
+#storm .years .studyHead{position:absolute;left:3.3cqw;top:2.7cqw;display:flex;align-items:center;gap:1.1cqw;font-size:1.96cqw;letter-spacing:.19em;color:#ffe1aa;text-shadow:0 2px 5px #00112a,0 0 .6em #072041}
+#storm .years .studyHead small{border-left:1px solid #dabb80ab;padding-left:1.2cqw;color:#d5f8ef}
+#storm .years .stamp{display:grid;place-items:center;border-radius:50%;width:2.44cqw;height:2.44cqw;letter-spacing:0;border:1px solid #f7cf85;font-size:1.3cqw;box-shadow:0 0 0 .27cqw #0718328f,0 0 0 .33cqw #ffdb9180;background:#0a2139aa}
+#storm .years nav{display:flex;gap:.15cqw;margin:0 0 1.6cqw;border-block:1px solid #ccac6c66}
+#storm .years nav button{flex:1;letter-spacing:.08em;border:0;border-radius:0;padding:.85em .1em;background:none;color:#bfd9e8}
+#storm .years nav button.chosen{background:linear-gradient(transparent,#ca9f5044);box-shadow:inset 0 -.16cqw #ffdb88;color:#ffe0a3}
+#storm .years h2{font:2.42cqw/1.3 KaiTi;letter-spacing:.14em;color:#ffe4ae;margin:.7cqw 0 1.08cqw}
+#storm .years h3{display:flex;align-items:center;gap:.65cqw;font:1.22cqw/1.5 KaiTi;letter-spacing:.1em;color:#ffe1a6;margin:1.1cqw 0 .4cqw}
+#storm .years h3:before{content:"";width:.53cqw;height:.53cqw;border:1px solid #edc780;transform:rotate(45deg);background:#a4dbd1}
+#storm .years h3:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#e6be6d88,transparent)}
+#storm .years .tr{min-height:2.9cqw;font-size:1.16cqw;line-height:1.55}
+#storm .years p{font:1.24cqw/1.7 KaiTi;margin:.69cqw 0}
+#storm .years p.hint{font-size:1.11cqw;line-height:1.65}
+#storm .years .observation{border-left:2px solid #deb46b;background:linear-gradient(90deg,#8b632f4f,transparent);padding:.75cqw 1cqw;font:1.25cqw/1.75 KaiTi;color:#ffe1a4;margin:.74cqw 0 .27cqw}
+#storm .years .statsPair{display:grid;grid-template-columns:1fr 1.1fr;border-block:1px solid #efcc8966;color:#bdd9e4;margin:.35cqw 0 .5cqw;padding:.8cqw 0;font-size:1.06cqw;letter-spacing:.09em}
+#storm .years .statsPair>div+div{border-left:1px solid #cfa96666;padding-left:2cqw}
+#storm .years .statsPair strong{display:block;font:1.57cqw/1.35 KaiTi;letter-spacing:.02em;margin-top:.22cqw;color:#ffdf99}
+#storm .years button{white-space:nowrap;padding:.55em 1em;font-size:1.13cqw}
+#storm .years button.closeTrial{padding:0;font-size:1.55cqw}
+#storm .years button.sample{position:absolute;left:3.4cqw;bottom:3cqw;background:#0414289e;border-color:#dfc28f9c;color:#ffdfaa}
+#storm .years .studyLegend{position:absolute;bottom:3.64cqw;left:16.5cqw;font:1.17cqw KaiTi;letter-spacing:.12em;color:#fff0d0;text-shadow:0 2px 5px #041126}
+#storm .years .studyChoices{display:grid;grid-template-columns:1fr 1fr;gap:.65cqw;margin:.34cqw 0 .52cqw}
+#storm .years .studyChoices button{border-color:#b9d5dd4d;color:#d4ebef;border-radius:.2cqw;padding:.7em .35em;letter-spacing:.04em}
+#storm .years .alarmOptions{gap:.85cqw;margin:1.36cqw 0}
+#storm .years .alarmOptions button{padding:1.03em .4em;font-size:1.2cqw}
+#storm .years button[aria-pressed=true],#storm .years button:is(:hover,:focus-visible){background:#154044dd;color:#b5fae2;border-color:#91ddc9}
+#storm .years footer{white-space:nowrap;gap:.7cqw}
+#storm .years .stopList{display:grid;grid-template-columns:1fr 1fr;row-gap:.75cqw;margin:.62cqw 0 .94cqw}
+#storm .years .stopList label{display:flex;align-items:center;gap:.72cqw;color:#f4e7cb;font-size:1.16cqw;cursor:pointer}
+#storm .years input[type=checkbox]{width:1.12cqw;height:1.12cqw;accent-color:#95ddca;margin:0}
+#storm .years select,#storm .years input[type=number]{font:1.15cqw KaiTi;padding:.23em .7em;color:#ffe1a3;background:#0e263d;border:1px solid #ab9669;border-radius:.26cqw}
+#storm .years input[type=number]{width:12cqw;text-align:right}
+#storm .years .studyLog{max-height:12cqw;overflow:auto;scrollbar-width:thin}
+#storm .years .studyPin{position:absolute;transform:translate(-50%,-50%)}
+#storm .years .studyPin button{border:1px solid #f0d49b;box-shadow:0 .25cqw 1cqw #05132899;letter-spacing:.1em}
+#storm .years .studyPin button:after{content:"";position:absolute;width:.54cqw;height:.54cqw;background:#ffe2a1;top:calc(100% + .56cqw);left:47%;transform:rotate(45deg);box-shadow:0 0 0 .18cqw #02132777,0 0 .78cqw #fbd685}
+#storm .years .yearDial{position:absolute;width:27.3cqw;aspect-ratio:1;top:13cqw;left:25cqw;display:grid;place-items:center;text-align:center;border-radius:50%;background:radial-gradient(#061731ec,#03203bb5 45%,#0824357d 60%,transparent 72%);text-shadow:0 2px 5px #031124}
+#storm .yearDial svg{position:absolute;inset:0;width:100%;filter:drop-shadow(1px 1px 3px #061830)}
+#storm .yearDial strong{display:block;font:2.6cqw/1.64 KaiTi;color:#ffdf99}
+#storm .yearDial span{font-size:1.08cqw;letter-spacing:.2em;color:#e0ebee}
+#storm .years.panorama{background:linear-gradient(0deg,#01132bd9,transparent 27%)}
+#storm .panorama footer{position:absolute;right:3.7cqw;bottom:3cqw}
+#storm .panorama .stillWords{position:absolute;left:4cqw;bottom:2.4cqw;border-left:1px solid #ebcc91;padding-left:1.6cqw;text-shadow:0 2px 4px #011731;font-size:1.4cqw;letter-spacing:.22em}
+#storm .years .stillWords h2{font-size:2.4cqw;letter-spacing:.28em;margin:.5cqw 0 0}
+@media(prefers-reduced-motion:no-preference){
+ #storm .years.quiet h2{animation:studyStill 2s 1.8s both}
+ #storm .years.quiet footer{animation:studyStill 1s 3s both}
+ @keyframes studyStill{from{opacity:0}to{opacity:1}}
+}
+#storm .years :is([data-study=plan],[data-study=diagnosis],[data-study=ready],[data-study=review]) nav{margin-bottom:1.1cqw}
+#storm .years :is([data-study=plan],[data-study=diagnosis],[data-study=ready],[data-study=review]) h2{margin:.5cqw 0 .55cqw}
+#storm .years [data-study=plan] .stopList{margin:.45cqw 0 .52cqw;row-gap:.65cqw}
+#storm .years [data-study=plan] .studyChoices{margin:.8cqw 0 0}
+#storm .years [data-study=plan] h3{margin:.6cqw 0 .35cqw}
+#storm .years [data-study=plan] p.hint{margin:.55cqw 0}
