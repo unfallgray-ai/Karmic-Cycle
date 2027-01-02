@@ -1,0 +1,66 @@
+﻿<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>耳廓与耳饰 · 角色美术</title><style>
+*{box-sizing:border-box}body{margin:auto;max-width:1230px;padding:3vw;color:#213f40;background:#f7f1e7;font:16px/1.65 system-ui}small,a{color:#984d37}h1,h2{font-family:KaiTi,serif;margin:.35em 0}h1{font-size:38px}button,select{border:1px solid #c9bca9;color:inherit;background:transparent;font:inherit;padding:6px 12px;margin:3px;border-radius:5px;cursor:pointer}button:hover,button.on{background:#204848;color:white}section{border-top:1px solid #c7b79d;margin:26px 0;padding-top:18px}.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}.board{background:#eee2d1;padding:18px;margin-top:12px;border-radius:7px}svg,img{display:block;width:100%}label{display:block}input{width:100%;accent-color:#96503d}output{float:right;color:#924939}#frames{display:grid;grid-template-columns:repeat(4,1fr)}#frames button{padding:5px;font-size:14px}#frames div,.pic{background-repeat:no-repeat}#compare{max-width:690px;margin:auto;text-align:center}.pic{aspect-ratio:1}#thumbs{display:flex;align-items:end;gap:18px;flex-wrap:wrap}#thumbs canvas{margin:0 4px}#preview{max-width:410px;margin:auto}#params{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px}#note{min-height:3em}#tabs{margin-bottom:10px}#tag{color:#984d37}p{margin:.6em 0}@media(max-width:760px){.two:not(#compare){grid-template-columns:1fr}#frames{grid-template-columns:repeat(2,1fr)}}
+</style><small>因果轮回　／　角色美术　02　·　V01</small><h1>耳廓与耳饰</h1>
+<div id="types"></div><div class="board two"><div><b id="status"></b><svg viewBox="0 0 480 355" id="ear" aria-label="侧面结构与正面投影"></svg><div id="note"></div></div><div><div id="params"></div>
+<select id="hair" aria-label="遮挡"></select><select id="gear" aria-label="耳饰"></select><br>
+<button id="marks">显示定位</button><button id="restore">恢复预设</button><button id="save">导出参数</button></div></div>
+<p>侧面展示人物右耳。小图显示正面投影，虚线为眉线与鼻底参考。切换发型可观察耳饰遮挡。滑杆只改变结构示意。</p>
+<h2>五档实际比例</h2><svg id="sizes" viewBox="0 0 850 270"></svg><section><small>01　／　原画对照</small><h2>耳型、年龄与发饰遮挡</h2><div id="tabs"></div><p id="cap"></p><a id="large"><img alt="耳部原画" id="sheet"></a></section>
+<section><small>02　／　同一人物前后对照</small><h2>四十八人试配</h2><select id="who" aria-label="选择人物"></select><button onclick="step(-1)">上一人</button><button onclick="step(1)">下一人</button><div class="two" id="compare"><div><div class="pic" id="a"></div>口部原稿</div><div><div class="pic" id="b"></div>耳部试配</div></div><p id="memo"></p><a href="男.png">男组全图</a>　<a href="女.png">女组全图</a>　<a href="48人复核.csv">复核表</a>
+<h2>四档头像缩小测试</h2><p>按普通成人七头身估算，依次显示原尺寸与三倍像素放大。含发饰及留白，供静态比对。</p><div id="thumbs"></div></section><a href="README.md">制作规范</a>　<a href="试配.json">试配参数</a>
+<script>
+const D={"labels":["整体大小","耳位高低","外展角","宽高倾向","耳轮厚度","对耳轮起伏","耳垂长度","耳垂分离"],"levels":[["90%","95%","100%","105%","110%"],["低","偏低","中","偏高","高"],["12°","18°","24°","30°","36°"],["细长","偏窄","中","偏宽","宽圆"],["薄","偏薄","中","偏厚","厚"],["浅","偏浅","中","偏深","深"],["短","偏短","中","偏长","长"],["贴附","半贴","微离","游离","悬垂"]],"types":[{"id":"A01","name":"椭圆","v":[3,3,3,3,3,3,3,3],"note":"耳轮连续，耳垂自然收口"},{"id":"A02","name":"长窄","v":[3,3,3,1,2,3,4,3],"note":"上下拉长观感靠收窄实现"},{"id":"A03","name":"宽圆","v":[3,3,3,5,3,3,3,3],"note":"上轮圆润，保留下部转折"},{"id":"A04","name":"方轮","v":[3,3,3,4,4,3,3,3],"note":"上缘转平，后缘趋直"},{"id":"A05","name":"收底","v":[3,3,3,2,3,3,2,1],"note":"上宽下收，耳垂贴颊"},{"id":"A06","name":"垂珠","v":[3,3,3,3,4,3,5,5],"note":"耳垂游离，下缘饱满"},{"id":"A07","name":"厚轮","v":[3,3,3,4,5,3,3,3],"note":"耳轮内卷，耳甲腔略收"},{"id":"A08","name":"显脊","v":[3,3,3,3,1,5,3,4],"note":"轮缘较薄，对耳轮分叉清楚"}],"hair":["束发露耳","鬓发半遮","披发全遮"],"gear":["无耳饰","白玉耳钉","铜环","青玉长坠"],"scales":[100,120,140,160]},rows=[["M01","L01 均衡","A01 椭圆","无耳饰","正视先比两侧外展"],["M02","L02 小口","A01 椭圆","白玉耳钉","耳钉与高束发边缘分开"],["M03","L03 宽直","A01 椭圆","无耳饰","斜面核耳轮外缘"],["M04","L04 薄唇","A01 椭圆","铜环","铜环与白须留间隙"],["M05","L05 厚唇","A01 椭圆","青玉长坠","坠尾与衣领留缝"],["M06","L06 下厚","A01 椭圆","无耳饰","闭眼不改变耳位"],["M07","L07 上厚","A02 长窄","无耳饰","正视先比两侧外展"],["M08","L08 双峰","A02 长窄","白玉耳钉","耳钉紧邻横簪，检查侧转"],["M09","L09 平峰","A02 长窄","无耳饰","斜面核耳轮外缘"],["M10","L10 微扬","A02 长窄","铜环","微笑时耳环不跟嘴角抬升"],["M11","L11 微垂","A02 长窄","青玉长坠","青玉长坠与双云钗分层"],["M12","L12 偏侧","A02 长窄","无耳饰","闭眼不改变耳位"],["M13","L01 均衡","A03 宽圆","无耳饰","正视先比两侧外展"],["M14","L02 小口","A03 宽圆","白玉耳钉","低头检查耳钉与鬓角"],["M15","L03 宽直","A03 宽圆","无耳饰","斜面核耳轮外缘"],["M16","L04 薄唇","A03 宽圆","铜环","微笑时耳环不跟嘴角抬升"],["M17","L05 厚唇","A03 宽圆","青玉长坠","检查坠尾与下颌须边界"],["M18","L06 下厚","A03 宽圆","无耳饰","闭眼不改变耳位"],["M19","L07 上厚","A04 方轮","无耳饰","正视先比两侧外展"],["M20","L08 双峰","A04 方轮","白玉耳钉","发簪垂珠不可误作耳钉"],["M21","L09 平峰","A04 方轮","无耳饰","斜面核耳轮外缘"],["M22","L10 微扬","A04 方轮","铜环","微笑时耳环不跟嘴角抬升"],["M23","L11 微垂","A04 方轮","青玉长坠","白鬓衬浅玉，保留金属接头"],["M24","L12 偏侧","A04 方轮","无耳饰","闭眼不改变耳位"],["F01","L01 均衡","A01 椭圆","无耳饰","正视先比两侧外展"],["F02","L02 小口","A01 椭圆","白玉耳钉","低头检查耳钉与鬓角"],["F03","L03 宽直","A01 椭圆","无耳饰","斜面核耳轮外缘"],["F04","L04 薄唇","A01 椭圆","铜环","银发披肩，耳环应穿过可见耳垂"],["F05","L05 厚唇","A01 椭圆","青玉长坠","坠尾与衣领留缝"],["F06","L06 下厚","A01 椭圆","无耳饰","闭眼不改变耳位"],["F07","L07 上厚","A02 长窄","无耳饰","正视先比两侧外展"],["F08","L08 双峰","A02 长窄","白玉耳钉","耳钉与木簪高度接近"],["F09","L09 平峰","A02 长窄","无耳饰","斜面核耳轮外缘"],["F10","L10 微扬","A02 长窄","铜环","微笑时耳环不跟嘴角抬升"],["F11","L11 微垂","A02 长窄","青玉长坠","长坠从高束后发前方落下"],["F12","L12 偏侧","A02 长窄","无耳饰","闭眼不改变耳位"],["F13","L01 均衡","A03 宽圆","无耳饰","正视先比两侧外展"],["F14","L02 小口","A03 宽圆","白玉耳钉","低头检查耳钉与鬓角"],["F15","L03 宽直","A03 宽圆","无耳饰","斜面核耳轮外缘"],["F16","L04 薄唇","A03 宽圆","铜环","微笑时耳环不跟嘴角抬升"],["F17","L05 厚唇","A03 宽圆","青玉长坠","长坠和双云钗不可共用挂点"],["F18","L06 下厚","A03 宽圆","无耳饰","闭眼不改变耳位"],["F19","L07 上厚","A04 方轮","无耳饰","正视先比两侧外展"],["F20","L08 双峰","A04 方轮","白玉耳钉","浅色耳钉和白发需留暗边"],["F21","L09 平峰","A04 方轮","无耳饰","斜面核耳轮外缘"],["F22","L10 微扬","A04 方轮","铜环","微笑时耳环不跟嘴角抬升"],["F23","L11 微垂","A04 方轮","青玉长坠","竹叶簪与耳坠分别跟随头与耳"],["F24","L12 偏侧","A04 方轮","无耳饰","闭眼不改变耳位"]],$=id=>document.getElementById(id)
+let k=0,marks=false
+function buttons(id,list,fn){list.forEach((x,i)=>{let b=document.createElement('button');b.textContent=x;b.onclick=()=>{mark(id,i);fn(i)};$(id).append(b)})}
+function mark(id,i){[...$(id).children].forEach((b,n)=>b.classList.toggle('on',n===i))}
+const values=()=>D.labels.map((_,i)=>+$('v'+i).value)
+
+function render(){
+let v=values(),[size,pos,fan,width,rim,ridge,lobe,free]=v,f=$('hair').selectedIndex,g=$('gear').selectedIndex
+let scale=.85+.05*size,ang=(6+6*fan)*Math.PI/180,sw=scale*(.76+.08*width)*Math.cos(ang)/.914,y=130+(3-pos)*9,lower=89+(lobe-3)*7,ax=-14+(free-3)*3,ay=lower-17,top=k===3? -110:-96,back=k===3?63:49
+let path=(d,stroke='#98604c',fill='none',w=2)=>'<path d="'+d+'" stroke="'+stroke+'" fill="'+fill+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"/>'
+let body='M-48 -18 C-76 -81 -34 '+top+' -5 -96 Q'+back+' '+(k===3?-103:-92)+' 54 -33 C56 4 34 37 17 57 Q10 '+(lower+5)+' '+ax+' '+lower+' Q'+(-23-free*4)+' '+(lower+2)+' -41 '+(lower-5-free*6)+' L-49 34'
+let art=path(body,'#865343','#f0be9e',2.4)+path('M-32 -24 C-50 -68 -20 -82 2 -80 Q43 -75 39 -34 Q37 6 14 34','#bd8166','none',rim*2+1)+path('M-33 -12 Q-3 -31 9 -7 Q24 28 -16 41 Q-45 45 -33 -12','#c3856c','#c3856c')
+let yfork='M-4 49 Q34 8 15 -29 L-1 -60 M15 -29 Q22 -46 27 -55'
+art+=path(yfork,'#aa6957','none',ridge*2+5)+path(yfork,'#f4c7a8','none',ridge*1.6+2)+path('M-35 15 C-14 -6 -6 32 -28 28','#9d5448','#944c3b')+path('M-50 0 Q-19 6 -31 22 L-45 30','#b57861','#efbb9b',3)+path('M-27 45 Q-19 29 -6 43','#ffd9b5','none',5)
+$('sizes').innerHTML=D.levels[0].map((txt,i)=>{let z=.9+.05*i;return '<g transform="translate('+(85+170*i)+' 125)"><g transform="scale('+z*sw/scale+' '+z+')">'+art+'</g><text text-anchor="middle" y="137" fill="#214645">'+txt+'</text></g>'}).join('')
+let pin='<circle r="6" fill="#e4eee0" stroke="#916439" stroke-width="2"/>',item=['',pin,'<ellipse cy="15" rx="10" ry="17" fill="none" stroke="#976128" stroke-width="4"/>',pin+path('M0 5V30','#95662b','none',3)+path('M0 27 Q21 61 0 68 Q-21 61 0 27','#38685b','#659e89')][g]
+art+='<g transform="translate('+ax+' '+ay+') scale('+(1/sw)+' '+(1/scale)+')">'+(f===2&&g!==3?'':item)+'</g>'
+let strands=['',path('M-91 -108H6 Q-30 -28 -34 58 Q-69 28 -75 -9 L-85 34Z','none','#3a302f'),path('M-102 -130 H89 V128 Q23 126 -19 122 L-45 111 L-60 119 L-105 63Z','none','#3a302f')][f]
+art+=strands
+if(f)art+=path('M-60 -107 Q-78 -30 -50 32 M-48 -106 Q-71 -14 -46 37','#78645c')
+if(marks)art+=path('M-74 0H70 M0 -110V120 M'+(ax-13)+' '+ay+'h26 M'+ax+' '+(ay-13)+'v26','#a83e29','none',1.5)+'<circle cx="'+ax+'" cy="'+ay+'" r="10" fill="none" stroke="#a83e29"/>'
+let face=''
+for(let s of [-1,1]){
+let x=370+s*56,ew=scale*(.76+.08*width)*(7+30*Math.sin(ang)),ey=151+(3-pos)*5
+face+='<ellipse cx="'+x+'" cy="'+ey+'" rx="'+ew+'" ry="'+(scale*(34+(lobe-3)*1.4))+'" fill="'+(f===2?'#3a302f':'#e7ac89')+'" stroke="#865343"/>'
+if(f===2)face+=path('M'+x+' 103 l'+(s*ew)+' 10 v96 l'+(-s*ew)+' 18Z','none','#3a302f')
+if(f===1)face+=path('M'+x+' 106 l'+(s*ew*.55)+' 7 v43 l'+(-s*ew*.55)+' 15Z','none','#3a302f')
+if(f!==2&&g)face+='<g transform="translate('+(x+s*ew*.5)+' '+(ey+scale*(26+(lobe-3)*2))+') scale(.46)">'+item+'</g>'
+}
+face+=path('M310 128 C297 32 445 32 430 128 L423 193 Q370 277 317 193Z','#b57b60','#efbe9f')+path('M309 129 Q298 47 370 49 Q446 49 431 129 L409 94 Q370 111 331 94Z','none','#403333')+path('M326 126Q340 121 355 127 M385 127Q400 121 414 126 M331 140q10 5 20 0 M389 140q10 5 20 0 M370 144l-6 26 11 2 M357 193q13 3 26 0','#805346','none',2.8)
+face+='<path d="M268 125H470 M268 173H470" stroke="#835430" stroke-dasharray="4 5" opacity=".65"/>'
+$('ear').innerHTML='<g transform="translate(133 '+y+') scale('+sw+' '+scale+')">'+art+'</g>'+face
+$('status').textContent=D.types[k].id+' '+D.types[k].name+'　／　'+v.join(' ')
+$('note').textContent=D.types[k].note+'。'+(f===2?'全遮时隐藏挂点，仅长坠末端可能露出。':g&&free<3?'贴附耳垂请复核饰件与面颊的间隙。':g===3?'检查坠尾与衣领，佩戴点随耳垂移动。':'先校准耳屏，再检查耳轮与鬓角接缝。')
+v.forEach((x,i)=>$('o'+i).textContent=D.levels[i][x-1])
+}
+
+D.labels.forEach((n,i)=>{let l=document.createElement('label');l.innerHTML=n+'<output id="o'+i+'"></output><input id="v'+i+'" type="range" min="1" max="5" value="3">';$('params').append(l);$('v'+i).oninput=render})
+for(let id of ['hair','gear']){D[id].forEach(x=>$(id).add(new Option(x)));$(id).onchange=render}
+function choose(i){k=i;D.types[k].v.forEach((x,n)=>$('v'+n).value=x);render()}
+buttons('types',D.types.map(x=>x.id+' '+x.name),choose)
+$('restore').onclick=()=>{$('gear').selectedIndex=$('hair').selectedIndex=0;choose(k)}
+$('marks').onclick=()=>{marks=!marks;$('marks').textContent=marks?'隐藏定位':'显示定位';render()}
+$('save').onclick=()=>{let link=document.createElement('a');link.href=URL.createObjectURL(new Blob([JSON.stringify({type:D.types[k].id,labels:D.labels,values:values(),levels:values().map((x,i)=>D.levels[i][x-1]),hair:$('hair').value,gear:$('gear').value},null,2)],{type:'application/json'}));link.download='耳型-'+D.types[k].id+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1500)}
+$('types').children[0].click()
+buttons('tabs',['男版','女版','大小与耳位','耳廓细节','年龄','遮挡与耳饰'],i=>{$('large').href=$('sheet').src=i+'.png';$('cap').textContent=i<2?D.types.map(p=>p.id+' '+p.name).join('　'):['从上到下依次为大小、耳位和外展。大小两端经过夸张，取值见五档实际比例。','耳轮厚度、对耳轮起伏、耳垂从贴附到悬垂。','上男下女，青年至高龄。','从左到右为无饰、白玉耳钉、铜环、青玉长坠。底排观察全遮。'][i-2]});$('tabs').children[0].click()
+rows.forEach(r=>$('who').add(new Option(r[0]+' · '+r[2])))
+let imgs={}
+function step(n){let i=$('who').selectedIndex=($('who').selectedIndex+n+48)%48,s=i<24?'男':'女',p=i%24,x=p%6,y=Math.floor(p/6)
+for(let [id,f] of [['a','../02-嘴唇与口部系统-v01/'],['b','']])$(id).style.cssText='background-image:url("'+f+s+'.png");background-size:600% 400%;background-position:'+x*20+'% '+y*100/3+'%'
+$('memo').textContent=rows[i].join('　');let im=imgs[s]??=new Image()
+function paint(){if(i!==$('who').selectedIndex)return;$('thumbs').replaceChildren();for(let px of D.scales){let w=Math.round(px/7),c=document.createElement('canvas');c.width=c.height=w;let ctx=c.getContext('2d');ctx.imageSmoothingQuality='high';ctx.drawImage(im,256*x,256*y,256,256,0,0,w,w);let big=c.cloneNode();big.getContext('2d').drawImage(c,0,0);big.style.cssText='image-rendering:pixelated;width:'+w*3+'px';let block=document.createElement('div');block.append(px+' px ',c,big);$('thumbs').append(block)}}
+if(im.naturalWidth)paint();else{im.onload=paint;im.src=s+'.png'}}
+$('who').onchange=()=>step(0);step(0)
+</script></html>
