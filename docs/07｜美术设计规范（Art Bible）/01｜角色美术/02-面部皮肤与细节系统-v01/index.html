@@ -1,0 +1,70 @@
+﻿<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>肤色与人生印记 · 角色美术</title><style>
+*{box-sizing:border-box}body{margin:auto;max-width:1230px;padding:3vw;color:#213f40;background:#f7f1e7;font:16px/1.65 system-ui}small,a{color:#984d37}h1,h2{font-family:KaiTi,serif;margin:.35em 0}h1{font-size:38px}button,select{border:1px solid #c9bca9;color:inherit;background:transparent;font:inherit;padding:6px 12px;margin:3px;border-radius:5px;cursor:pointer}button:hover,button.on{background:#204848;color:white}section{border-top:1px solid #c7b79d;margin:26px 0;padding-top:18px}.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}.board{background:#eee2d1;padding:18px;margin-top:12px;border-radius:7px}svg,img{display:block;width:100%}label{display:block}input{width:100%;accent-color:#96503d}output{float:right;color:#924939}#frames{display:grid;grid-template-columns:repeat(4,1fr)}#frames button{padding:5px;font-size:14px}#frames div,.pic{background-repeat:no-repeat}#compare{max-width:690px;margin:auto;text-align:center}.pic{aspect-ratio:1}#thumbs{display:flex;align-items:end;gap:18px;flex-wrap:wrap}#thumbs canvas{margin:0 4px}#preview{max-width:410px;margin:auto}#params{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px}#note{min-height:3em}#tabs{margin-bottom:10px}#tag{color:#984d37}p{margin:.6em 0}@media(max-width:760px){.two:not(#compare){grid-template-columns:1fr}#frames{grid-template-columns:repeat(2,1fr)}}
+#types{display:grid;grid-template-columns:repeat(8,1fr)}#types i{height:32px;display:block;border-radius:3px}#params label{min-width:0}#params select{width:100%;margin:3px 0;background:#faf5ea}#face{max-height:445px}#palette{display:grid;grid-template-columns:repeat(8,1fr);font:13px monospace;text-align:center}#palette div{height:36px;margin:8px 2px}#types button{padding:5px}#note{color:#824530}@media(max-width:700px){#types,#palette{grid-template-columns:repeat(4,1fr)}}</style><small>因果轮回　／　角色美术　02　·　V01</small><h1>肤色与人生印记</h1>
+
+<div id="types"></div><div class="board two"><div><b id="status"></b><svg id="face" aria-label="皮肤分层正面定位图" viewBox="0 0 400 380"></svg><small>人物右侧在画面左边　／　结构定位示意</small></div><div><div id="params"></div>
+<label>痣点大小<input type="range" id="radius" min="1" max="5" value="3"></label><label>细节强度 <output id="pct"></output><input type="range" min="10" max="100" value="75" id="power"></label><button id="solo">查看底色</button><button id="restore">恢复预设</button><button id="save">导出参数</button><p id="note"></p></div></div>
+<p>选择肤色后，分别切换长期标记、年龄和临时状态。特殊表现仅用于对照，不写入普通人物池。原画保持不变。</p>
+<section><small>01　／　原画对照</small><h2>肤色、纹理与局部细节</h2><div id="tabs"></div><p id="cap"></p><a id="large"><img alt="皮肤原画" id="sheet"></a><div id="palette"></div></section>
+<section><small>02　／　同一人物前后对照</small><h2>四十八人试配</h2><select id="who" aria-label="选择人物"></select><button onclick="step(-1)">上一人</button><button onclick="step(1)">下一人</button><div class="two" id="compare"><div><div class="pic" id="a"></div>耳部原稿</div><div><div class="pic" id="b"></div>皮肤试配</div></div><p id="memo"></p><a href="男.png">男组全图</a>　<a href="女.png">女组全图</a>　<a href="48人复核.csv">复核表</a>
+<h2>四档头像缩小测试</h2><p>按普通成人七头身估算，依次显示原尺寸与三倍像素放大。含发饰及留白，供静态比对。</p><div id="thumbs"></div></section><a href="README.md">制作规范</a>　<a href="试配.json">试配参数</a>
+<script>
+const D={"tones":["浅米","桃白","暖贝","浅麦","蜜麦","赭金","红棕","深褐"],"skin":["#f4d9c7","#efc6b3","#e7ba99","#dba681","#cc9166","#b7794c","#985e43","#754635"],"fields":{"surface":["肤质","细哑","偏干","毛孔","微亮"],"age":["外貌阶段","青年","壮年","中年","老年","高龄"],"eye":["眼下状态","自然","暖褐","冷灰","泪沟"],"freckle":["雀斑","无","鼻梁浅散","颧部疏点","鼻颊密点","单侧颊","双侧额角","全脸散布"],"mole":["面部痣","无","右额","左眉尾","左眉上","右眼下","右颧","左颊","鼻背右侧","左鼻翼旁","左唇上","左口角","右颏","左下颌"],"scar":["普通旧伤","无","右额横痕","左额斜痕","左断眉","左颞短痕","左颧斜痕","左颊横痕","横过鼻背","左鼻旁","左唇缘","左口角","左颏","左下颌"],"magic":["特殊表现候选","关闭","颞侧青纹","额心云纹","颧部鳞光"]},"moleXY":[[139,101],[280,146],[250,129],[145,190],[128,204],[261,236],[187,210],[229,238],[215,252],[246,274],[175,312],[265,292]],"scarXY":[[133,108,187,108],[227,121,261,93],[251,122,254,159],[276,100,290,128],[237,232,281,190],[239,221,268,219],[175,196,225,196],[221,245,241,232],[204,259,222,252],[235,275,252,263],[203,316,228,306],[242,302,278,264]],"scales":[100,120,140,160],"samples":["#EAC6BB","#E6BBAD","#E3B49F","#E0AD92","#DCA486","#D19472","#C28268","#A36A52","#F4D5C9","#F2C9BA","#F2C8B5","#EAB79E","#E5AB8A","#DFA17B","#CE8A6E","#AE6F56"]},rows=[["M01","无耳饰","底色","核对耳面与颈部底色"],["M02","白玉耳钉","鼻颊雀斑","检查鼻梁到颧部渐疏"],["M03","无耳饰","颊痣","核对可见侧痣点，弱点位需补画"],["M04","铜环","笑纹","眼尾与面颊联动"],["M05","青玉长坠","颧部旧痕","浅痕与侧光接近，补看正面"],["M06","无耳饰","眼下阴影","闭眼阴影与眼袋分层"],["M07","无耳饰","底色","核对耳面与颈部底色"],["M08","白玉耳钉","鼻颊雀斑","检查鼻梁到颧部渐疏"],["M09","无耳饰","颊痣","核对可见侧痣点，弱点位需补画"],["M10","铜环","笑纹","眼尾与面颊联动"],["M11","青玉长坠","颧部旧痕","耳坠和颧痕错开"],["M12","无耳饰","眼下阴影","闭眼阴影与眼袋分层"],["M13","无耳饰","底色","核对耳面与颈部底色"],["M14","白玉耳钉","鼻颊雀斑","检查鼻梁到颧部渐疏"],["M15","无耳饰","颊痣","核对可见侧痣点，弱点位需补画"],["M16","铜环","笑纹","眼尾与面颊联动"],["M17","青玉长坠","颧部旧痕","侧光下检查浅痕连续性"],["M18","无耳饰","眼下阴影","闭眼阴影与眼袋分层"],["M19","无耳饰","底色","核对耳面与颈部底色"],["M20","白玉耳钉","鼻颊雀斑","检查鼻梁到颧部渐疏"],["M21","无耳饰","颊痣","核对可见侧痣点，弱点位需补画"],["M22","铜环","笑纹","眼尾与面颊联动"],["M23","青玉长坠","颧部旧痕","白眉与旧痕的明度接近"],["M24","无耳饰","眼下阴影","闭眼阴影与眼袋分层"],["F01","无耳饰","底色","核对耳面与颈部底色"],["F02","白玉耳钉","鼻颊雀斑","垂眸时雀斑不要连成眼袋"],["F03","无耳饰","颊痣","保留单痣，减少零散深点"],["F04","铜环","笑纹","笑纹随表情收放，保留年轻面容"],["F05","青玉长坠","颧部旧痕","侧光下检查浅痕连续性"],["F06","无耳饰","眼下阴影","闭眼阴影与眼袋分层"],["F07","无耳饰","底色","核对耳面与颈部底色"],["F08","白玉耳钉","鼻颊雀斑","检查鼻梁到颧部渐疏"],["F09","无耳饰","颊痣","核对可见侧痣点，弱点位需补画"],["F10","铜环","笑纹","眼尾与面颊联动"],["F11","青玉长坠","颧部旧痕","侧光下检查浅痕连续性"],["F12","无耳饰","眼下阴影","闭眼阴影与眼袋分层"],["F13","无耳饰","底色","核对耳面与颈部底色"],["F14","白玉耳钉","鼻颊雀斑","检查鼻梁到颧部渐疏"],["F15","无耳饰","颊痣","核对可见侧痣点，弱点位需补画"],["F16","铜环","笑纹","眼尾与面颊联动"],["F17","青玉长坠","颧部旧痕","旧痕较弱，避免与发丝混淆"],["F18","无耳饰","眼下阴影","闭眼阴影与眼袋分层"],["F19","无耳饰","底色","核对耳面与颈部底色"],["F20","白玉耳钉","鼻颊雀斑","检查鼻梁到颧部渐疏"],["F21","无耳饰","颊痣","核对可见侧痣点，弱点位需补画"],["F22","铜环","笑纹","眼尾与面颊联动"],["F23","青玉长坠","颧部旧痕","侧光下检查浅痕连续性"],["F24","无耳饰","眼下阴影","合眼配细纹，眼下阴影宜淡"]],$=id=>document.getElementById(id)
+let k=2,solo=false
+function buttons(id,list,fn){list.forEach((x,i)=>{let b=document.createElement('button');b.textContent=x;b.onclick=()=>{mark(id,i);fn(i)};$(id).append(b)})}
+function mark(id,i){[...$(id).children].forEach((b,n)=>b.classList.toggle('on',n===i))}
+
+for(let [id,[title,...opts]] of Object.entries(D.fields)){let l=document.createElement('label'),s=document.createElement('select');s.id=id;opts.forEach((v,i)=>s.add(new Option((i&&['mole','scar','freckle'].includes(id)?String(i).padStart(2,'0')+' · ':'')+v)));s.onchange=()=>{solo=false;render()};l.append(title,s);$('params').append(l)}
+const state=()=>Object.fromEntries(Object.keys(D.fields).map(id=>[id,$(id).selectedIndex]))
+function render(){
+let {surface,age,eye,freckle,mole,scar,magic}=state(),power=$('power').value/100,tone=D.skin[k];$('pct').textContent=Math.round(power*100)+'%';$('solo').textContent=solo?'恢复叠层':'查看底色'
+$('status').textContent='S0'+(k+1)+'　'+D.tones[k]+' · '+tone
+let outline='M99 141 Q92 42 200 45 Q308 42 301 141 L291 246 Q283 287 228 327 Q200 343 172 327 Q117 287 109 246Z'
+let svg='<defs><radialGradient id="skin" cx="46%" cy="40%" r="63%"><stop stop-color="'+tone+'"/><stop offset=".63" stop-color="'+tone+'"/><stop offset="1" stop-color="#4c251e" stop-opacity=".55"/></radialGradient><clipPath id="mask"><path d="'+outline+'"/></clipPath></defs>'
+let P=(d,color='#5f342b',width=1,op=1,fill='none')=>'<path d="'+d+'" stroke="'+color+'" fill="'+fill+'" stroke-width="'+width+'" opacity="'+op+'" stroke-linecap="round"/>'
+let E=(x,y,a,b,c,o=1)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+a+'" ry="'+b+'" fill="'+c+'" opacity="'+o+'"/>'
+svg+=P('M143 268 L138 344 98 368 H302 L262 344 257 268','#794531',1,1,tone)+E(200,315,60,31,'#492118',.18)+E(200,105,114,103,'#2c2321')+E(101,199,16,36,tone)+E(299,199,16,36,tone)+P(outline,'#6e4034',1,1,tone)+P(outline,'none',0,1,'url(#skin)')+P('M94 142 Q114 59 200 78 Q289 56 306 144 L293 65 Q200 -13 107 66Z','none',0,1,'#2c2321')
+let seed=183;function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
+let fx=''
+for(let s of [1,-1]){
+let tr='<g transform="translate('+(s===1?0:400)+' 0) scale('+s+' 1)">'
+svg+=tr+P('M114 149 Q136 132 177 148 Q169 153 152 149 Q134 143 114 149','#332522',2,1,'#362522')+P('M119 169 Q148 151 174 174 Q146 188 119 169','#6a4032',1.4,1,'#f7ece0')+E(148,170,10,10,'#4c3020')+E(148,170,5,5,'#201a18')+E(145,167,2,2,'white')+P('M119 169 Q148 151 174 174','#412920',2.4)+P('M183 174 Q195 192 183 219 Q169 235 196 235','#632c23',1.3,.42)+E(189,233,4,1.7,'#52291c',.7)+E(148,215,30,16,'#c64537',.08)+'</g>'
+fx+=tr
+if(eye)fx+=P('M118 175 Q145 195 177 177 Q155 212 118 175Z','none',0,.34,['','#81442f','#57425d','#533933'][eye])
+if(eye===3||age>2)fx+=P('M125 190 Q151 204 172 188','#65352a',1.4,.46)
+if(age)for(let z=0;z<age;z++)fx+=P('M120 '+(167+z*3)+'l-14 '+(z*4-4),'#593122',1,.36)
+if(age>=2)fx+=P('M173 234 Q151 251 152 276','#6e3626',1.6,.16*age)
+if(age>=3)fx+=P('M159 272q-6 12 0 21','#65392b',1.4,.42)
+fx+='</g>'}
+svg+=P('M160 270 Q185 257 200 263 Q215 257 240 270 Q201 296 160 270','#763f35',1,.82,'#a95750')+P('M160 270 Q200 275 240 270','#6b322d',1.8)
+for(let i=1;i<age;i++)fx+=P('M153 '+(96+i*9)+'q48 5 94 0','#5a3126',1,.38)
+if(surface===3)fx+=E(188,114,32,7,'white',.18)+E(201,209,4,16,'white',.37)
+if(surface===1||surface===2)for(let i=0;i<340;i++){let x=116+168*rnd(),y=194+43*rnd();fx+=E(x,y,surface===1?1.4:.72,.66,surface===1?'#fff2dd':'#552515',.22)}
+seed=500+freckle
+if(freckle)for(let i=0;i<[0,24,26,100,30,36,160][freckle];i++){let s=i%2?1:-1,x=[0,175+rnd()*50,200+s*(42+40*rnd()),110+180*rnd(),116+48*rnd(),200+s*(76+18*rnd()),106+188*rnd()][freckle],y=freckle===5?105+49*rnd():freckle===6?90+159*rnd():194+27*rnd();if(y>135&&y<189)continue;fx+=E(x,y,.7+1.25*rnd(),.7+1.25*rnd(),'#68321a',.28+.52*rnd())}
+if(mole)fx+=E(...D.moleXY[mole-1],+ $('radius').value,+ $('radius').value*.9,'#3d2019')
+if(scar){let [x,y,X,Y]=D.scarXY[scar-1],p='M'+x+' '+y+' Q'+((x+X)/2+2)+' '+((y+Y)/2-(scar===7?12:0))+' '+X+' '+Y;fx+=P(p,'#643629',4,.58)+P(p,'#ffe0cb',2.1,.84)}
+if(magic===1)fx+=P('M285 183 Q268 137 279 103 M277 153l-15-18 M276 129l15-17','#397966',3)
+if(magic===2)fx+=P('M174 115q22-23 37-10t-7 12t-1-11 M185 119q10 12 41-7','#ffe395',3)
+if(magic===3)for(let i=0;i<12;i++)fx+=P('M'+(228+i%4*12)+' '+(197+Math.floor(i/4)*9)+'q5 10 11 0','#f3eee1',2,.78)
+$('face').innerHTML=svg+(solo?'':'<g id="overlay" clip-path="url(#mask)" opacity="'+power+'">'+fx+'</g>')
+$('note').textContent=solo?'当前只看底色与五官，参数仍保留。':magic?'特殊候选已开启。恢复预设可关闭。':scar&&mole?'痣与旧伤同时开启，请检查位置是否重合。':'切换年龄或肤质时，雀斑分布和局部标记位置保持不变。'
+}
+
+buttons('types',D.tones.map((x,i)=>'0'+(i+1)+' '+x),i=>{k=i;render()})
+;[...$('types').children].forEach((b,i)=>{let s=document.createElement('i');s.style.background=D.skin[i];b.prepend(s)})
+$('power').oninput=$('radius').oninput=render
+$('solo').onclick=()=>{solo=!solo;render()}
+$('restore').onclick=()=>{solo=false;for(let id in D.fields)$(id).selectedIndex=0;$('power').value=75;$('radius').value=3;$('types').children[2].click()}
+$('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({tone:k+1,base:D.skin[k],...state(),strength:+$('power').value,radius:+$('radius').value,seed:500+state().freckle,specialPreviewOnly:true},null,2)],{type:'application/json'}));a.download='皮肤试配-S0'+(k+1)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+$('freckle').selectedIndex=2;$('mole').selectedIndex=4;$('types').children[2].click()
+buttons('tabs',['男版肤色','女版肤色','肤质与眼下','雀斑','面部痣','旧伤','年龄','特殊候选'],i=>{$('large').href=$('sheet').src=i+'.png';$('cap').textContent=i<2?'上下两排顺读。图下为面颊实测色，顶部为示意色。':i===2?'前两排依次为细哑、偏干、毛孔、微亮。末排为自然、暖褐、冷灰与泪沟。':i<=5?D.fields[['freckle','mole','scar'][i-3]].slice(2).map((v,j)=>(j+1)+' '+v).join('　'):i===6?'上男下女，观察同侧颊痣与眼周纹理。':'普通外观、颞侧青纹、额心云纹、颧部鳞光。特殊项只供授权状态试绘。';$('palette').innerHTML=i<2?D.samples.slice(i*8,i*8+8).map(c=>'<span><div style="background:'+c+'"></div>'+c+'</span>').join(''):''});$('tabs').children[0].click()
+rows.forEach(r=>$('who').add(new Option(r[0]+' · '+r[2])))
+let imgs={}
+function step(n){let i=$('who').selectedIndex=($('who').selectedIndex+n+48)%48,s=i<24?'男':'女',p=i%24,x=p%6,y=Math.floor(p/6)
+for(let [id,f] of [['a','../02-耳部基础形体系统-v01/'],['b','']])$(id).style.cssText='background-image:url("'+f+s+'.png");background-size:600% 400%;background-position:'+x*20+'% '+y*100/3+'%'
+$('memo').textContent=rows[i].join('　');let im=imgs[s]??=new Image()
+function paint(){if(i!==$('who').selectedIndex)return;$('thumbs').replaceChildren();for(let px of D.scales){let w=Math.round(px/7),c=document.createElement('canvas');c.width=c.height=w;let ctx=c.getContext('2d');ctx.imageSmoothingQuality='high';ctx.drawImage(im,256*x,256*y,256,256,0,0,w,w);let big=c.cloneNode();big.getContext('2d').drawImage(c,0,0);big.style.cssText='image-rendering:pixelated;width:'+w*3+'px';let block=document.createElement('div');block.append(px+' px ',c,big);$('thumbs').append(block)}}
+if(im.naturalWidth)paint();else{im.onload=paint;im.src=s+'.png'}}
+$('who').onchange=()=>step(0);step(0)
+</script></html>
