@@ -8,6 +8,8 @@ function openImmortalStudy(){
 
 function newStudy(upper){
  return {upper,page:upper?'ready':'diagnosis',age:upper?2058100:860000,limit:upper?23328000:15552000,
+  // 中品试阅有已出师的弟子。收徒本身不能证明当年曾指点两道剑气。
+  disciple:upper?null:{id:'courtyard-pupil',lessons:[]},
   years:0,insight:0,targets:[false,false,false],tested:false,failed:false,
   duration:300000,method:0,flags:Array(8).fill(true),reserve:100000,connected:true,delegate:true,
   run:null,history:[],guard:false,core:false,done:false,note:false}
@@ -101,6 +103,9 @@ function studyView(s,page){
  const closure=()=>{studyFinish(s);go('review')}
  const longPlan=()=>{s.duration=1000000;s.method=0;s.flags[6]=false;go('plan')}
  const showReview=r&&r.closed
+ const visitPupil=()=>{
+  if(s.disciple&&!s.upper&&!s.core)foot(s.tea?.record?'师徒手记':s.tea?'继续问道':'向弟子请教',()=>openTeaLesson(s))
+ }
  s.page=page
  switch(page){
  case 'diagnosis':
@@ -118,7 +123,8 @@ function studyView(s,page){
   body=row('入关前年龄','860,000 岁')+row('累计闭关',y(s.years))+row('山地试验',s.tested?'撤力后水流不息':s.failed?'尚未通过':'待试')+
    group('已知方向')+para('沿溪看水汽在哪里回落，研究山石上的天地道纹，也可以请教擅长水行的修士。')+
    '<div class="studyLog">'+(s.history.map(item=>row(y(item.spent),item.status)+(item.reply?tip(item.reply):'')).join('')||tip('还没有闭关记录。'))+'</div>'
-  foot('修炼诊断','diagnosis');foot('前往山地','field')
+  if(s.tea?.record)body+=row('庭中问道',s.tea.record.title)
+  foot('修炼诊断','diagnosis');visitPupil();foot('前往山地','field')
   break
  case 'field':{
   title='山地复试';sub='实地验证　◇　撤去外力'
@@ -225,6 +231,7 @@ function studyView(s,page){
    (r.delegate?note('守阵人送来的图上，溪流旁已多了一处聚落。'):'')+para('一处旧有的空间印记失去了联系。原因还不清楚。'),
    note('有人把一件东西放在洞府外。你还不知道是谁来过。')
   ][s.news]
+  if(s.news===0)visitPupil()
   foot('岁月回顾','review');break
  case 'ready':
   tab=3;title='境界突破';sub=realm+'　→　'+target;art=s.upper?bird:valley
