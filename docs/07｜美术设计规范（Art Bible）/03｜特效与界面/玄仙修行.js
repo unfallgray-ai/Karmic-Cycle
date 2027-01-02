@@ -9,6 +9,9 @@ function openImmortalStudy(){
 function newStudy(upper){
  return {upper,page:upper?'ready':'diagnosis',age:upper?2058100:860000,limit:upper?23328000:15552000,
   // 中品试阅有已出师的弟子。收徒本身不能证明当年曾指点两道剑气。
+  // 旧事仅属中品示例，不能把已获剑谱当作亲自创制。
+  valleyVillage:!upper,companion:upper?null:{familiar:true,present:true,promise:false},
+  manual:upper?null:{author:'沈行舟',original:100,transmitted:true,addedBy:'后世修士',holder:'沈行舟',identified:true},
   disciple:upper?null:{id:'courtyard-pupil',lessons:[]},
   years:0,insight:0,targets:[false,false,false],tested:false,failed:false,
   duration:300000,method:0,flags:Array(8).fill(true),reserve:100000,connected:true,delegate:true,
@@ -19,7 +22,7 @@ const studyStops=['重要亲友传讯','弟子遭遇重大危险','宗门发生�
 const studyWays=['混元仙种与天地悟道','反复运转旧功法']
 const studyNum=n=>n.toLocaleString('en-US')
 const studyYears=n=>studyNum(n)+' 年'
-const studyReady=s=>s.upper||(s.tested&&s.insight>=studyThreshold)
+const studyReady=s=>s.upper ? s.route!=='sword'||!!s.swordProven : s.tested&&s.insight>=studyThreshold
 const studyThreshold=129600
 
 // 新的计划只结算到最早的有效节点。事件按经历的岁月定位，切段不重置时间。
@@ -70,6 +73,19 @@ function studyDial(value,caption,part){
  return '<div class="yearDial"><svg viewBox="-170 -170 340 340" aria-hidden="true" stroke="#fcda94" fill="none"><g opacity=".68">'+ticks+'<circle r="149"/><circle r="131"/><circle r="106"/></g><g opacity=".29" stroke="#acf6eb">'+petals+'</g><circle r="155" stroke-width="2.4" stroke="#96e8db" pathLength="100" stroke-dasharray="'+100*part+' 100" transform="rotate(-90)"/><g transform="rotate('+360*part+')"><path fill="#fee6b4" d="M0 -165l6 10-6 10-6-10z"/></g></svg><div><small>'+caption+'</small><strong>'+value+'</strong><span>一元 · 十二会</span></div></div>'
 }
 
+// 事件只认当前场景的来源。普通暂缓没有前世来声，受赠剑谱也不能反推作者。
+function canVisitYears(s,key){
+ if(key==='water'&&Array.isArray(s.events))return s.level===8&&!!s.firstRain
+ if(key==='slow')return s.upper&&!s.core&&s.page==='defer'&&!!(s.slowMemory||s.slowContact)
+ if(key==='still')return s.upper&&s.core&&!s.done&&s.page==='core'
+ if(s.upper||s.core)return false
+ if(key==='peach'&&s.steps?.peach?.record)return s.page==='record'||s.page==='check'
+ if(key==='water')return s.page==='record'&&s.valleyVillage
+ if(key==='blade')return s.page==='record'&&s.manual?.author==='沈行舟'&&s.manual.original===100&&!!s.manual.transmitted&&!!s.manual.addedBy
+ return key==='peach'&&s.page==='check'&&s.duration===30000&&s.companion?.familiar&&s.companion.present&&
+  !s.planHold&&s.limit-s.age>s.duration&&(!s.flags[7]||s.limit-s.age>s.reserve)&&!studyReady(s)
+}
+
 function studyView(s,page){
  const d=$('storm'),state=ascent.high.practice
  const valley='剧情-河谷初貌-v01',room='心境-独坐听竹-v01',summit='心境-万家灯远-v01',bird='剧情-山河如故-v01'
@@ -95,6 +111,8 @@ function studyView(s,page){
  const options=(list,fn,picked,cls='')=>'<div class="studyChoices '+cls+'">'+list.map((text,i)=>btn(text,()=>fn(i),'',picked===undefined?undefined:picked===i)).join('')+'</div>'
  const switchSample=()=>{state.current=s.upper?'middle':'upper';openImmortalStudy()}
  const toHome=()=>highView('study')
+ const blade=s.route==='sword',pathName=blade?'剑道专修':'混元衍化'
+ const visit=(kind,label)=>foot(label,()=>openYearsStory(s,kind))
  const sample=()=>btn(s.upper?'切换至中品试阅':'切换至上品试阅',switchSample,'sample')
  const longEnough=s.insight>=studyThreshold
  const shortage=s.limit-s.age<=2000
@@ -124,7 +142,11 @@ function studyView(s,page){
    group('已知方向')+para('沿溪看水汽在哪里回落，研究山石上的天地道纹，也可以请教擅长水行的修士。')+
    '<div class="studyLog">'+(s.history.map(item=>row(y(item.spent),item.status)+(item.reply?tip(item.reply):'')).join('')||tip('还没有闭关记录。'))+'</div>'
   if(s.tea?.record)body+=row('庭中问道',s.tea.record.title)
-  foot('修炼诊断','diagnosis');visitPupil();foot('前往山地','field')
+  if(s.journal?.length)body+='<div class="knownTrail">'+s.journal.map(a=>btn(a.title,()=>openYearsStory(s,a.key))).join('')+'</div>'
+  foot('修炼诊断','diagnosis');visitPupil()
+  if(canVisitYears(s,'water'))visit('water','山村')
+  if(canVisitYears(s,'blade'))visit('blade','学院')
+  foot('山地复试','field')
   break
  case 'field':{
   title='山地复试';sub='实地验证　◇　撤去外力'
@@ -146,15 +168,20 @@ function studyView(s,page){
   tab=1;art=room;title='闭关计划';sub=realm+'　◇　听竹静室'
   timeline('最长时间 · 年',n(s.duration),Math.min(1,s.duration/1555200))
   legend='一小劫共十二元，刻度每圈一小劫。'
-  const terms=[100,1000,10000,10800,100000,129600,300000,500000,1000000,1555200,7776000]
+  const terms=[100,1000,10000,10800,30000,100000,129600,300000,500000,1000000,1555200,7776000]
   body=life()+row('主要目标',s.method?'修习现有功法':'具备玄仙上品突破条件')+
-   '<label class="tr">最长时间<select id="studyTerm">'+terms.map((val,i)=>'<option value="'+val+'" '+(s.duration===val?'selected':'')+'>'+['百年','千年','万年','一会','十万年','一元','三十万年','五十万年','百万年','一小劫','五小劫'][i]+'　·　'+y(val)+'</option>').join('')+'</select></label>'+
+   '<label class="tr">最长时间<select id="studyTerm">'+terms.map((val,i)=>'<option value="'+val+'" '+(s.duration===val?'selected':'')+'>'+['百年','千年','万年','一会','三万年','十万年','一元','三十万年','五十万年','百万年','一小劫','五小劫'][i]+'　·　'+y(val)+'</option>').join('')+'</select></label>'+
    options(studyWays,i=>{s.method=i;go(page)},s.method)+
    group('中断条件　·　已选 '+s.flags.filter(Boolean).length+' 项')+
    '<div class="stopList">'+studyStops.map((label,i)=>'<label><input type="checkbox" data-stop="'+i+'" '+(s.flags[i]?'checked':'')+'>'+label+'</label>').join('')+'</div>'+
    (s.flags[7]?'<label class="tr">保留余寿（年）<input type="number" id="reserve" step="1" min="0" max="'+(s.limit-s.age)+'" value="'+s.reserve+'"></label>':'')+
-   tip('最先满足的条件生效。'+(s.connected?'传讯通道已接通。':'传讯通道已切断。'))
-  foot('委托事务','trust');foot('百万年预设',longPlan);foot('检查准备','check')
+   tip(s.planHold?'入关安排　·　'+s.arrangement:'最先满足的条件生效。'+(s.connected?'传讯通道已接通。':'传讯通道已切断。'))
+  foot('委托事务','trust');foot('百万年预设',longPlan)
+  if(s.planHold)foot(s.planHold,()=>{
+   s.arrangement={1:'已到次日',2:'今岁桃已熟',7:'另立新计划'}[s.steps.peach.record.choice]
+   s.planHold=null;go('plan')
+  })
+  else foot('检查准备','check')
   break
  }
  case 'trust':
@@ -168,12 +195,13 @@ function studyView(s,page){
   break
  case 'check':{
   tab=1;title='闭关准备';sub='计划复核　◇　尚未计时';art=room
-  const left=s.limit-s.age,blocked=s.duration>=left||s.flags[7]&&s.reserve>=left||ready
+  const left=s.limit-s.age,blocked=!!s.planHold||s.duration>=left||s.flags[7]&&s.reserve>=left||ready
   timeline('最长时间 · 年',n(s.duration),Math.min(1,s.duration/1555200))
   body=life()+row('计划上限',y(s.duration))+row('修炼方式',studyWays[s.method])+row('委托 · 传讯',(s.delegate?'守阵人':'无委托')+'　/　'+(s.connected?'连通':'切断'))+
    row('中断条件',s.flags.filter(Boolean).length+' 项')+row('若满期出关',left>s.duration?'余寿 '+y(left-s.duration):'超过当前余寿')+
-   note(ready?'已具备突破资格。可以推迟突破，先做别的事。':blocked?'请调整期限或保留余寿。现有寿元不足以执行这份计划。':'闭关可以增进感悟。到了山地，仍得亲手试过水势，才能判断能否突破。')+tip('已用的年岁会计入寿元，提前中断时不预扣余下期限。')
+   note(s.planHold?'计划已暂缓，回到计划处理后再入关。':ready?'已具备突破资格。可以推迟突破，先做别的事。':blocked?'请调整期限或保留余寿。现有寿元不足以执行这份计划。':'闭关可以增进感悟。到了山地，仍得亲手试过水势，才能判断能否突破。')+tip('已用的年岁会计入寿元，提前中断时不预扣余下期限。')
   foot('返回修改','plan')
+  if(!blocked&&!s.steps?.peach?.record&&canVisitYears(s,'peach'))visit('peach','院中来客')
   if(ready)foot('查看突破','ready')
   else if(!blocked)foot('开始闭关',()=>go(studyAdvance(s)))
   break
@@ -237,20 +265,22 @@ function studyView(s,page){
   tab=3;title='境界突破';sub=realm+'　→　'+target;art=s.upper?bird:valley
   body=life()+row('自然寿元上限',y(s.limit))+row('晋升后预计上限',y(s.upper?31104000:23328000))+
    row('灵力 · 元神 · 生命本源','充分　/　稳定　/　充盈')+row('混元仙种 · 五行',s.upper?'运转圆融　/　协调':'运转正常　/　协调')+
-   row('主要道路','混元衍化')+row('本人实证',s.upper?'五行循环 · 星辰自运':s.tested?'山地复试通过':'尚缺山地复试')+
+   row('主要道路',pathName)+row('本人实证',blade?(s.swordProven?'独创一剑 · 临境复验':'尚缺临境复验'):s.upper?'五行循环 · 星辰自运':s.tested?'山地复试通过':'尚缺山地复试')+
    note(!ready?'仍有未决的瓶颈。灵力充盈，不能代替亲身验证。':shortage?'余寿不足，无法完成本次稳固。':'具备突破条件。核心变化与稳固预计共需 2,000 年。')+
    tip('晋升前按现有寿元计算。'+(s.guard?'护法邀请已拟好，尚未收到答复。':'可先核查风险，或暂缓突破。'))
   foot('暂不突破',s.upper?'defer':'diagnosis');foot('突破依据','proof');foot('检查风险','risk')
   if(ready&&!shortage)foot('开始突破','confirm')
-  else if(!ready)foot(longEnough?'山地复试':'悟道',longEnough?'field':'plan')
+  else if(!ready&&!s.upper)foot(longEnough?'山地复试':'悟道',longEnough?'field':'plan')
   break
  case 'defer':
   tab=3;title='暂缓突破';art=summit;sub='玄仙上品　◇　时日照旧'
   body=life()+note('山河自有它的变化。你决定再看看，也许明日才是好时候。')+tip('已验证的成果仍在。暂缓不会消耗这次突破所需的时间。')
-  foot('结束修炼',toHome);foot('再看准备','ready');break
+  foot('结束修炼',toHome)
+  if(canVisitYears(s,'slow'))visit('slow','静观内景')
+  foot('再看准备','ready');break
  case 'proof':
-  tab=3;title='突破依据';sub='混元衍化　◇　本人实证';art='剧情-支流成湖-v01'
-  body=s.upper?group('代表成果')+row('五行相生','自行建立循环')+row('第一颗星辰','独立存在')+row('山川与水行','自然降雨，河流自运')+row('空间与水行','改良运转方式')+
+  tab=3;title='突破依据';sub=pathName+'　◇　本人实证';art=blade?'剧情-一剑归风-v01':'剧情-支流成湖-v01'
+  body=blade&&!s.swordProven?note('尚未在变化的风势中亲自验证剑法。'):blade?group('代表成果')+row('本道所创','一剑收放自如')+row('变化环境','风雨中反复验证')+row('持续运用','剑意稳定')+note('曾在多变的风势里反复试过同一剑，出剑有力，收势也能护住身边的人。'):s.upper?group('代表成果')+row('五行相生','自行建立循环')+row('第一颗星辰','独立存在')+row('山川与水行','自然降雨，河流自运')+row('空间与水行','改良运转方式')+
     note('水养山林，山林又改变水流。你收回灵力，天地依然能够自行调节。'):
     row('水行法则',longEnough?'第四层 · 深入运用':'稳定运用')+row('复杂环境验证',s.tested?'已通过':'尚未通过')+note('需要在山地改变风向后，验证新河道仍能维持水流。')
   body+=tip('按个人道路核验。其他道路可以用自己的剑法、疗法或阵法证明所学。')
@@ -264,15 +294,17 @@ function studyView(s,page){
  case 'confirm':
   tab=3;title='整理周天';sub=realm+'　◇　行功前确认';art=room
   timeline('预计共需 · 年','2,000',1)
-  body=life()+row('主修道路','混元衍化')+row('复核元神与仙种','能够承载')+row('整理灵力','已就绪')+
+  body=life()+row('主修道路',pathName)+row('复核元神与仙种','能够承载')+row('整理灵力','已就绪')+
    note('下一步将展开法则，调和元神与生命本源。核心变化需用去 '+y(s.upper?500:200)+'，之后还须稳固。')
   foot('暂缓','ready');foot('展开法则',()=>{studyBreak(s);go(s.core?'core':'ready')})
   break
  case 'core':
   tab=3;locked=true;title='重立循环';sub='核心变化已成　◇　尚未晋升';art='剧情-支流成湖-v01'
   body=life()+row('当前境界',realm)+row('当前寿元上限',y(s.limit))+row('核心变化已用',s.upper?'500 年':'200 年')+
-   row('仍需稳固',s.upper?'1,500 年':'1,800 年')+note('你松开了对水行的牵引，让元神、仙种与灵力彼此呼应。新的循环还需要时间稳固。')+
+   row('仍需稳固',s.upper?'1,500 年':'1,800 年')+note((blade?'剑势落尽，气息仍与剑意相合。':'你松开了对水行的牵引，让元神、仙种与灵力彼此呼应。')+'新的循环还需要时间稳固。')+
    tip('稳固完成后，统一更新境界和寿元。关闭试阅后可以从此处继续。')
+  if(blade)art='剧情-一剑归风-v01'
+  if(canVisitYears(s,'still'))visit('still',blade?'再行一剑':'静观山河')
   foot('完成稳固',()=>{studySettle(s);go(s.upper?'quiet':'result')})
   break
  case 'quiet':
@@ -286,9 +318,9 @@ function studyView(s,page){
  case 'result':
   tab=3;locked=true;title=realm;art=s.upper?bird:'剧情-支流成湖-v01';sub=s.upper?'一道圆融　◇　稳固完成':'由用入掌　◇　稳固完成'
   body=life()+row('本次突破','2,000 年')+row('自然寿元上限',y(s.limit))+row('元神与仙种','高度协调')+
-   row('混元道路',s.upper?'当前层次圆融':'深入运用')+row('天地运用',s.upper?'进一步深化':'山川水行相应')+
+   row(pathName,s.upper?'当前层次圆融':'深入运用')+row('天地运用',s.upper?'进一步深化':'山川水行相应')+
    note(s.upper?'你已经走到了玄仙境的尽头。此后的路，依然可以由你自己选择。':'谷口的风又吹起来了。山涧依旧有水，顺着你开辟的河道流过。')+
-   tip(s.upper?'山还是那座山。枝头的鸟儿，甚至没有飞走。':'进入上品试阅可单独查看日后冲击圆满的情境。')
+   tip(blade?'这一剑已经收尽，山中的风还没有停。':s.upper?'山还是那座山。枝头的鸟儿，甚至没有飞走。':'进入上品试阅可单独查看日后冲击圆满的情境。')
   foot('自由行动',toHome)
   if(s.upper){foot('回望山河','quiet');foot('返回故乡','homeward');foot('此刻所想','after')}
   else foot('上品试阅',switchSample)
@@ -298,22 +330,26 @@ function studyView(s,page){
   body=row('目的地','人间 · 故乡')+row('通道位置','待查证')+row('界壁通行','尚未确认')+note('飞升时走过的古道，如今未必还能通行。先去查明归途。')
   foot('回到山间','result');break
  case 'after':
-  tab=3;locked=true;art=bird;title='此刻所想';sub='玄仙圆满　◇　山河如故'
+  tab=3;locked=true;art=bird;title='此刻所想';sub='玄仙圆满　◇　'+(blade?'剑意随风':'山河如故')
   body=options(['继续观察天地变化','检查混元仙种','查看所悟法则','感受生命结构','向故人报信','记下这一天','尝试创立功法','在这里坐一会儿'],i=>{
    if(i===7)return go('rest')
    if(i===5)s.note=true
    s.after=i;go(page)
   },s.after,'alarmOptions')+note([
-   '枝头微动，风过水面。河流仍沿自己的路向前。',
+   blade?'山间的风又转了方向。落叶打着旋飘远了。':'枝头微动，风过水面。河流仍沿自己的路向前。',
    '从前要一遍遍调整的五行灵光，如今已经自行流转。',
-   '水行与山势相应。新的领会只落在亲自验证过的地方。',
+   blade?'剑意已能顺势而收。出剑与归剑之间，尚有无数变化。':'水行与山势相应。新的领会只落在亲自验证过的地方。',
    '元神、仙种与灵力自然契合。余寿 '+remain+'。',
    '想告诉故人，你终于想明白了。还要先确认对方的传讯路径。',
-   '此生行迹　·　'+age+'，山河如故，玄仙圆满。',
-   '你想从这一段水势起笔，写下新功法的第一式。'
-  ][s.after]||'树上的小鸟仍停在原处。')
+   '此生行迹　·　'+age+(blade?'，一剑归势':'，山河如故')+'，玄仙圆满。',
+   blade?'你从收剑的余势里，想到了下一式。':'你想从这一段水势起笔，写下新功法的第一式。'
+  ][s.after]||(blade?'收剑时的风还在。':'树上的小鸟仍停在原处。'))
   foot('查看所得','result');break
  }
+ if(blade&&['ready','quiet','rest','result','after'].includes(page))art='剧情-一剑归风-v01'
+
+ if(s.arrangement&&page==='record')body+=tip('入关安排　·　'+s.arrangement)
+
  const nav=locked?'':s.upper?'<nav>'+btn('突破准备','ready',page==='ready'?'chosen':'')+btn('本人实证','proof',page==='proof'?'chosen':'')+btn('风险与护法','risk',page==='risk'?'chosen':'')+'</nav>':
   '<nav>'+steps.map((text,i)=>btn(text,['diagnosis','plan','review','ready'][i],tab===i?'chosen':'')).join('')+'</nav>'
  const controls='<footer>'+bottom.map(([name,to],i)=>btn(name,to,i===bottom.length-1?'prime':'')).join('')+'</footer>'
@@ -325,6 +361,25 @@ function studyView(s,page){
   (legend?'<div class="studyLegend">'+legend+'</div>':'')+(!locked||page==='result'&&s.upper?sample():'')+panel+
   '<button class="closeTrial" aria-label="回到玄仙修炼">×</button></div>'
  d.querySelector('.closeTrial').onclick=toHome
+ if(page==='quiet'||page==='rest'){
+  const sound=new Audio('剧情-'+(blade?'木剑归势':'溪声留鸟')+'-v01.wav')
+  sound.loop=!blade;sound.volume=.29
+  const mute=document.createElement('button')
+  mute.textContent=s.quietMuted?'开启声音':'静音'
+  mute.onclick=()=>{
+   s.quietMuted=!s.quietMuted
+   if(s.quietMuted)sound.pause()
+   else sound.play().catch(()=>{})
+   mute.textContent=s.quietMuted?'开启声音':'静音'
+  }
+  d.querySelector('footer').prepend(mute)
+  const halt=()=>{sound.pause();watch.disconnect();document.removeEventListener('visibilitychange',hidden)}
+  const hidden=()=>{if(document.hidden)sound.pause()}
+  const watch=new MutationObserver(()=>{if(!mute.isConnected||!d.open)halt()})
+  watch.observe(d,{childList:true,attributes:true,attributeFilter:['open']})
+  document.addEventListener('visibilitychange',hidden)
+  if(!s.quietMuted)sound.play().catch(()=>{})
+ }
  d.querySelectorAll('[data-do]').forEach(b=>b.onclick=()=>actions[+b.dataset.do]())
  const term=d.querySelector('#studyTerm'),reserve=d.querySelector('#reserve')
  if(term)term.onchange=()=>{s.duration=+term.value;go('plan');d.querySelector('#studyTerm').focus()}

@@ -4,6 +4,7 @@
 <link rel="stylesheet" href="第二场雨.css">
 <link rel="stylesheet" href="玄仙修行.css">
 <link rel="stylesheet" href="你再试一次.css">
+<link rel="stylesheet" href="玄仙行迹.css">
 <script src="第二场雨.js"></script>
 <link rel="stylesheet" href="门的另一边.css">
 <link rel="stylesheet" href="这里以前没有桥.css">
@@ -1855,7 +1856,9 @@ function worldView(page){
  }else if(page==='main'){
   title='星辰管理'
   body=row('名称','<span class="given"></span>')+row('星核 / 空间','完整 · 稳定')+row('空间半径',s.level===3?'约 300 米':s.level<6?'8.6 公里':'已扩展 · 待重测')+row('水源',s.level===3?'尚未引入':s.level===4?'补给中断':'山谷已有自然降雨')+row('自主维持',s.level>=7?'已形成稳定循环':s.level===4?'本源预计可支撑约 500 年':'尚未验证')+row('生命状态',['尚无','少量灵木','草木生长','已有灵兽','河边人家','村庄与集市'][s.level-3])+hint(['星辰已经初成。首次连续施术支出 388.8 万灵力，余 91.2 万。','谷口水汽不断外逸。对照仙种中的山川，寻找河水断流的原因。','水源已有补充，接下来可以观察草木能否繁衍。','灵兽已迁入，继续观察水源与草木。','河岸已有人定居。后来的路，由他们自己走。','村人修建了一座桥。可以下去走走，也可查阅纪事。'][s.level-3])
-  go('改名','name');go('内外相照','compare');go(['塑造山川','调理山河','观察演化','观察演化','观察演化','回访石桥'][s.level-3],s.level<5?'valley':s.level===8?'bridge':'life')
+  go('改名','name');go('内外相照','compare')
+  if(s.level===8&&s.firstRain)act('三代水渠',()=>openYearsStory(s,'water'))
+  go(['塑造山川','调理山河','观察演化','观察演化','观察演化','回访石桥'][s.level-3],s.level<5?'valley':s.level===8?'bridge':'life')
  }else if(page==='name'){
   title='星辰命名';body=p('这个名字会出现在星辰管理页和纪事中。')+'<input maxlength="12" aria-label="星辰名称" placeholder="无名星辰">'+hint('最多十二字，留空保留无名星辰。')
   go('取消','main');act('确认名称',()=>{s.name=d.querySelector('input').value.trim();main()})
@@ -5026,4 +5029,4 @@ if(['约期将至','桥头抉择','合力修桥','陆青山留信','约定追踪
 }
 if(entry==='溪桥旧事')meet('chat')
 if(entry==='以物抵价')meet('barter')
-</script><script src="门的另一边.js"></script><script src="这里以前没有桥.js"></script><script src="里面有星星了.js"></script><script src="你没有想过.js"></script><script src="玄仙修行.js"></script><script src="你再试一次.js"></script></html>
+</script><script src="门的另一边.js"></script><script src="这里以前没有桥.js"></script><script src="里面有星星了.js"></script><script src="你没有想过.js"></script><script src="玄仙修行.js"></script><script src="你再试一次.js"></script><script src="玄仙行迹.js"></script></html>
