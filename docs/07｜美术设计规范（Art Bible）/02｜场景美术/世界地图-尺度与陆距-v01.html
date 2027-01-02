@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>五陆舆图 · 世界尺度与陆距</title>
+<style>
+*{box-sizing:border-box}
+body{--gold:#ecc889;--paper:#fff3d4;--muted:#a9c9cc;--line:#305267;margin:0;background:#071d2e;color:var(--paper);font:clamp(14px,1.06vw,22px)/1.45 'Microsoft YaHei',sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:2160px;margin:auto;padding:1.2em 2.2vw}
+header,nav,section,footer,.row,.summary{display:flex;align-items:center;justify-content:space-between;gap:.6em}
+h1,h2{font:700 2em KaiTi,serif;margin:0;letter-spacing:.055em}h1{color:var(--gold)}
+h2{font-size:1.4em}small,footer,header span,.note{font-size:.86em;color:var(--muted)}
+header strong{display:block;font:normal 1.38em/1.28 Georgia,serif;letter-spacing:.015em}header strong b{font:normal .64em 'Microsoft YaHei',sans-serif;color:var(--gold)}
+header>div+div{padding-left:1.6em;border-left:1px solid var(--line)}
+nav{justify-content:flex-start;margin:1em 0;flex-wrap:wrap}
+button,a,input{font:inherit}button{cursor:pointer;background:transparent;border:1px solid #597887;border-radius:3px;color:inherit;padding:.32em .78em}button:hover,button[aria-pressed=true]{background:#274455;border-color:var(--gold);color:var(--gold)}
+a{color:var(--gold);text-decoration:none}a:hover{text-decoration:underline}nav a{margin-left:auto}
+article{display:grid;grid-template-columns:minmax(0,1fr) 23em;gap:1.5em}
+figure{margin:0;position:relative;outline:1px solid #967c4b;align-self:start}
+#map{display:block;width:100%;height:auto}
+#map text{text-anchor:middle;font-family:'Microsoft YaHei',sans-serif}
+#map .name{font-family:KaiTi,serif;font-size:36px;font-weight:700;letter-spacing:.05em;fill:#fff0bd}
+#map .figure{font:bold 25px Georgia,serif;fill:#fff6db;letter-spacing:1px}
+#map .small{font-size:20px;fill:#ffd891}
+#map .edge{cursor:pointer}
+#map .edge:hover .line{stroke-width:8px}
+#map.ruler{cursor:crosshair}
+#map.ruler #names{opacity:.66}
+aside{display:flex;flex-direction:column;gap:.7em}
+.pane{padding:.75em 1em;background:#102d41;box-shadow:inset 0 1px 0 #997946}
+.summary{padding:.45em 0;color:var(--muted);font-size:.9em}
+#fraction{height:.33em;display:flex;background:#409fb5;margin:.2em 0 .5em}
+#fraction div{background:#f0c778}
+table{width:100%;border-collapse:collapse;font-size:.91em}th{font-weight:400;color:var(--muted);font-size:.9em}th,td{text-align:right;padding:.17em 0}td:first-child,th:first-child{text-align:left}
+#lower{flex:1}#list{margin-top:.45em}
+#list button{border:0;border-top:1px solid var(--line);width:100%;border-radius:0;display:flex;justify-content:space-between;align-items:center;padding:.26em .08em;font-size:.92em}
+#list button b{font-weight:400;letter-spacing:.015em;color:#ffde99}
+#list button.cut b{color:#ffa983}
+#list button:hover,#list button[aria-pressed=true]{background:#315169}
+#key{padding-top:.8em;font-size:.86em;color:#afced0}
+#list.long button{padding:.49em .1em}
+#manual p{margin:.7em 0}#manual strong{font:1.8em Georgia;color:var(--gold)}
+section{margin:.8em 0;background:#0e3043;padding:.7em .95em;justify-content:flex-start;flex-wrap:wrap}
+section label{margin-left:auto}input{width:6em;color:var(--paper);background:#041725;border:1px solid #536b79;padding:.12em .35em}
+footer{gap:1.2em;flex-wrap:wrap}#printfoot{display:none}
+[hidden]{display:none!important}
+body.print{font-size:22px}
+.print main{padding:32px 48px}
+.print :is(nav,footer,section){display:none}
+.print header{height:92px;margin-bottom:28px}
+.print article{grid-template-columns:1536px 496px;gap:32px}
+.print aside{height:1024px}
+.print #printfoot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #416174;margin-top:24px;height:68px;font-size:20px;color:var(--muted)}
+.print #list button{padding:.31em .08em}
+.print #list.long button{padding:.58em .08em}
+.print h1{font-size:2.24em}
+@media(max-width:1130px){article{grid-template-columns:1fr}aside{display:grid;grid-template-columns:1fr 1fr}header{flex-wrap:wrap}header>div+div{padding-left:1em}nav a{margin:0}section label{margin:0}}
+@media(max-width:740px){article>div{min-width:0}header>div:first-child{grid-column:1/-1}header{display:grid;grid-template-columns:1fr 1fr;gap:.8em}header>div+div{padding-left:.5em}h1{font-size:1.6em}header strong{font-size:1.1em}aside{display:flex}nav{gap:.4em}button{padding:.4em .55em}article{gap:.7em}section{margin:.55em 0}footer{gap:.65em}figure{overflow:auto}#map{min-width:650px}}
+</style></head>
+<body>
+<main><header>
+<div><h1 id="title">五陆相距</h1><span>因果轮回　／　凡界世界图 · 01</span></div>
+<div><span>东西 × 南北　·　公里</span><strong>153,600 × 102,400</strong></div>
+<div><span>图幅总面积</span><strong>157.29 <b>亿平方公里</b></strong></div>
+<div><span>海洋占比</span><strong>74.25 <b>%</b></strong></div>
+<div><span>陆域占比</span><strong>25.75 <b>%</b></strong></div>
+</header>
+<nav aria-label="查看方式"><button>最近岸距</button><button>主体岸距</button><button>七条航路</button><button>两点测距</button><a href="世界地图-五陆山河图-v01.html">返回五陆山河图</a></nav>
+<article>
+<div>
+<figure>
+<svg id="map" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1536 1024" aria-label="五大陆之间的距离，向上为北。点击图中线段可查看详情。">
+<image href="世界地图-五大陆地形-v01.png" width="1536" height="1024"/>
+<g fill="#eccc95">
+<path d="M28 79V26H81M1455 26H1508V79M28 945V998H81M1455 998H1508V945" stroke="#efca86" stroke-width="2" fill="none"/>
+<g transform="translate(1421 112)">
+<circle r="41" fill="none" stroke="#ebc485"/><circle r="34" stroke-dasharray="1 5" stroke-width="5" fill="none" stroke="#ebc485"/>
+<path d="M0 -48L10 0L0 43L-10 0Z"/><path d="M0 -41L8 0H0V37L-7 0Z" fill="#836645"/><path d="M-40 0H40" stroke="#eaca8a" stroke-width="2"/><text class="small" y="-58">北</text></g>
+<g transform="translate(79 106)"><path d="M0 0H200V10H0Z" fill="#102639" stroke="#ffdf9e"/><path d="M0 0H50V10H0Z M100 0H150V10H100Z"/>
+<text class="small" y="-12">0</text><text class="small" x="100" y="-12">1 万</text><text class="small" x="200" y="-12">2 万公里</text></g>
+<text class="small" x="767" y="970" id="mapkey"></text>
+</g>
+<g id="links"></g><g id="names"></g><g id="points"></g>
+</svg></figure>
+<section><span id="selected" aria-live="polite"></span><label>试算时速 <input id="speed" type="number" min="1" max="10000000" value="800" aria-label="每小时公里数"> 公里</label><span id="duration"></span></section>
+</div>
+<aside>
+<div class="pane"><div class="row"><h2>海陆面积</h2><small>亿平方公里</small></div>
+<div class="summary"><span>海洋　116.79</span><span style="color:#f1ce91">陆域　40.50</span></div>
+<div id="fraction"><div style="margin-left:auto;width:25.75%"></div></div>
+<table><thead><tr><th>大陆</th><th>陆域面积</th><th>占全部陆域</th></tr></thead><tbody id="areas"></tbody></table>
+</div>
+<div class="pane" id="lower"><div class="row"><h2 id="listTitle"></h2><small>公里</small></div>
+<div id="list"></div><div id="manual" hidden><p>在地图上依次选取起点和终点。第三次点击重新选点。</p><p id="coords"></p><strong id="result"></strong><p><button id="clear">清除测点</button></p></div>
+<div id="key"></div></div>
+</aside></article>
+<footer><a href="世界地图-尺度与行程.md">尺度说明</a><a href="世界地图-尺度与陆距-v01.png">陆距图</a><a href="世界地图-航程量算-v01.png">航程图</a><span>按图上平面距离换算，1 公里折合 2 里。用时仅计匀速移动，不含停留。</span></footer>
+<div id="printfoot"><span id="foot"></span><span>每格 100 公里　／　1 公里合 2 里　／　距离取整至百公里</span></div>
+</main>
+<script>
+const areas=[158376,86299,44776,68366,47174],km=100,W=1536,H=1024
+// 每组依次为两陆编号、含岛岸距端点、主体岸距端点。坐标原点在左上。
+const pairs=[
+ [0,1,[1015,524,1135,577],[1003,474,1144,474]],
+ [0,2,[771,703,812,785],[771,703,812,785]],
+ [0,3,[467,470,331,530],[467,470,331,530]],
+ [0,4,[940,257,955,177],[940,257,955,177]],
+ [1,2,[1188,658,1116,825],[1136,612,982,812]],
+ [1,3,[1132,598,332,595],[1132,598,331,553]],
+ [1,4,[1213,270,1120,104],[1233,266,1060,134]],
+ [2,3,[413,809,323,624],[516,811,313,602]],
+ [2,4,[833,775,768,195],[833,775,768,195]],
+ [3,4,[266,281,383,140],[310,322,467,165]]
+]
+// 航线依次为两陆编号、起点、控制点、终点。
+const trips=[
+ [0,4,[731,286,726,228,762,194]],
+ [0,3,[478,409,404,475,316,430]],
+ [0,1,[990,449,1068,389,1149,460]],
+ [0,1,[920,601,1042,687,1136,580]],
+ [0,2,[767,704,757,748,830,777]],
+ [3,2,[290,608,431,691,573,792]],
+ [1,2,[1215,645,1178,771,1022,798]]
+]
+const names=['中心大陆','东大陆','南大陆','西大陆','北大陆'],short=['中陆','东陆','南陆','西陆','北陆']
+const coords=[[666,464],[1290,451],[752,846],[202,450],[748,130]]
+const offset=[[1094,492],[702,749],[394,453],[1030,214],[1224,750],[537,594],[1235,168],[291,756],[802,366],[273,168]]
+const tripLabels=[[832,237],[388,388],[1078,375],[1064,680],[696,758],[387,736],[1204,757]]
+const q=id=>document.getElementById(id),format=n=>n.toLocaleString('en-US'),round=n=>Math.round(n/km)*km
+const tripName=['中陆 — 北陆','中陆 — 西陆','中陆 — 东陆 · 北线','中陆 — 东陆 · 南线','中陆 — 南陆','西陆 — 南陆','东陆 — 南陆']
+const args=new URLSearchParams(location.search)
+let view=Math.max(0,['shore','main','route','measure'].indexOf(args.get('view'))),focusIndex=-1,dots=[]
+const printing=args.has('export')
+if(printing)document.body.classList.add('print')
+function arc([x,y,c,d,u,v]){
+ let prev=[x,y],sum=0
+ for(let i=1;i<=2000;i++){
+  const t=i/2000,r=1-t,px=r*r*x+2*t*r*c+t*t*u,py=r*r*y+2*t*r*d+t*t*v
+  sum+=Math.hypot(px-prev[0],py-prev[1]);prev=[px,py]
+ }
+ return sum*km
+}
+const dist=([x,y,u,v])=>Math.hypot(x-u,y-v)*km
+const areaTotal=areas.reduce((a,b)=>a+b)
+q('areas').innerHTML=areas.map((n,i)=>'<tr><td>'+names[i]+'</td><td>'+(n*km*km/1e8).toFixed(2)+'</td><td>'+(n/areaTotal*100).toFixed(1)+'%</td></tr>').join('')
+q('names').innerHTML=coords.map(([x,y],i)=>{
+ const w=i?152:196
+ return '<g transform="translate('+x+' '+y+')"><rect x="'+(-w/2)+'" y="-27" width="'+w+'" height="54" rx="7" fill="#0b2436ed" stroke="#debc7a" stroke-width="2"/><text y="12" class="name">'+names[i]+'</text></g>'
+}).join('')
+function records(){
+ if(view===3)return []
+ if(view===2)return trips.map(([a,b,curve],i)=>({name:tripName[i],n:arc(curve),p:curve,label:tripLabels[i]}))
+ return pairs.map(([a,b,coast,main],i)=>{
+  const p=view?main:coast
+  return {name:short[a]+' — '+short[b],n:dist(p),p,label:offset[i],cut:i===5||i===8}
+ })
+}
+function marker(x,y,color){
+ return '<circle cx="'+x+'" cy="'+y+'" r="7" fill="'+color+'" stroke="#07192b" stroke-width="3"/>'
+}
+function line({p,label,n,cut},i){
+ const c=cut?'#ffab82':view===2?'#ffda84':'#a4f6f0'
+ const [x,y,u,v]=p,d='M'+x+','+y+(p.length>4?'Q'+p.slice(2).join(' '):'L'+u+','+v)
+ const dash=cut?'10 9':view===2?'6 8':''
+ const selected=focusIndex<0||focusIndex===i
+ const text=label?'<g transform="translate('+label.join(' ')+')"><rect x="-59" y="-20" width="118" height="40" rx="7" fill="#061c30" stroke="'+c+'" stroke-width="1.6"/><text class="figure" y="9">'+format(round(n))+'</text></g>':''
+ return '<g data-index="'+i+'" class="edge" opacity="'+(selected?1:.22)+'"><path d="'+d+'" fill="none" stroke="#041a2e" stroke-width="8" opacity=".8"/><path class="line" d="'+d+'" fill="none" stroke="'+c+'" stroke-width="4" stroke-linecap="round" stroke-dasharray="'+dash+'"/>'+marker(x,y,c)+marker(p[p.length-2],p[p.length-1],c)+text+'</g>'
+}
+function choose(i){focusIndex=focusIndex===i?-1:i;render()}
+function showDistance(){
+ const item=records()[focusIndex]
+ const value=view===3&&dots.length===2?dist(dots.flat()):item?.n
+ const n=value===undefined?null:round(value)
+ q('selected').textContent=n===null?(view===3?'在地图上选取两点':'选取一条连线或表格中的一行查看距离'):(item?.name||'两点直线')+'　约 '+format(n)+' 公里 · '+format(n*2)+' 里'+(item?.cut?'　穿越中陆':'')
+ const v=q('speed').valueAsNumber
+ q('duration').textContent=n===null?'':v>0&&v<=1e7?'匀速约 '+(n/v).toFixed(1)+' 小时':'请输入有效时速'
+}
+function render(){
+ const route=view===2,manual=view===3,items=records()
+ q('title').textContent=['五陆相距','主体岸距','跨海航程','两点测距'][view]
+ q('listTitle').textContent=['最近岸距','主体岸距','七条航路','直线测量'][view]
+ q('mapkey').textContent=['青线为最近岸距　·　橙色虚线穿越中陆　·　单位为公里','仅取各陆最大连片陆地　·　橙色虚线穿越中陆　·　单位为公里','金色虚线沿规划航路量取　·　圆点为拟靠岸处　·　单位为公里','点击两点测量直线距离'][view]
+ q('key').textContent=['含近海岛屿，取两陆最近的海岸。橙色两组穿过中陆，不能直接行船。','仅取五块主体的最近海岸。南陆取主岛，橙色两组穿过中陆。','中陆与东陆保留两线。弯道绕开岛岸，未计海况、停靠或转乘。','取图上两点直线，忽略中间地形。底图左上为原点，向东和向南为正。'][view]
+ q('foot').textContent=route?'规划航程按拟靠岸点之间的曲线计算，未计风浪与靠港。':'近海岛屿计入所属大陆。陆域包括内陆河湖，海洋包括沿岸浅海。'
+ q('manual').hidden=!manual;q('list').hidden=manual;q('list').classList.toggle('long',route)
+ q('map').classList.toggle('ruler',manual)
+ q('links').innerHTML=items.map(line).join('')
+ q('list').replaceChildren(...items.map((it,i)=>{
+  const b=document.createElement('button');b.setAttribute('aria-pressed',focusIndex===i)
+  b.innerHTML='<span>'+it.name+'</span><b>'+format(round(it.n))+'</b>'
+  if(it.cut)b.className='cut'
+  b.onclick=()=>{choose(i);q('list').children[i].focus({preventScroll:true})}
+  return b
+ }))
+ q('points').innerHTML=dots.length===2?line({p:dots.flat()},-1):dots.length?marker(...dots[0],'#ffde8c'):''
+ q('coords').textContent=dots.map(([x,y])=>'（'+x+'，'+y+'）').join(' → ')
+ q('result').textContent=dots.length===2?format(round(dist(dots.flat())))+' 公里':''
+ document.querySelectorAll('nav button').forEach((b,i)=>b.setAttribute('aria-pressed',view===i))
+ showDistance()
+}
+function jump(i){view=i;focusIndex=-1;dots=[];render()}
+document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>jump(i))
+q('map').onclick=e=>{
+ if(view!==3){const g=e.target.closest('[data-index]');if(g)choose(+g.dataset.index);return}
+ let p=new DOMPoint(e.clientX,e.clientY).matrixTransform(q('map').getScreenCTM().inverse())
+ if(dots.length===2)dots=[]
+ dots.push([Math.round(p.x),Math.round(p.y)]);render()
+}
+q('clear').onclick=()=>jump(3)
+q('speed').oninput=showDistance
+document.onkeydown=e=>{if(e.key==='Escape')jump(view)}
+render()
+</script></body></html>
