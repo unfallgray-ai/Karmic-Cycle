@@ -1,0 +1,70 @@
+﻿<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>颏形与面部骨相 · 角色美术</title><style>
+*{box-sizing:border-box}body{margin:auto;max-width:1230px;padding:3vw;color:#213f40;background:#f7f1e7;font:16px/1.65 system-ui}small,a{color:#984d37}h1,h2{font-family:KaiTi,serif;margin:.35em 0}h1{font-size:38px}button,select{border:1px solid #c9bca9;color:inherit;background:transparent;font:inherit;padding:6px 12px;margin:3px;border-radius:5px;cursor:pointer}button:hover,button.on{background:#204848;color:white}section{border-top:1px solid #c7b79d;margin:26px 0;padding-top:18px}.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}.board{background:#eee2d1;padding:18px;margin-top:12px;border-radius:7px}svg,img{display:block;width:100%}label{display:block}input{width:100%;accent-color:#96503d}output{float:right;color:#924939}#frames{display:grid;grid-template-columns:repeat(4,1fr)}#frames button{padding:5px;font-size:14px}#frames div,.pic{background-repeat:no-repeat}#compare{max-width:690px;margin:auto;text-align:center}.pic{aspect-ratio:1}#thumbs{display:flex;align-items:end;gap:18px;flex-wrap:wrap}#thumbs canvas{margin:0 4px}#preview{max-width:410px;margin:auto}#params{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px}#note{min-height:3em}#tabs{margin-bottom:10px}#tag{color:#984d37}p{margin:.6em 0}@media(max-width:760px){.two:not(#compare){grid-template-columns:1fr}#frames{grid-template-columns:repeat(2,1fr)}}
+#params{grid-template-columns:repeat(4,1fr)}#shape{max-height:375px}#cuts{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;gap:6px}#cuts div{background-repeat:no-repeat;aspect-ratio:1}#note{min-height:0;color:#8e4427}#types{margin-bottom:10px}@media(max-width:720px){#params,#cuts{grid-template-columns:1fr 1fr}}</style><small>因果轮回　／　角色美术　02　·　V01</small><h1>颏形与面部骨相</h1>
+<div id="types"></div><div class="board"><b id="status"></b><svg id="shape" viewBox="0 0 800 352" aria-label="正面与左向侧面联动结构示意"></svg><div id="params"></div><p id="note"></p><select aria-label="外貌阶段" id="age"></select><button id="marks">隐藏辅助线</button><button id="ref">叠加中性轮廓</button><button id="restore">恢复预设</button><button id="save">导出参数</button></div>
+<p>上图为结构示意。水平虚线标示下唇与颏底，侧面竖线通过下唇前缘。切换预设可对照下方男女原画，微调滑杆保留原画。</p>
+<div id="cuts"></div>
+<section><small>01　／　单项复核</small><h2>同一人物的五档变化</h2><div id="axis"></div><svg id="series" viewBox="0 0 1500 353"></svg></section>
+<section><small>02　／　原画对照</small><h2>正侧面、颧颊与年龄</h2><div id="tabs"></div><p id="cap"></p><a id="large"><img alt="面部骨相原画" id="sheet"></a></section>
+<section><small>03　／　同一人物前后对照</small><h2>四十八人试配</h2><select id="who" aria-label="选择人物"></select><button onclick="step(-1)">上一人</button><button onclick="step(1)">下一人</button><div class="two" id="compare"><div><div class="pic" id="a"></div>皮肤原稿</div><div><div class="pic" id="b"></div>骨相试配</div></div><p id="memo"></p><a href="男.png">男组全图</a>　<a href="女.png">女组全图</a>　<a href="48人复核.csv">复核表</a>
+<h2>四档头像缩小测试</h2><p>按普通成人七头身估算，依次显示原尺寸与三倍像素放大。含发饰及留白，供静态比对。</p><div id="thumbs"></div></section><a href="README.md">制作规范</a>　<a href="试配.json">试配参数</a>
+<script>
+const D={"labels":["下巴长度","颏底宽度","下巴前突","下颌角","下颌宽度","下颌线转折","面颊饱满度","颧骨突出度"],"levels":[["92%","96%","100%","104%","108%"],["窄","偏窄","中","偏宽","宽"],["后收","偏收","中","偏出","前突"],["102°","108°","114°","120°","126°"],["窄","偏窄","中","偏宽","宽"],["柔和","偏柔","中","偏硬","硬折"],["明显内收","偏瘦","中","偏满","饱满"],["平缓","偏平","中","偏显","突出"]],"types":[{"id":"J01","name":"均衡圆","v":[3,3,3,3,3,3,3,3],"note":"以唇中线和颏底建立中性基准","profilePx":[-7,-4]},{"id":"J02","name":"短圆","v":[1,2,3,4,2,2,4,3],"note":"收短下段并保留唇下凹面","profilePx":[-8,-9]},{"id":"J03","name":"长椭圆","v":[5,2,3,3,2,3,2,3],"note":"纵向拉长，侧面投影保持中档","profilePx":[-8,-6]},{"id":"J04","name":"窄尖","v":[3,1,3,4,2,3,2,4],"note":"颏底收窄，避免画成锐点","profilePx":[-7,-8]},{"id":"J05","name":"宽方","v":[3,5,3,1,5,5,3,3],"note":"下缘趋平，下颌角转折清楚","profilePx":[-5,-2]},{"id":"J06","name":"宽圆","v":[3,4,3,2,4,1,4,3],"note":"宽度保留，颏底与侧缘圆转","profilePx":[-8,-6]},{"id":"J07","name":"后收","v":[3,2,1,4,3,2,3,3],"note":"只向后收颏点，保持下唇位置","profilePx":[-9,-9]},{"id":"J08","name":"前突","v":[3,4,5,3,4,4,3,3],"note":"颏点前移，避免连带推移上下唇","profilePx":[-2,6]}],"scales":[100,120,140,160],"age":["青年","壮年","中年","老年","高龄"]},rows=[["M01","底色","J01 均衡圆","无耳饰","以唇中线和颏底建立中性基准"],["M02","鼻颊雀斑","J02 短圆","白玉耳钉","收短下段并保留唇下凹面"],["M03","颊痣","J03 长椭圆","无耳饰","纵向拉长，侧面投影保持中档"],["M04","笑纹","J04 窄尖","铜环","笑容与白须遮住颏底，按净面稿确认尖端"],["M05","颧部旧痕","J05 宽方","青玉长坠","下缘趋平，下颌角转折清楚"],["M06","眼下阴影","J06 宽圆","无耳饰","络腮须增加外宽，单独看下颌底稿"],["M07","底色","J07 后收","无耳饰","正视和胡须共同遮挡，回看后收侧面"],["M08","鼻颊雀斑","J08 前突","白玉耳钉","低头与颏须强化前突，核对下唇基线"],["M09","颊痣","J01 均衡圆","无耳饰","以唇中线和颏底建立中性基准"],["M10","笑纹","J02 短圆","铜环","收短下段并保留唇下凹面"],["M11","颧部旧痕","J03 长椭圆","青玉长坠","纵向拉长，侧面投影保持中档"],["M12","眼下阴影","J04 窄尖","无耳饰","颏底收窄，避免画成锐点"],["M13","底色","J05 宽方","无耳饰","白须下方不是方颏骨点"],["M14","鼻颊雀斑","J06 宽圆","白玉耳钉","宽度保留，颏底与侧缘圆转"],["M15","颊痣","J07 后收","无耳饰","只向后收颏点，保持下唇位置"],["M16","笑纹","J08 前突","铜环","露齿笑前移口角，回到静合测前突"],["M17","颧部旧痕","J01 均衡圆","青玉长坠","以唇中线和颏底建立中性基准"],["M18","眼下阴影","J02 短圆","无耳饰","收短下段并保留唇下凹面"],["M19","底色","J03 长椭圆","无耳饰","纵向拉长，侧面投影保持中档"],["M20","鼻颊雀斑","J04 窄尖","白玉耳钉","颏底收窄，避免画成锐点"],["M21","颊痣","J05 宽方","无耳饰","下缘趋平，下颌角转折清楚"],["M22","笑纹","J06 宽圆","铜环","厚须显宽，检查颏底是否仍圆转"],["M23","颧部旧痕","J07 后收","青玉长坠","只向后收颏点，保持下唇位置"],["M24","眼下阴影","J08 前突","无耳饰","颏点前移，避免连带推移上下唇"],["F01","底色","J01 均衡圆","无耳饰","以唇中线和颏底建立中性基准"],["F02","鼻颊雀斑","J02 短圆","白玉耳钉","收短下段并保留唇下凹面"],["F03","颊痣","J03 长椭圆","无耳饰","核对纵长，避免同时窄化下颌"],["F04","笑纹","J04 窄尖","铜环","笑时颊部上提，保留颏底宽度"],["F05","颧部旧痕","J05 宽方","青玉长坠","下缘趋平，下颌角转折清楚"],["F06","眼下阴影","J06 宽圆","无耳饰","宽度保留，颏底与侧缘圆转"],["F07","底色","J07 后收","无耳饰","正面不足以确认后收"],["F08","鼻颊雀斑","J08 前突","白玉耳钉","颏点前移，避免连带推移上下唇"],["F09","颊痣","J01 均衡圆","无耳饰","以唇中线和颏底建立中性基准"],["F10","笑纹","J02 短圆","铜环","笑容改变下缘，避免重复压短"],["F11","颧部旧痕","J03 长椭圆","青玉长坠","纵向拉长，侧面投影保持中档"],["F12","眼下阴影","J04 窄尖","无耳饰","颏底收窄，避免画成锐点"],["F13","底色","J05 宽方","无耳饰","下缘趋平，下颌角转折清楚"],["F14","鼻颊雀斑","J06 宽圆","白玉耳钉","宽度保留，颏底与侧缘圆转"],["F15","颊痣","J07 后收","无耳饰","后收与短颏要看同角度唇线"],["F16","笑纹","J08 前突","铜环","颏点前移，避免连带推移上下唇"],["F17","颧部旧痕","J01 均衡圆","青玉长坠","长坠靠近下颌，检查转头遮挡"],["F18","眼下阴影","J02 短圆","无耳饰","收短下段并保留唇下凹面"],["F19","底色","J03 长椭圆","无耳饰","纵向拉长，侧面投影保持中档"],["F20","鼻颊雀斑","J04 窄尖","白玉耳钉","低头时投影缩短，保留基础长度"],["F21","颊痣","J05 宽方","无耳饰","下缘趋平，下颌角转折清楚"],["F22","笑纹","J06 宽圆","铜环","宽度保留，颏底与侧缘圆转"],["F23","颧部旧痕","J07 后收","青玉长坠","只向后收颏点，保持下唇位置"],["F24","眼下阴影","J08 前突","无耳饰","颏尖被下颌软组织弱化，核对侧面"]],$=id=>document.getElementById(id)
+let k=0,marks=true,ref=false,axis=0
+function buttons(id,list,fn){list.forEach((x,i)=>{let b=document.createElement('button');b.textContent=x;b.onclick=()=>{mark(id,i);fn(i)};$(id).append(b)})}
+function mark(id,i){[...$(id).children].forEach((b,n)=>b.classList.toggle('on',n===i))}
+const values=()=>D.labels.map((_,i)=>+$('v'+i).value)
+
+
+function head(v,profile,compare=false){
+let [len,w,q,a,g,h,c,z]=v,age=$('age').selectedIndex
+let Y=224+62*(.88+.04*len),T=141-9*(q-3),angle=96+a*6,G=Y-125*Math.tan((angle-90)*Math.PI/180),W=10+7*w,J=80+6*g,Z=99+4*z,C=93+5*c,soft=6-h,sag=Math.max(0,age-1)*2.5
+const P=(d,s='#724737',f='none',l=2,dash='')=>'<path d="'+d+'" stroke="'+s+'" fill="'+f+'" stroke-width="'+l+'" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="'+dash+'"/>'
+const line=d=>P(d,'#9e4829','none',1.2,'4 4')
+let out='',curve='',flesh='#ecc1a5',shade='#b7785a'
+if(profile){
+let rr=soft*4,dx=rr*Math.cos((angle-90)*Math.PI/180),dy=rr*Math.sin((angle-90)*Math.PI/180)
+curve='M286 65 Q248 20 166 44 Q142 56 141 96 Q149 114 119 157 Q108 171 145 174 L143 192 Q119 204 139 208 Q124 221 135 224 Q152 232 '+(T+5)+' 248 Q'+(T-14)+' '+Y+' 175 '+Y+' Q234 '+((Y+G)/2+sag)+' '+(300-dx)+' '+(G+dy)+' Q300 '+G+' 300 '+(G-rr)+' L300 119'
+out+=P(curve,'#764632',flesh)+P('M139 208 Q154 206 176 209 M148 162Q156 157 164 163 M151 101Q170 91 193 99 M155 117Q166 111 184 119Q170 128 155 117','#573629')+P('M282 117Q316 96 312 132T284 165M292 130q14-14 9 7',shade)+P('M174 145 Q'+(214-z*6)+' 125 253 144 Q'+(171+c*11)+' 169 217 202',shade,'#dca989',1)
+if(marks)out+=line('M130.35 191V304 M300 130V'+G+'L175 '+Y+' M90 224H203 M90 '+Y+'H203')+'<text x="302" y="'+(G+8)+'">'+angle+'°</text>'
+}else{
+for(let s of [-1,1]){
+let F=G+4,rc=3+soft*3
+curve='M0 32 Q105 24 108 105 Q'+Z+' 134 '+Z+' 151 Q'+C+' '+(156+(F-151)*.35)+' '+J+' '+(F-rc)+' Q'+J+' '+F+' '+(J-rc*.78)+' '+(F+rc*.65)+' Q'+(J*.69+sag)+' '+((F+Y)/2+sag)+' '+(W+soft*2)+' '+(Y-(soft*2.4+3))+' Q'+W+' '+Y+' 0 '+Y
+out+='<g transform="translate(200 0) scale('+s+' 1)">'+P(curve,'#764632',flesh)+P('M22 102Q58 86 85 104 M24 121Q48 104 78 119Q53 136 24 121','#56372e')+'<circle cx="50" cy="120" r="7" fill="#402920"/>'+P('M12 124Q9 143 22 165Q27 176 0 176 M0 207Q23 203 41 208 M0 224Q22 225 33 214',shade)+P('M40 151Q'+(73+z*5)+' 128 '+(Z-8)+' 155Q'+(49+c*8)+' 157 64 196','#d5a083','#dca989',1)+'</g>'
+}
+if(marks)out+=line('M200 40V302 M60 224H340 M60 '+Y+'H340')
+}
+if(age){for(let n=0;n<age;n++)out+=P(profile?'M189 '+(120+n*4)+'l12 '+n:'M119 '+(120+n*4)+'l-10 '+n+' M281 '+(120+n*4)+'l10 '+n,shade,'none',1)}
+if(age>1)out+=P(profile?'M164 177q15 6 20 36':'M171 177q-16 11 -19 37 M229 177q16 11 19 37',shade,'none',1.2)
+if(compare)return profile?P(curve,'#00746a','none',1.7,'5 4'):[-1,1].map(s=>'<g transform="translate(200 0) scale('+s+' 1)">'+P(curve,'#00746a','none',1.7,'5 4')+'</g>').join('')
+return out}
+function render(){
+let v=values(),p=D.types[k],side=[2,3].includes(axis)
+$('status').textContent=p.id+' '+p.name+'　／　'+v.join(' ')+'　·　'+$('age').value
+$('shape').innerHTML=[0,1].map(i=>'<g transform="translate('+400*i+' 0)">'+head(v,i)+(ref?head(D.types[0].v,i,true):'')+'<text x="200" y="333" text-anchor="middle">'+['正面','左向侧面'][i]+'</text></g>').join('')
+$('series').innerHTML=D.levels[axis].map((n,i)=>{let a=v.slice();a[axis]=i+1;return '<g transform="translate('+(i*300-50)+' 0)">'+head(a,side)+'<text x="200" y="333" text-anchor="middle" font-size="24">'+n+'</text></g>'}).join('')
+v.forEach((a,i)=>$('o'+i).textContent=D.levels[i][a-1])
+$('note').textContent=p.note+'。'+(v[4]>=4&&v[6]>=4?'宽颌叠加饱满面颊，检查耳下到下颌角的过渡。':v[7]>=4&&v[6]<=2?'高颧配瘦颊，减弱颧下阴影以免误读年龄。':v[0]>=4&&v[2]>=4?'长颏前突，核对唇下凹面和胡须根部。':'移动单项滑杆，下方同轴对照固定其余七项。')
+}
+
+D.labels.forEach((n,i)=>{let l=document.createElement('label');l.innerHTML=n+'<output id="o'+i+'"></output><input id="v'+i+'" type="range" min="1" max="5" value="3">';$('params').append(l);$('v'+i).oninput=()=>{axis=i;mark('axis',i);render()}})
+D.age.forEach(x=>$('age').add(new Option(x)));$('age').onchange=render
+function choose(i){k=i;D.types[k].v.forEach((x,n)=>$('v'+n).value=x);$('cuts').replaceChildren();['男 · 正面','男 · 侧面','女 · 正面','女 · 侧面'].forEach((name,j)=>{let el=document.createElement('article'),pic=document.createElement('div');pic.style.cssText='background-image:url('+Math.floor(j/2)+'.png);background-size:400% 400%;background-position:'+(k%4)*100/3+'% '+(2*Math.floor(k/4)+j%2)*100/3+'%';el.append(pic,D.types[k].id+'　'+name);$('cuts').append(el)});render()}
+buttons('types',D.types.map(x=>x.id+' '+x.name),choose)
+buttons('axis',D.labels,i=>{axis=i;render()})
+$('restore').onclick=()=>{$('age').selectedIndex=0;choose(k)}
+$('marks').onclick=()=>{marks=!marks;$('marks').textContent=marks?'隐藏辅助线':'显示辅助线';render()}
+$('ref').onclick=()=>{ref=!ref;$('ref').textContent=ref?'隐藏中性轮廓':'叠加中性轮廓';render()}
+$('save').onclick=()=>{let link=document.createElement('a');link.href=URL.createObjectURL(new Blob([JSON.stringify({type:D.types[k].id,labels:D.labels,values:values(),levels:values().map((x,i)=>D.levels[i][x-1]),age:$('age').value},null,2)],{type:'application/json'}));link.download='骨相-'+D.types[k].id+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1500)}
+$('types').children[0].click();$('axis').children[0].click()
+buttons('tabs',['男版','女版','颏长宽与前突','下颌与颧颊','外貌年龄'],i=>{$('large').href=$('sheet').src=i+'.png';$('cap').textContent=i<2?'每两排先正面后侧面。'+D.types.map(p=>p.id+' '+p.name).join('　'):['上至下为下巴长度、颏底宽度、前突。原画两端夸张，精确档位见结构图。','从上至下为下颌角、面颊饱满度、颧骨突出度。','上男下女，青年至高龄。追踪唇下凹面、颊部体积与下缘变化。'][i-2]});$('tabs').children[0].click()
+rows.forEach(r=>$('who').add(new Option(r[0]+' · '+r[2])))
+let imgs={}
+function step(n){let i=$('who').selectedIndex=($('who').selectedIndex+n+48)%48,s=i<24?'男':'女',p=i%24,x=p%6,y=Math.floor(p/6)
+for(let [id,f] of [['a','../02-面部皮肤与细节系统-v01/'],['b','']])$(id).style.cssText='background-image:url("'+f+s+'.png");background-size:600% 400%;background-position:'+x*20+'% '+y*100/3+'%'
+$('memo').textContent=rows[i].join('　');let im=imgs[s]??=new Image()
+function paint(){if(i!==$('who').selectedIndex)return;$('thumbs').replaceChildren();for(let px of D.scales){let w=Math.round(px/7),c=document.createElement('canvas');c.width=c.height=w;let ctx=c.getContext('2d');ctx.imageSmoothingQuality='high';ctx.drawImage(im,256*x,256*y,256,256,0,0,w,w);let big=c.cloneNode();big.getContext('2d').drawImage(c,0,0);big.style.cssText='image-rendering:pixelated;width:'+w*3+'px';let block=document.createElement('div');block.append(px+' px ',c,big);$('thumbs').append(block)}}
+if(im.naturalWidth)paint();else{im.onload=paint;im.src=s+'.png'}}
+$('who').onchange=()=>step(0);step(0)
+</script></html>
