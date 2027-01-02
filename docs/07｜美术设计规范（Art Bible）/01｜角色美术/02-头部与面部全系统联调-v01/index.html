@@ -1,0 +1,91 @@
+﻿<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>因果轮回 · 识人录</title>
+<style>
+*{box-sizing:border-box}body{max-width:1200px;margin:auto;padding:3%;background:#f6f1e7;color:#223e3a;font:15px/1.65 system-ui}h1,h2,strong{font-family:STSong,SimSun,serif}h1{font-size:36px;margin:8px 0}h2{margin:28px 0 10px;border-top:1px solid #cbbda6;padding-top:16px}small,#info{color:#93452e}button,select,input{font:inherit;color:inherit;background:#fffaf2;border:1px solid #cfbfa7;border-radius:5px;padding:5px 10px;cursor:pointer}button:hover,.active{background:#214941;color:white}nav{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}input{width:125px}.flex{display:grid;grid-template-columns:42% 1fr;gap:2%}#poses,#grid,#strip,#scales{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}article{background:#ede4d3;padding:16px;border-radius:6px}svg,img,canvas{display:block;width:100%}#poses,figure,#scales{text-align:center}figure{margin:0;font-size:13px}#fields{display:grid;grid-template-columns:1fr 1fr;gap:6px}#fields div{border-bottom:1px solid #d6cab6;padding:2px}small{display:block}#strip{grid-template-columns:repeat(9,1fr)}#grid{grid-template-columns:repeat(12,1fr)}#grid button{padding:2px;font-size:12px}#scales{grid-template-columns:repeat(4,1fr)}#scales canvas{display:inline-block;margin:6px;vertical-align:middle}#scales div{background:#e7decf;padding:8px}a{color:#206255}#agePic{max-width:940px;margin:auto}#strip img,#grid img,#main{aspect-ratio:1;object-fit:none}#main{height:auto;max-width:230px;margin:auto}#info{min-height:3em}
+@media(max-width:760px){.flex{display:block}#strip{grid-template-columns:repeat(3,1fr)}#grid{grid-template-columns:repeat(6,1fr)}#scales{grid-template-columns:1fr 1fr}body{font-size:14px}}
+</style>
+<body><small>因果轮回　 /　角色美术　 02　 /　 联调 V01</small>
+<h1>识人录 · 头部与面部</h1>
+<nav><select id="who" aria-label="样本"></select><button id="prev">上一人</button><button id="next">下一人</button><input type="number" value="1" min="1" max="4294967295" id="seed" aria-label="种子"><button id="roll">按种子试配</button><button id="more">下一种子</button><button id="save">导出此人</button></nav>
+<div class="flex"><article><strong id="name"></strong><nav id="age"></nav><div id="poses"></div><div id="gray"></div><p id="info"></p></article><div id="fields"></div></div>
+<p>原组肤色按图近似选档，头型、脸型、额头、眼形、眼距、虹膜和标记侧为补配。左图固定为青年正视净面，右图随年龄切换。结构图简化了发束、皮肤纹理和耳饰，转白按年龄曲线演示。原画保持原有发色。R 为独立试配，可用种子复现。</p>
+<details open><summary>查找结构相近的角色</summary><div class="flex"><div id="match" style="display:flex;text-align:center"></div><p id="similar"></p></div></details>
+<section id="history"><h2 id="title"></h2><div id="strip"></div><p id="memo"></p>
+<div class="flex"><div id="main"></div><div><strong>同一格原画 · 四档缩小</strong><p>按全身高约七分之一取头像框。每档先看原尺寸，再看三倍放大。</p><div id="scales"></div></div></div></section>
+<h2>四十八人 · 按编号回看</h2><p id="stats"></p><div id="grid"></div>
+<h2>去饰复核 · 青年、中年、老年</h2><p>以 M01、F01 为参考，依次为男正、男斜、女正、女斜。先遮住发型看眉峰、眼距和唇线，再纵向检查衰老过程。两位青年正面五官偏近，斜视更易区分。</p>
+<a href="三龄双视.png"><img id="agePic" src="三龄双视.png" alt="三龄双视"></a>
+<script src="data.js"></script><script src="model.js"></script><script src="portrait.js"></script>
+<script>
+const $=id=>document.getElementById(id)
+const titles=['发型','发色','眉须','神态','鼻部','口部','耳部','皮肤','颏颌']
+const src=(i,t)=>data.dirs[t]+(t?'':'14')+(i<24?'男':'女')+(t?'':'-原图')+'.png'
+function crop(i,t){
+ const el=document.createElement('div')
+ el.style.cssText='aspect-ratio:1;background:url("'+src(i,t)+'") '+i%6*20+'% '+Math.floor(i%24/6)*100/3+'% /600% 400%'
+ return el
+}
+function btn(parent,label,fn){
+ let b=document.createElement('button');b.textContent=label;b.onclick=fn;$(parent).append(b);return b
+}
+let cur=0,stage=8,age=2,r,rev=0
+function active(id,k){Array.from($(id).children).forEach((b,i)=>b.classList.toggle('active',i===k))}
+function show(){
+ active('age',age)
+ $('name').textContent=r.id+'　/　'+faces[r.face]+' · '+item(r,'jaw').name
+ $('poses').innerHTML='<div>'+portrait(r,0,true)+'净面基准</div><div>'+portrait(r,age,false)+ages[age]+' · '+r.gaze+'</div>'
+ $('fields').innerHTML=Object.entries(fields(r)).map(([k,v])=>'<div><small>'+k+'</small>'+v+'</div>').join('')
+ const g=layers(r,age)
+ $('gray').textContent='转白　发 '+g.hair+'%　眉 '+g.brow+'%　须 '+(g.beard===null?'无':g.beard+'%')
+ $('info').textContent=checks(r)
+ const {near,best}=closest(r,cohort)
+ $('match').innerHTML=[r,near].map(x=>'<div style="width:44%">'+portrait(x,0,true)+x.id+'</div>').join('')
+ $('similar').textContent='原组中 '+near.id+' 与当前角色有 '+best+' / 8 项结构编号相同。请对照净面图，重点看'+axes.map((k,i)=>r[k]!==near[k]?['头型','脸型','眼形','眉形','鼻型','唇形','耳型','颏型'][i]:'').filter(Boolean).join('、')+'。编号只用于筛选，细小差异请回看原画。'
+}
+function compare(t){
+ stage=t;active('strip',t)
+ $('main').replaceChildren(crop(cur,t))
+ $('memo').textContent=r.id+' · '+titles[t]+'　'+r.check[t]
+ const token=++rev,i=cur,im=new Image()
+ $('scales').replaceChildren()
+ im.onload=()=>{
+  if(rev!==token)return
+  for(const px of [100,120,140,160]){
+   const w=Math.round(px/7),d=document.createElement('div'),c=document.createElement('canvas')
+   c.width=c.height=w;c.style.width=w+'px'
+   const ctx=c.getContext('2d');ctx.imageSmoothingQuality='high'
+   ctx.drawImage(im,i%6*256,Math.floor(i%24/6)*256,256,256,0,0,w,w)
+   const big=c.cloneNode();big.getContext('2d').drawImage(c,0,0);big.style.cssText='width:'+w*3+'px;image-rendering:pixelated'
+   d.append(px+' px',document.createElement('br'),c,big);$('scales').append(d)
+  }
+ }
+ im.src=src(i,t)
+}
+function select(i){
+ cur=(i+48)%48;r=cohort[cur];$('who').selectedIndex=cur;$('history').hidden=false
+ $('title').textContent=r.id+' · 九轮同格原画'
+ $('strip').replaceChildren()
+ titles.forEach((name,t)=>btn('strip',name,()=>compare(t)).prepend(crop(cur,t)))
+ active('grid',cur);show();compare(stage)
+}
+function roll(){
+ const seed=$('seed').valueAsNumber
+ if(!Number.isInteger(seed)||seed<1||seed>4294967295)return $('seed').reportValidity()
+ r=create(seed);$('history').hidden=true;$('who').selectedIndex=-1;active('grid',-1);show()
+}
+$('seed').required=true
+$('more').onclick=()=>{$('seed').value=Number($('seed').value)%4294967295+1;roll()}
+$('roll').onclick=roll
+$('save').onclick=()=>{
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([JSON.stringify({version:1,role:r,fields:fields(r),age:ages[age],white:layers(r,age)},null,2)],{type:'application/json'}))
+ a.download=r.id+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+$('prev').onclick=()=>select(cur-1);$('next').onclick=()=>select(cur+1)
+$('who').onchange=()=>select($('who').selectedIndex)
+ages.forEach((s,i)=>btn('age',s,()=>{age=i;show()}))
+cohort.forEach((o,i)=>{$('who').add(new Option(o.id+' · '+o.hair));btn('grid',o.id,()=>{select(i);window.scrollTo(0,0)}).prepend(crop(i,8))})
+const stats=audit(1000)
+$('stats').textContent='下方为原组。另测连续 1,000 个种子，八项结构组合共 '+stats.unique+' 种。皮肤与耳饰搭配从原组 '+stats.original+' 种扩展至 '+stats.mixed+' 种。组合数不代表肉眼识别率。'
+select(0)
+</script></body></html>
